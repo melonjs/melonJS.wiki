@@ -1,4 +1,4 @@
-# 1. how to optimize your game for mobile devices :
+## **1. how to optimize your game for mobile devices :**
   * Try a lower fps rate. does your game require 60fps ?
   * Make sure to use a rendering method corresponding to your game type.
     http://www.melonjs.org/docs/symbols/me.sys.html
