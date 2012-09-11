@@ -14,6 +14,6 @@ Welcome to the melonJS wiki, here you will find help, tutorial and documentation
 ### Introduction to Javascript 
 * [Javascript Guide] (https://developer.mozilla.org/en-US/docs/JavaScript/Guide) : provided by the Mozilla network (English)
 * [Eloquent Javascript] (http://eloquentjavascript.net/) : A Modern Introduction to Programming (English, German, French)
-* [How-To] (http://www.alistapart.com/articles/advanced-debugging-with-javascript/) : Advanced Debugging With JavaScript (English)
-* [How-To] (http://www.netmagazine.com/tutorials/javascript-debugging-beginners) : JavaScript debugging for beginners (English)
+* [How-To] (http://www.netmagazine.com/tutorials/javascript-debugging-beginners) : JavaScript debugging for Beginners (English)
+* [How-To] (http://www.alistapart.com/articles/advanced-debugging-with-javascript/) : Advanced debugging with JavaScript (English)
 
