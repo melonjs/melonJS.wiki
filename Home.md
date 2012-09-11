@@ -9,7 +9,7 @@ Welcome to the melonJS wiki, here you will find help, tutorial and documentation
 * [Tiled Wiki] (https://github.com/bjorn/tiled/wiki) : Link to Tiled wiki and related documentation/help.
 
 ### External Links
-* [Tutorial] (http://softwarelivre.org/relsi/tuxtilt/melonjs-%E2%80%93-desenvolvendo-jogos-para-html5-%E2%80%93-1a-parte) : a Tutorial in Portuguese, by relsi (outdated)
+* [Tutorial] (http://softwarelivre.org/relsi/tuxtilt/melonjs-%E2%80%93-desenvolvendo-jogos-para-html5-%E2%80%93-1a-parte) : an introduction to melonJS in Portuguese, by relsi (outdated)
 
 ### Introduction to Javascript 
 * [Javascript Guide] (https://developer.mozilla.org/en-US/docs/JavaScript/Guide) : provided by the Mozilla network (English)
