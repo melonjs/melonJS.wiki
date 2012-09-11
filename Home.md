@@ -1,6 +1,6 @@
 Welcome to the melonJS wiki, here you will find help, tutorial and documentation to melonJS :
 
-## Official Links
+### Official Links
 * [FAQ] (https://github.com/obiot/melonJS/wiki/Frequently-Asked-Questions) : a useful list of melonJS Frequently Asked Questions.
 * [Documentation] (http://www.melonjs.org/docs/index.html) : official melonJS online documentation (html).
 * [Tutorial] (http://www.melonjs.org/tutorial/index.html) : A step by step game creation tutorial
