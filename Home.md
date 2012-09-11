@@ -1,6 +1,18 @@
 Welcome to the melonJS wiki, here you will find help, tutorial and documentation to melonJS :
 
+## Official Links
 * [FAQ] (https://github.com/obiot/melonJS/wiki/Frequently-Asked-Questions) : a useful list of melonJS Frequently Asked Questions.
 * [Documentation] (http://www.melonjs.org/docs/index.html) : official melonJS online documentation (html).
+* [Tutorial] (http://www.melonjs.org/tutorial/index.html) : A step by step game creation tutorial
 * [Forum] (https://groups.google.com/forum/?fromgroups#!forum/melonjs) : official melonJS forum.
+* [Code Snippets] (TBC) : a collection of useful code snippets
 * [Tiled Wiki] (https://github.com/bjorn/tiled/wiki) : Link to Tiled wiki and related documentation/help.
+
+## External Links
+* [Tutorial] (http://softwarelivre.org/relsi/tuxtilt/melonjs-%E2%80%93-desenvolvendo-jogos-para-html5-%E2%80%93-1a-parte) : a Tutorial in Portuguese, by relsi (outdated)
+
+## Introduction to Javascript 
+* [Javascript Guide] (https://developer.mozilla.org/en-US/docs/JavaScript/Guide) : provided by the Mozilla network (English)
+* [Eloquent Javascript] (http://eloquentjavascript.net/) : A Modern Introduction to Programming (English, German, French)
+
+ 
