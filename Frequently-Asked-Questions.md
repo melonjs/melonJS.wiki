@@ -2,8 +2,8 @@
   * Try a lower fps rate. does your game really requiring 60fps ?
   * Make sure to use a [rendering method] (http://www.melonjs.org/docs/symbols/me.sys.html#.preRender) adapted to your game.
   * For fixed (non-scrolling) level based game, try [enabling dirty rectangles] (http://www.melonjs.org/docs/symbols/me.sys.html#.dirtyRegion).
-  * [Enable double buffering] (http://www.melonjs.org/docs/symbols/me.video.html#init) could help as well in decreasing the amount of draw operations.
-  * Try solution like [appMobi] (www.appmobi.com) or [cocoonjs] (http://ludei.com/tech/cocoonjs) that provided Canvas accelerated environment on mobile devices.
+  * Enabling [double buffering] (http://www.melonjs.org/docs/symbols/me.video.html#init) could help as well to decrease the amount of draw operations.
+  * Try solutions like [appMobi] (www.appmobi.com) or [cocoonjs] (http://ludei.com/tech/cocoonjs) that  are providing Canvas accelerated environment on mobile devices.
 
 ### **2. how to access object properties or methods from another object :**
   * First step is to get a reference to the `target` object using [me.game.getEntityByName()] (http://www.melonjs.org/docs/symbols/me.game.html#getEntityByName).
