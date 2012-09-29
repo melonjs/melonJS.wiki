@@ -36,7 +36,19 @@ In the 0.9.2 version of melonJS, the `updateMovement()` function now returns a c
 `}`<br>
 `return false;`<br>
 
-As you can see, we replace the `updated` variable by a check on `(this.vel.x!=0 || this.vel.y!=0)`, and since this what was returned by the `updateMovement()` in the previous version, it gives us exactly the same behavior.
+As you can see, we replaced the `updated` variable by a check on `(this.vel.x!=0 || this.vel.y!=0)`, and since this what was returned by the `updateMovement()` in the previous version, it gives us exactly the same behavior.
+
+* **fadeIn/fadeout effect :**<br>
+
+in melonJS 0.9.2, the fade effect are now taking as input a duration in ms, where it was in framecount for the previous version :
+
+before :
+`// set a fade transition effect`<br>
+`me.state.transition("fade","#000000", 30); // 30 frame`
+
+now :
+`// set a fade transition effect`<br>
+`me.state.transition("fade","#000000", 500); // 500ms`
 
 # 0.9.0 to 0.9.1
 * no API change
