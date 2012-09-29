@@ -42,11 +42,11 @@ As you can see, we replaced the `updated` variable by a check on `(this.vel.x!=0
 
 in melonJS 0.9.2, the fade effect are now taking as input a duration in ms, where it was in framecount for the previous version :
 
-before :
+before :<br>
 `// set a fade transition effect`<br>
 `me.state.transition("fade","#000000", 30); // 30 frame`
 
-now :
+now :<br>
 `// set a fade transition effect`<br>
 `me.state.transition("fade","#000000", 500); // 500ms`
 
