@@ -1,0 +1,39 @@
+# melonJS development roadmap
+
+A quick look at some of the features we want to have completed by certain milestones. Including some API-breaking changes we expect.
+
+## 0.9.5
+
+### Features
+
+* Plugin API: Ticket [#85](https://github.com/obiot/melonJS/issues/85)
+* Debug panel: Ticket [#108](https://github.com/obiot/melonJS/issues/108)
+* ImageLayer objects for parallax scrolling backgrounds: Tickets [#12](https://github.com/obiot/melonJS/issues/12) and [#100](https://github.com/obiot/melonJS/issues/100)
+
+### Improvements
+
+* Support for screen auto-resize: Ticket [#4](https://github.com/obiot/melonJS/issues/4)
+* Scrolling support with dirtyRegion (and performance): Ticket [#101](https://github.com/obiot/melonJS/issues/101)
+* Performance: Multiple-phase collisions: Ticket [#103](https://github.com/obiot/melonJS/issues/103)
+
+### API breaks
+
+* `me.GUI_Object.onClicked` -> `onClick`: Ticket [#120](https://github.com/obiot/melonJS/issues/120)
+* Normalize arguments passed to `me.TiledLayer.[getTile|getTileId|setTile|clearTile]`: Ticket [#107](https://github.com/obiot/melonJS/issues/107)
+
+## 0.9.6
+
+### API breaks
+
+* ObjectEntity will not inherit from AnimationSheet, it will have an array of AnimationSheets: Ticket [#15](https://github.com/obiot/melonJS/issues/15)
+* Entity Groups: Ticket [#59](https://github.com/obiot/melonJS/issues/59)
+
+## Future
+
+### Improvements
+
+* Support size differences between map tiles and tileset tiles: Ticket [#105](https://github.com/obiot/melonJS/issues/105)
+
+### API breaks
+
+* Treat `floating` object position in screen coordinates, and `non-floating` object positions in world coordinates: Ticket [#119](https://github.com/obiot/melonJS/issues/119)
