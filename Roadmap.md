@@ -23,10 +23,13 @@ A quick look at some of the features we want to have completed by certain milest
 
 ## 0.9.6
 
+### Features
+
+* Entity Groups: Ticket [#59](https://github.com/obiot/melonJS/issues/59)
+
 ### API breaks
 
 * ObjectEntity will not inherit from AnimationSheet, it will have an array of AnimationSheets: Ticket [#15](https://github.com/obiot/melonJS/issues/15)
-* Entity Groups: Ticket [#59](https://github.com/obiot/melonJS/issues/59)
 
 ## Future
 
