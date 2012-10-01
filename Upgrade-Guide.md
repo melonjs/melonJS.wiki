@@ -2,7 +2,7 @@ This page list the APIs change between melonJS release, and will provide you gui
 
 # 0.9.4 to 0.9.5
 * **[`me.GUI_Object`] (http://www.melonjs.org/docs/symbols/me.GUI_Object.html) :**<br>
-the `onClicked()` function has been renamed to `onClick`
+the `onClicked()` function has been renamed to `onClick()`
 
 # 0.9.3 to 0.9.4
 * no API change
