@@ -1,7 +1,7 @@
 This page list the APIs change between melonJS release, and will provide you guideline to easily upgrade :
 
 # 0.9.4 to 0.9.5
-* **me.GUI_Object :**<br>
+* **[`me.GUI_Object`] (http://www.melonjs.org/docs/symbols/me.GUI_Object.html) :**<br>
 the `onClicked()` function has been renamed to `onClick`
 
 # 0.9.3 to 0.9.4
@@ -11,7 +11,7 @@ the `onClicked()` function has been renamed to `onClick`
 * no API change
 
 # 0.9.1 to 0.9.2
-* **`ObjectEntity.updateMovement()` function :**<br>
+* **[`ObjectEntity.updateMovement()` function](http://www.melonjs.org/docs/symbols/me.ObjectEntity.html#updateMovement) :**<br>
 In the previous version of melonJS, the `updateMovement()` function was returning a Boolean, indicating if the player velocity changed (final velocity different from 0) :
 
 ```javascript
@@ -44,7 +44,7 @@ return false;
 
 As you can see, we replaced the `updated` variable by a check on `(this.vel.x!=0 || this.vel.y!=0)`, and since this what was returned by the `updateMovement()` in the previous version, it gives us exactly the same behavior.
 
-* **`me.state.transition` fadeIn/fadeout functions :**<br>
+* **[`me.state.transition()` fadeIn/fadeout functions] (http://www.melonjs.org/docs/symbols/me.state.html#transition) :**<br>
 
 in melonJS 0.9.2, the fade effect are now taking as input a duration in ms, where it was in framecount for the previous version :
 
