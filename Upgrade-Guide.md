@@ -1,6 +1,8 @@
 This page list the APIs change between melonJS release, and will provide you guideline to easily upgrade :
 
 # 0.9.4 to 0.9.5
+* **me.GUI_Object :**<br>
+the `onClicked()` function has been renamed to `onClick`
 
 # 0.9.3 to 0.9.4
 * no API change
