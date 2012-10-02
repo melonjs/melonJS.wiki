@@ -18,8 +18,8 @@ A quick look at some of the features we want to have completed by certain milest
 
 ### API breaks
 
-* `me.GUI_Object.onClicked` -> `onClick`: Ticket [#120](https://github.com/obiot/melonJS/issues/120)
-* Normalize arguments passed to `me.TiledLayer.[getTile|getTileId|setTile|clearTile]`: Ticket [#107](https://github.com/obiot/melonJS/issues/107)
+* `me.GUI_Object.onClicked` -> `onClick`: <s>Ticket [#120](https://github.com/obiot/melonJS/issues/120)</s>
+* Normalize arguments passed to `me.TiledLayer.[getTile|getTileId|setTile|clearTile]`: <s>Ticket [#107](https://github.com/obiot/melonJS/issues/107)</s>
 
 ## 0.9.6
 
