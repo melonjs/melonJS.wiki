@@ -20,6 +20,7 @@ A quick look at some of the features we want to have completed by certain milest
 
 * `me.GUI_Object.onClicked` -> `onClick`: <s>Ticket [#120](https://github.com/obiot/melonJS/issues/120)</s>
 * Normalize arguments passed to `me.TiledLayer.[getTile|getTileId|setTile|clearTile]`: <s>Ticket [#107](https://github.com/obiot/melonJS/issues/107)</s>
+* Treat `floating` object position in screen coordinates, and `non-floating` object positions in world coordinates: Ticket [#119](https://github.com/obiot/melonJS/issues/119)
 
 ## 0.9.6
 
@@ -38,5 +39,3 @@ A quick look at some of the features we want to have completed by certain milest
 * Support size differences between map tiles and tileset tiles: Ticket [#105](https://github.com/obiot/melonJS/issues/105)
 
 ### API breaks
-
-* Treat `floating` object position in screen coordinates, and `non-floating` object positions in world coordinates: Ticket [#119](https://github.com/obiot/melonJS/issues/119)
