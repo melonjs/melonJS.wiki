@@ -4,6 +4,9 @@ This page list the APIs change between melonJS release, and will provide you gui
 * **[`me.GUI_Object`] (http://www.melonjs.org/docs/symbols/me.GUI_Object.html) :**<br>
 the `onClicked()` function has been renamed to `onClick()`
 
+* **[`me.sys.scale`] (http://www.melonjs.org/docs/symbols/me.sys.html#.scale) :**<br>
+is now a ['me.Vector2d'](http://www.melonjs.org/docs/symbols/me.Vector2d.html) object, allowing to specifying differtent scaling factor on both X and Y axis`
+
 # 0.9.3 to 0.9.4
 * no API change
 
