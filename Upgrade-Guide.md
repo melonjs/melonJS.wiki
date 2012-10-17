@@ -8,7 +8,7 @@ the `onClicked()` function has been renamed to `onClick()`
 is now a [`me.Vector2d`](http://www.melonjs.org/docs/symbols/me.Vector2d.html) object, allowing to specifying differtent scaling factor on both X and Y axis`
 
 * **floating object :**<br>
-Floating objects drawing position is now automatically managed by the engine. Which means that were previously you had to manually take care of positioning your object using screen coordinates (by subtracting the viewport position), the position vector will now directly interpreted as a screen position
+Floating objects drawing position is now automatically managed by the engine. Which means that were previously you had to manually take care of positioning your object using screen coordinates (by subtracting the viewport position), the position vector will now directly interpreted as screen coordinates.
 
 
 # 0.9.3 to 0.9.4
