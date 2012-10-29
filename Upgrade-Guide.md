@@ -12,7 +12,8 @@ Floating objects drawing position is now automatically managed by the engine. Wh
 
 
 # 0.9.3 to 0.9.4
-* no API change
+
+* Map rendering : melonJS added a dynamic layer rendering feature (configurable [globally] (http://www.melonjs.org/docs/symbols/me.sys.html#.preRender) or per layer through Tiled by adding the `preRender` property in your layer property list). Layers are now using the dynamic renderer by default (while previous version of melonJS was using off-screen rendering)
 
 # 0.9.2 to 0.9.3
 * no API change
