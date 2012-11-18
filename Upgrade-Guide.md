@@ -10,6 +10,8 @@ is now a [`me.Vector2d`](http://www.melonjs.org/docs/symbols/me.Vector2d.html) o
 * **floating object :**<br>
 Floating objects drawing position is now automatically managed by the engine. Which means that were previously you had to manually take care of positioning your object using screen coordinates (by subtracting the viewport position), the position vector will now be directly interpreted as screen or world coordinates, based on the object floating property.
 
+* **`me.video.getScreenCanvas()` and `me.video.getScreenFrameBuffer`:**<br>
+following the recent added scaling features, functions to get a reference to the system canvas and corresponding context have been renamed to `me.video.getSystemCanvas()` and `me.video.getSystemContext()`.
 
 # 0.9.3 to 0.9.4
 
