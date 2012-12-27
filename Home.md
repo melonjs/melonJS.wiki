@@ -11,7 +11,7 @@ Welcome to the melonJS wiki, here you will find help, tutorial and documentation
 * [Tiled Wiki] (https://github.com/bjorn/tiled/wiki) : Link to Tiled wiki and related documentation/help.
 
 ### External Links
-* [Introduction to Tiled] (http://gamedev.tutsplus.com/tutorials/level-design/introduction-to-tiled-map-editor) Nick Bruner gives a basic introduction to the Tiled Map Editor, and shows how to use it to make a  map!
+* [Introduction to Tiled](http://gamedev.tutsplus.com/tutorials/level-design/introduction-to-tiled-map-editor) : Nick Bruner gives a basic introduction to the Tiled Map Editor, and shows how to use it to make a  map!
 * [melonJS Tutorial] (http://softwarelivre.org/relsi/tuxtilt/melonjs-%E2%80%93-desenvolvendo-jogos-para-html5-%E2%80%93-1a-parte) : an introduction to melonJS in Portuguese, by relsi (outdated)
 
 ### Introduction to Javascript 
