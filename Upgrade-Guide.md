@@ -13,6 +13,10 @@ Floating objects drawing position is now automatically managed by the engine. Wh
 * **`me.video.getScreenCanvas()` and `me.video.getScreenFrameBuffer`:**<br>
 following the recent added scaling features, functions to get a reference to the system canvas and corresponding context have been renamed to `me.video.getSystemCanvas()` and `me.video.getSystemContext()`.
 
+* **`me.ObjectEntity.checkCollision()` has been replaced by `me.ObjectEntity.collide(Boolean)`**<br>
+the function also takes an optional parameter to specify if melonJS should check for multiple collision.
+
+
 # 0.9.3 to 0.9.4
 
 * Map rendering : melonJS added a dynamic layer rendering feature (configurable [globally] (http://www.melonjs.org/docs/symbols/me.sys.html#.preRender) or per layer through Tiled by adding the `preRender` property in your layer property list). Layers are now using the dynamic renderer by default (while previous version of melonJS was using off-screen rendering)
