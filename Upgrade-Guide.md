@@ -16,8 +16,8 @@ following the recent added scaling features, functions to get a reference to the
 * **`me.ObjectEntity.checkCollision()` has been replaced by `me.ObjectEntity.collide(Boolean)`**<br>
 the function also takes an optional parameter to specify if melonJS should check for multiple collision.
 
-* * **Parallax Layers :**<br> 
-The previous (hackis) parallax layer implementation has been rewritten using the new Image Layer feature available in Tiled 0.9.0.
+* **Parallax Layers :**<br> 
+The previous (hackish) parallax layer implementation has been rewritten using the new Image Layer feature available in Tiled 0.9.0.
 
 # 0.9.3 to 0.9.4
 
