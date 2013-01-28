@@ -7,13 +7,13 @@ the `onClicked()` function has been renamed to `onClick()`
 * **[`me.sys.scale`] (http://www.melonjs.org/docs/symbols/me.sys.html#.scale) :**<br>
 is now a [`me.Vector2d`](http://www.melonjs.org/docs/symbols/me.Vector2d.html) object, allowing the engine to use different scaling factor on both X and Y axis`
 
-* **floating object :**<br>
+* **[floating object] :**<br>
 Floating objects drawing position is now automatically managed by the engine. Which means that were previously you had to manually take care of positioning your object using screen coordinates (by subtracting the viewport position), the position vector will now be directly interpreted as screen or world coordinates, based on the object floating property.
 
-* **`me.video.getScreenCanvas()` and `me.video.getScreenFrameBuffer`:**<br>
+* **[`me.video.getScreenCanvas()`] and [`me.video.getScreenFrameBuffer`]:**<br>
 following the recent added scaling features, functions to get a reference to the system canvas and corresponding context have been renamed to `me.video.getSystemCanvas()` and `me.video.getSystemContext()`.
 
-* **`me.ObjectEntity.checkCollision()` has been replaced by `me.ObjectEntity.collide(Boolean)`**<br>
+* **[`me.ObjectEntity.checkCollision()`] has been replaced by [`me.ObjectEntity.collide(Boolean)`]**<br>
 the function also takes an optional parameter to specify if melonJS should check for multiple collision.
 
 
