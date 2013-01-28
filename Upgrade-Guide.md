@@ -5,7 +5,7 @@ This page list the APIs change between melonJS release, and will provide you gui
 the `onClicked()` function has been renamed to `onClick()`
 
 * **[`me.sys.scale`] (http://www.melonjs.org/docs/symbols/me.sys.html#.scale) :**<br>
-is now a [`me.Vector2d`](http://www.melonjs.org/docs/symbols/me.Vector2d.html) object, allowing the engine to use different scaling factor on both X and Y axis`
+is now a [`me.Vector2d`](http://www.melonjs.org/docs/symbols/me.Vector2d.html) object, allowing the engine to use different scaling factor on both X and Y axis`.
 
 * **floating object :**<br>
 Floating objects drawing position is now automatically managed by the engine. Which means that were previously you had to manually take care of positioning your object using screen coordinates (by subtracting the viewport position), the position vector will now be directly interpreted as screen or world coordinates, based on the object floating property.
@@ -16,7 +16,8 @@ following the recent added scaling features, functions to get a reference to the
 * **`me.ObjectEntity.checkCollision()` has been replaced by `me.ObjectEntity.collide(Boolean)`**<br>
 the function also takes an optional parameter to specify if melonJS should check for multiple collision.
 
-* the previous (hackis) parallax layer implementation has been rewritten using the new Image Layer feature available in Tiled 0.9.0.
+* * **Parallax Layers :**<br> 
+The previous (hackis) parallax layer implementation has been rewritten using the new Image Layer feature available in Tiled 0.9.0.
 
 # 0.9.3 to 0.9.4
 
