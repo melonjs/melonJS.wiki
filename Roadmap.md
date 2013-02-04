@@ -13,8 +13,6 @@ A quick look at some of the features we want to have completed by certain milest
 ### Improvements
 
 * Support for screen auto-resize: Ticket [#4](https://github.com/obiot/melonJS/issues/4)
-* Scrolling support with dirtyRegion (and performance): Ticket [#101](https://github.com/obiot/melonJS/issues/101)
-* Performance: Multiple-phase collisions: Ticket [#103](https://github.com/obiot/melonJS/issues/103)
 
 ### API breaks
 
@@ -27,6 +25,12 @@ A quick look at some of the features we want to have completed by certain milest
 ### Features
 
 * Entity Groups: Ticket [#59](https://github.com/obiot/melonJS/issues/59)
+
+### Improvements
+
+* Scrolling support with dirtyRegion (and performance): Ticket [#101](https://github.com/obiot/melonJS/issues/101)
+* Performance: Multiple-phase collisions: Ticket [#103](https://github.com/obiot/melonJS/issues/103)
+
 
 ### API breaks
 
