@@ -12,7 +12,7 @@ if (me.sys.touch) {
 }
 ```
 
-### **2. How to hide the address bar (Mobile Safari) :**
+### **2. Hide the address bar (Mobile Safari) :**
 Simply add the following code to your project (note that this require to register on the window document itself and not the canvas)
 ```javascript
 if (me.sys.touch) {
