@@ -1,5 +1,5 @@
 ### **1. Prevent the webview from moving on a swipe  :**
- * Simply add the following code to your project (note that this require to register on the window document itself and not the canvas)
+Simply add the following code to your project (note that this require to register on the window document itself and not the canvas)
 ```javascript
 if (me.sys.touch) {
    /* This code prevents the webview from moving on a swipe */
