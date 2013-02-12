@@ -11,3 +11,13 @@ if (me.sys.touch) {
    window.document.addEventListener('touchmove', preventDefaultScroll, false);
 }
 ```
+
+### **2. How to hide the address bar (Mobile Safari) :**
+Simply add the following code to your project (note that this require to register on the window document itself and not the canvas)
+```javascript
+window.addEventListener("load", function() {
+   setTimeout(function() {
+      window.scrollTo(0, 1);
+   }, 0);
+});
+```
