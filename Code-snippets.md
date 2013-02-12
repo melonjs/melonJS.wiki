@@ -12,7 +12,7 @@ if (me.sys.touch) {
 }
 ```
 
-### **2. Hide the address bar on Mobile devices :**
+### **2. Hide the address bar on mobile devices :**
 Simply add the following code to your project (note that this require to register on the window document itself and not the canvas)
 ```javascript
 if (me.sys.touch) {
