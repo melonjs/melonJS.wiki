@@ -5,7 +5,10 @@
   * Enabling [double buffering] (http://www.melonjs.org/docs/symbols/me.video.html#init) could help as well to decrease the amount of draw operations.
   * Try solutions like [appMobi] (www.appmobi.com) or [cocoonjs] (http://ludei.com/tech/cocoonjs) that  are providing Canvas accelerated environment on mobile devices.
 
-### **2. how to access object properties or methods from another object :**
+### **2. how to package your game for Windows, Linux or Mac  :**
+  * there are for sure several solutions out-there, but one that is known to work very well with melonJS is  [Node-Webkit] (https://github.com/rogerwang/node-webkit), a stand-alone chromium wrapper that'll let you package and distribute your games natively to Windows, Mac, and Linux.
+
+### **3. how to access object properties or methods from another object :**
   * First step is to get a reference to the `target` object using [me.game.getEntityByName()] (http://www.melonjs.org/docs/symbols/me.game.html#getEntityByName).
   * **`me.game.getEntityByName()` should only be called once**, and the result saved to your game's global namespace.
   * For example, to get a reference to an object named "player", you should call `me.game.getEntityByName()` in your [onLevelLoaded] (http://www.melonjs.org/docs/symbols/me.game.html#onLevelLoaded) callback. If your global namespace is called `jsApp` like in the [melonJS tutorial] (http://www.melonjs.org/tutorial/index.html), save the result there:
