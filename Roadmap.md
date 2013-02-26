@@ -24,6 +24,12 @@ A quick look at some of the features we want to have completed by certain milest
 
 ### Features
 
+- Audio volume and mute control settings Ticket [#153]
+
+## 0.9.7
+
+### Features
+
 * Entity Groups: Ticket [#59](https://github.com/obiot/melonJS/issues/59)
 
 ### Improvements
