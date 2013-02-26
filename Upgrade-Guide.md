@@ -1,6 +1,9 @@
 This page list the APIs change between melonJS release, and will provide you guideline to easily upgrade :
 
+# 0.9.6 to 0.9.7
+
 # 0.9.5 to 0.9.6
+* no API change
 
 # 0.9.4 to 0.9.5
 * **[`me.GUI_Object`] (http://www.melonjs.org/docs/symbols/me.GUI_Object.html) :**<br>
