@@ -24,7 +24,7 @@ A quick look at some of the features we want to have completed by certain milest
 
 ### Features
 
-- Audio volume and mute control settings Ticket [#153](https://github.com/obiot/melonJS/issues/153)
+- Audio volume and mute control settings and other improvements : Ticket [#153](https://github.com/obiot/melonJS/issues/153)
 
 ## 0.9.7
 
