@@ -5,7 +5,7 @@ This page list the APIs change between melonJS release, and will provide you gui
 
 * `me.ObjectEntity` does not inherit anymore from `me.AnimationSheet`. `me.SpriteObject` or `me.AnimationSheet` can now be set through the new `renderable` property.
 
-* `me.InvisibleEntity` has been removed, as following previous changes, as this is now can be achieved using a `me.ObjectEntity` without a renderable component.
+* `me.InvisibleEntity` has been removed, as following previous changes, this can now be achieved using a `me.ObjectEntity` without a renderable component.
 
 # 0.9.5 to 0.9.6
 * no API change
