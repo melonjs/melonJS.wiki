@@ -3,7 +3,7 @@ This page list the APIs change between melonJS release, and will provide you gui
 # 0.9.6 to 0.9.7
 * default alignement for [me.BitmapFont](http://www.melonjs.org/docs/symbols/me.BitmapFont.html) has been changed to 'left', in order to be inline with [me.Font](http://www.melonjs.org/docs/symbols/me.Font.html) and the corresponding default CSS text align property.
 
-* `me.ObjectEntity` does not inherit anymore from `me.AnimationSheet`. `me.SpriteObject` or `me.AnimationSheet` can now be se for an `me.ObjectEntity` through the new `renderable` property.
+* `me.ObjectEntity` does not inherit anymore from `me.AnimationSheet`. `me.SpriteObject` or `me.AnimationSheet` can now be set through the new `renderable` property.
 
 * `me.InvisibleEntity` has been removed, as following previous changes, as this is now can be achieved using a `me.ObjectEntity` without a renderable component.
 
