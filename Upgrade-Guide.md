@@ -11,22 +11,24 @@ This page list the APIs change between melonJS release, and will provide you gui
 * no API change
 
 # 0.9.4 to 0.9.5
-* **[`me.GUI_Object`] (http://www.melonjs.org/docs/symbols/me.GUI_Object.html) :**<br>
+* [`me.GUI_Object`] (http://www.melonjs.org/docs/symbols/me.GUI_Object.html) :<br>
 the `onClicked()` function has been renamed to `onClick()`
 
-* **[`me.sys.scale`] (http://www.melonjs.org/docs/symbols/me.sys.html#.scale) :**<br>
+* [`me.sys.scale`] (http://www.melonjs.org/docs/symbols/me.sys.html#.scale) :<br>
 is now a [`me.Vector2d`](http://www.melonjs.org/docs/symbols/me.Vector2d.html) object, allowing the engine to use different scaling factor on both X and Y axis`.
 
-* **floating object :**<br>
+* floating object :<br>
 Floating objects drawing position is now automatically managed by the engine. Which means that were previously you had to manually take care of positioning your object using screen coordinates (by subtracting the viewport position), the position vector will now be directly interpreted as screen or world coordinates, based on the object floating property.
 
-* **`me.video.getScreenCanvas()` and `me.video.getScreenFrameBuffer`:**<br>
-following the recent added scaling features, functions to get a reference to the system canvas and corresponding context have been renamed to `me.video.getSystemCanvas()` and `me.video.getSystemContext()`.
+* `me.video.getScreenCanvas()` and `me.video.getScreenFrameBuffer`:<br>
+following the recent added scaling features, functions to get a reference to the system canvas and corresponding context have been renamed to [`me.video.getSystemCanvas()`](http://www.melonjs.org/docs/symbols/me.video.html#getSystemCanvas) and [`me.video.getSystemContext()`](http://www.melonjs.org/docs/symbols/me.video.html#getSystemContext).
 
-* **`me.ObjectEntity.checkCollision()` has been replaced by `me.ObjectEntity.collide(Boolean)`**<br>
+* `me.ObjectEntity.checkCollision()` has been replaced by [`me.ObjectEntity.collide(Boolean)`](http://www.melonjs.org/docs/symbols/me.ObjectEntity.html#collide)<br>
 the function also takes an optional parameter to specify if melonJS should check for multiple collision.
 
-* **Parallax Layers :**<br> 
+* the [`me.ObjectEntity.visible`](http://www.melonjs.org/docs/symbols/me.SpriteObject.html#visible) property is now used to control if the object has to be drawn (end-user visibility flag). If you need to check if the object is currently visible in the viewport, please use the [`inViewport`](http://www.melonjs.org/docs/symbols/me.SpriteObject.html#inViewport) property.
+
+* Parallax Layers :<br> 
 The previous (hackish) parallax layer implementation has been rewritten using the new Image Layer feature available in Tiled 0.9.0.
 
 # 0.9.3 to 0.9.4
