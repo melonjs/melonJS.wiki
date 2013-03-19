@@ -9,6 +9,8 @@ This page list the APIs change between melonJS release, and will provide you gui
 
 * `me.TMXTileMap`, `me.TMXLayer` and friends now inherit from `me.Renderable`. The `width` and `height` properties now measure the layer size in pixels (replaces the old `realwidth` and `realheight` properties). And the `cols` and `rows` properties now measure layer size in tiles (replaces the old `width` and `height` properties).
 
+* `me.ImageLayer.offset` is now `me.ImageLayer.pos`
+
 # 0.9.5 to 0.9.6
 * no API change
 
