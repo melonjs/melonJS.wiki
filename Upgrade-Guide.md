@@ -7,6 +7,8 @@ This page list the APIs change between melonJS release, and will provide you gui
 
 * `me.InvisibleEntity` has been removed, as following previous changes, this can now be achieved using a `me.ObjectEntity` without a renderable component.
 
+* `me.TMXTileMap`, `me.TMXLayer` and friends now inherit from `me.Renderable`. The `width` and `height` properties now measure the layer size in pixels (replaces the old `realwidth` and `realheight` properties). And the `cols` and `rows` properties now measure layer size in tiles (replaces the old `width` and `height` properties).
+
 # 0.9.5 to 0.9.6
 * no API change
 
