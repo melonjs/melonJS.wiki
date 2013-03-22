@@ -5,7 +5,7 @@ This page list the APIs change between melonJS release, and will provide you gui
 
 * `me.ObjectEntity` does not inherit anymore from `me.AnimationSheet`. `me.SpriteObject` or `me.AnimationSheet` can now be set through the new `renderable` property.
 
-* `me.Renderable` objects position are now set based on the corresponding `me.ObjectEntity` container anchor point. With default position being (around) the center of the entity. To change the default anchor point value you can for example use the following to align the `me.Renderable` object to the center-bottom line of the entity : `me.ObjectEntity.anchorPoint.set(0.5, 1.0)`
+* `me.Renderable` objects position are now set based on the corresponding `me.ObjectEntity` container anchor point. With default position being (around) the center of the `me.ObjectEntity`. To change the default anchor point value you can for example use the following to align the `me.Renderable` object to the center-bottom line of the entity : `me.ObjectEntity.anchorPoint.set(0.5, 1.0)`
 
 * `me.InvisibleEntity` has been removed, as following previous changes, this can now be achieved using a `me.ObjectEntity` without a renderable component.
 
