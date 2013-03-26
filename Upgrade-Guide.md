@@ -5,6 +5,8 @@ This page list the APIs change between melonJS release, and will provide you gui
 
 * new `me.Font.textBaseline` and default set to 'top', to match default behavior of `me.BitmapFont`. Y-coordinate now points to the top of the text by default, instead of the alphabetic baseline (as in CSS default).
 
+* the `me.BitmapFont.measureText` function now takes `context` as first parameter, as for the `me.Font.measureText` function
+
 * `me.ObjectEntity` does not inherit anymore from `me.AnimationSheet`. `me.SpriteObject` or `me.AnimationSheet` can now be set through the new `renderable` property.
 
 * `me.Renderable` objects position are now set based on the corresponding `me.ObjectEntity` container anchor point. With default position being (around) the center of the `me.ObjectEntity`. To change the default anchor point value you can for example use the following to align the `me.Renderable` object to the center-bottom line of the entity : `me.ObjectEntity.anchorPoint.set(0.5, 1.0);`
