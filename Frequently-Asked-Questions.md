@@ -3,7 +3,7 @@
   * Make sure to use a [rendering method] (http://www.melonjs.org/docs/symbols/me.sys.html#.preRender) adapted to your game.
   * For fixed (non-scrolling) level based game, try [enabling dirty rectangles] (http://www.melonjs.org/docs/symbols/me.sys.html#.dirtyRegion).
   * Enabling [double buffering] (http://www.melonjs.org/docs/symbols/me.video.html#init) could help as well to decrease the amount of draw operations.
-  * Try solutions like [appMobi] (www.appmobi.com) or [cocoonjs] (http://ludei.com/tech/cocoonjs) that  are providing Canvas accelerated environment on mobile devices.
+  * Try solutions like [cocoonjs] (http://ludei.com/tech/cocoonjs) or [appMobi] (www.appmobi.com) that  are providing Canvas accelerated environment on mobile devices.
 
 ### **2. how to package your game for Windows, Linux or Mac  :**
   * there are for sure several solutions out-there, but one that is known to work very well with melonJS is  [Node-Webkit] (https://github.com/rogerwang/node-webkit), a stand-alone chromium wrapper that'll let you package and distribute your games natively to Windows, Mac, and Linux.
