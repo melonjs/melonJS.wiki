@@ -17,6 +17,8 @@ This page list the APIs change between melonJS release, and will provide you gui
 
 * `me.ImageLayer.offset` is now `me.ImageLayer.pos`
 
+* `me.game.viewport.shake()` accepts `duration` parameter in *milliseconds* instead of frames.
+
 # 0.9.5 to 0.9.6
 * no API change
 
