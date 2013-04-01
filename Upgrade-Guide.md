@@ -1,23 +1,23 @@
 This page list the APIs change between melonJS release, and will provide you guideline to easily upgrade :
 
 # 0.9.6 to 0.9.7 (development version)
-* default alignment for [me.BitmapFont](http://www.melonjs.org/docs/symbols/me.BitmapFont.html) has been changed to 'left', in order to be inline with [me.Font](http://www.melonjs.org/docs/symbols/me.Font.html) and the corresponding default CSS text align property.
+* default alignment for [`me.BitmapFont`](http://www.melonjs.org/docs/symbols/me.BitmapFont.html) has been changed to 'left', in order to be inline with [`me.Font`](http://www.melonjs.org/docs/symbols/me.Font.html) and the corresponding default CSS text align property.
 
 * new `me.Font.textBaseline` and default set to 'top', to match default behavior of `me.BitmapFont`. Y-coordinate now points to the top of the text by default, instead of the alphabetic baseline (as in CSS default).
 
 * the `me.BitmapFont.measureText` function now takes `context` as first parameter, as for the `me.Font.measureText` function
 
-* `me.ObjectEntity` does not inherit anymore from `me.AnimationSheet`. `me.SpriteObject` or `me.AnimationSheet` can now be set through the new `renderable` property.
+* [`me.ObjectEntity`](http://www.melonjs.org/docs/symbols/me.ObjectEntity.html) does not inherit anymore from [`me.AnimationSheet`](http://www.melonjs.org/docs/symbols/me.AnimationSheet.html); [`me.SpriteObject`](http://www.melonjs.org/docs/symbols/me.SpriteObject.html) or [`me.AnimationSheet`](http://www.melonjs.org/docs/symbols/me.AnimationSheet.html) can now be set through the new `renderable` property.
 
-* `me.Renderable` objects position are now set based on the corresponding `me.ObjectEntity` container anchor point. With default position being (around) the center of the `me.ObjectEntity`. To change the default anchor point value you can for example use the following to align the `me.Renderable` object to the center-bottom line of the entity : `me.ObjectEntity.anchorPoint.set(0.5, 1.0);`
+* [`me.Renderable`](http://www.melonjs.org/docs/symbols/me.Renderable.html) objects position are now set based on the corresponding [`me.ObjectEntity`](http://www.melonjs.org/docs/symbols/me.ObjectEntity.html) container anchor point. With default position being (around) the center of the [`me.ObjectEntity`](http://www.melonjs.org/docs/symbols/me.ObjectEntity.html). To change the default anchor point value you can for example use the following to align the [`me.Renderable`](http://www.melonjs.org/docs/symbols/me.Renderable.html) object to the center-bottom line of the entity : `me.ObjectEntity.anchorPoint.set(0.5, 1.0);`
 
-* `me.InvisibleEntity` has been removed, as following previous changes, this can now be achieved using a `me.ObjectEntity` without a renderable component.
+* `me.InvisibleEntity` has been removed, as following previous changes, this can now be achieved using a [`me.ObjectEntity`](http://www.melonjs.org/docs/symbols/me.ObjectEntity.html) without a renderable component.
 
-* `me.TMXTileMap`, `me.TMXLayer` and friends now inherit from `me.Renderable`. The `width` and `height` properties now measure the layer size in pixels (replaces the old `realwidth` and `realheight` properties). And the `cols` and `rows` properties now measure layer size in tiles (replaces the old `width` and `height` properties).
+* [`me.TMXTileMap`](http://www.melonjs.org/docs/symbols/me.TMXTileMap.html), [`me.TMXLayer`](http://www.melonjs.org/docs/symbols/me.TMXLayer.html) and friends now inherit from [`me.Renderable`](http://www.melonjs.org/docs/symbols/me.Renderable.html). The `width` and `height` properties now measure the layer size in pixels (replaces the old `realwidth` and `realheight` properties). And the `cols` and `rows` properties now measure layer size in tiles (replaces the old `width` and `height` properties).
 
 * `me.ImageLayer.offset` is now `me.ImageLayer.pos`
 
-* `me.game.viewport.shake()` accepts `duration` parameter in *milliseconds* instead of frames.
+* [`me.Viewport.shake()`](http://www.melonjs.org/docs/symbols/me.Viewport.html#shake) accepts `duration` parameter in *milliseconds* instead of frames.
 
 # 0.9.5 to 0.9.6
 * no API change
