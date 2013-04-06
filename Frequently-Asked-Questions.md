@@ -29,17 +29,17 @@ var player_pos = jsApp.player.pos;
 jsApp.player.forceJump();
 ```
 
-### **3. how to enable and use the object polling feature :**
+### **4. how to enable and use the object polling feature :**
 
-Object Pooling might become very handy if some of your objects will be instantiated and removed a lot (like bullet or laser entities). By using this feature new instance of your entity won't be instantiated each time you need a new one (increasing memory usage and potentially slowing your game), but stored into the entity pool and reused when required.
+Object Pooling might become very handy if some of your objects will be instantiated and removed a lot (like bullet or laser entities). By enabling this feature, new instances of your entity won't be instantiated each time you need a new one (increasing memory usage and potentially slowing your game), but stored into the entity pool and reused when required.
 
-So, how to use this ? 
-Let's have a look first on how to simply add an new object (here `EntityLaser`) to the game manager :
+So, how to use this great stuff ? 
+Let's have a look first on how to simply manually add an new object (here `EntityLaser`) to the game manager :
 ````
 // create a new laser object
 var myLaser = new EntityLaser("laser", this.pos.x , this.pos.y) 
-// add the laser to the game
-me.game.add(myLaser);
+// add the laser to the game manager with z value 3
+me.game.add(myLaser, 3);
 // and sort everything
 me.game.sort();
 ````
@@ -55,8 +55,8 @@ Once this is done, After that, we are ready to create new object as before, with
 ````
 // create a new laser object
 var myLaser = me.entityPool.newInstanceOf("laser", this.pos.x, this.pos.y);
-// add the laser to the game
-me.game.add(myLaser);
+// add the laser to the game manager with z value 3
+me.game.add(myLaser, 3);
 // and sort everything
 me.game.sort();
 ````
