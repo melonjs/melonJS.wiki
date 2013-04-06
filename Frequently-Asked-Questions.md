@@ -3,6 +3,7 @@
   * Make sure to use a [rendering method] (http://www.melonjs.org/docs/symbols/me.sys.html#.preRender) adapted to your game.
   * For fixed (non-scrolling) level based game, try [enabling dirty rectangles] (http://www.melonjs.org/docs/symbols/me.sys.html#.dirtyRegion).
   * Enabling [double buffering] (http://www.melonjs.org/docs/symbols/me.video.html#init) could help as well to decrease the amount of draw operations.
+  * Enabling and using [Object Pooling] (http://www.melonjs.org/docs/symbols/me.entityPool.html) will help reducing memory usage by reusing object and lowering the use of garbage collector
   * Try solutions like [cocoonjs] (http://ludei.com/tech/cocoonjs) or [appMobi] (www.appmobi.com) that  are providing Canvas accelerated environment on mobile devices.
 
 ### **2. how to package your game for Windows, Linux or Mac  :**
