@@ -28,3 +28,39 @@ var player_pos = jsApp.player.pos;
 // Make player jump
 jsApp.player.forceJump();
 ```
+
+### **3. how to enable and use the object polling feature :**
+
+Object Pooling might become very handy if some of your objects will be instantiated and removed a lot (like bullet or laser entities). By using this feature new instance of your entity won't be instantiated each time you need a new one (increasing memory usage and potentially slowing your game), but stored into the entity pool and reused when required.
+
+So, how to use this ? 
+Let's have a look first on how to simply add an new object (here `EntityLaser`) to the game manager :
+````
+// create a new laser object
+var myLaser = new EntityLaser("laser", this.pos.x , this.pos.y) 
+// add the laser to the game
+me.game.add(myLaser);
+// and sort everything
+me.game.sort();
+````
+
+Now to use the entity pooling the first thing is to actually declared the object into the entity pool.
+This action has to be done one time only, preferably in your main `loaded` function :
+````
+me.entityPool.add("laser", EntityLaser, true);
+````
+Here we both define `"laser"` as the unique identifier for `EntityLaser` entities in the entity pool, and use `true` as the last parameter `true` to actually enable the object pooling for this particular entity type.
+
+Once this is done, After that, we are ready to create new object as before, with a slight difference on the object instantiation itself:
+````
+// create a new laser object
+var myLaser = me.entityPool.newInstanceOf("laser", this.pos.x, this.pos.y);
+// add the laser to the game
+me.game.add(myLaser);
+// and sort everything
+me.game.sort();
+````
+
+as you can notice, we no longer directly instantiate the object but request a new instance of the entity identified with the `"laser"` id, which is here our `EntityLaser` entity.
+
+that's it ! 
