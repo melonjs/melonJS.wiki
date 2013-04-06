@@ -61,6 +61,8 @@ me.game.add(myLaser, 3);
 me.game.sort();
 ````
 
-as you can notice, we no longer directly instantiate the object but request a new instance of the entity identified with the `"laser"` id, which is here our `EntityLaser` entity.
+As you can notice, we no longer directly instantiate the object but request a new instance of the entity identified with the `"laser"` id, which is here our `EntityLaser` entity.
+
+One specific point of attention when using this is the object properties initialization, as you should carefully ensure that all of them are properly set/reset to their default value in the entity init method.
 
 that's it ! 
