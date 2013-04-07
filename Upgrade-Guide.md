@@ -19,6 +19,20 @@ This page list the APIs change between melonJS release, and will provide you gui
 
 * [`me.Viewport.shake()`](http://www.melonjs.org/docs/symbols/me.Viewport.html#shake) accepts `duration` parameter in *milliseconds* instead of frames.
 
+* HTML5 Audio is now no longer disabled on mobile devices. The reason for it, is first to allow audio support when using mobile accelerated framework like cocoonJS, but as well because of the improved audio support in iOS6, for which we have a first beta implementation. if you however still wish to disable audio on mobile for your device (to make sure it will work anyway), you can use something like the following piece of code (which is the one we actually removed from melonJS) to disable audio on mobile devices, except for cocoonJS. 
+
+```javascript
+// check for specific platform
+if ((me.sys.ua.search("iphone") > -1) || (me.sys.ua.search("ipod") > -1) || 
+     (me.sys.ua.search("ipad") > -1) || (me.sys.ua.search("android") > -1)) {
+        // if on mobile device, without a specific HTML5 acceleration framework
+	if (!navigator.isCocoonJS) {
+		// disable sound for now
+		me.sys.sound = false;
+       }
+}
+```
+
 # 0.9.5 to 0.9.6
 * no API change
 
