@@ -1,4 +1,14 @@
-### **1. How to optimize your game for mobile devices :**
+## Table of Contents
+1. [How to optimize your game for mobile devices](#mobile_optimization)
+2. [How to package your game for Windows, Mac, or Linux](#packaging)
+3. [How to access object properties or methods from another object](#property_access)
+4. [How to enable and use the object pooling feature](#object_pooling)
+5. [Handling mouse or touch events on multiple overlapping objects](#overlapping_touches)
+
+***
+
+
+### <a id="mobile_optimization"></a> **1. How to optimize your game for mobile devices :**
   * Try a lower fps rate. does your game really requiring 60fps ?
   * Make sure to use a [rendering method] (http://www.melonjs.org/docs/symbols/me.sys.html#.preRender) adapted to your game.
   * For fixed (non-scrolling) level based game, try [enabling dirty rectangles] (http://www.melonjs.org/docs/symbols/me.sys.html#.dirtyRegion).
@@ -6,10 +16,16 @@
   * Enabling and using [Object Pooling] (http://www.melonjs.org/docs/symbols/me.entityPool.html) will help reducing memory usage by reusing object and lowering the use of garbage collector
   * Try solutions like [CocoonJS] (http://ludei.com/tech/cocoonjs) or [appMobi] (www.appmobi.com) that provide Canvas accelerated environments on mobile devices.
 
-### **2. How to package your game for Windows, Mac, or Linux :**
+***
+
+
+### <a id="packaging"></a> **2. How to package your game for Windows, Mac, or Linux :**
   * There are several solutions out-there, but one that is known to work very well with melonJS is [Node-Webkit] (https://github.com/rogerwang/node-webkit), a stand-alone chromium wrapper that will let you package and distribute your games natively for Windows, Mac, and Linux.
 
-### **3. How to access object properties or methods from another object :**
+***
+
+
+### <a id="property_access"></a> **3. How to access object properties or methods from another object :**
   * First step is to get a reference to the *target* object using [me.game.getEntityByName()] (http://www.melonjs.org/docs/symbols/me.game.html#getEntityByName).
   * **`me.game.getEntityByName()` should only be called once**, and the result saved to your game's global namespace.
   * For example, to get a reference to an object named "player", you should call `me.game.getEntityByName()` in your [onLevelLoaded] (http://www.melonjs.org/docs/symbols/me.game.html#onLevelLoaded) callback. If your global namespace is called `jsApp` like in the [melonJS tutorial] (http://www.melonjs.org/tutorial/index.html), save the result there:
@@ -29,7 +45,10 @@ var player_pos = jsApp.player.pos;
 jsApp.player.forceJump();
 ```
 
-### **4. How to enable and use the object pooling feature :**
+***
+
+
+### <a id="object_pooling"></a> **4. How to enable and use the object pooling feature :**
 
 Object Pooling allows you to greatly reduce the overhead of creating entities programmatically, and it is very useful with entities that are created and destroyed often (like bullet or laser entities). By using this feature, new instances of your entity won't be created each time you need a new one (which increases memory usage and potentially slowing your game), but rather activated or pulled from the pool. When an entity is then destroyed, it is placed back into the pool to await the next request.
 
@@ -68,3 +87,45 @@ As you can notice, we no longer directly instantiate the object but request a ne
 One specific point of attention when using this is the object properties initialization, as you should carefully ensure that all of them are properly set/reset to their default value in the entity init method.
 
 That's it!
+
+***
+
+
+### <a id="overlapping_touches"></a> **5. Handling mouse or touch events on multiple overlapping objects :**
+
+For most uses, the mouse/touch listeners will work great as long as the rects are in different parts of the screen. If any of them overlap you can run into trouble quickly. One obvious example is when registering mouse/touch events the same `me.Rect` on multiple objects; wanting to use `me.game.viewport` is rather common.
+
+The trouble starts when you want to release the event, because a callback isn't provided to `me.input.releaseMouseEvent()` specifying which callback should be released. Instead, it releases all callbacks on the provided `me.Rect`. (Side note: This may change in a future version of melonJS.)
+
+As an immediate workaround, consider changing your code to register the event in a single "top level" object, and then delegate the event using the super awesome minpubsub!
+
+First, the top-level event handler should be updated to only re-publish the event:
+```javascript
+me.input.registerMouseEvent("mousedown", me.game.viewport, function(e) {
+    me.event.publish("mousedown");
+});
+```
+
+Then setup some event listeners:
+
+```javascript
+this.mouseDown = (function () {
+    console.log(me.input.touches[0]); // etc ...
+}).bind(this);
+me.event.subscribe("mousedown", this.mouseDown);
+```
+
+When you are ready to destroy the object which has an open subscription, you must unsubscribe:
+
+```javascript
+me.event.unsubscribe("mousedown", this.mouseDown);
+```
+
+And you can safely destroy the event delegator when you no longer need to handle any mouse/touch events:
+
+```javascript
+me.input.releaseMouseEvent("mousedown", me.game.viewport);
+```
+
+***
+
