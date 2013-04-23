@@ -21,7 +21,7 @@ This page list the APIs change between melonJS release, and will provide you gui
 
 * [`me.Viewport.shake()`](http://melonjs.github.io/docs/symbols/me.Viewport.html#shake) accepts `duration` parameter in *milliseconds* instead of frames.
 
-* Objects added to the game engine with [`me.game.add()`](http://melonjs.github.io/docs/symbols/me.game.html#add) must be inside the viewport to update/draw. If you need to force an object to update, regardless if it is outside the viewport, you can set the new `alwaysUpdate` property on the object to true;
+* Objects added to the game engine with [`me.game.add()`](http://melonjs.github.io/docs/symbols/me.game.html#add) must be inside the viewport to update/draw. If you need to force an object to update, regardless if it is outside the viewport, you can set the new [`alwaysUpdate`](http://melonjs.github.io/docs/symbols/me.Renderable.html#alwaysUpdate) property on the object to true;
 
 # 0.9.5 to 0.9.6
 * no API change
