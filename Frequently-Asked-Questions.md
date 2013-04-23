@@ -10,10 +10,10 @@
 
 ### <a id="mobile_optimization"></a> **1. How to optimize your game for mobile devices :**
   * Try a lower fps rate. does your game really requiring 60fps ?
-  * Make sure to use a [rendering method] (http://www.melonjs.org/docs/symbols/me.sys.html#.preRender) adapted to your game.
-  * For fixed (non-scrolling) level based game, try [enabling dirty rectangles] (http://www.melonjs.org/docs/symbols/me.sys.html#.dirtyRegion).
-  * Enabling [double buffering] (http://www.melonjs.org/docs/symbols/me.video.html#init) could help as well to decrease the amount of draw operations.
-  * Enabling and using [Object Pooling] (http://www.melonjs.org/docs/symbols/me.entityPool.html) will help reducing memory usage by reusing object and lowering the use of garbage collector
+  * Make sure to use a [rendering method] (http://melonjs.github.io/docs/symbols/me.sys.html#.preRender) adapted to your game.
+  * For fixed (non-scrolling) level based game, try [enabling dirty rectangles] (http://melonjs.github.io/docs/symbols/me.sys.html#.dirtyRegion).
+  * Enabling [double buffering] (http://melonjs.github.io/docs/symbols/me.video.html#init) could help as well to decrease the amount of draw operations.
+  * Enabling and using [Object Pooling] (http://melonjs.github.io/docs/symbols/me.entityPool.html) will help reducing memory usage by reusing object and lowering the use of garbage collector
   * Try solutions like [CocoonJS] (http://ludei.com/tech/cocoonjs) or [appMobi] (www.appmobi.com) that provide Canvas accelerated environments on mobile devices.
 
 ***
@@ -26,9 +26,9 @@
 
 
 ### <a id="property_access"></a> **3. How to access object properties or methods from another object :**
-  * First step is to get a reference to the *target* object using [me.game.getEntityByName()] (http://www.melonjs.org/docs/symbols/me.game.html#getEntityByName).
+  * First step is to get a reference to the *target* object using [me.game.getEntityByName()] (http://melonjs.github.io/docs/symbols/me.game.html#getEntityByName).
   * **`me.game.getEntityByName()` should only be called once**, and the result saved to your game's global namespace.
-  * For example, to get a reference to an object named "player", you should call `me.game.getEntityByName()` in your [onLevelLoaded] (http://www.melonjs.org/docs/symbols/me.game.html#onLevelLoaded) callback. If your global namespace is called `jsApp` like in the [melonJS tutorial] (http://www.melonjs.org/tutorial/index.html), save the result there:
+  * For example, to get a reference to an object named "player", you should call `me.game.getEntityByName()` in your [onLevelLoaded] (http://melonjs.github.io/docs/symbols/me.game.html#onLevelLoaded) callback. If your global namespace is called `jsApp` like in the [melonJS tutorial] (http://www.melonjs.org/tutorial/index.html), save the result there:
 
 ```javascript
 jsApp.player = me.game.getEntityByName("player")[0];
@@ -128,4 +128,3 @@ me.input.releaseMouseEvent("mousedown", me.game.viewport);
 ```
 
 ***
-
