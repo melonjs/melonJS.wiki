@@ -3,8 +3,8 @@ Welcome to the melonJS wiki, here you will find help, tutorial and documentation
 ### Official Links
 * [FAQ] (https://github.com/melonjs/melonJS/wiki/Frequently-Asked-Questions) : a useful list of melonJS Frequently Asked Questions.
 * [Roadmap] (https://github.com/melonjs/melonJS/wiki/Roadmap) : A glimpse at the future of melonJS.
-* [Documentation] (http://www.melonjs.org/docs/index.html) : official melonJS online documentation (html).
-* [Tutorial] (http://www.melonjs.org/tutorial/index.html) : A step by step game creation tutorial
+* [Documentation] (http://melonjs.github.io/docs/index.html) : official melonJS online documentation (html).
+* [Tutorial] (http://melonjs.github.io/tutorial/index.html) : A step by step game creation tutorial
 * [Forum] (https://groups.google.com/forum/?fromgroups#!forum/melonjs) : official melonJS forum.
 * [Code Snippets] (https://github.com/melonjs/melonJS/wiki/Code-Snippets) : a collection of useful code snippets
 * [Upgrade Guide] (https://github.com/melonjs/melonJS/wiki/Upgrade-Guide) : APIs change guideline when upgrading from a previous version
@@ -15,6 +15,7 @@ Welcome to the melonJS wiki, here you will find help, tutorial and documentation
 * [The Web Game Developer's Cookbook: Using JavaScript and HTML5 to Develop Games](http://www.amazon.com/The-Web-Game-Developers-Cookbook/dp/0321898389/ref=sr_1_1?ie=UTF8&qid=1359361592&sr=8-1&keywords=The+Web+Game+Developer%E2%80%99s+Cookbook%3A+Using+JavaScript+and+HTML5+to+Develop+Games) : This book brings together everything you need (expert guidance, sample projects using melonJS, and working code) to start building great web games with HTML5 and JavaScript!.
 * [Introduction to Tiled](http://gamedev.tutsplus.com/tutorials/level-design/introduction-to-tiled-map-editor) : Nick Bruner gives a basic introduction to the Tiled Map Editor, and shows how to use it to make a  map!
 * [melonJS Tutorial] (http://softwarelivre.org/relsi/tuxtilt/melonjs-%E2%80%93-desenvolvendo-jogos-para-html5-%E2%80%93-1a-parte) : an introduction to melonJS in Portuguese, by relsi (outdated)
+* [melonJS: Anatomy of a Game Object] (http://blog.kodewerx.org/2013/04/melonjs-anatomy-of-game-object.html) : An article that dives into the inner workings of a game object, describing how they are updated and drawn.
 
 ### Introduction to Javascript 
 * [Javascript Guide] (https://developer.mozilla.org/en-US/docs/JavaScript/Guide) : provided by the Mozilla network (English)
