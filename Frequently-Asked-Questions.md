@@ -15,7 +15,7 @@
   * Enabling [double buffering] (http://melonjs.github.io/docs/symbols/me.video.html#init) could help as well to decrease the amount of draw operations.
   * Enabling and using [Object Pooling] (http://melonjs.github.io/docs/symbols/me.entityPool.html) will help reducing memory usage by reusing object and lowering the use of garbage collector
   * Try solutions like [CocoonJS] (http://ludei.com/tech/cocoonjs) or [appMobi] (www.appmobi.com) that provide Canvas accelerated environments on mobile devices.
-  * If you use TexturePacker disable texture rotation, as it forces melonJS to apply a default rotation angle when drawing sprites and, based on how many sprites are rotated, can impact performances.
+  * If you use TexturePacker [disable](http://www.codeandweb.com/texturepacker/documentation#layout) texture rotation, as it forces melonJS to apply a default rotation angle when drawing sprites and, based on how many sprites are rotated, can impact performances.
 
 ***
 
