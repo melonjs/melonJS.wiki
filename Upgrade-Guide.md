@@ -26,7 +26,7 @@ This page list the APIs change between melonJS release, and will provide you gui
 
 * Objects added to the game engine with [`me.game.add()`](http://melonjs.github.io/docs/me.game.html#add) must be inside the viewport to update/draw. If you need to force an object to update, regardless if it is outside the viewport, you can set the new [`alwaysUpdate`](http://melonjs.github.io/docs/me.Renderable.html#alwaysUpdate) property on the object to true.
 
-* `me.ObjectEntity` [`collidable`](http://melonjs.github.io/docs/me.ObjectEntity.html#collidable) property is now also used, when resolving, collision to determine if the object should collide with the environment (was previously only used for entities against entities collision detection). 
+* `me.ObjectEntity` [`collidable`](http://melonjs.github.io/docs/me.ObjectEntity.html#collidable) property is now also used, when resolving collision, to determine if the object should collide with the environment (was previously only used for entities against entities collision detection). 
 
 # 0.9.5 to 0.9.6
 * no API change
