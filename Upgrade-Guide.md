@@ -3,6 +3,8 @@ This page list the APIs change between melonJS release, and will provide you gui
 # 0.9.7 to 0.9.8 (development version)
 * the `tps` data type used when preloading "Atlas" file has been redefined into a generic `json` data type (Atlas file format supported in melonJS are anyway JSON based formatted).
 
+* `me.input.touches` has been renamed to `me.input.changedTouches`, to "match" with the available touch information of the corresponding event (iOS event model)
+
 # 0.9.6 to 0.9.7
 * default alignment for [`me.BitmapFont`](http://melonjs.github.io/docs/me.BitmapFont.html) has been changed to 'left', in order to be inline with [`me.Font`](http://melonjs.github.io/docs/me.Font.html) and the corresponding default CSS text align property.
 
