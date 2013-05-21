@@ -5,6 +5,8 @@ This page list the APIs change between melonJS release, and will provide you gui
 
 * `me.input.touches` has been renamed to `me.input.changedTouches`, to "match" with the available touch information of the corresponding event (iOS event model)
 
+* the `me.Rect.containsPoint()` function has been renamed to `me.Rect.containsPointV()`, in order to indicate that the expected parameter is a `me.Vector2d` object. The former ``me.Rect.containsPoint()` now expect two integer as parameter.
+
 # 0.9.6 to 0.9.7
 * default alignment for [`me.BitmapFont`](http://melonjs.github.io/docs/me.BitmapFont.html) has been changed to 'left', in order to be inline with [`me.Font`](http://melonjs.github.io/docs/me.Font.html) and the corresponding default CSS text align property.
 
