@@ -7,7 +7,7 @@ This page list the APIs change between melonJS release, and will provide you gui
 
 * the `me.Rect.containsPoint()` function has been renamed to `me.Rect.containsPointV()`, in order to indicate that the expected parameter is a `me.Vector2d` object. The former ``me.Rect.containsPoint()` now expect two integer as parameter.
 
-* the `me.input.registerMouseEvent` and `me.input.releasePointerEvent` have been removed to `me.input.registerPointerEvent` and `me.input.releasePointerEvent` in order to be more generic in terms of naming
+* the `me.input.registerMouseEvent` and `me.input.releaseMouseEvent` have been removed to `me.input.registerPointerEvent` and `me.input.releasePointerEvent` in order to be more generic in terms of naming
 
 # 0.9.6 to 0.9.7
 * default alignment for [`me.BitmapFont`](http://melonjs.github.io/docs/me.BitmapFont.html) has been changed to 'left', in order to be inline with [`me.Font`](http://melonjs.github.io/docs/me.Font.html) and the corresponding default CSS text align property.
