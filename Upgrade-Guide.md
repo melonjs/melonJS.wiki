@@ -1,6 +1,6 @@
 This page list the APIs change between melonJS release, and will provide you guideline to easily upgrade :
 
-# 0.9.7 to 0.9.8 (development version)
+# 0.9.7 to 0.9.8
 * the `tps` data type used when preloading "Atlas" file has been redefined into a generic `json` data type (Atlas file format supported in melonJS are anyway JSON based formatted).
 
 * `me.input.touches` has been renamed to `me.input.changedTouches`, to "match" with the available touch information of the corresponding event (iOS event model)
