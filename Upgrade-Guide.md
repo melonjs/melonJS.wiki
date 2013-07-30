@@ -1,7 +1,7 @@
 This page list the APIs change between melonJS release, and will provide you guideline to easily upgrade :
 
 # 0.9.8 to 0.9.9
-* the `me.video.createCanvasSurface()` function has been removed and superseed by a `me.video.getContext2d(canvas)` function, that will also now enable/disable antialiasing option when required. To update your code just replace the current (for example) `me.video.createCanvasSurface(100, 20);` by `me.video.getContext2d(me.video.createCanvas(100, 20));`
+* the `me.video.createCanvasSurface()` function has been removed and superseed by a `me.video.getContext2d(canvas)` function, that will also now enable/disable antialiasing option when required. To update your code just replace the current (for example) `var ctx = me.video.createCanvasSurface(100, 20);` by `var ctx = me.video.getContext2d(me.video.createCanvas(100, 20));`
 
 # 0.9.7 to 0.9.8
 * the `tps` data type used when preloading "Atlas" file has been redefined into a generic `json` data type (Atlas file format supported in melonJS are anyway JSON based formatted).
