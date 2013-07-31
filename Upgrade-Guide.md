@@ -5,6 +5,8 @@ This page list the APIs change between melonJS release, and will provide you gui
 
 * the `me.sys.gyro` capability detection flag has been renamed to `me.sys.hasAccelerometer`.
 
+* sorting capabilities have been improved and melonJS now features built-in algorithm for sorting on `z`, `x` or `y` values. To configure the sorting algorithm, just set the `sortOn` property to the desired value. For example, to sort on `y` value, add the following before loading any levels : `me.game.sortOn = "y";`
+
 # 0.9.7 to 0.9.8
 * the `tps` data type used when preloading "Atlas" file has been redefined into a generic `json` data type (Atlas file format supported in melonJS are anyway JSON based formatted).
 
