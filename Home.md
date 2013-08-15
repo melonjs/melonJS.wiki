@@ -5,7 +5,8 @@ Welcome to the melonJS wiki, here you will find help, tutorial and documentation
 * [Roadmap] (https://github.com/melonjs/melonJS/wiki/Roadmap) : A glimpse at the future of melonJS.
 * [Documentation] (http://melonjs.github.io/docs/index.html) : official melonJS online documentation (html).
 * [Tutorial] (http://melonjs.github.io/tutorial/index.html) : A step by step game creation tutorial
-* [Forum] (https://groups.google.com/forum/?fromgroups#!forum/melonjs) : official melonJS forum.
+* [Forum] (https://forum.melonjs.org) : official melonJS forum
+* [Blog] (https://blog.melonjs.org) : official melonJS blog
 * [Code Snippets] (https://github.com/melonjs/melonJS/wiki/Code-Snippets) : a collection of useful code snippets
 * [Upgrade Guide] (https://github.com/melonjs/melonJS/wiki/Upgrade-Guide) : APIs change guideline when upgrading from a previous version
 * [Tiled Wiki] (https://github.com/bjorn/tiled/wiki) : Link to Tiled wiki and related documentation/help.
