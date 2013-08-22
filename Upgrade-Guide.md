@@ -7,6 +7,8 @@ This page list the APIs change between melonJS release, and will provide you gui
 
 * sorting capabilities have been improved and melonJS now features built-in algorithm for sorting on `z`, `x` or `y` values. To configure the sorting algorithm, just set the `sortOn` property to the desired value. For example, to sort on `y` value, add the following before loading any levels : `me.game.sortOn = "y";`
 
+* the [`animationspeed`](http://melonjs.github.io/docs/me.AnimationSheet.html#animationspeed) property and `animationspeed` parameter of the [`addAnimation`](http://melonjs.github.io/docs/me.AnimationSheet.html#addAnimation) function, now both define the delay between frames in terms of milliseconds (as opposed to framecount, in previous version)
+
 # 0.9.7 to 0.9.8
 * the `tps` data type used when preloading "Atlas" file has been redefined into a generic `json` data type (Atlas file format supported in melonJS are anyway JSON based formatted).
 
