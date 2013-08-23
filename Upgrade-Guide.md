@@ -9,6 +9,8 @@ This page list the APIs change between melonJS release, and will provide you gui
 
 * the [`animationspeed`](http://melonjs.github.io/docs/me.AnimationSheet.html#animationspeed) property and `animationspeed` parameter of the [`addAnimation`](http://melonjs.github.io/docs/me.AnimationSheet.html#addAnimation) function, now both define the delay between frames in terms of milliseconds (as opposed to framecount, in previous version)
 
+* the tween code has been updated to the last official [version] (https://github.com/sole/Tween.js). Besides new added functions, contants `EaseNone`, `EaseIn`, `EaseOut` and `EaseInOut` have been renamed to `None`, `In`, `Out` and `InOut`. 
+
 # 0.9.7 to 0.9.8
 * the `tps` data type used when preloading "Atlas" file has been redefined into a generic `json` data type (Atlas file format supported in melonJS are anyway JSON based formatted).
 
