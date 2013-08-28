@@ -11,7 +11,6 @@
 ### <a id="mobile_optimization"></a> **1. How to optimize your game for mobile devices :**
   * Try a lower fps rate. does your game really requiring 60fps ?
   * Make sure to use a [rendering method] (http://melonjs.github.io/docs/me.sys.html#preRender) adapted to your game.
-  * For fixed (non-scrolling) level based game, try [enabling dirty rectangles] (http://melonjs.github.io/docs/me.sys.html#dirtyRegion).
   * Enabling [double buffering] (http://melonjs.github.io/docs/me.video.html#init) could help as well to decrease the amount of draw operations.
   * Enabling and using [Object Pooling] (http://melonjs.github.io/docs/me.entityPool.html) will help reducing memory usage by reusing object and lowering the use of garbage collector
   * Try solutions like [CocoonJS] (http://ludei.com/tech/cocoonjs) or [appMobi] (www.appmobi.com) that provide Canvas accelerated environments on mobile devices.
