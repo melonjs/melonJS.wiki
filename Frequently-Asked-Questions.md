@@ -96,13 +96,13 @@ That's it!
 
 For most uses, the mouse/touch listeners will work great as long as the rects are in different parts of the screen. If any of them overlap you can run into trouble quickly. One obvious example is when registering mouse/touch events the same `me.Rect` on multiple objects; wanting to use `me.game.viewport` is rather common.
 
-The trouble starts when you want to release the event, because a callback isn't provided to `me.input.releaseMouseEvent()` specifying which callback should be released. Instead, it releases all callbacks on the provided `me.Rect`. (Side note: This may change in a future version of melonJS.)
+The trouble starts when you want to release the event, because a callback isn't provided to `me.input.releasePointerEvent()` specifying which callback should be released. Instead, it releases all callbacks on the provided `me.Rect`. (Side note: This may change in a future version of melonJS.)
 
 As an immediate workaround, consider changing your code to register the event in a single "top level" object, and then delegate the event using the super awesome minpubsub!
 
 First, the top-level event handler should be updated to only re-publish the event:
 ```javascript
-me.input.registerMouseEvent("mousedown", me.game.viewport, function(e) {
+me.input.registerPointerEvent("mousedown", me.game.viewport, function(e) {
     me.event.publish("mousedown");
 });
 ```
@@ -110,8 +110,8 @@ me.input.registerMouseEvent("mousedown", me.game.viewport, function(e) {
 Then setup some event listeners:
 
 ```javascript
-this.mouseDown = (function () {
-    console.log(me.input.touches[0]); // etc ...
+this.mouseDown = (function (event) {
+    console.log(event.pointerId, event.gameX, event.gameY); // etc ...
 }).bind(this);
 me.event.subscribe("mousedown", this.mouseDown);
 ```
@@ -125,7 +125,7 @@ me.event.unsubscribe("mousedown", this.mouseDown);
 And you can safely destroy the event delegator when you no longer need to handle any mouse/touch events:
 
 ```javascript
-me.input.releaseMouseEvent("mousedown", me.game.viewport);
+me.input.releasePointerEvent("mousedown", me.game.viewport);
 ```
 
 ***
