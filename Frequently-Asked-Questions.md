@@ -29,21 +29,21 @@
 ### <a id="property_access"></a> **3. How to access object properties or methods from another object :**
   * First step is to get a reference to the *target* object using [me.game.getEntityByName()] (http://melonjs.github.io/docs/me.game.html#getEntityByName).
   * **`me.game.getEntityByName()` should only be called once**, and the result saved to your game's global namespace.
-  * For example, to get a reference to an object named "player", you should call `me.game.getEntityByName()` in your [onLevelLoaded] (http://melonjs.github.io/docs/me.game.html#onLevelLoaded) callback. If your global namespace is called `jsApp` like in the [melonJS tutorial] (http://www.melonjs.org/tutorial/index.html), save the result there:
+  * For example, to get a reference to an object named "player", you should call `me.game.getEntityByName()` in your [onLevelLoaded] (http://melonjs.github.io/docs/me.game.html#onLevelLoaded) callback. If your global namespace is called `game` like in the [melonJS boilerplate] (https://github.com/melonjs/boilerplate), save the result there:
 
 ```javascript
-jsApp.player = me.game.getEntityByName("player")[0];
+game.player = me.game.getEntityByName("player")[0];
 ```
 
   * The return value is an array. So when you have one player object, it will be the only element in the array.
-  * Now you can access properties and methods on the "player" object through `jsApp.player`:
+  * Now you can access properties and methods on the "player" object through `game.player`:
 
 ```javascript
 // Get current player position
-var player_pos = jsApp.player.pos;
+var player_pos = game.player.pos;
 
-// Make player jump
-jsApp.player.forceJump();
+// call one of the player function
+game.player.foo();
 ```
 
 ***
