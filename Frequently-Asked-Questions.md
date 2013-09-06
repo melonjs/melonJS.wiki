@@ -109,7 +109,7 @@ me.input.registerPointerEvent("mousedown", me.game.viewport, function (event) {
 Then setup some event listeners:
 
 ```javascript
-this.mousedown = me.event.subscribe("mousedown", function (event) {
+this.mouseDown = me.event.subscribe("mousedown", function (event) {
     console.log(event.pointerId, event.gameX, event.gameY); // etc ...
 });
 ```
@@ -117,7 +117,7 @@ this.mousedown = me.event.subscribe("mousedown", function (event) {
 When you are ready to destroy the object which has an open subscription, you must unsubscribe:
 
 ```javascript
-me.event.unsubscribe("mousedown", this.mouseDown);
+me.event.unsubscribe(this.mouseDown);
 ```
 
 And you can safely destroy the event delegator when you no longer need to handle any mouse/touch events:
