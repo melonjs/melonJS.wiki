@@ -93,7 +93,7 @@ That's it!
 
 ### <a id="overlapping_touches"></a> **5. Handling mouse or touch events on multiple overlapping objects :**
 
-For most uses, the mouse/touch listeners will work great as long as the rects are in different parts of the screen. If any of them overlap you can run into trouble quickly. One obvious example is when registering mouse/touch events the same `me.Rect` on multiple objects; wanting to use `me.game.viewport` is rather common.
+For most uses, the mouse/touch listeners will work great as long as the rects are in different parts of the screen. If any of them overlap you can run into trouble quickly. One obvious example is when registering mouse/touch events for the same `me.Rect` on multiple objects; wanting to use `me.game.viewport` is rather common.
 
 The trouble starts when you want to release the event, because a callback isn't provided to `me.input.releasePointerEvent()` specifying which callback should be released. Instead, it releases all callbacks on the provided `me.Rect`. (Side note: This may change in a future version of melonJS.)
 
@@ -101,8 +101,8 @@ As an immediate workaround, consider changing your code to register the event in
 
 First, the top-level event handler should be updated to only re-publish the event:
 ```javascript
-me.input.registerPointerEvent("mousedown", me.game.viewport, function(e) {
-    me.event.publish("mousedown");
+me.input.registerPointerEvent("mousedown", me.game.viewport, function (e) {
+    me.event.publish("mousedown", [ e ]);
 });
 ```
 
