@@ -109,10 +109,9 @@ me.input.registerPointerEvent("mousedown", me.game.viewport, function (e) {
 Then setup some event listeners:
 
 ```javascript
-this.mouseDown = (function (event) {
+this.mousedown = me.event.subscribe("mousedown", function (event) {
     console.log(event.pointerId, event.gameX, event.gameY); // etc ...
-}).bind(this);
-me.event.subscribe("mousedown", this.mouseDown);
+});
 ```
 
 When you are ready to destroy the object which has an open subscription, you must unsubscribe:
