@@ -101,8 +101,8 @@ As an immediate workaround, consider changing your code to register the event in
 
 First, the top-level event handler should be updated to only re-publish the event:
 ```javascript
-me.input.registerPointerEvent("mousedown", me.game.viewport, function (e) {
-    me.event.publish("mousedown", [ e ]);
+me.input.registerPointerEvent("mousedown", me.game.viewport, function (event) {
+    me.event.publish("mousedown", [ event ]);
 });
 ```
 
