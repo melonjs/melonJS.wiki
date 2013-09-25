@@ -15,7 +15,9 @@ This page list the APIs change between melonJS release, and will provide you gui
 
 * a new [`me.device`](http://melonjs.github.io/docs/me.device.html) object has been added that contains device capabilities flag and device specific events management (device motion/orientation).  As a consequence, accelerometer events are now managed through `me.device` (as opposed to `me.input`), and all read-only capabilities flag from `me.sys` have been moved to `me.device`. A particular point of attention is on the previous `me.sys.isMobile` flag that is now `me.device.isMobile` as this one is commonly used (especially in the previous boilerplate html file).
 
-* the obsolete `me.sys.cacheImage` setting has been removed as it was not bringing any real benefits,
+* the obsolete `me.sys.cacheImage` setting has been removed as it was not bringing any real benefits.
+
+* `me.Viewport.screenToWorld` and  `me.Viewport.worldToScreen` have been respectively renamed to `me.Viewport.localToWorld` and `me.Viewport.worldToLocal`.
 
 # 0.9.7 to 0.9.8
 * the `tps` data type used when preloading "Atlas" file has been redefined into a generic `json` data type (Atlas file format supported in melonJS are anyway JSON based formatted).
