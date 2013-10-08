@@ -30,6 +30,8 @@ if (window.devicePixelRatio > 1) {
 
 * `me.Rect.getRect()` has been renamed to `me.Rect.getBounds()`
 
+* The ImageLayer implementation is now relying on the minpubsub messaging system to keep it synchronized with any viewport changes. As a consequence, it is highly recommended to use the dedicated `me.Viewport.move(x, y)` function when manually changing the viewport position rather than manually updating the position vector.
+
 # 0.9.7 to 0.9.8
 * the `tps` data type used when preloading "Atlas" file has been redefined into a generic `json` data type (Atlas file format supported in melonJS are anyway JSON based formatted).
 
