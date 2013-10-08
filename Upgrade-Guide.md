@@ -18,7 +18,7 @@ This page list the APIs change between melonJS release, and will provide you gui
 * `me.Viewport.screenToWorld` and  `me.Viewport.worldToScreen` have been respectively renamed to `me.Viewport.localToWorld` and `me.Viewport.worldToLocal`.
 
 * melonJS now automatically and properly manage high-DPI devices, which means that the following lines from the previous boilerplate html file must be removed :
-````javascript
+```javascript
 // Retina viewport settings
 if (window.devicePixelRatio > 1) {
     document.getElementById("viewport").setAttribute(
@@ -26,7 +26,7 @@ if (window.devicePixelRatio > 1) {
         "width=device-width, initial-scale=0.5, maximum-scale=0.5, user-scalable=0"
     );
 }
-````
+```
 
 # 0.9.7 to 0.9.8
 * the `tps` data type used when preloading "Atlas" file has been redefined into a generic `json` data type (Atlas file format supported in melonJS are anyway JSON based formatted).
