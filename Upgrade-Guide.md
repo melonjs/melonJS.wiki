@@ -3,8 +3,6 @@ This page list the APIs change between melonJS release, and will provide you gui
 # 0.9.8 to 0.9.9
 * the `me.video.createCanvasSurface()` function has been removed and superseed by a `me.video.getContext2d(canvas)` function, that will also now enable/disable antialiasing option when required. To update your code just replace the current (for example) `var ctx = me.video.createCanvasSurface(100, 20);` by `var ctx = me.video.getContext2d(me.video.createCanvas(100, 20));`
 
-* the `me.sys.gyro` capability detection flag has been renamed to `me.device.hasAccelerometer`.
-
 * sorting capabilities have been improved and melonJS now features built-in algorithm for sorting on `z`, `x` or `y` values. To configure the sorting algorithm, just set the `sortOn` property to the desired value. For example, to sort on `y` value, add the following before loading any levels : `me.game.sortOn = "y";`
 
 * melonJS now auto-sort objects when added into the game world, which means that by default, you do not need anymore to call the sort function ! auto-sorting can however be temporary disabled if required (e.g. when adding a batch of several objects)
@@ -13,7 +11,7 @@ This page list the APIs change between melonJS release, and will provide you gui
 
 * the tween code has been updated to the last official [r11 version] (https://github.com/sole/Tween.js). Besides new added functions, Easing constants `EaseNone`, `EaseIn`, `EaseOut` and `EaseInOut` have been renamed to `None`, `In`, `Out` and `InOut`.
 
-* a new [`me.device`](http://melonjs.github.io/docs/me.device.html) object has been added that contains device capabilities flag and device specific events management (device motion/orientation).  As a consequence, accelerometer events are now managed through `me.device` (as opposed to `me.input`), and all read-only capabilities flag from `me.sys` have been moved to `me.device`. A particular point of attention is on the previous `me.sys.isMobile` flag that is now `me.device.isMobile` as this one is commonly used (especially in the previous boilerplate html file).
+* a new [`me.device`](http://melonjs.github.io/docs/me.device.html) object has been added that contains device capabilities flag and device specific events management (device motion/orientation).  As a consequence, accelerometer events are now managed through `me.device` (as opposed to `me.input`), and all read-only capabilities flag from `me.sys` have been moved to `me.device`. A particular point of attention is on the previous `me.sys.isMobile` flag that is now `me.device.isMobile` as this one is commonly used (especially in the previous boilerplate html file).  Also, the `me.sys.gyro` capability detection flag has been renamed to `me.device.hasAccelerometer`.
 
 * the obsolete `me.sys.cacheImage` setting has been removed as it was not bringing any real benefits.
 
