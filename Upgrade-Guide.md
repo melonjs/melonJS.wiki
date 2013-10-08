@@ -28,6 +28,8 @@ if (window.devicePixelRatio > 1) {
 }
 ```
 
+* `me.Rect.getRect()` has been renamed to `me.Rect.getBounds()`
+
 # 0.9.7 to 0.9.8
 * the `tps` data type used when preloading "Atlas" file has been redefined into a generic `json` data type (Atlas file format supported in melonJS are anyway JSON based formatted).
 
