@@ -15,6 +15,7 @@
   * Enabling and using [Object Pooling] (http://melonjs.github.io/docs/me.entityPool.html) will help reducing memory usage by reusing object and lowering the use of garbage collector
   * Try solutions like [CocoonJS] (http://ludei.com/tech/cocoonjs) or [appMobi] (www.appmobi.com) that provide Canvas accelerated environments on mobile devices.
   * If you use TexturePacker [disable](http://www.codeandweb.com/texturepacker/documentation#layout) texture rotation, as it forces melonJS to apply a default rotation angle when drawing sprites and, based on how many sprites are to be displayed, can impact performances.
+  * Use PNG images with alpha channel instead of the "transparent color" settings in Tiled tilesets. Even though the performance burden will occur only on load, you will notice it frequently if the map is loaded more than once while playing.
 
 ***
 
