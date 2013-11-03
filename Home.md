@@ -11,6 +11,11 @@ Welcome to the melonJS wiki, here you will find help, tutorial and documentation
 * [Upgrade Guide] (https://github.com/melonjs/melonJS/wiki/Upgrade-Guide) : APIs change guideline when upgrading from a previous version
 * [Tiled Wiki] (https://github.com/bjorn/tiled/wiki) : Link to Tiled wiki and related documentation/help.
 
+### Details & Usage
+* [The Core Engine Explained](core)
+* [Resources](resources)
+
+
 ### External Links
 * [Introduction to Tiled](http://gamedev.tutsplus.com/tutorials/level-design/introduction-to-tiled-map-editor) : Nick Bruner gives a basic introduction to the Tiled Map Editor, and shows how to use it to make a  map!
 * [melonJS Tutorial] (http://softwarelivre.org/relsi/tuxtilt/melonjs-%E2%80%93-desenvolvendo-jogos-para-html5-%E2%80%93-1a-parte) : an introduction to melonJS in Portuguese, by relsi (outdated)
@@ -22,7 +27,7 @@ Welcome to the melonJS wiki, here you will find help, tutorial and documentation
 * [Beginning Facebook Game Apps Development](http://www.amazon.com/gp/product/1430241705/) : gets you started with building your first game apps that run on Facebook, and include a full game example created with the melonJS library.
 * [The Web Game Developer's Cookbook: Using JavaScript and HTML5 to Develop Games](http://www.amazon.com/The-Web-Game-Developers-Cookbook/dp/0321898389/ref=sr_1_1?ie=UTF8&qid=1359361592&sr=8-1&keywords=The+Web+Game+Developer%E2%80%99s+Cookbook%3A+Using+JavaScript+and+HTML5+to+Develop+Games) : This book brings together everything you need (expert guidance, sample projects using melonJS, and working code) to start building great web games with HTML5 and JavaScript!.
 
-### Introduction to Javascript 
+### Introduction to Javascript
 * [Javascript Guide] (https://developer.mozilla.org/en-US/docs/JavaScript/Guide) : provided by the Mozilla network (English)
 * [eBook] (http://eloquentjavascript.net/) : Eloquent Javascript - A Modern Introduction to Programming (English, German, French)
 * [How-To] (http://www.netmagazine.com/tutorials/javascript-debugging-beginners) : JavaScript debugging for Beginners (English)
