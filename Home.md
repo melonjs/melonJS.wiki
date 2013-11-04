@@ -12,8 +12,8 @@ Welcome to the melonJS wiki, here you will find help, tutorial and documentation
 * [Tiled Wiki] (https://github.com/bjorn/tiled/wiki) : Link to Tiled wiki and related documentation/help.
 
 ### Details & Usage
-* [The Core Engine Explained](core)
-* [Resources](resources)
+* [The Core Engine Explained](wiki/core)
+* [Resources](wiki/resources)
 
 
 ### External Links
