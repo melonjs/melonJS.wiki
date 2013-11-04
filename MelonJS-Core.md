@@ -3,6 +3,7 @@ MelonJS currently operates quite similar to that of most game frameworks. It man
 MelonJS provides various named states to work with, in conjunction with ScreenObjects to better manage different views and controls for the game.
 
 The states are:
+
 | name | index |
 |------|-------|
 | LOADING | 0 |
