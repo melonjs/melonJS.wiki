@@ -1,5 +1,5 @@
 * [Renderable](#renderable)
-* [Sprite Object](#sprite-object)
+* [Sprite Object](#spriteobject)
 
 ### Renderable
 
