@@ -1,4 +1,5 @@
-## Classes:
+* [Renderable](#renderable)
+* [Sprite Object](#sprite-object)
 
 ### Renderable
 
