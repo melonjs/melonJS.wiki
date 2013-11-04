@@ -1,6 +1,8 @@
-## Renderable types
+## Classes:
 
 ### Renderable
+
+**overview** - Object for simple drawing on screen. Used as a base class, no built-in image support, but you can write just about any logic on top of it.
 
 This is the base object literal that MelonJS uses. It extends Rect, which is essentially a simple geometric rectangle, that stores various pieces of data to make it easy for working with a rectangle on screen. Such as collision, drawing sizes, etc. The renderable does not do a whole lot, other then give you a basic object to work with for rendering to the screen.
 
@@ -50,5 +52,7 @@ A really simple implementation of a renderable can be done as follows:
 To explain the details, the extend is called. The init function is used as a contructor. The parent init is implemented by `me.Rect`, which accepts a `me.Vector2d` for the position, and integers for the width & height. The draw method simply uses the passed canvas context to draw a simple rectangle. The update returns false, as nothing needs to be processed for that object, since in this case it is not colliding with anything, nor moving.
 
 ### SpriteObject
+
+**overview** Useful for single static image to be drawn on screen.
 
 The sprite object takes the Renderable steps further. It is an ideal object of choice when you want to work with a static image. It gives you features such as flipping the image, scaling, easier rotation, a flicker effect, and just makes it easier to draw a simple image over implementing it yourself with the `me.Renderable`.
