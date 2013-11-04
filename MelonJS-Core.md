@@ -1,5 +1,26 @@
 MelonJS currently operates quite similar to that of most game frameworks. It manages the game loop for you, giving you update & draw/paint calls to work with.
 
+MelonJS provides various named states to work with, in conjunction with ScreenObjects to better manage different views and controls for the game.
+
+The states are:
+| name | index |
+|------|-------|
+| LOADING | 0 |
+| MENU | 1 |
+| READY | 2 |
+| PLAY | 3 |
+| GAMEOVER | 4 |
+| GAME_END | 5 |
+| SCORE | 6 |
+| CREDITS | 7 |
+| SETTINGS | 8 |
+
+You can define if your own states as well.
+
+MelonJS provides [resource management](Resources) to make it easy to load various images, sounds, etc.
+
+There is also Tiled Map integration with MelonJS, the details on how to use are in the [tutorial](http://melonjs.org/tutorial).
+
 ## Framework Workflow
 
 When you initialize melonjs via `me.video.init`, it sets up the camera, the world object (an instance of `me.ObjectContainer`), and the game loop.
