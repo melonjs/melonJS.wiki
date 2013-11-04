@@ -2,7 +2,7 @@ This page list the APIs change between melonJS release, and will provide you gui
 
 # 0.9.9 to 0.9.10
 
-* Maintenance patch, no API changes were made, so you do not have to change anything.
+* No API Change
 
 # 0.9.8 to 0.9.9
 * the `me.video.createCanvasSurface()` function has been removed and superseed by a `me.video.getContext2d(canvas)` function, that will also now enable/disable antialiasing option when required. To update your code just replace the current (for example) `var ctx = me.video.createCanvasSurface(100, 20);` by `var ctx = me.video.getContext2d(me.video.createCanvas(100, 20));`
