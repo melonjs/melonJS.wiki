@@ -31,5 +31,5 @@ Once all updates are complete, the draw cycle begins. The draw checks against th
 
 To learn more about the object types explained here, check out:
 
-[Object Container](wiki/Object-Container)
-[Renderables](wiki/Renderables)
+* [Object Container](Object-Container)
+* [Renderables](Renderables)
