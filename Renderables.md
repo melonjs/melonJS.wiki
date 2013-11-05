@@ -1,5 +1,6 @@
 * [Renderable](Renderables#renderable)
 * [Sprite Object](Renderables#spriteobject)
+* [Animation Sheet](Renderables#animation-sheet)
 
 ### Renderable
 
@@ -52,3 +53,7 @@ Sprite Object requires very little code to get going:
     });
 
 As explained in the [resources](Resources) section, the me.loader.getImage() accepts the name specified of an image in the resources hash.
+
+### Animation Sheet
+
+**Overview** - 
