@@ -50,3 +50,5 @@ Sprite Object requires very little code to get going:
             this.z = 1;
         }
     });
+
+As explained in the [resources](Resources) section, the me.loader.getImage() accepts the name specified of an image in the resources hash.
