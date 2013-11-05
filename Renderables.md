@@ -52,6 +52,8 @@ Sprite Object requires very little code to get going:
         }
     });
 
+    me.game.world.addChild(new game.MySprite());
+
 As explained in the [resources](Resources) section, the me.loader.getImage() accepts the name specified of an image in the resources hash.
 
 ### Animation Sheet
@@ -59,3 +61,15 @@ As explained in the [resources](Resources) section, the me.loader.getImage() acc
 **Overview** - The AnimationSheet uses the image functionality that SpriteObject provides. Instead of accepting a width & height of the total image, it accepts the width & height for dimensions of a single frame. Then it parses the source image size, and keeps track of the coordinates for each frame.
 
 Once the animation sheet is setup, you can create animations by telling it which index to use. The docs explain this fairly well, under the `addAnimation` method: http://melonjs.github.io/docs/me.AnimationSheet.html
+
+An animation object can be setup like so: 
+
+    game.Runner = me.AnimationSheet.extend({
+        init: function() {
+            this.parent(0, 0, me.loader.getImage('runner'), 64, 64);
+            this.addAnimation('running', [0,1,2,3,4,3,2,1], 1);
+            this.setCurrentAnimation(running);
+            this.z = 1;
+        }
+    });
+    me.game.world.addChild(new game.Runner());
