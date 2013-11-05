@@ -14,6 +14,7 @@ Welcome to the melonJS wiki, here you will find help, tutorial and documentation
 ### Details & Usage
 * [The Core Engine Explained](wiki/MelonJS-Core)
 * [Resources](wiki/Resources)
+* [Renderables](wiki/Renderables)
 
 
 ### External Links
