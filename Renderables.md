@@ -56,4 +56,6 @@ As explained in the [resources](Resources) section, the me.loader.getImage() acc
 
 ### Animation Sheet
 
-**Overview** - 
+**Overview** - The AnimationSheet uses the image functionality that SpriteObject provides. Instead of accepting a width & height of the total image, it accepts the width & height for dimensions of a single frame. Then it parses the source image size, and keeps track of the coordinates for each frame.
+
+Once the animation sheet is setup, you can create animations by telling it which index to use. The docs explain this fairly well, under the `addAnimation` method: http://melonjs.github.io/docs/me.AnimationSheet.html
