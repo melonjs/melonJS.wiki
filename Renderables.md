@@ -41,3 +41,12 @@ To explain the details, the extend is called. The init function is used as a con
 The sprite object takes the Renderable steps further. It is an ideal object of choice when you want to work with a static image. It gives you features such as flipping the image, scaling, easier rotation, a flicker effect, and just makes it easier to draw a simple image over implementing it yourself with the `me.Renderable`.
 
 While the SpriteObject inherits all the properties and methods from the Renderable, it does implement its own: [http://melonjs.github.io/docs/me.SpriteObject.html](http://melonjs.github.io/docs/me.SpriteObject.html)
+
+Sprite Object requires very little code to get going:
+
+    game.MySprite = me.SpriteObject.extend({
+        init : function() {
+            this.parent(100, 100, me.loader.getImage('workstation'), 640, 480);
+            this.z = 1;
+        }
+    });
