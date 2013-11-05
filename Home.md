@@ -13,9 +13,9 @@ Welcome to the melonJS wiki, here you will find help, tutorial and documentation
 
 ### Details & Usage
 * [The Core Engine Explained](wiki/MelonJS-Core)
-* [Resources](wiki/Resources)
 * [Renderables](wiki/Renderables)
-
+* [Adding and Mainting Your Game Objects](wiki/Adding-and-Maintaining-Your-Game-Objects)
+* [Resources](wiki/Resources)
 
 ### External Links
 * [Introduction to Tiled](http://gamedev.tutsplus.com/tutorials/level-design/introduction-to-tiled-map-editor) : Nick Bruner gives a basic introduction to the Tiled Map Editor, and shows how to use it to make a  map!
