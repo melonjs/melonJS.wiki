@@ -34,6 +34,10 @@ It's generally considered a good practice to use `defer` to ensure that the sort
 
     me.game.sort.defer();
 
+## Object Persistence
+
+When MelonJS changes state and loads another `me.ScreenObject`, the world object container will be reset. Any object that is not set to be persisted, will be removed from the container. If you need to have an object that exists across multiple screens, simply set `isPersistent` to be true on the object, before you switch states.
+
 ## The entity pool
 
 The entity pool is a way of managing your objects without having to create new ones unless you absolutely need them. The [tutorial](http://melonjs.org/tutorial) uses examples on combining tiled with the entity pool. The docs also cover basic usage [here](http://melonjs.github.io/docs/me.entityPool.html).
