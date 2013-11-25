@@ -12,6 +12,7 @@ The details for the Renderable can be found here: [http://melonjs.github.io/docs
 
 A really simple implementation of a renderable can be done as follows:
 
+```javascript
     var myRenderable = me.Renderable.extend({
         init : function() {
             // position, width, height
@@ -32,7 +33,7 @@ A really simple implementation of a renderable can be done as follows:
         }
     });
     me.game.world.addChild(new myRenderable());
-
+```
 To explain the details, the extend is called. The init function is used as a contructor. The parent init is implemented by `me.Rect`, which accepts a `me.Vector2d` for the position, and integers for the width & height. The draw method simply uses the passed canvas context to draw a simple rectangle. The update returns false, as nothing needs to be processed for that object, since in this case it is not colliding with anything, nor moving.
 
 ### SpriteObject
@@ -45,6 +46,7 @@ While the SpriteObject inherits all the properties and methods from the Renderab
 
 Sprite Object requires very little code to get going:
 
+```javascript
     game.MySprite = me.SpriteObject.extend({
         init : function() {
             this.parent(100, 100, me.loader.getImage('workstation'), 640, 480);
@@ -53,7 +55,7 @@ Sprite Object requires very little code to get going:
     });
 
     me.game.world.addChild(new game.MySprite());
-
+```
 As explained in the [resources](Resources) section, the me.loader.getImage() accepts the name specified of an image in the resources hash.
 
 ### Animation Sheet
@@ -63,7 +65,7 @@ As explained in the [resources](Resources) section, the me.loader.getImage() acc
 Once the animation sheet is setup, you can create animations by telling it which index to use. The docs explain this fairly well, under the `addAnimation` method: http://melonjs.github.io/docs/me.AnimationSheet.html
 
 An animation object can be setup like so: 
-
+```javascript
     game.Runner = me.AnimationSheet.extend({
         init: function() {
             this.parent(0, 0, me.loader.getImage('runner'), 64, 64);
@@ -73,3 +75,4 @@ An animation object can be setup like so:
         }
     });
     me.game.world.addChild(new game.Runner());
+```
