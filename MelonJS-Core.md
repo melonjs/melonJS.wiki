@@ -39,6 +39,7 @@ The update function goes through a couple checks before updating the object isel
 
 Note that no delta time is passed to the update call. If you need to know the time change from the last frame, store a time object somewhere, and calculate the difference like so:
 
+```javascript
     init : function() {
         this.lastTime = me.timer.getTime();
     },
@@ -46,6 +47,7 @@ Note that no delta time is passed to the update call. If you need to know the ti
         var d = this.lastTime - me.timer.getTime();
         this.lastTime = me.timer.getTime();
     }
+```
 
 Once all updates are complete, the draw cycle begins. The draw checks against the objects in the same way. Ensures the game is not paused, and that the object is either in view or set to always update. It also checks if the object has isRenderable set to true. There may be some objects you want to have update in the game loop, but not draw anything.
 
