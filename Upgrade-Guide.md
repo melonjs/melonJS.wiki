@@ -1,6 +1,10 @@
 This page list the APIs change between melonJS release, and will provide you guideline to easily upgrade :
 
-# 0.9.9 to 0.9.10
+# 0.9.1x to 1.0.0
+
+(under developement)
+
+# 0.9.9 to 0.9.10 and 0.9.11
 
 * No API Change
 
