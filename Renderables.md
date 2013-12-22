@@ -21,11 +21,8 @@ A really simple implementation of a renderable can be done as follows:
         },
 
         draw : function(context) {
-            context.save();
-            context.translate(this.pos.x, this.pos.y);
             context.fillStyle = '#000';
-            context.fillRect(0, 0, this.width, this.height);
-            context.restore();
+            context.fillRect(this.pos.x, this.pos.y, this.width, this.height);
         },
 
         update : function() {
