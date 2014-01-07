@@ -73,3 +73,26 @@ An animation object can be setup like so:
     });
     me.game.world.addChild(new game.Runner());
 ```
+
+It is important to note that with the animation sheet if you overwrite the update method with your own, the parent update is what processes the animation. So be sure to invoke the parent and return true if you need your own update method:
+
+```javascript
+    game.Runner = me.AnimationSheet.extend({
+        init: function() {
+            this.parent(0, 0, me.loader.getImage('runner'), 64, 64);
+            this.addAnimation('running', [0,1,2,3,4,3,2,1], 1);
+            this.setCurrentAnimation(running);
+            this.z = 1;
+        },
+        update: function() {
+            if(this.vel.x !== 0) {
+                this.parent();
+                return true;
+            }
+            else {
+                return false;
+            }
+        }
+    });
+    me.game.world.addChild(new game.Runner());
+```
