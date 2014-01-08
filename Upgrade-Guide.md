@@ -7,6 +7,7 @@ This page list the APIs change between melonJS release, and will provide you gui
 * `me.ObjectContainer.getEntityBy*` style function have been renamed to a corresponding `getChildBy*` function
 * the `me.utils.RGBToHex()` and `me.utils.HexToRGB()` functions have been removed and replaced by equivalent function in the new `me.Color` class.
 * `me.SpriteObject.flicker()` function now takes the total duration input in milliseconds (as opposed to frame count in the previous version). This is now fully aligned with other functions in melonJS also taking a duration parameter as input. 
+* `me.save.delete()` has been renamed to `me.save.remove()` as `delete` is a reserved keyword and was causing issues with some IDEs.
 
 # 0.9.9 to 0.9.10 and 0.9.11
 
