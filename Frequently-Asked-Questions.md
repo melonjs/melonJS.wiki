@@ -4,6 +4,7 @@
 3. [How to access object properties or methods from another object](#property_access)
 4. [How to enable and use the object pooling feature](#object_pooling)
 5. [Handling mouse or touch events on multiple overlapping objects](#overlapping_touches)
+6. [Hints for optimize your game for Desktop](#desktop_optimization)
 
 ***
 
@@ -126,5 +127,22 @@ And you can safely destroy the event delegator when you no longer need to handle
 ```javascript
 me.input.releasePointerEvent("mousedown", me.game.viewport);
 ```
+
+***
+
+### <a id="desktop_optimization"></a> **7. Hints for optimize your game for Desktop :**
+  * The game resolution is one of most important factor that influences the performance, try lowering the resolution in the call to [me.video.init] (http://melonjs.github.io/docs/me.video.html#init). Also it might be best to disable auto-scaling video.
+  * Make sure to use a [Rendering method] (http://melonjs.github.io/docs/me.sys.html#preRender) adapted to your game, enabling it per layer (layers with sparse tiles should not have the pre rendering enabled). Layers with very few tiles draw faster dynamically, because only a few small draw operations occur, instead of one giant draw operation using mostly invisible pixels (context.drawImage() is not optimized for invisible pixels).
+  * Enabling [Double Buffering] (http://melonjs.github.io/docs/me.video.html#init) could help as well to decrease the amount of draw operations (works entirely with an off-DOM canvas and it is copied to the visible canvas at the end of the rendering cycle).
+  * Enabling and using [Object Pooling] (http://melonjs.github.io/docs/me.entityPool.html) will help reducing memory usage by reusing object and lowering the use of garbage collector.
+  * Optimize your assets, using a Texture Atlas (like [Texture Packer] (http://www.codeandweb.com/texturepacker/) or [Shoebox] (http://renderhjs.net/shoebox/) and use fixed sized assets that are square and powers-of-2, like 512x512pa, 1024x1024px, 4096x4096px or not square but powers-of-2: 512x256px, 1024x512px, 4096x2048px (this optimize the use of GPU memory).
+  * Optimize yours Tiled maps, the same should be square and powers-of-2, like 512x512pa, 1024x1024px, 4096x4096px or not square but powers-of-2: 512x256px, 1024x512px, 4096x2048px (this also optimize the use of GPU memory).
+  * For optimizing many entities (like characters) melonJS provides you with some useful features like culled updates (configurable with [me.Renderable.alwaysUpdate] (http://melonjs.github.io/docs/me.Renderable.html#alwaysUpdate) - off by default, so off-screen objects do not use any additional CPU time for AI) and avoiding garbage collection stalls using entity pooling.
+  * Avoid calling [me.game.collide()] (http://melonjs.github.io/docs/me.game.html#collide) in every entity! This function is very slow, and careful consideration should go into which entities call it. For most games, the main player should be the only entity calling this function, with other entities responding to the collisions in their own onCollision callback. Your own character's projectiles might also call it, but only if you really NEED your character to throw projectiles. If not, throw out the idea of projectiles and save a LOT of CPU time!!
+  * Avoid drawing text with the me.Font class more than necessary; it is best to render the text to an off-screen canvas: me.video.getContext2D(me.video.createCanvas(width, height)) only once in your entity constructor, then draw the offscreen canvas each frame.
+  * If you use TexturePacker [disable](http://www.codeandweb.com/texturepacker/documentation#layout) texture rotation, as it forces melonJS to apply a default rotation angle when drawing sprites and, based on how many sprites are to be displayed, can impact performances.
+  * Use PNG images with alpha channel instead of the "transparent color" settings in Tiled tilesets. Even though the performance burden will occur only on load, you will notice it frequently if the map is loaded more than once while playing.
+  * There are a ton of good programming practices you can follow that will avoid unnecessary calculations. For example, it is faster to check an object property directly: if (this.last_animation === "walk") than it is to call a function that provides the same information: if (this.isCurrentAnimation("walk"))
+  * Use the Chrome CPU profiler or similars to locate problem areas.
 
 ***
