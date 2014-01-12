@@ -8,8 +8,8 @@ This page list the APIs change between melonJS release, and will provide you gui
 * the `me.utils.RGBToHex()` and `me.utils.HexToRGB()` functions have been removed and replaced by equivalent function in the new `me.Color` class.
 * `me.SpriteObject.flicker()` function now takes the total duration input in milliseconds (as opposed to frame count in the previous version). This is now fully aligned with other functions in melonJS also taking a duration parameter as input. 
 * `me.save.delete()` has been renamed to `me.save.remove()` as `delete` is a reserved keyword and was causing issues with some IDEs.
-* the viewport bounds are now defined as a rectangle (as opposed previously as just width and height), and the related `setBounds` function has been not modified to allowing defining the new rectangular bounds.
-* viewport bounds are now set to `Infinity`, instead of the viewport size. This will however only affect non TMX based games, as when loading a Tiled level, melonJS will automatically adjust the viewport bounds to the map/level size.
+* the viewport bounds are now defined as a rectangle (as opposed to previously as just width and height), and the related `setBounds` function has been not modified to allowing defining the new rectangular bounds.
+* viewport bounds are now set to `Infinity`, instead to the viewport size. This will however only affect non TMX based games, as when loading a Tiled level, melonJS will automatically adjust the viewport bounds to the map/level size.
 
 # 0.9.9 to 0.9.1x
 * No API Change
