@@ -12,7 +12,7 @@ This page list the APIs change between melonJS release, and will provide you gui
 * viewport bounds are now set to `Infinity`, instead to the viewport size. This will however only affect non TMX based games, as when loading a Tiled level, melonJS will automatically adjust the viewport bounds to the map/level size.
 * Entity's `collisionBox` properties have been replaced by a more "standardized" approach. Collisions boxes are now defined through Shape objects, and accessible through the `addShape`, `setShape`, `getShape` functions
 * melonJS now properly support non rectangular shapes (Ellipse and Polygon), although AABB collision detection is still performed using the corresponding bounding rect (using the also new 'getBounds' functions).
-* Now obsolete/deprectated `updateColRect` and `adjustSize` functions have been removed, as related properties can now directly set on shape object, as shown below :
+* Now obsolete/deprectated `updateColRect` and `adjustSize` functions have been removed, as related properties can now directly be set on shape object, as shown below :
 before (<0.9.11) :
 ```javascript 
 // update the hit box
