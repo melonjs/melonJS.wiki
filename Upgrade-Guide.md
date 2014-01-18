@@ -14,17 +14,17 @@ This page list the APIs change between melonJS release, and will provide you gui
 * melonJS now properly supported non rectangular shapes (Ellipse and Polygon), although AABB collision detection is still perform using the corresponding bounding rect (using the also new 'getBounds' functions).
 * Now obsolete/deprectated `updateColRect` and `adjustSize` functions have been removed, as related properties can now directly set on shape object, as shown below :
 before (<0.9.11) :
-````javascript 
+```javascript 
 // update the hit box
 this.updateColRect(20,32, -1,0);
-````
+```
 now (1.0.0):
-````javascript 
+```javascript 
 // update the collision shape rect
 var shape = this.getShape();
 shape.pos.x = 20;
 shape.resize(32, shape.height);
-````
+```
 
 # 0.9.9 to 0.9.1x
 * No API Change
