@@ -26,7 +26,7 @@ shape.pos.x = 20;
 shape.resize(32, shape.height);
 ```
 
-* the possibility to add a 'ScreenObjet' to the world container has been removed. This was a hack-ish implementation, inducing multiple small bugs difficult to fix (as more or less opposed to the engine philosophy). If were using this feature, please use instead the more standard `Renderable` update/draw pattern. 
+* the possibility to add a `ScreenObjet` to the world container has been removed. This was a hack-ish implementation, inducing multiple small bugs difficult to fix (as more or less opposed to the engine philosophy). If were using this feature, please use instead the more standard `Renderable` update/draw pattern. 
 
 # 0.9.9 to 0.9.1x
 * No API Change
