@@ -5,7 +5,7 @@ This page list the APIs change between melonJS release, and will provide you gui
 * Object `update()` function now has a `dt` parameter that provides the elapsed time since the last update in milliseconds. If you do redefine the function in your own object, be sure to pass the parameter when calling the parent function.
 * Obsolete functions under the `me.game` namespace (like add, remove, sort objects) have been removed as they are now accessible in a more standard way through the `me.ObjectContainer` API (and ultimately `me.game.world`) 
 * `me.ObjectContainer.getEntityBy*` style function have been renamed to a corresponding `getChildBy*` function
-* `me.game.getEntityContainer` has been renamed to `me.game.getParentContainer()`
+* the `me.game.getEntityContainer()` function has been renamed to `me.game.getParentContainer()`
 * the `me.utils.RGBToHex()` and `me.utils.HexToRGB()` functions have been removed and replaced by equivalent function in the new `me.Color` class.
 * `me.SpriteObject.flicker()` function now takes the total duration input in milliseconds (as opposed to frame count in the previous version). This is now fully aligned with other functions in melonJS also taking a duration parameter as input. 
 * `me.save.delete()` has been renamed to `me.save.remove()` as `delete` is a reserved keyword and was causing issues with some IDEs.
