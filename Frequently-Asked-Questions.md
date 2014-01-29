@@ -2,7 +2,7 @@
 1. [How to optimize your game for mobile devices](#mobile_optimization)
 2. [How to package your game for Windows, Mac, or Linux](#packaging)
 3. [How to access object properties or methods from another object](#property_access)
-4. [How to enable and use the object pooling feature](#object_pooling)
+4. [How to enable and use the entity pooling feature](#object_pooling)
 5. [Handling mouse or touch events on multiple overlapping objects](#overlapping_touches)
 6. [Hints to optimize your game for performance](#desktop_optimization)
 
@@ -50,9 +50,9 @@ game.player.foo();
 ***
 
 
-### <a id="object_pooling"></a> **4. How to enable and use the object pooling feature :**
+### <a id="object_pooling"></a> **4. How to enable and use the entity pooling feature :**
 
-Object Pooling allows you to greatly reduce the overhead of creating entities programmatically, and it is very useful with entities that are created and destroyed often (like bullet or laser entities). By using this feature, new instances of your entity won't be created each time you need a new one (which increases memory usage and potentially slowing your game), but rather activated or pulled from the pool. When an entity is then destroyed, it is placed back into the pool to await the next request.
+Entity Pooling allows you to greatly reduce the overhead of creating entities programmatically, and it is very useful with entities that are created and destroyed often (like bullet or laser entities). By using this feature, new instances of your entity won't be created each time you need a new one (which increases memory usage and potentially slowing your game), but rather activated or pulled from the pool. When an entity is then destroyed, it is placed back into the pool to await the next request.
 
 So, how to use this great stuff? Let's have a look first at how to manually add an new entity (here `EntityLaser`) to the game manager:
 
