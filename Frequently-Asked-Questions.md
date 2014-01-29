@@ -4,7 +4,7 @@
 3. [How to access object properties or methods from another object](#property_access)
 4. [How to enable and use the object pooling feature](#object_pooling)
 5. [Handling mouse or touch events on multiple overlapping objects](#overlapping_touches)
-6. [Hints for optimize your game for Desktop](#desktop_optimization)
+6. [Hints to optimize your game for performance](#desktop_optimization)
 
 ***
 
@@ -130,7 +130,7 @@ me.input.releasePointerEvent("mousedown", me.game.viewport);
 
 ***
 
-### <a id="desktop_optimization"></a> **6. Hints for optimize your game for Desktop :**
+### <a id="desktop_optimization"></a> **6. Hints to optimize your game for performance :**
   * The game resolution is one of most important factor that influences the performance, try lowering the resolution in the call to [me.video.init] (http://melonjs.github.io/docs/me.video.html#init). Also it might be best to disable auto-scaling video.
   * Make sure to use a [Rendering method] (http://melonjs.github.io/docs/me.sys.html#preRender) adapted to your game, enabling it per layer (layers with sparse tiles should not have the pre rendering enabled). Layers with very few tiles draw faster dynamically, because only a few small draw operations occur, instead of one giant draw operation using mostly invisible pixels (context.drawImage() is not optimized for invisible pixels).
   * Enabling [Double Buffering] (http://melonjs.github.io/docs/me.video.html#init) could help as well to decrease the amount of draw operations (works entirely with an off-DOM canvas and it is copied to the visible canvas at the end of the rendering cycle).
