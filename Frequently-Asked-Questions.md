@@ -1,25 +1,32 @@
 ## Table of Contents
-1. [How to optimize your game for mobile devices](#mobile_optimization)
+1. [How to optimize your game for performance](#optimization)
 2. [How to package your game for Windows, Mac, or Linux](#packaging)
 3. [How to access object properties or methods from another object](#property_access)
 4. [How to enable and use the entity pooling feature](#object_pooling)
 5. [Handling mouse or touch events on multiple overlapping objects](#overlapping_touches)
-6. [Hints to optimize your game for performance](#desktop_optimization)
 
 ***
 
 
-### <a id="mobile_optimization"></a> **1. How to optimize your game for mobile devices :**
+### <a id="optimization"></a> **1. How to optimize your game for performance :**
   * Try a lower fps rate. does your game really requiring 60fps ?
-  * Make sure to use a [rendering method] (http://melonjs.github.io/docs/me.sys.html#preRender) adapted to your game.
-  * Enabling [double buffering] (http://melonjs.github.io/docs/me.video.html#init) could help as well to decrease the amount of draw operations.
-  * Enabling and using [Object Pooling] (http://melonjs.github.io/docs/me.entityPool.html) will help reducing memory usage by reusing object and lowering the use of garbage collector
+  * Make sure to use a [rendering method] (http://melonjs.github.io/docs/me.sys.html#preRender) adapted to your game, enabling it per layer (layers with sparse tiles should not have the pre rendering enabled). Layers with very few tiles draw faster dynamically, because only a few small draw operations occur, instead of one giant draw operation using mostly invisible pixels (context.drawImage() is not optimized for invisible pixels).
+  * Enabling [double buffering] (http://melonjs.github.io/docs/me.video.html#init) could help as well to decrease the amount of draw operations (works entirely with an off-DOM canvas and it is copied to the visible canvas at the end of the rendering cycle).
+  * Enabling and using [Object Pooling] (http://melonjs.github.io/docs/me.entityPool.html) will help reducing memory usage by reusing object and lowering the use of garbage collector.
   * Try solutions like [CocoonJS] (http://ludei.com/tech/cocoonjs) or [appMobi] (www.appmobi.com) that provide Canvas accelerated environments on mobile devices.
-  * If you use TexturePacker [disable](http://www.codeandweb.com/texturepacker/documentation#layout) texture rotation, as it forces melonJS to apply a default rotation angle when drawing sprites and, based on how many sprites are to be displayed, can impact performances.
+  * If you use TexturePacker [disable](http://www.codeandweb.com/texturepacker/documentation#layout) texture rotation, as it forces melonJS to apply a default rotation angle when drawing sprites and, based on how many sprites are to be displayed, can impact performance.
   * Use PNG images with alpha channel instead of the "transparent color" settings in Tiled tilesets. Even though the performance burden will occur only on load, you will notice it frequently if the map is loaded more than once while playing.
+  * The game resolution is one of most important factor that influences the performance, try lowering the resolution in the call to [me.video.init] (http://melonjs.github.io/docs/me.video.html#init). Also it might be best to disable auto-scaling video.
+  * Optimize your assets, using a Texture Atlas (like [Texture Packer] (http://www.codeandweb.com/texturepacker/) or [Shoebox] (http://renderhjs.net/shoebox/)) and use fixed sized assets that are square and powers-of-2, like 512x512px, 1024x1024px, 4096x4096px or not square but powers-of-2, like 512x256px, 1024x512px, 4096x2048px (this optimize the use of GPU memory).
+  * Optimize your Tiled maps, the same should be square and powers-of-2, like 512x512px, 1024x1024px, 4096x4096px or not square but powers-of-2, like 512x256px, 1024x512px, 4096x2048px (this also optimize the use of GPU memory).
+  * For optimizing many entities (like characters) melonJS provides you with some useful features like culled updates (configurable with [me.Renderable.alwaysUpdate] (http://melonjs.github.io/docs/me.Renderable.html#alwaysUpdate) - off by default, so off-screen entities do not use any additional CPU time for AI) and avoiding garbage collection stalls using entity pooling.
+  * Avoid calling [me.game.collide()] (http://melonjs.github.io/docs/me.game.html#collide) in every entity! This function is very slow, and careful consideration should go into which entities call it. For most games, the main player should be the only entity calling this function, with other entities responding to the collisions in their own onCollision callback. Your own character's projectiles might also call it, but only if you really NEED your character to throw projectiles. If not, throw out the idea of projectiles and save a LOT of CPU time!!
+  * Avoid drawing text with the me.Font class more than necessary; it is best to render the text to an off-screen canvas: `me.video.getContext2D(me.video.createCanvas(width, height))` only once in your entity constructor, then draw the offscreen canvas each frame.
+  * There are a ton of good programming practices you can follow that will avoid unnecessary calculations. For example, it is faster to check an object property directly: if (this.last_animation === "walk") than it is to call a function that provides the same information: if (this.isCurrentAnimation("walk"))
+  * Avoid `Number.prototype.degToRad()` and friends - use radians directly to express rotation angles. For example, a full turn is always `Math.PI * 2`, a half turn is `Math.PI`, a quarter turn is `Math.PI * 0.5`, etc.
+  * Use the Chrome JavaScript profiler or similar to locate problem areas.
 
 ***
-
 
 ### <a id="packaging"></a> **2. How to package your game for Windows, Mac, or Linux :**
   * There are several solutions out-there, but one that is known to work very well with melonJS is [Node-Webkit] (https://github.com/rogerwang/node-webkit), a stand-alone chromium wrapper that will let you package and distribute your games natively for Windows, Mac, and Linux.
@@ -127,23 +134,5 @@ And you can safely destroy the event delegator when you no longer need to handle
 ```javascript
 me.input.releasePointerEvent("mousedown", me.game.viewport);
 ```
-
-***
-
-### <a id="desktop_optimization"></a> **6. Hints to optimize your game for performance :**
-  * The game resolution is one of most important factor that influences the performance, try lowering the resolution in the call to [me.video.init] (http://melonjs.github.io/docs/me.video.html#init). Also it might be best to disable auto-scaling video.
-  * Make sure to use a [Rendering method] (http://melonjs.github.io/docs/me.sys.html#preRender) adapted to your game, enabling it per layer (layers with sparse tiles should not have the pre rendering enabled). Layers with very few tiles draw faster dynamically, because only a few small draw operations occur, instead of one giant draw operation using mostly invisible pixels (context.drawImage() is not optimized for invisible pixels).
-  * Enabling [Double Buffering] (http://melonjs.github.io/docs/me.video.html#init) could help as well to decrease the amount of draw operations (works entirely with an off-DOM canvas and it is copied to the visible canvas at the end of the rendering cycle).
-  * Enabling and using [Entity Pooling] (http://melonjs.github.io/docs/me.entityPool.html) will help reducing memory usage by reusing object and lowering the use of garbage collector.
-  * Optimize your assets, using a Texture Atlas (like [Texture Packer] (http://www.codeandweb.com/texturepacker/) or [Shoebox] (http://renderhjs.net/shoebox/)) and use fixed sized assets that are square and powers-of-2, like 512x512px, 1024x1024px, 4096x4096px or not square but powers-of-2, like 512x256px, 1024x512px, 4096x2048px (this optimize the use of GPU memory).
-  * Optimize your Tiled maps, the same should be square and powers-of-2, like 512x512px, 1024x1024px, 4096x4096px or not square but powers-of-2, like 512x256px, 1024x512px, 4096x2048px (this also optimize the use of GPU memory).
-  * For optimizing many entities (like characters) melonJS provides you with some useful features like culled updates (configurable with [me.Renderable.alwaysUpdate] (http://melonjs.github.io/docs/me.Renderable.html#alwaysUpdate) - off by default, so off-screen entities do not use any additional CPU time for AI) and avoiding garbage collection stalls using entity pooling.
-  * Avoid calling [me.game.collide()] (http://melonjs.github.io/docs/me.game.html#collide) in every entity! This function is very slow, and careful consideration should go into which entities call it. For most games, the main player should be the only entity calling this function, with other entities responding to the collisions in their own onCollision callback. Your own character's projectiles might also call it, but only if you really NEED your character to throw projectiles. If not, throw out the idea of projectiles and save a LOT of CPU time!!
-  * Avoid drawing text with the me.Font class more than necessary; it is best to render the text to an off-screen canvas: `me.video.getContext2D(me.video.createCanvas(width, height))` only once in your entity constructor, then draw the offscreen canvas each frame.
-  * If you use TexturePacker [disable](http://www.codeandweb.com/texturepacker/documentation#layout) texture rotation, as it forces melonJS to apply a default rotation angle when drawing sprites and, based on how many sprites are to be displayed, can impact performance.
-  * Use PNG images with alpha channel instead of the "transparent color" settings in Tiled tilesets. Even though the performance burden will occur only on load, you will notice it frequently if the map is loaded more than once while playing.
-  * There are a ton of good programming practices you can follow that will avoid unnecessary calculations. For example, it is faster to check an object property directly: if (this.last_animation === "walk") than it is to call a function that provides the same information: if (this.isCurrentAnimation("walk"))
-  * Avoid `Number.prototype.degToRad()` and friends - use radians directly to express rotation angles. For example, a full turn is always `Math.PI * 2`, a half turn is `Math.PI`, a quarter turn is `Math.PI * 0.5`, etc.
-  * Use the Chrome JavaScript profiler or similar to locate problem areas.
 
 ***
