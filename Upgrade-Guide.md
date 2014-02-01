@@ -31,7 +31,7 @@ shape.resize(32, shape.height);
 
 * melonJS will now respect the object size as defined in Tiled when parsing/creating related object in the game world, as opposed to previously where the object corresponding shape for collision was automatically adjusted based on the sprite size. This allows to make objects less dependant to their renderable components, and will ease potential integration with physic engine.
 
-* minPubSub resume and restart events will now passed the elapsed time during pause or stop time as a parameter to the callback function
+* minPubSub resume and restart events will now pass the elapsed time during pause or stop time as a parameter to the callback function
 
 # 0.9.9 to 0.9.1x
 * No API Change
