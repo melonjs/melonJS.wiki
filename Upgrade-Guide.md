@@ -33,6 +33,8 @@ shape.resize(32, shape.height);
 
 * minPubSub resume and restart events will now pass the elapsed time during pause or stop time as a parameter to the callback function
 
+* the `me.Rect.set()` and `me.Font.set()` functions have been renamed respectively to `me.Rect.setShape()` and `me.Font.setFont()`, to avoid any conflicts with parent functions (when using inheritance)
+
 # 0.9.9 to 0.9.1x
 * No API Change
 
