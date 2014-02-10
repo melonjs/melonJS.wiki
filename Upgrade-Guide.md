@@ -35,10 +35,10 @@ shape.resize(32, shape.height);
 
 * the `me.Rect.set()` and `me.Font.set()` functions have been renamed respectively to `me.Rect.setShape()` and `me.Font.setFont()`, to avoid any conflicts with parent functions (when using inheritance)
 
-* the `me.entityPool` API has been renamed to 'me.pool', as not only entities can be used with object pooling, and related functions have also been updated to be shorter and less confusing :
-- `me.pool.add` -> `me.pool.register` (as this was never about adding object, but about registering them)
-- `me.pool.newInstanceOf` -> `me.pool.pull` (as an instance is pulled of the pool, instead of being creating)
-- `me.pool.freeInstance` -> `me.pool.push` (as the object instance is pushed back in the pool for recycling)
+* the `me.entityPool` API has been renamed to `me.pool`, as not only entities can be used with object pooling, and related functions have also been updated to be shorter and less confusing :
+  - `me.pool.add` -> `me.pool.register` (as this was never about adding object, but about registering them)
+  - `me.pool.newInstanceOf` -> `me.pool.pull` (as an instance is pulled of the pool, instead of being creating)
+  - `me.pool.freeInstance` -> `me.pool.push` (as the object instance is pushed back in the pool for recycling)
 
 # 0.9.9 to 0.9.1x
 * No API Change
