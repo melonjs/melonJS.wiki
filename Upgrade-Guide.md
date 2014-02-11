@@ -27,7 +27,7 @@ shape.pos.x = 20;
 shape.resize(32, shape.height);
 ```
 
-* the possibility to add a `ScreenObjet` to the world container has been removed. This was a hack-ish implementation, inducing multiple small bugs difficult to fix (as more or less opposed to the engine philosophy). If you were using this feature, please use instead the more standard `Renderable` update/draw pattern (check out the redesigned default Loading Screen if you need an example). 
+* the possibility to add a `ScreenObject` to the world container has been removed. This was a hack-ish implementation, inducing multiple small bugs difficult to fix (as more or less opposed to the engine philosophy). If you were using this feature, please use instead the more standard `Renderable` update/draw pattern (check out the redesigned default Loading Screen if you need an example). 
 
 * melonJS will now respect the object size as defined in Tiled when parsing/creating related object in the game world, as opposed to previously where the object corresponding shape for collision was automatically adjusted based on the sprite size. This allows to make objects less dependant to their renderable components, and will ease potential integration with physic engine. As a consequence, the `width` and `height` properties (in `settings) are now mandatory when manually creating an entity.
 
