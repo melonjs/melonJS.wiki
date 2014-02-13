@@ -2,7 +2,19 @@ This page list the APIs change between melonJS release, and will provide you gui
 
 # 0.9.1x to 1.0.0
 
-* Object `update()` function now has a `dt` parameter that provides the elapsed time since the last update in milliseconds. If you do redefine the function in your own object, be sure to pass the parameter when calling the parent function.
+* Object `update()` function now has a `dt` parameter that provides the elapsed time since the last update in milliseconds. If you do redefine the function in your own object, be sure to pass the parameter when calling the parent function. Example:
+
+```javascript
+update : function(delta) {
+    this.updateMovement();
+    if(this.vel.x != 0 || this.vel.y != 0) {
+        this.parent(delta);
+        return true;
+    }
+    return false;
+}
+```
+
 * Obsolete functions under the `me.game` namespace (like add, remove, sort objects) have been removed as they are now accessible in a more standard way through the `me.ObjectContainer` API (and ultimately `me.game.world`) 
 * `me.ObjectContainer.getEntityBy*` style function have been renamed to a corresponding `getChildBy*` function
 * the `me.game.getEntityContainer()` function has been renamed to `me.game.getParentContainer()`
