@@ -40,6 +40,8 @@ shape.resize(32, shape.height);
   - `me.pool.newInstanceOf` -> `me.pool.pull` (as an instance is pulled of the pool, instead of being creating)
   - `me.pool.freeInstance` -> `me.pool.push` (as the object instance is pushed back in the pool for recycling)
 
+* the deprecated and duplicated `collide()` and `collideType` functions have been removed from `ObjectEntity` and `me.game`. These functions are now (officially) only available using the world object : `me.game.world.collide` & `me.game.world.collideType`
+
 # 0.9.9 to 0.9.1x
 * No API Change
 
