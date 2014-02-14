@@ -54,6 +54,8 @@ shape.resize(32, shape.height);
 
 * the deprecated and duplicated `collide()` and `collideType` functions have been removed from `ObjectEntity` and `me.game`. These functions are now (officially) only available using the world object : `me.game.world.collide` & `me.game.world.collideType`
 
+* the `me.Vector2d.scale()` function has been updated to now accept scalar values. To multiply a vector by another vector please use the new 'me.Vector2d.scaleV()` function.
+
 # 0.9.9 to 0.9.1x
 * No API Change
 
