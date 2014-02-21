@@ -58,7 +58,7 @@ shape.resize(32, shape.height);
 
 * following the standardization of the pointer event at the [W3C](http://www.w3.org/), melonJS now only accepts, when supported, the [standard](http://www.w3.org/TR/pointerevents/#list-of-pointer-events) Pointer Event list. This allows to present an unique API from a high-level perspective, while supporting other event model (iOS, legacy mouse event) through the already present fallback mechanism.
 
-* the `visible` property has been removed for Renderable as it was causing confusion when checking if an object was or not in the viewport. Now if you do not want an renderable object to be visible,the recommended way is either to actually remove the object from the stage, or make it fully transparent (using `seOpacity`).
+* The `visible` property has been removed from `me.Renderable`. Now if you do not want a renderable object to be visible, the recommended way is either to actually remove the object from the stage, or make it fully transparent (using `setOpacity`).
 
 # 0.9.9 to 0.9.1x
 * No API Change
