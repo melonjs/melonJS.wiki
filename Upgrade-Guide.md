@@ -1,5 +1,22 @@
 This page list the APIs change between melonJS release, and will provide you guideline to easily upgrade :
 
+# 1.0.x to 1.1.x
+
+* AnimationSheet now accepts x, y and a settings hash to its constructor.
+
+```javascript
+// this is the new constructor
+var animationSheet = new me.AnimationSheet(200, 55, {
+    image: 'player',
+    spritewidth: 50,
+    spriteheight: 50
+});
+
+// the old constructor
+var animationSheet = new me.AnimationSheet(200, 55, me.loader.getImage('player'), 55, 55);
+```
+
+
 # 0.9.1x to 1.0.0
 
 * Object `update()` function now has a `dt` parameter that provides the elapsed time since the last update in milliseconds. If you do redefine the function in your own object, be sure to pass the parameter when calling the parent function. Example:
