@@ -8,7 +8,7 @@
 ***
 
 
-### <a id="optimization"></a> **1. How to optimize your game for performance :**
+### <a name="optimization"></a> **1. How to optimize your game for performance :**
   * Try a lower fps rate. does your game really requiring 60fps ?
   * Make sure to use a [rendering method] (http://melonjs.github.io/docs/me.sys.html#preRender) adapted to your game, enabling it per layer (layers with sparse tiles should not have the pre rendering enabled). Layers with very few tiles draw faster dynamically, because only a few small draw operations occur, instead of one giant draw operation using mostly invisible pixels (context.drawImage() is not optimized for invisible pixels).
   * Enabling [double buffering] (http://melonjs.github.io/docs/me.video.html#init) could help as well to decrease the amount of draw operations (works entirely with an off-DOM canvas and it is copied to the visible canvas at the end of the rendering cycle).
@@ -28,13 +28,13 @@
 
 ***
 
-### <a id="packaging"></a> **2. How to package your game for Windows, Mac, or Linux :**
+### <a name="packaging"></a> **2. How to package your game for Windows, Mac, or Linux :**
   * There are several solutions out-there, but one that is known to work very well with melonJS is [Node-Webkit] (https://github.com/rogerwang/node-webkit), a stand-alone chromium wrapper that will let you package and distribute your games natively for Windows, Mac, and Linux.
 
 ***
 
 
-### <a id="property_access"></a> **3. How to access object properties or methods from another object :**
+### <a name="property_access"></a> **3. How to access object properties or methods from another object :**
   * First step is to get a reference to the *target* object using [me.game.getEntityByName()] (http://melonjs.github.io/docs/me.game.html#getEntityByName).
   * **`me.game.getEntityByName()` should only be called once**, and the result saved to your game's global namespace.
   * For example, to get a reference to an object named "player", you should call `me.game.getEntityByName()` in your [onLevelLoaded] (http://melonjs.github.io/docs/me.game.html#onLevelLoaded) callback. If your global namespace is called `game` like in the [melonJS boilerplate] (https://github.com/melonjs/boilerplate), save the result there:
@@ -57,7 +57,7 @@ game.player.foo();
 ***
 
 
-### <a id="object_pooling"></a> **4. How to enable and use the object pooling feature :**
+### <a name="object_pooling"></a> **4. How to enable and use the object pooling feature :**
 
 Object Pooling allows you to greatly reduce the overhead of creating entities programmatically, and it is very useful with entities that are created and destroyed often (like bullet or laser entities). By using this feature, new instances of your entity won't be created each time you need a new one (which increases memory usage and potentially slowing your game), but rather activated or pulled from the pool. When an entity is then destroyed, it is placed back into the pool to await the next request.
 
@@ -100,7 +100,7 @@ That's it!
 ***
 
 
-### <a id="overlapping_touches"></a> **5. Handling mouse or touch events on multiple overlapping objects :**
+### <a name="overlapping_touches"></a> **5. Handling mouse or touch events on multiple overlapping objects :**
 
 For most uses, the mouse/touch listeners will work great as long as the rects are in different parts of the screen. If any of them overlap you can run into trouble quickly. One obvious example is when registering mouse/touch events for the same `me.Rect` on multiple objects; wanting to use `me.game.viewport` is rather common.
 
