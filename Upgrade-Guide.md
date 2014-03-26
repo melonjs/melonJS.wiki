@@ -20,6 +20,8 @@ To make performance improvements and enforce better rules you now need to invoke
       }
     });
 
+Note that parent properties can still be referenced as per 1.0.x.
+
 When extending another class, you must define an `init` method, even if you simply keep it empty:
 
     var myRenderable = me.Renderable.extend({
