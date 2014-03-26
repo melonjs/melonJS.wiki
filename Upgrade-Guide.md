@@ -22,6 +22,20 @@ To make performance improvements and enforce better rules you now need to invoke
 
 Note that parent properties can still be referenced as per 1.0.x.
 
+    var myClass = Object.extend({
+      init : function() {
+        this.myProp = 10;
+      }
+    });
+
+
+    var myClassTwo = myClass.extend({
+      init : function() {
+        this._super(myClass, 'init');
+        console.log(this.myProp); // outputs 10
+      }
+    });
+
 When extending another class, you must define an `init` method, even if you simply keep it empty:
 
     var myRenderable = me.Renderable.extend({
@@ -43,6 +57,7 @@ Note that in the hash you pass to it, only methods can be defined, not propertie
     var myRenderable = me.Renderable.extend({
       init : function() {
         this._super(me.Renderable, 'init', [new me.Vector2d(0, 0), 50, 50]);
+        // correct
         this.radius = 10;
       }
     });
