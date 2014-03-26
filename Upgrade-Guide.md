@@ -2,6 +2,51 @@ This page list the APIs change between melonJS release, and will provide you gui
 
 # 1.0.x to 1.1.x
 
+**Inheritance Changes**
+
+The inheritance logic has changed substantially. You will need to re-work your game to use the new changes, otherwise you will get many many errors. Presently in 1.0.x and previous, you would extend a base class and call the base methods like so:
+
+    var myRenderable = me.Renderable.extend({
+      init : function() {
+        this.parent(new me.Vector2d(0, 0), 50, 50);
+      }
+    });
+
+To make performance improvements and enforce better rules you now need to invoke a `_super` method. Passing the base class itself, a string representing the method name, and an array of the arguments:
+
+    var myRenderable = me.Renderable.extend({
+      init : function() {
+        this._super(me.Renderable, 'init', [new me.Vector2d(0, 0), 50, 50]);
+      }
+    });
+
+When extending another class, you must define an `init` method, even if you simply keep it empty:
+
+    var myRenderable = me.Renderable.extend({
+      init : function() {}
+    });
+
+Not passing an init will throw an exception.
+
+Note that in the hash you pass to it, only methods can be defined, not properties. If you need to define a property, do so in the init method (constructor):
+
+    var myRenderable = me.Renderable.extend({
+      // wont work
+      radius: 10,
+      init : function() {
+        this._super(me.Renderable, 'init', [new me.Vector2d(0, 0), 50, 50]);
+      }
+    });
+
+    var myRenderable = me.Renderable.extend({
+      init : function() {
+        this._super(me.Renderable, 'init', [new me.Vector2d(0, 0), 50, 50]);
+        this.radius = 10;
+      }
+    });
+
+If you do pass a property in the hash, it will raise an exception.
+
 * AnimationSheet now accepts x, y and a settings hash to its constructor.
 
 ```javascript
