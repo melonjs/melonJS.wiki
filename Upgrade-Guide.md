@@ -2,7 +2,7 @@ This page list the APIs change between melonJS release, and will provide you gui
 
 # 1.0.x to 1.1.x
 
-**Inheritance Changes**
+### Inheritance Changes
 
 The inheritance logic has changed substantially. You will need to re-work your game to use the new changes, otherwise you will get many many errors. Presently in 1.0.x and previous, you would extend a base class and call the base methods like so:
 
@@ -49,7 +49,7 @@ Note that in the hash you pass to it, only methods can be defined, not propertie
 
 If you do pass a property in the hash, it will raise an exception.
 
-* AnimationSheet now accepts x, y and a settings hash to its constructor.
+### AnimationSheet now accepts x, y and a settings hash to its constructor.
 
 ```javascript
 // this is the new constructor
