@@ -35,12 +35,12 @@
 
 
 ### <a name="property_access"></a> **3. How to access object properties or methods from another object :**
-  * First step is to get a reference to the *target* object using [me.game.getEntityByName()] (http://melonjs.github.io/docs/me.game.html#getEntityByName).
-  * **`me.game.getEntityByName()` should only be called once**, and the result saved to your game's global namespace.
-  * For example, to get a reference to an object named "player", you should call `me.game.getEntityByName()` in your [onLevelLoaded] (http://melonjs.github.io/docs/me.game.html#onLevelLoaded) callback. If your global namespace is called `game` like in the [melonJS boilerplate] (https://github.com/melonjs/boilerplate), save the result there:
+  * First step is to get a reference to the *target* object using [me.game.world.getChildByName()] (http://melonjs.github.io/docs/me.ObjectContainer.html#getChildByName).
+  * **`me.game.world.getChildByName()` should only be called once**, and the result saved to your game's global namespace.
+  * For example, to get a reference to an object named "player", you should call `me.game.world.getChildByName()` in your [onLevelLoaded] (http://melonjs.github.io/docs/me.game.html#onLevelLoaded) callback. If your global namespace is called `game` like in the [melonJS boilerplate] (https://github.com/melonjs/boilerplate), save the result there:
 
 ```javascript
-game.player = me.game.getEntityByName("player")[0];
+game.player = me.game.world.getChildByName("player")[0];
 ```
 
   * The return value is an array. So when you have one player object, it will be the only element in the array.
@@ -67,15 +67,13 @@ So, how to use this great stuff? Let's have a look first at how to manually add 
 // Create a new laser object
 var myLaser = new EntityLaser("laser", this.pos.x , this.pos.y);
 // Add the laser to the game manager with z value 3
-me.game.add(myLaser, 3);
-// And sort everything
-me.game.sort();
+me.game.world.addChild(myLaser, 3);
 ```
 
 Now to use entity pooling, the first thing is to associate a unique identifier to the object's class within the entity pool. This action has to be done one time only, preferably in your main `loaded` function:
 
 ```javascript
-me.entityPool.add("laser", EntityLaser, true);
+me.pool.register("laser", EntityLaser, true);
 ```
 
 Here we define `"laser"` as the unique identifier for the `EntityLaser` class in the entity pool. Also note that `true` is used as the last parameter to actually enable the object pooling for this particular entity type.
@@ -84,11 +82,9 @@ After this is done, we are ready to create new entities as before, with a slight
 
 ```javascript
 // Create a new laser object
-var myLaser = me.entityPool.newInstanceOf("laser", this.pos.x, this.pos.y);
+var myLaser = me.pool.pull("laser", this.pos.x, this.pos.y);
 // Add the laser to the game manager with z value 3
-me.game.add(myLaser, 3);
-// And sort everything
-me.game.sort();
+me.game.world.addChild(myLaser, 3);
 ```
 
 As you can notice, we no longer directly instantiate the object but request a new instance of the entity identified by the `"laser"` id, which was declared to use our `EntityLaser` class.
