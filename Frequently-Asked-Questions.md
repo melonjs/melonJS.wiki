@@ -106,15 +106,15 @@ As an immediate workaround, consider changing your code to register the event in
 
 First, the top-level event handler should be updated to only re-publish the event:
 ```javascript
-me.input.registerPointerEvent("mousedown", me.game.viewport, function (event) {
-    me.event.publish("mousedown", [ event ]);
+me.input.registerPointerEvent("pointerdown", me.game.viewport, function (event) {
+    me.event.publish("pointerdown", [ event ]);
 });
 ```
 
 Then setup some event listeners:
 
 ```javascript
-this.mouseDown = me.event.subscribe("mousedown", function (event) {
+this.pointerDown= me.event.subscribe("pointerdown", function (event) {
     console.log(event.pointerId, event.gameX, event.gameY); // etc ...
 });
 ```
@@ -122,13 +122,13 @@ this.mouseDown = me.event.subscribe("mousedown", function (event) {
 When you are ready to destroy the object which has an open subscription, you must unsubscribe:
 
 ```javascript
-me.event.unsubscribe(this.mouseDown);
+me.event.unsubscribe(this.pointerDown);
 ```
 
 And you can safely destroy the event delegator when you no longer need to handle any mouse/touch events:
 
 ```javascript
-me.input.releasePointerEvent("mousedown", me.game.viewport);
+me.input.releasePointerEvent("pointerdown", me.game.viewport);
 ```
 
 ***
