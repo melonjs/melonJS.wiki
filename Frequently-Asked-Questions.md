@@ -4,6 +4,7 @@
 3. [How to access object properties or methods from another object](#property_access)
 4. [How to enable and use the object pooling feature](#object_pooling)
 5. [Handling mouse or touch events on multiple overlapping objects](#overlapping_touches)
+6. [Using form inputs in your game](#form_inputs)
 
 ***
 
@@ -130,5 +131,60 @@ And you can safely destroy the event delegator when you no longer need to handle
 ```javascript
 me.input.releasePointerEvent("pointerdown", me.game.viewport);
 ```
+
+***
+
+### <a name="form_inputs"></a> **6. Using form inputs in your game :**
+
+You have the option of positioning and styling the HTML elements using CSS. You already have a fairly complete set of GUI elements implemented in your game. Using the HTML elements will take care of all kinds of corner cases for you: basic navigation features using keyboard and mouse input. Even things you necessarily don't have to think about, like focus, tab selection, copy+paste, scrolling, etc. And on Mobile, you'll even have to reimplement the virtual keyboard, since the native keyboard only appears when an HTML text element is focused!
+
+The HTML form elements also provide pretty simple APIs to get and manipulate their values. Especially if you are already using a library like jQuery.
+
+Here's a class that implements a text input, using jQuery to simplify the code:
+
+```javascript
+game.TextInput = me.Renderable.extend({
+    init : function (x, y, type, length) {
+        this.$input = $('<input type="' + type + '" required>').css({
+            "left" : x,
+            "top" : y
+        });
+
+        switch (type) {
+        case "text":
+            this.$input
+                .attr("maxlength", length)
+                .attr("pattern", "[a-zA-Z0-9_\-]+");
+            break;
+        case "number":
+            this.$input.attr("max", length);
+            break;
+        }
+
+        $(me.video.getWrapper()).append(this.$input);
+    },
+
+    destroy : function () {
+        this.$input.remove();
+    }
+});
+```
+
+The real magic comes from using CSS to position the elements as expected within the viewport:
+
+```css
+#screen {
+    position: relative;
+}
+
+#screen input {
+    position: absolute;
+    z-index: 2;
+}
+```
+
+You can also style the HTML inputs with background and font-color, font styles, border styles, etc. to better match your game.
+
+And of course you can always manipulate the HTML element contents using the jQuery element reference, eg. with this.$input.val() and so on.
 
 ***
