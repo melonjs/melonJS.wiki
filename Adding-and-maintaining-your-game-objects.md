@@ -46,13 +46,13 @@ The key is to tell the pool what objects you want. Just be sure to only call it 
 
     onResetEvent: function() {
       // tell the entity pool what classes it needs to work with
-      me.entityPool.add('main', game.MainEntity, true);
-      me.entityPool.add('renderable', game.RenderableEntity, true);
+      me.pool.register('main', game.MainEntity, true);
+      me.pool.register('renderable', game.RenderableEntity, true);
     },
 
 That tells the entity pool to create pools for each of those types. When you need to either create a new object, or grab an unallocated object from the pool, simply invoke:
 
-    var mainObject = me.entityPool.newInstanceOf('main', 100, 100);
+    var mainObject = me.pool.pull('main', 100, 100);
 
 The first parameter is the name you used in the add method, and the following params are what you wish to pass to the `init` of your object. From there, you simply work with the object as you normal. Add it via:
 
@@ -62,6 +62,6 @@ Then when you're done with it:
 
     me.game.world.removeChild(mainObject);
 
-Removing the child will remove it from the ObjectContainer, but it will keep it as an available object in the entity pool. Invoking newInstanceOf, will simply reset it. 
+Removing the child will remove it from the ObjectContainer, but it will keep it as an available object in the entity pool. Invoking pull, will simply reset it. 
 
 **Be sure that you properly initialize any data and variables in the init method of your objects.**
