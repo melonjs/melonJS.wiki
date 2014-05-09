@@ -30,7 +30,7 @@
 ***
 
 ### <a name="packaging"></a> **2. How to package your game for Windows, Mac, or Linux :**
-  * There are several solutions out-there, but one that is known to work very well with melonJS is [Node-Webkit] (https://github.com/rogerwang/node-webkit), a stand-alone chromium wrapper that will let you package and distribute your games natively for Windows, Mac, and Linux.
+  * There are several solutions out-there, but one that is known to work very well with melonJS is [Node-Webkit] (https://github.com/rogerwang/node-webkit), a stand-alone chromium wrapper that will let you package and distribute your games natively for Windows, Mac, and Linux. Another known solution is [cross-walk](https://crosswalk-project.org/) that uses Chromium to provides the same HTML5 features and capabilities you would expect to find in most modern web browsers.
 
 ***
 
