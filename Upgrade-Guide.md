@@ -86,7 +86,7 @@ In 1.0.0, the callback for me.audio.play changed from "called when sound clip en
 
 # 0.9.1x to 1.0.0
 
-* `me.audio.play()` Callback no longer works as expected. See #515 for details. Here is a workaround that will allow `callback` to work as it did pre-1.0.0:
+* `me.audio.play()` Callback no longer works as expected. See [#515](https://github.com/melonjs/melonJS/issues/515) for details. Here is a workaround that will allow `callback` to work as it did pre-1.0.0:
 
 ```javascript
 function play(soundName, loop, callback, volume) {
