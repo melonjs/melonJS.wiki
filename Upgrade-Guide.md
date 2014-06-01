@@ -77,8 +77,38 @@ var animationSheet = new me.AnimationSheet(200, 55, {
 var animationSheet = new me.AnimationSheet(200, 55, me.loader.getImage('player'), 55, 55);
 ```
 
+### me.audio.play callback works the same as pre-1.0.0
+
+In 1.0.0, the callback for me.audio.play changed from "called when sound clip ends" to "called to inform you of the audio clip's internal ID after it is created". This is of limited use, and just exposes some of the internals.
+
+1.1.0 fixes this broken behavior and goes back to being called when the sound clip ends. If you want to get the sound ID for any reason, there's a new `oncreate` callback that you can pass to `me.audio.play()` as the fifth parameter which works like `callback` did in 1.0.x.
+
 
 # 0.9.1x to 1.0.0
+
+* `me.audio.play()` Callback no longer works as expected. See #515 for details. Here is a workaround that will allow `callback` to work as it did pre-1.0.0:
+
+```javascript
+function play(soundName, loop, callback, volume) {
+    var soundId = -1;
+    function saveSoundId(id) {
+        soundId = id;
+    }
+
+    function endSound(id) {
+        if (id === soundId) {
+            callback();
+        }
+        sound.off("end", endSound);
+    }
+
+    var sound = me.audio.play(soundName, loop, saveSoundId, volume);
+    sound.on("end", endSound);
+    return sound;
+}
+```
+
+Just call this `play` function in place of `me.audio.play`, and it will work as expected!
 
 * Object `update()` function now has a `dt` parameter that provides the elapsed time since the last update in milliseconds. If you do redefine the function in your own object, be sure to pass the parameter when calling the parent function. Example:
 
