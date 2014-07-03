@@ -79,12 +79,12 @@ var animationSheet = new me.AnimationSheet(200, 55, me.loader.getImage('player')
 
 ### me.audio.play callback works the same as pre-1.0.0
 
-In 1.0.0, the callback for me.audio.play changed from "called when sound clip ends" to "called to inform you of the audio clip's internal ID after it is created". This is of limited use, and just exposes some of the internals.
+In 1.0.x, the callback for me.audio.play changed from "called when sound clip ends" to "called to inform you of the audio clip's internal ID after it is created". This is of limited use, and just exposes some of the internals.
 
 1.1.0 fixes this broken behavior and goes back to being called when the sound clip ends. If you want to get the sound ID for any reason, there's a new `oncreate` callback that you can pass to `me.audio.play()` as the fifth parameter which works like `callback` did in 1.0.x.
 
 
-# 0.9.1x to 1.0.0
+# 0.9.1x to 1.0.x
 
 * `me.audio.play()` Callback no longer works as expected. See [#515](https://github.com/melonjs/melonJS/issues/515) for details. Here is a workaround that will allow `callback` to work as it did pre-1.0.0:
 
