@@ -84,15 +84,15 @@ In 1.0.x, the callback for me.audio.play changed from "called when sound clip en
 1.1.0 fixes this broken behavior and goes back to being called when the sound clip ends. If you want to get the sound ID for any reason, there's a new `oncreate` callback that you can pass to `me.audio.play()` as the fifth parameter which works like `callback` did in 1.0.x.
 
 ### Entity Object Design change
-* Entity object has been re-structured using a composition approach (as opposed to the previous inheritance based design(, which will provide a more modular approach, but will also enable faster execution time by lowering the amount of properties per object.
-* Entity now has a new `me.Body` child object that will hold all physic/collision related properties and functions, and where are also defined all collision shapes :
+* the previous entity object design has been re-structured using a composition approach (as opposed to the previous inheritance based design), which will provide a more modular approach, but will also enable faster execution time by lowering the amount of properties per object.
+* Entity now has a new `me.Body` child object that will hold all physic/collision related properties and functions, and where are also defined all collision shapes (introduced in 1.0.x) :
 ````
 me.Entity
      |__ me.Body
              |____ me.Shapes[]
      |__ me.Renderable
 ````
-you can also read more about the key benefirs of this new design by reading the following article : http://www.radicalfishgames.com/?p=1725
+you can also read more about the key benefits of this new design by reading the following article : http://www.radicalfishgames.com/?p=1725
 * to better highlight this change during the old 'me.ObjectEntity' object has been renamed to 'me.Entity'
 
 # 0.9.1x to 1.0.x
