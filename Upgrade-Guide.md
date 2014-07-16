@@ -95,6 +95,9 @@ me.Entity
 you can also read more about the key benefits of this new design by reading the following article : http://www.radicalfishgames.com/?p=1725
 * to better highlight this change during the old 'me.ObjectEntity' object has been renamed to 'me.Entity'
 
+### Shape object changes
+* `me.Ellipse` now takes the given coordinates in the constructor as the ellipse center point (as opposed to the top-left coordinates), width and height specifying the "horizontal" and "vertical" diameter of the ellipse.
+
 # 0.9.1x to 1.0.x
 
 * `me.audio.play()` Callback no longer works as expected. See [#515](https://github.com/melonjs/melonJS/issues/515) for details. Here is a workaround that will allow `callback` to work as it did pre-1.0.0:
