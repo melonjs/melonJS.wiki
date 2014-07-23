@@ -98,6 +98,11 @@ you can also read more about the key benefits of this new design by reading the 
 ### Shape object changes
 * `me.Ellipse` now takes the given coordinates in the constructor as the ellipse center point (as opposed to the top-left coordinates), width and height specifying the "horizontal" and "vertical" diameter of the ellipse.
 
+### Object name changes
+on top of the new `me.Entity` object here above described, the following class names have been change :
+* `me.SpriteObject` has been renamed to `me.Sprite`
+* `me.ObjectContainer` has been renamed to `me.Container`
+
 # 0.9.1x to 1.0.x
 
 * `me.audio.play()` Callback no longer works as expected. See [#515](https://github.com/melonjs/melonJS/issues/515) for details. Here is a workaround that will allow `callback` to work as it did pre-1.0.0:
