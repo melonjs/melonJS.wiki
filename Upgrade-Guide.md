@@ -103,6 +103,38 @@ on top of the new `me.Entity` object here above described, the following class n
 * `me.SpriteObject` has been renamed to `me.Sprite`
 * `me.ObjectContainer` has been renamed to `me.Container`
 
+### Video changes
+The `me.video.init` method that you call at the beginning of your game now has an additional parameter, placed in the 2nd spot. It only accepts one value for now, but this is in prep for 1.2.0 changes to support WebGL. So update your method call as such:
+
+    me.video.init('screen', 800, 600, true, 'auto')
+
+Changes to:
+
+    me.video.init('screen', me.video.CANVAS, 800, 600, true, 'auto')
+
+Also note that the `me.CanvasRenderer` object is passed to the draw calls of all the objects added to the world container and other subsequent containers. This means if you are doing anything like:
+
+    draw : function (context) {
+      context.fillStyle = '#f00';
+      context.fillRect(10, 10, 100, 100);
+    }
+
+That will no longer work as expected. As a simple work around, you can grab the context directly:
+
+    draw : function (renderer) {
+      var context = renderer.getContext();
+      context.fillStyle = '#f00';
+      context.fillRect(10, 10, 100, 100);
+    }
+
+But then you are still stuck on the canvas renderer when we implement the WebGL renderer for 1.2.0. So try to use the methods on me.CanvasRenderer when possible:
+
+    draw : function (renderer) {
+      renderer.fillRect(10, 10, 100, 100, '#f00');
+    }
+
+We will continue to add new drawing functions to the canvas render to support things like line drawing. Anything really fancy, you're probably better off drawing to a canvas to create a texture. Or you can stick with the canvas renderer entirely.
+
 # 0.9.1x to 1.0.x
 
 * `me.audio.play()` Callback no longer works as expected. See [#515](https://github.com/melonjs/melonJS/issues/515) for details. Here is a workaround that will allow `callback` to work as it did pre-1.0.0:
