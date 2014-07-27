@@ -77,6 +77,14 @@ var animationSheet = new me.AnimationSheet(200, 55, {
 var animationSheet = new me.AnimationSheet(200, 55, me.loader.getImage('player'), 55, 55);
 ```
 
+### Renderable
+
+* The base renderable class now accepts x & y integer values over a `me.Vector2d` instance. Example:
+
+```javascript
+var myRenderable = new me.Renderable(0, 20, 50, 50);
+```
+
 ### me.audio.play callback works the same as pre-1.0.0
 
 In 1.0.x, the callback for me.audio.play changed from "called when sound clip ends" to "called to inform you of the audio clip's internal ID after it is created". This is of limited use, and just exposes some of the internals.
@@ -97,6 +105,12 @@ you can also read more about the key benefits of this new design by reading the 
 
 ### Shape object changes
 * `me.Ellipse` now takes the given coordinates in the constructor as the ellipse center point (as opposed to the top-left coordinates), width and height specifying the "horizontal" and "vertical" diameter of the ellipse.
+* All shape objects (`me.Rect`, `me.PolyShape`, `me.Ellipse`) now accept x & y integers over a `me.Vector2d` instance. Example:
+
+```javascript
+var myRect = new me.Rect(100, 100, 50, 50);
+var myEllipse = new me.Ellipse(50, 50, 10, 15);
+```
 
 ### Object name changes
 on top of the new `me.Entity` object here above described, the following class names have been change :
