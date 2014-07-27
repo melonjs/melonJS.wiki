@@ -79,7 +79,7 @@ var animationSheet = new me.AnimationSheet(200, 55, me.loader.getImage('player')
 
 ### Renderable
 
-* The base renderable class now accepts x & y integer values over a `me.Vector2d` instance. Example:
+The base renderable class now accepts x & y integer values over a `me.Vector2d` instance. Example:
 
 ```javascript
 var myRenderable = new me.Renderable(0, 20, 50, 50);
