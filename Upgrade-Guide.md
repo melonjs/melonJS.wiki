@@ -103,6 +103,14 @@ me.Entity
 you can also read more about the key benefits of this new design by reading the following article : http://www.radicalfishgames.com/?p=1725
 * to better highlight this change during the old 'me.ObjectEntity' object has been renamed to 'me.Entity'
 
+
+### Collision check and collision filtering
+
+* The collision algorithm has been "upgraded" with a full SAT based one, which now allows for polygon based collision detection, and for more accurate collision response. The previous collision check function has therefore been deprecated and replaced by a new [`me.collision.check()`](http://melonjs.github.io/docs/me.collision.html#check) function.
+
+* Refined collision filtering is now possible through the usage of `me.body.collisionMask` (that defines what should collide with what) and `me.body.collisionType` that replace the previous `me.Entity.type` property and defines the entity body type (see `me.collision.types` for a full list of possible type). By default, all entities are set to collide with any other entitites.
+
+
 ### Shape object changes
 * `me.Ellipse` now takes the given coordinates in the constructor as the ellipse center point (as opposed to the top-left coordinates), width and height specifying the "horizontal" and "vertical" diameter of the ellipse.
 * All shape objects (`me.Rect`, `me.PolyShape`, `me.Ellipse`) now accept x & y integers over a `me.Vector2d` instance. Example:
