@@ -1,6 +1,6 @@
 This page list the APIs change between melonJS release, and will provide you guideline to easily upgrade :
 
-# 1.0.x to 1.1.x
+# 1.0.x to 1.1.x (development build)
 
 ### Inheritance Changes
 
