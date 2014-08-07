@@ -157,6 +157,15 @@ But then you are still stuck on the canvas renderer when we implement the WebGL 
 
 We will continue to add new drawing functions to the canvas render to support things like line drawing. Anything really fancy, you're probably better off drawing to a canvas to create a texture. Or you can stick with the canvas renderer entirely.
 
+**getSystemCanvas getSystemContext getScreenCanvas getScreenContext methods**
+
+If you used any of the above, the equivilents are now on the renderer:
+
+    me.video.renderer.getCanvas(); // getSystemCanvas
+    me.video.renderer.getContext(); // getSystemContext
+    me.video.renderer.getScreenCanvas();
+    me.video.renderer.getScreenContext();
+
 # 0.9.1x to 1.0.x
 
 * `me.audio.play()` Callback no longer works as expected. See [#515](https://github.com/melonjs/melonJS/issues/515) for details. Here is a workaround that will allow `callback` to work as it did pre-1.0.0:
