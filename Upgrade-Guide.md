@@ -68,9 +68,9 @@ If you do pass a property in the hash, it will raise an exception.
 ```javascript
 // this is the new constructor
 var animationSheet = new me.AnimationSheet(200, 55, {
-    image: 'player',
-    spritewidth: 50,
-    spriteheight: 50
+    image: me.loader.getImage('player'),
+    spritewidth: 55,
+    spriteheight: 55
 });
 
 // the old constructor
