@@ -108,7 +108,7 @@ you can also read more about the key benefits of this new design by reading the 
 
 * The collision algorithm has been "upgraded" with a full SAT based one, which now allows for polygon based collision detection, and for more accurate collision response. The previous collision check function has therefore been deprecated and replaced by a new [`me.collision.check()`](http://melonjs.github.io/docs/me.collision.html#check) function.
 
-* Refined collision filtering is now possible through the usage of `me.body.setCollisionMask()` function (that defines what should collide with what) and the `me.body.collisionType` property that replace the previous `me.Entity.type` one and defines the entity body type (see `me.collision.types` for a full list of possible type). By default, all entities are set to collide with any other entitites.
+* Refined collision filtering is now possible through the usage of `me.body.setCollisionMask()` function (that defines what should collide with what) and the `me.body.collisionType` property that replace the previous `me.Entity.type` one and defines the entity body type (see `me.collision.types` for a full list of possible type). By default, all entities are set to collide with any other entities.
 
 * the new [`me.body.setCollisionMask`](http://melonjs.github.io/docs/me.Body.html#setCollisionMask) function can also now be used to disable collision detection for a specific object, by clearing the specified filter : `this.body.setCollisionMask(me.collision.types.NO_OBJECT);` 
 
