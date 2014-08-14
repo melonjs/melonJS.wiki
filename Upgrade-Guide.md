@@ -161,12 +161,49 @@ We will continue to add new drawing functions to the canvas render to support th
 
 **getSystemCanvas getSystemContext getScreenCanvas getScreenContext methods**
 
-If you used any of the above, the equivilents are now on the renderer:
+If you used any of the above, the equivalents are now on the renderer:
 
     me.video.renderer.getCanvas(); // getSystemCanvas
     me.video.renderer.getContext(); // getSystemContext
     me.video.renderer.getScreenCanvas();
     me.video.renderer.getScreenContext();
+
+### New `Error` classes for error handling
+
+Pre-1.1.0 versions would three exceptions using a string. While this does the job, it isn't easy to do proper error handling. Now we expose new classes that can be used to handle errors with fine-grained control.
+
+All exceptions extend the base class `me.Error`. Here is the class hierarchy for the exception classes:
+
+* `me.Error`
+  * `me.audio.Error`
+  * `me.Body.Error`
+  * `me.loader.Error`
+  * `me.Renderable.Error`
+    * `me.Container.Error`
+    * `me.Entity.Error`
+  * `me.TextureAtlas.Error`
+  * `me.Vector2d.Error`
+  * `me.video.Error`
+
+And here is an example using the error classes for fine-grained error handling:
+
+```javascript
+try {
+    // Do something which throws an exception ...
+}
+catch (e) {
+    if (e instanceof me.Entity.Error) {
+        // Handle Entity errors ...
+    }
+    else if (e instanceof me.Container.Error) {
+        // Handle Container errors ...
+    }
+    else {
+        // Raise other errors to the next handler in the call stack.
+        throw e;
+    }
+}
+```
 
 # 0.9.1x to 1.0.x
 
