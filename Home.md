@@ -25,6 +25,7 @@ Welcome to the melonJS wiki, here you will find help, tutorial and documentation
 * Using JavaScript and HTML5 to Develop Games: [Creating a Platformer Game with melonJS and Tiled] (http://www.informit.com/articles/article.aspx?p=2027857) [(PDF)](http://www.informit.com/content/images/9780321898388/samplepages/0321898389.pdf)
 * [melonJS: Anatomy of a Game Object] (http://blog.kodewerx.org/2013/04/melonjs-anatomy-of-game-object.html) : An article that dives into the inner workings of a game object, describing how they are updated and drawn.
 * [Lightweight Multiplayer HTML5 Games with PubNub and melonJS] (http://blog.pubnub.com/lightweight-multiplayer-html5-games-with-pubnub-and-melonjs/) : An article that shows how easy it is to create multiplayer games with melonJS using PubNub as the communication arbiter.
+* [Upgrading to melonJS 1.0.x] (http://blog.ciangames.com/2014/08/upgrading-to-melonjs-10.html) : an article by Cian games. for those still using older version version of melonJS.
 
 ### Books/ Official publication
 * [Beginning Facebook Game Apps Development](http://www.amazon.com/gp/product/1430241705/) : gets you started with building your first game apps that run on Facebook, and include a full game example created with the melonJS library.
