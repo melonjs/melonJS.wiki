@@ -1,0 +1,445 @@
+This page list the APIs change between melonJS release, and will provide you guideline to easily upgrade :
+
+# 1.0.x to 1.1.x (development build)
+
+### Inheritance Changes
+
+The inheritance logic has changed substantially, and is now based on [Jay's fast inheritance micro library](https://github.com/parasyte/jay-inheritance). You will need to re-work your game to use the new changes, otherwise you will get many many errors. Presently in 1.0.x and previous, you would extend a base class and call the base methods like so:
+```javascript
+var myRenderable = me.Renderable.extend({
+  init : function() {
+    this.parent(new me.Vector2d(0, 0), 50, 50);
+  }
+});
+```
+To make performance improvements and enforce better rules you now need to invoke a `_super` method. Passing the base class itself, a string representing the method name, and an array of the arguments:
+```javascript
+var myRenderable = me.Renderable.extend({
+  init : function() {
+    this._super(me.Renderable, 'init', [new me.Vector2d(0, 0), 50, 50]);
+  }
+});
+````
+Note that parent properties can still be referenced as per 1.0.x.
+```javascript
+var myClass = Object.extend({
+  init : function() {
+    this.myProp = 10;
+  }
+});
+
+var myClassTwo = myClass.extend({
+  init : function() {
+    this._super(myClass, 'init');
+    console.log(this.myProp); // outputs 10
+  }
+});
+````
+When extending another class, you must define an `init` method, even if you simply keep it empty:
+```javascript
+var myRenderable = me.Renderable.extend({
+  init : function() {}
+});
+````
+Not passing an init will throw an exception.
+
+Note that in the hash you pass to it, only methods can be defined, not properties. If you need to define a property, do so in the init method (constructor):
+```javascript
+var myRenderable = me.Renderable.extend({
+  // wont work
+  radius: 10,
+  init : function() {
+    this._super(me.Renderable, 'init', [new me.Vector2d(0, 0), 50, 50]);
+  }
+});
+
+var myRenderable = me.Renderable.extend({
+  init : function() {
+    this._super(me.Renderable, 'init', [new me.Vector2d(0, 0), 50, 50]);
+    // correct
+    this.radius = 10;
+  }
+});
+````
+If you do pass a property in the hash, it will raise an exception.
+
+### AnimationSheet now accepts x, y and a settings hash to its constructor.
+
+```javascript
+// this is the new constructor
+var animationSheet = new me.AnimationSheet(200, 55, {
+    image: me.loader.getImage('player'),
+    spritewidth: 55,
+    spriteheight: 55
+});
+
+// the old constructor
+var animationSheet = new me.AnimationSheet(200, 55, me.loader.getImage('player'), 55, 55);
+```
+
+### Renderable
+
+The base renderable class now accepts x & y integer values over a `me.Vector2d` instance. Example:
+
+```javascript
+var myRenderable = new me.Renderable(0, 20, 50, 50);
+```
+
+### me.audio.play callback works the same as pre-1.0.0
+
+In 1.0.x, the callback for me.audio.play changed from "called when sound clip ends" to "called to inform you of the audio clip's internal ID after it is created". This is of limited use, and just exposes some of the internals.
+
+1.1.0 fixes this broken behavior and goes back to being called when the sound clip ends. If you want to get the sound ID for any reason, there's a new `oncreate` callback that you can pass to `me.audio.play()` as the fifth parameter which works like `callback` did in 1.0.x.
+
+### Entity Object Design change
+* the previous entity object design has been re-structured using a composition approach (as opposed to the previous inheritance based design), which will provide a more modular approach, but will also enable faster execution time by lowering the amount of properties per object.
+* Entity now has a new `me.Body` child object that will hold all physic/collision related properties and functions, and where are also defined all collision shapes (introduced in 1.0.x) :
+````
+me.Entity
+     |__ me.Body
+             |____ me.Shapes[]
+     |__ me.Renderable
+````
+you can also read more about the key benefits of this new design by reading the following article : http://www.radicalfishgames.com/?p=1725
+* to better highlight this change during the old 'me.ObjectEntity' object has been renamed to 'me.Entity'
+
+
+### Collision check and collision filtering
+
+* The collision algorithm has been "upgraded" with a full SAT based one, which now allows for polygon based collision detection, and for more accurate collision response. The previous collision check function has therefore been deprecated and replaced by a new [`me.collision.check()`](http://melonjs.github.io/docs/me.collision.html#check) function.
+
+* Refined collision filtering is now possible through the usage of `me.body.setCollisionMask()` function (that defines what should collide with what) and the `me.body.collisionType` property that replace the previous `me.Entity.type` one and defines the entity body type (see `me.collision.types` for a full list of possible type). By default, all entities are set to collide with any other entities.
+
+* the new [`me.body.setCollisionMask`](http://melonjs.github.io/docs/me.Body.html#setCollisionMask) function can also now be used to disable collision detection for a specific object, by clearing the specified filter : `this.body.setCollisionMask(me.collision.types.NO_OBJECT);` 
+
+
+### Shape object changes
+* `me.Ellipse` now takes the given coordinates in the constructor as the ellipse center point (as opposed to the top-left coordinates), width and height specifying the "horizontal" and "vertical" diameter of the ellipse.
+* All shape objects (`me.Rect`, `me.PolyShape`, `me.Ellipse`) now accept x & y integers over a `me.Vector2d` instance. Example:
+
+```javascript
+var myRect = new me.Rect(100, 100, 50, 50);
+var myEllipse = new me.Ellipse(50, 50, 10, 15);
+```
+
+### Object name changes
+on top of the new `me.Entity` object here above described, the following class names have been change :
+* `me.SpriteObject` has been renamed to `me.Sprite`
+* `me.ObjectContainer` has been renamed to `me.Container`
+
+### Video changes
+The `me.video.init` method that you call at the beginning of your game now has an additional parameter, placed in the 2nd spot. It only accepts one value for now, but this is in prep for 1.2.0 changes to support WebGL. So update your method call as such:
+
+    me.video.init('screen', 800, 600, true, 'auto')
+
+Changes to:
+
+    me.video.init('screen', me.video.CANVAS, 800, 600, true, 'auto')
+
+Also note that the `me.CanvasRenderer` object is passed to the draw calls of all the objects added to the world container and other subsequent containers. This means if you are doing anything like:
+
+    draw : function (context) {
+      context.fillStyle = '#f00';
+      context.fillRect(10, 10, 100, 100);
+    }
+
+That will no longer work as expected. As a simple work around, you can grab the context directly:
+
+    draw : function (renderer) {
+      var context = renderer.getContext();
+      context.fillStyle = '#f00';
+      context.fillRect(10, 10, 100, 100);
+    }
+
+But then you are still stuck on the canvas renderer when we implement the WebGL renderer for 1.2.0. So try to use the methods on me.CanvasRenderer when possible:
+
+    draw : function (renderer) {
+      renderer.fillRect(10, 10, 100, 100, '#f00');
+    }
+
+We will continue to add new drawing functions to the canvas render to support things like line drawing. Anything really fancy, you're probably better off drawing to a canvas to create a texture. Or you can stick with the canvas renderer entirely.
+
+**getSystemCanvas getSystemContext getScreenCanvas getScreenContext methods**
+
+If you used any of the above, the equivalents are now on the renderer:
+
+    me.video.renderer.getCanvas(); // getSystemCanvas
+    me.video.renderer.getContext(); // getSystemContext
+    me.video.renderer.getScreenCanvas();
+    me.video.renderer.getScreenContext();
+
+### New `Error` classes for error handling
+
+Pre-1.1.0 versions would three exceptions using a string. While this does the job, it isn't easy to do proper error handling. Now we expose new classes that can be used to handle errors with fine-grained control.
+
+All exceptions extend the base class `me.Error`. Here is the class hierarchy for the exception classes:
+
+* `me.Error`
+  * `me.audio.Error`
+  * `me.Body.Error`
+  * `me.loader.Error`
+  * `me.Renderable.Error`
+    * `me.Container.Error`
+    * `me.Entity.Error`
+  * `me.TextureAtlas.Error`
+  * `me.Vector2d.Error`
+  * `me.video.Error`
+
+And here is an example using the error classes for fine-grained error handling:
+
+```javascript
+try {
+    // Do something which throws an exception ...
+}
+catch (e) {
+    if (e instanceof me.Entity.Error) {
+        // Handle Entity errors ...
+    }
+    else if (e instanceof me.Container.Error) {
+        // Handle Container errors ...
+    }
+    else {
+        // Raise other errors to the next handler in the call stack.
+        throw e;
+    }
+}
+```
+
+# 0.9.1x to 1.0.x
+
+* `me.audio.play()` Callback no longer works as expected. See [#515](https://github.com/melonjs/melonJS/issues/515) for details. Here is a workaround that will allow `callback` to work as it did pre-1.0.0:
+
+```javascript
+function play(soundName, loop, callback, volume) {
+    var soundId = -1;
+    function saveSoundId(id) {
+        soundId = id;
+    }
+
+    function endSound(id) {
+        if (id === soundId) {
+            callback();
+        }
+        sound.off("end", endSound);
+    }
+
+    var sound = me.audio.play(soundName, loop, saveSoundId, volume);
+    sound.on("end", endSound);
+    return sound;
+}
+```
+
+Just call this `play` function in place of `me.audio.play`, and it will work as expected!
+
+* Object `update()` function now has a `dt` parameter that provides the elapsed time since the last update in milliseconds. If you do redefine the function in your own object, be sure to pass the parameter when calling the parent function. Example:
+
+```javascript
+update : function(delta) {
+    this.updateMovement();
+    if(this.vel.x != 0 || this.vel.y != 0) {
+        this.parent(delta);
+        return true;
+    }
+    return false;
+}
+```
+
+* Obsolete functions under the `me.game` namespace (like add, remove, sort objects) have been removed as they are now accessible in a more standard way through the `me.ObjectContainer` API (and ultimately `me.game.world`) 
+* `me.ObjectContainer.getEntityBy*` style function have been renamed to a corresponding `getChildBy*` function
+* the `me.game.getEntityContainer()` function has been renamed to `me.game.getParentContainer()`
+* the `me.utils.RGBToHex()` and `me.utils.HexToRGB()` functions have been removed and replaced by equivalent function in the new `me.Color` class.
+* `me.SpriteObject.flicker()` function now takes the total duration input in milliseconds (as opposed to frame count in the previous version). This is now fully aligned with other functions in melonJS also taking a duration parameter as input. 
+* `me.save.delete()` has been renamed to `me.save.remove()` as `delete` is a reserved keyword and was causing issues with some IDEs.
+* the viewport bounds are now defined as a rectangle (as opposed to previously as just width and height), and the related `setBounds` function has been modified to allowing defining the new rectangular bounds.
+* viewport bounds are now set to `Infinity`, instead to the viewport size. This will however only affect non TMX based games, as when loading a Tiled level, melonJS will automatically adjust the viewport bounds to the map/level size.
+* Entity's `collisionBox` properties have been replaced by a more "standardized" approach. Collisions boxes are now defined through Shape objects, and accessible through the `addShape`, `setShape`, `getShape` functions. Collision shape object position is now also relative to their parent object.
+* melonJS now properly support non rectangular shapes (Ellipse and Polygon), although AABB collision detection is still performed using the corresponding bounding rect (using the also new `getBounds` functions).
+* Now obsolete/deprectated `updateColRect` and `adjustSize` functions have been removed, as related properties can now directly be set on shape object, as shown below :
+before (<0.9.11) :
+```javascript 
+// update the hit box
+this.updateColRect(20,32, -1,0);
+```
+now (1.0.0):
+```javascript 
+// update the collision shape rect
+var shape = this.getShape();
+shape.pos.x = 20;
+shape.resize(32, shape.height);
+```
+
+* the possibility to add a `ScreenObject` to the world container has been removed. This was a hack-ish implementation, inducing multiple small bugs difficult to fix (as more or less opposed to the engine philosophy). If you were using this feature, please use instead the more standard `Renderable` update/draw pattern (check out the redesigned default Loading Screen if you need an example). 
+
+* melonJS will now respect the object size as defined in Tiled when parsing/creating related object in the game world, as opposed to previously where the object corresponding shape for collision was automatically adjusted based on the sprite size; and as a consequence, the `width` and `height` properties (in the `settings` dictionnay) are now mandatory when manually creating an entity. This allows to make objects less dependent to their renderable components, and will ease potential integration with physic engine, but also to more easily define the collision shape directly from Tiled (without having to programmatically modify it if necessary)
+
+* minPubSub resume and restart events will now pass the elapsed time during pause or stop time as a parameter to the callback function
+
+* the `me.Rect.set()` and `me.Font.set()` functions have been renamed respectively to `me.Rect.setShape()` and `me.Font.setFont()`, to avoid any conflicts with parent functions (when using inheritance)
+
+* the `me.entityPool` API has been renamed to `me.pool`, as not only entities can be used with object pooling, and related functions have also been updated to be shorter and less confusing :
+  - `me.pool.add` -> `me.pool.register` (as this was never about adding object, but about registering them)
+  - `me.pool.newInstanceOf` -> `me.pool.pull` (as an instance is pulled of the pool, instead of being creating)
+  - `me.pool.freeInstance` -> `me.pool.push` (as the object instance is pushed back in the pool for recycling)
+
+* the deprecated and duplicated `collide()` and `collideType` functions have been removed from `ObjectEntity` and `me.game`. These functions are now (officially) only available using the world object : `me.game.world.collide` & `me.game.world.collideType`
+
+* the `me.Vector2d.scale()` function has been updated to now accept scalar values. To multiply a vector by another vector please use the new 'me.Vector2d.scaleV()` function.
+
+* following the standardization of the pointer event at the [W3C](http://www.w3.org/), melonJS now only accepts, when supported, the [standard](http://www.w3.org/TR/pointerevents/#list-of-pointer-events) Pointer Event list. This allows to present an unique API from a high-level perspective, while supporting other event model (iOS, legacy mouse event) through the already present fallback mechanism.
+
+* The `visible` property has been removed from `me.Renderable`. Now if you do not want a renderable object to be visible, the recommended way is either to actually remove the object from the stage, or make it fully transparent (using `setOpacity`).
+
+# 0.9.9 to 0.9.1x
+* No API Change
+
+# 0.9.8 to 0.9.9
+* the `me.video.createCanvasSurface()` function has been removed and superseed by a `me.video.getContext2d(canvas)` function, that will also now enable/disable antialiasing option when required. To update your code just replace the current (for example) `var ctx = me.video.createCanvasSurface(100, 20);` by `var ctx = me.video.getContext2d(me.video.createCanvas(100, 20));`
+
+* sorting capabilities have been improved and melonJS now features built-in algorithm for sorting on `z`, `x` or `y` values. To configure the sorting algorithm, just set the `sortOn` property to the desired value. For example, to sort on `y` value, add the following before loading any levels : `me.game.sortOn = "y";`
+
+* melonJS now auto-sort objects when added into the game world, which means that by default, you do not need anymore to call the sort function ! auto-sorting can however be temporary disabled if required (e.g. when adding a batch of several objects)
+
+* the [`animationspeed`](http://melonjs.github.io/docs/me.AnimationSheet.html#animationspeed) property and `animationspeed` parameter of the [`addAnimation`](http://melonjs.github.io/docs/me.AnimationSheet.html#addAnimation) function, now both define the delay between frames in terms of milliseconds (as opposed to framecount, in previous version)
+
+* the tween code has been updated to the last official [r11 version] (https://github.com/sole/Tween.js). Besides new added functions, Easing constants `EaseNone`, `EaseIn`, `EaseOut` and `EaseInOut` have been renamed to `None`, `In`, `Out` and `InOut`.
+
+* a new [`me.device`](http://melonjs.github.io/docs/me.device.html) object has been added that contains device capabilities flag and device specific events management (device motion/orientation).  As a consequence, accelerometer events are now managed through `me.device` (as opposed to `me.input`), and all read-only capabilities flag from `me.sys` have been moved to `me.device`. A particular point of attention is on the previous `me.sys.isMobile` flag that is now `me.device.isMobile` as this one is commonly used (especially in the previous boilerplate html file).  Also, the `me.sys.gyro` capability detection flag has been renamed to `me.device.hasAccelerometer`.
+
+* the obsolete `me.sys.cacheImage` setting has been removed as it was not bringing any real benefits.
+
+* `me.Viewport.screenToWorld` and  `me.Viewport.worldToScreen` have been respectively renamed to `me.Viewport.localToWorld` and `me.Viewport.worldToLocal`.
+
+* melonJS now automatically and properly manage high-DPI devices, which means that the following lines from the previous boilerplate html file must be removed :
+```javascript
+// Retina viewport settings
+if (window.devicePixelRatio > 1) {
+    document.getElementById("viewport").setAttribute(
+        "content",
+        "width=device-width, initial-scale=0.5, maximum-scale=0.5, user-scalable=0"
+    );
+}
+```
+
+* `me.Rect.getRect()` has been renamed to `me.Rect.getBounds()`
+
+* The ImageLayer implementation is now relying on the minpubsub messaging system to keep it synchronized with any viewport changes. As a consequence, it is highly recommended to use the dedicated `me.Viewport.move(x, y)` function when manually changing the viewport position rather than manually updating the position vector.
+
+* `me.HUD` and `me.HUD_Object` have been removed in favor of the new `me.ObjectContainer` class. A full implementation is available in the [Platformer Example](https://github.com/melonjs/melonJS/blob/master/examples/platformer/js/entities/HUD.js).
+
+# 0.9.7 to 0.9.8
+* the `tps` data type used when preloading "Atlas" file has been redefined into a generic `json` data type (Atlas file format supported in melonJS are anyway JSON based formatted).
+
+* `me.input.touches` has been renamed to `me.input.changedTouches`, to "match" with the available touch information of the corresponding event (iOS event model)
+
+* the `me.Rect.containsPoint()` function has been renamed to `me.Rect.containsPointV()`, in order to indicate that the expected parameter is a `me.Vector2d` object. The former ``me.Rect.containsPoint()` now expect two integer as parameter.
+
+* the `me.input.registerMouseEvent` and `me.input.releaseMouseEvent` have been removed to `me.input.registerPointerEvent` and `me.input.releasePointerEvent` in order to be more generic in terms of naming
+
+# 0.9.6 to 0.9.7
+* default alignment for [`me.BitmapFont`](http://melonjs.github.io/docs/me.BitmapFont.html) has been changed to 'left', in order to be inline with [`me.Font`](http://melonjs.github.io/docs/me.Font.html) and the corresponding default CSS text align property.
+
+* new `me.Font.textBaseline` and default set to 'top', to match default behavior of `me.BitmapFont`. Y-coordinate now points to the top of the text by default, instead of the alphabetic baseline (as in CSS default).
+
+* the `me.BitmapFont.measureText` function now takes `context` as first parameter, as for the `me.Font.measureText` function
+
+* New class [`me.Renderable`](http://melonjs.github.io/docs/me.Renderable.html) for implementing objects that may draw to the screen.
+
+* [`me.ObjectEntity`](http://melonjs.github.io/docs/me.ObjectEntity.html) does not inherit anymore from [`me.AnimationSheet`](http://www.melonjs.org/docs/me.AnimationSheet.html); [`me.SpriteObject`](http://melonjs.github.io/docs/me.SpriteObject.html) or [`me.AnimationSheet`](http://melonjs.github.io/docs/me.AnimationSheet.html) can now be set through the new `renderable` property.
+
+* [`me.Renderable`](http://melonjs.github.iog/docs/me.Renderable.html) objects position are now set based on the corresponding [`me.ObjectEntity`](http://melonjs.github.io/docs/me.ObjectEntity.html) container anchor point. With default position being (around) the center of the [`me.ObjectEntity`](http://melonjs.github.io/docs/me.ObjectEntity.html). To change the default anchor point value you can for example use the following to align the [`me.Renderable`](http://melonjs.github.io/docs/me.Renderable.html) object to the center-bottom line of the entity : `me.ObjectEntity.anchorPoint.set(0.5, 1.0);`
+
+* `me.InvisibleEntity` has been removed, as following previous changes, this can now be achieved using a [`me.ObjectEntity`](http://melonjs.github.io/docs/me.ObjectEntity.html) without a renderable component.
+
+* [`me.TMXTileMap`](http://melonjs.github.io/docs/me.TMXTileMap.html), [`me.TMXLayer`](http://melonjs.github.io/docs/me.TMXLayer.html) and friends now inherit from [`me.Renderable`](http://melonjs.github.io/docs/me.Renderable.html). The `width` and `height` properties now measure the layer size in pixels (replaces the old `realwidth` and `realheight` properties). And the `cols` and `rows` properties now measure layer size in tiles (replaces the old `width` and `height` properties).
+
+* `me.ImageLayer.offset` is now `me.ImageLayer.pos`
+
+* [`me.Viewport.shake()`](http://melonjs.github.io/docs/me.Viewport.html#shake) accepts `duration` parameter in *milliseconds* instead of frames.
+
+* Objects added to the game engine with [`me.game.add()`](http://melonjs.github.io/docs/me.game.html#add) must be inside the viewport to update/draw. If you need to force an object to update, regardless if it is outside the viewport, you can set the new [`alwaysUpdate`](http://melonjs.github.io/docs/me.Renderable.html#alwaysUpdate) property on the object to true.
+
+* `me.ObjectEntity` [`collidable`](http://melonjs.github.io/docs/me.ObjectEntity.html#collidable) property is now also used, when resolving collision, to determine if the object should collide with the environment (was previously only used for entities against entities collision detection). 
+
+# 0.9.5 to 0.9.6
+* no API change
+
+# 0.9.4 to 0.9.5
+* [`me.GUI_Object`] (http://melonjs.github.io/docs/me.GUI_Object.html) :<br>
+the `onClicked()` function has been renamed to `onClick()`
+
+* [`me.sys.scale`] (http://melonjs.github.io/docs/me.sys.html#.scale) :<br>
+is now a [`me.Vector2d`](http://melonjs.github.io/docs/me.Vector2d.html) object, allowing the engine to use different scaling factor on both X and Y axis`.
+
+* floating object :<br>
+Floating objects drawing position is now automatically managed by the engine. Which means that were previously you had to manually take care of positioning your object using screen coordinates (by subtracting the viewport position), the position vector will now be directly interpreted as screen or world coordinates, based on the object floating property.
+
+* `me.video.getScreenCanvas()` and `me.video.getScreenFrameBuffer`:<br>
+following the recent added scaling features, functions to get a reference to the system canvas and corresponding context have been renamed to [`me.video.getSystemCanvas()`](http://melonjs.github.io/docs/me.video.html#getSystemCanvas) and [`me.video.getSystemContext()`](http://melonjs.github.io/docs/me.video.html#getSystemContext).
+
+* `me.ObjectEntity.checkCollision()` has been replaced by [`me.ObjectEntity.collide(Boolean)`](http://melonjs.github.io/docs/me.ObjectEntity.html#collide)<br>
+the function also takes an optional parameter to specify if melonJS should check for multiple collision.
+
+* the [`me.ObjectEntity.visible`](http://melonjs.github.io/docs/me.SpriteObject.html#visible) property is now used to control if the object has to be drawn (end-user visibility flag). If you need to check if the object is currently visible in the viewport, please use the [`inViewport`](http://melonjs.github.io/docs/me.SpriteObject.html#inViewport) property.
+
+* Parallax Layers :<br> 
+The previous (hackish) parallax layer implementation has been rewritten using the new Image Layer feature available in Tiled 0.9.0.
+
+# 0.9.3 to 0.9.4
+
+* Map rendering : melonJS added a dynamic layer rendering feature (configurable [globally] (http://melonjs.github.io/docs/me.sys.html#.preRender) or per layer through Tiled by adding the `preRender` property in your layer property list). Layers are now using the dynamic renderer by default (while previous version of melonJS was using off-screen rendering)
+
+# 0.9.2 to 0.9.3
+* no API change
+
+# 0.9.1 to 0.9.2
+* **[`ObjectEntity.updateMovement()` function](http://melonjs.github.io/docs/me.ObjectEntity.html#updateMovement) :**<br>
+In the previous version of melonJS, the `updateMovement()` function was returning a Boolean, indicating if the player velocity changed (final velocity different from 0) :
+
+```javascript
+// check & update player movement
+var updated = this.updateMovement();
+// update animation if updated
+if (updated)
+{
+    // update objet animation
+    this.parent(this);
+    return true;
+}
+return false;
+```
+
+In the 0.9.2 version of melonJS, the `updateMovement()` function now returns a collision “vector”, giving you indication on how you collided with the environment (the level itself, not other entities). Assuming that you don’t need that information, if you just want to upgrade you existing game, the simple solution is to do the following :
+
+```javascript
+// check & update player movement
+this.updateMovement();
+// update animation if updated
+if (this.vel.x!=0 || this.vel.y!=0)
+{
+    // update objet animation
+    this.parent(this);
+    return true;
+}
+return false;
+```
+
+As you can see, we replaced the `updated` variable by a check on `(this.vel.x!=0 || this.vel.y!=0)`, and since this what was returned by the `updateMovement()` in the previous version, it gives us exactly the same behavior.
+
+* **[`me.state.transition()` fadeIn/fadeout functions] (http://melonjs.github.io/docs/me.state.html#transition) :**<br>
+
+in melonJS 0.9.2, the fade effect are now taking as input a duration in ms, where it was in framecount for the previous version :
+
+before :<br>
+```javascript
+// set a fade transition effect
+me.state.transition("fade","#000000", 30); // 30 frame
+```
+
+now :<br>
+```javascript
+// set a fade transition effect
+me.state.transition("fade","#000000", 500); // 500ms
+```
+
+# 0.9.0 to 0.9.1
+* no API change
