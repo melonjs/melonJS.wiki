@@ -26,6 +26,7 @@ Welcome to the melonJS wiki, here you will find help, tutorial and documentation
 * [melonJS: Anatomy of a Game Object] (http://blog.kodewerx.org/2013/04/melonjs-anatomy-of-game-object.html) : An article that dives into the inner workings of a game object, describing how they are updated and drawn.
 * [Lightweight Multiplayer HTML5 Games with PubNub and melonJS] (http://blog.pubnub.com/lightweight-multiplayer-html5-games-with-pubnub-and-melonjs/) : An article that shows how easy it is to create multiplayer games with melonJS using PubNub as the communication arbiter.
 * [Upgrading to melonJS 1.0.x] (http://blog.ciangames.com/2014/08/upgrading-to-melonjs-10.html) : an article by Cian games. for those still using older version version of melonJS.
+* [Implementing Particles with melonJS] (https://www.packtpub.com/books/content/implementing-particles-melonjs) : an article by Andre Antonio Schmitz. 
 
 ### Books/ Official publication
 * [Beginning Facebook Game Apps Development](http://www.amazon.com/gp/product/1430241705/) : gets you started with building your first game apps that run on Facebook, and include a full game example created with the melonJS library.
