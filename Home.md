@@ -38,3 +38,4 @@ Welcome to the melonJS wiki, here you will find help, tutorial and documentation
 * [eBook] (http://eloquentjavascript.net/) : Eloquent Javascript - A Modern Introduction to Programming (English, German, French)
 * [How-To] (http://www.netmagazine.com/tutorials/javascript-debugging-beginners) : JavaScript debugging for Beginners (English)
 * [How-To] (http://www.alistapart.com/articles/advanced-debugging-with-javascript/) : Advanced debugging with JavaScript (English)
+* [Debugging Tips] (https://groups.google.com/forum/#!topic/melonjs/ZvsPXiEYnvI) : a collection of useful tips to get you unstuck when debugging your game
