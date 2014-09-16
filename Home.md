@@ -27,7 +27,8 @@ Welcome to the melonJS wiki, here you will find help, tutorial and documentation
 * [Lightweight Multiplayer HTML5 Games with PubNub and melonJS] (http://blog.pubnub.com/lightweight-multiplayer-html5-games-with-pubnub-and-melonjs/) : An article that shows how easy it is to create multiplayer games with melonJS using PubNub as the communication arbiter.
 * [Upgrading to melonJS 1.0.x] (http://blog.ciangames.com/2014/08/upgrading-to-melonjs-10.html) : an article by Cian games. for those still using older version version of melonJS.
 * [Implementing Particles with melonJS] (https://www.packtpub.com/books/content/implementing-particles-melonjs) : an article by Andre Antonio Schmitz. 
-
+* [4 Realtime Elements Every Multiplayer Game Dev Needs] (http://www.pubnub.com/blog/4-realtime-elements-every-multiplayer-game-dev-needs/) : an article that covers different aspects of multiplayer game dev that require a reliable realtime connection for gaming.
+ 
 ### Books/ Official publication
 * [Beginning Facebook Game Apps Development](http://www.amazon.com/gp/product/1430241705/) : gets you started with building your first game apps that run on Facebook, and include a full game example created with the melonJS library.
 * [The Web Game Developer's Cookbook: Using JavaScript and HTML5 to Develop Games](http://www.amazon.com/The-Web-Game-Developers-Cookbook/dp/0321898389/ref=sr_1_1?ie=UTF8&qid=1359361592&sr=8-1&keywords=The+Web+Game+Developer%E2%80%99s+Cookbook%3A+Using+JavaScript+and+HTML5+to+Develop+Games) : This book brings together everything you need (expert guidance, sample projects using melonJS, and working code) to start building great web games with HTML5 and JavaScript!.
