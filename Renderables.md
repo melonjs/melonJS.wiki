@@ -81,7 +81,7 @@ It is important to note that with the animation sheet if you overwrite the updat
         init: function() {
             this.parent(0, 0, me.loader.getImage('runner'), 64, 64);
             this.addAnimation('running', [0,1,2,3,4,3,2,1], 1);
-            this.setCurrentAnimation(running);
+            this.setCurrentAnimation('running');
             this.z = 1;
         },
         update: function() {
