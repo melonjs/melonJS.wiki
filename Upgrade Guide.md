@@ -205,6 +205,8 @@ catch (e) {
 }
 ```
 
+For additional reading on these changes, also check out the wonderful post by [Andre Antonio Schmitz](https://github.com/aaschmitz) http://blog.ciangames.com/2014/09/upgrading-to-melonjs-11.html
+
 # 0.9.1x to 1.0.x
 
 * `me.audio.play()` Callback no longer works as expected. See [#515](https://github.com/melonjs/melonJS/issues/515) for details. Here is a workaround that will allow `callback` to work as it did pre-1.0.0:
