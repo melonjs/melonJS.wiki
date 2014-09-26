@@ -85,9 +85,11 @@ The base renderable class now accepts x & y integer values over a `me.Vector2d` 
 var myRenderable = new me.Renderable(0, 20, 50, 50);
 ```
 
-Renderable objects now all implements a `onActivateEvent` (that is triggered when  the object is "born" into the world, and where you can do things like setting its initial position, animation, health, register pointer event handlers, and other state information), and a `onDeactivateEvent` function *(triggered when the world is destroyed, and where you should do things like deregistering pointer events, and unsubscribing from minpubsub).
+Renderable objects now all implements the two following functions, replacing the former `onResetEvent` and `onDestroyEvent` callbacks : 
+- `onActivateEvent`, that is triggered when  the object is "born" into the world, and where you can do things like setting its initial position, animation, health, register pointer event handlers, and other state information.
+- `onDeactivateEvent`, triggered when the world is destroyed, and where you should do things like deregistering pointer events, and unsubscribing from minpubsub.
 
-these two function also replace the former `onResetEvent` and `onDestroyEvent` callbacks.
+
 
 ### me.audio.play callback works the same as pre-1.0.0
 
