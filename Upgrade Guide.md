@@ -1,6 +1,18 @@
 This page list the APIs change between melonJS release, and will provide you guideline to easily upgrade :
 
-# 1.0.x to 1.1.x (development build)
+# 1.1.x to 1.2.x (development) [DRAFT]
+
+### Collision Handling
+* world shape based collision system : the former tiled based collision system is now relying on the same SAT implementation used for entities, and can ban defined in Tiled using all standard objects (only convexe polygons can be used)
+
+* entities now automatically respond to collision, based on the following properties :
+- me.Body.isSolid : defines if a body is fully solid or not, "ghost" objects position won't be affected by collision.
+- me.Body.isHeavy : defines if this body is "heavy" and can or can't be moved by other objects.
+
+### Renderable
+* the `me.Sprite.resize()` function has been renamed to `me.Sprite.scale()` in order to avoid confusion with the `me.Rect` `resize` function. By default, when scaling a renderable, the associated `me.Rect` object will keep the size of the original sprite. 
+
+# 1.0.x to 1.1.x (stable)
 
 ### Inheritance Changes
 
