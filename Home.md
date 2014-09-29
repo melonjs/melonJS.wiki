@@ -28,6 +28,7 @@ Welcome to the melonJS wiki, here you will find help, tutorial and documentation
 * [Upgrading to melonJS 1.0.x] (http://blog.ciangames.com/2014/08/upgrading-to-melonjs-10.html) : an article by Cian games. for those still using older version version of melonJS.
 * [Implementing Particles with melonJS] (https://www.packtpub.com/books/content/implementing-particles-melonjs) : an article by Andre Antonio Schmitz. 
 * [4 Realtime Elements Every Multiplayer Game Dev Needs] (http://www.pubnub.com/blog/4-realtime-elements-every-multiplayer-game-dev-needs/) : an article that covers different aspects of multiplayer game dev that require a reliable realtime connection for gaming.
+* [How to create a flappy bird clone using melonJS] (https://www.packtpub.com/books/content/how-to-create-flappy-bird-clone-using-melonjs) (1.0.x) : a step by step guide on how to create a flappy bird clone !
  
 ### Books/ Official publication
 * [Beginning Facebook Game Apps Development](http://www.amazon.com/gp/product/1430241705/) : gets you started with building your first game apps that run on Facebook, and include a full game example created with the melonJS library.
