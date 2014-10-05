@@ -3,11 +3,9 @@ This page list the APIs change between melonJS release, and will provide you gui
 # 1.1.x to 1.2.x (development) [DRAFT]
 
 ### Collision Handling
-* world shape based collision system : the former tiled based collision system is now relying on the same SAT implementation used for entities, and can ban defined in Tiled using all standard objects (only convexe polygons can be used)
+* world shape based collision system : the former tiled based collision system is now relying on the same SAT implementation used for entities, and can be defined in Tiled using all standard objects like polygon (only convex with clockwise winding), ellipse, and polyline.
 
-* entities now automatically respond to collision, based on the following properties :
-    - `me.Body.isSolid` : defines if a body is fully solid or not, "ghost" objects position won't be affected by collision.
-    - `me.Body.isHeavy` : defines if this body is "heavy" and can or can't be moved by other objects.
+* entities now automatically respond to collision, based on the return value of the `me.Entity.onCollision` callback (returns `false` by default, meaning "Do not respond to this collision")
 
 ### Shapes
 * `me.PolyShape` has been renamed to `me.Polygon`. It also no longer needs a fourth `closed` parameter; polygons are always closed shapes.
