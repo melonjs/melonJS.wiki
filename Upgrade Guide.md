@@ -9,6 +9,9 @@ This page list the APIs change between melonJS release, and will provide you gui
     - `me.Body.isSolid` : defines if a body is fully solid or not, "ghost" objects position won't be affected by collision.
     - `me.Body.isHeavy` : defines if this body is "heavy" and can or can't be moved by other objects.
 
+### Shapes
+* `me.PolyShape` has been renamed to `me.Polygon` it also no longer needs a fourth `closed` parameter; polygons are always closed shapes.
+
 ### Renderable
 * the `me.Sprite.resize()` function has been renamed to `me.Sprite.scale()` in order to avoid confusion with the `me.Rect` `resize` function. By default, when scaling a renderable, the associated `me.Rect` object will keep the size of the original sprite. 
 
