@@ -5,16 +5,18 @@ This page list the APIs change between melonJS release, and will provide you gui
 ### Collision Handling
 * world shape based collision system : the former tiled based collision system is now relying on the same SAT implementation used for entities, and can be defined in Tiled using all standard objects like polygon (only convex with clockwise winding), ellipse, and polyline.
 
+* ladder tiles are no longer supported. If you need to implement ladders in your game, this forum post might help get you started: https://groups.google.com/d/msg/melonjs/YQ0zE8T3vsc/5YOT9BuRqe0J
+
 * entities now automatically respond to collision, based on the return value of the `me.Entity.onCollision` callback (returns `false` by default, meaning "Do not respond to this collision")
 
 ### Shapes
-* `me.PolyShape` has been renamed to `me.Polygon`. It also no longer needs a fourth `closed` parameter; polygons are always closed shapes.
+* `me.PolyShape` has been renamed to `me.Polygon`. Its constructor also no longer has a fourth `closed` parameter; polygons are always closed shapes.
 
 ### Renderable
 * the `me.Sprite.resize()` function has been renamed to `me.Sprite.scale()` in order to avoid confusion with the `me.Rect` `resize` function. By default, when scaling a renderable, the associated `me.Rect` object will keep the size of the original sprite. 
 
 ### Entities
-* the `flipX`/`flipY`have been removed from `me.Entity` and `me.body`, as these are pure renderable function (shape objects do not support these functions), and are now available through the entity renderable child component.
+* the `flipX`/`flipY`have been removed from `me.Entity` and `me.body`, as these are pure renderable function (shape objects do not support these functions), and are now available only through the entity renderable child component.
 
 # 1.0.x to 1.1.x (stable)
 
