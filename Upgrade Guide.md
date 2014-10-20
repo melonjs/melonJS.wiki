@@ -16,7 +16,7 @@ This page list the APIs change between melonJS release, and will provide you gui
 * the `me.Sprite.resize()` function has been renamed to `me.Sprite.scale()` in order to avoid confusion with the `me.Rect` `resize` function. By default, when scaling a renderable, the associated `me.Rect` object will keep the size of the original sprite. 
 
 ### Entities
-* the `flipX`/`flipY`have been removed from `me.Entity` and `me.body`, as these are pure renderable function (shape objects do not support these functions), and are now available only through the entity renderable child component.
+* the `flipX`/`flipY`have been removed from `me.Entity` and `me.body`, as these are pure renderable function (shape objects do not support these functions), and are now available only through the entity renderable child component. So in a custom me.Entity object, you would flip via: `this.renderable.flipX(true);`
 
 # 1.0.x to 1.1.x (stable)
 
