@@ -218,7 +218,7 @@ If you used any of the above, the equivalents are now on the renderer:
 
 ### New `Error` classes for error handling
 
-Pre-1.1.0 versions would three exceptions using a string. While this does the job, it isn't easy to do proper error handling. Now we expose new classes that can be used to handle errors with fine-grained control.
+Pre-1.1.0 versions would throw exceptions using a string. While this does the job, it isn't easy to do proper error handling. Now we expose new classes that can be used to handle errors with fine-grained control.
 
 All exceptions extend the base class `me.Error`. Here is the class hierarchy for the exception classes:
 
