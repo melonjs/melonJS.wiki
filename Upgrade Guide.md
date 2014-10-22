@@ -19,7 +19,7 @@ This page list the APIs change between melonJS release, and will provide you gui
 
 * `me.Entity` properties related to collision state have been removed: `onslope`, `onladder`, `disableTopLadderCollision`, `canBreakTile`, `onTileBreak`, and the private `collisionMap` have all been fully retired. These properties and features can now be reimplemented through clever use of the `onCollision` callback, as described above.
 
-* old (undocumented) properties on the collision response object have been removed: `x`, `y`, `type`, `obj`. Please use the documented properties instead: http://melonjs.github.io/docs/me.collision.html#ResponseObject
+* old (undocumented, deprecated, for-backward-compatibility-only) properties on the collision response object have been removed: `x`, `y`, `type`, `obj`. Please use the documented properties instead: http://melonjs.github.io/docs/me.collision.html#ResponseObject
 
 ### Shapes
 * `me.PolyShape` has been renamed to `me.Polygon`. Its constructor also no longer has a fourth `closed` parameter; polygons are always closed shapes.
