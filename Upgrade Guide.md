@@ -20,7 +20,7 @@ This page list the APIs change between melonJS release, and will provide you gui
 * old (undocumented, deprecated, for-backward-compatibility-only) properties on the collision response object have been removed: `x`, `y`, `type`, `obj`. Please use the documented properties instead: http://melonjs.github.io/docs/me.collision.html#ResponseObject
 
 ### Body
-* as `me.Body` now supports multiple shapes, a few function signature has been modified to reflect this change. Most noticeably, the `getShape()` function now takes an index as argument that allows to return the shape specified at the given Index. 
+* as `me.Body` now supports multiple shapes, few function signature have been modified to reflect this change. Most noticeably, the `getShape()` function now takes an index as argument that allows to return the shape specified at the given Index. 
 * a `removeShape()` and `removeShapeAt()` function have also been added allowing to manipulate the list of active shapes for a body.
 
 ### Shapes
