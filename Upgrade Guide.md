@@ -3,7 +3,7 @@ This page list the APIs change between melonJS release, and will provide you gui
 # 1.1.x to 1.2.x (development) [DRAFT]
 
 ### Collision Handling
-* world shape-based collision system : the former tile-based collision system has been replaced by the same SAT implementation used for entities. World collision shapes can be defined in Tiled using all standard objects like polygon (only convex with clockwise winding), ellipse, and polyline. Have a look at the [platformer example](https://github.com/melonjs/melonJS/tree/master/examples/platformer) for details.
+* world shape-based collision system : the former tile-based collision system has been replaced by the same SAT implementation used for entities. World collision shapes can be defined in Tiled using all standard objects like polygon (only convex with clockwise winding), ellipse, and polyline. Have a look at the [platformer example](https://github.com/melonjs/melonJS/tree/99afd065b730712b6df0ec14a06fd5c1765d8cbc/examples/platformer) for details.
 
 * ladder tiles are no longer supported. If you need to implement ladders in your game, this forum post might help get you started: https://groups.google.com/d/msg/melonjs/YQ0zE8T3vsc/5YOT9BuRqe0J
 
