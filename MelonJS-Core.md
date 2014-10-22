@@ -59,5 +59,5 @@ Each object in its draw calls the appropriate methods on the set renderer. In 1.
 
 To learn more about the object types explained here, check out:
 
-* [Container](Object-Container)
+* [Container](Container)
 * [Renderables](Renderables)
