@@ -136,7 +136,7 @@ me.input.releasePointerEvent("pointerdown", me.game.viewport);
 
 ### <a name="form_inputs"></a> **6. Using form inputs in your game :**
 
-You have the option of positioning and styling the HTML elements using CSS. You already have a fairly complete set of GUI elements implemented in your game. Using the HTML elements will take care of all kinds of corner cases for you: basic navigation features using keyboard and mouse input. Even things you necessarily don't have to think about, like focus, tab selection, copy+paste, scrolling, etc. And on Mobile, you'll even have to reimplement the virtual keyboard, since the native keyboard only appears when an HTML text element is focused!
+You have the option of positioning and styling the HTML elements using CSS. Using the HTML elements will take care of all kinds of corner cases for you: basic navigation features using keyboard and mouse input. Even things you necessarily don't have to think about, like focus, tab selection, copy+paste, scrolling, etc. And on Mobile, using native HTML form elements relieve you of reimplementing the virtual keyboard, since the native keyboard only appears when an HTML text element is focused!
 
 The HTML form elements also provide pretty simple APIs to get and manipulate their values. Especially if you are already using a library like jQuery.
 
