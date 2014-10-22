@@ -7,7 +7,9 @@ This page list the APIs change between melonJS release, and will provide you gui
 
 * ladder tiles are no longer supported. If you need to implement ladders in your game, this forum post might help get you started: https://groups.google.com/d/msg/melonjs/YQ0zE8T3vsc/5YOT9BuRqe0J
 
-* entities now automatically respond to collision, based on the return value of the `me.Entity.onCollision` callback (returns `false` by default, meaning "Do not respond to this collision")
+* entities now automatically respond to collision, based on the return value of the `me.Entity.onCollision` callback (returns `false` by default, meaning "Do not respond to this collision") Due to this change, the body instance no longer needs an `onCollision` callback; move it to your Entity class.
+
+* the [`me.collision.check`](http://melonjs.github.io/docs/me.collision.html#check) function signature has changed: It now only takes two arguments: `obj`, and optionally `respObj`. Multiple collision checks are always performed; the `onCollision` callback is always called on both objects for every collision pair; and a response object will always be populated and provided to the `onCollision` callbacks.
 
 ### Shapes
 * `me.PolyShape` has been renamed to `me.Polygon`. Its constructor also no longer has a fourth `closed` parameter; polygons are always closed shapes.
