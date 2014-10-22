@@ -33,7 +33,7 @@ This page list the APIs change between melonJS release, and will provide you gui
 ### Entities
 * `me.Entity` properties related to collision state have been removed: `onslope`, `onladder`, `disableTopLadderCollision`, `canBreakTile`, `onTileBreak`, and the private `collisionMap` have all been fully retired. These properties and features can now be reimplemented through clever use of the `onCollision` callback, as described above.
 
-* the `flipX`/`flipY`have been removed from `me.Entity` and `me.body`, as these are pure renderable function (shape objects do not support these functions), and are now available only through the entity renderable child component. So in a custom me.Entity object, you would flip via: `this.renderable.flipX(true);`
+* the `flipX`/`flipY`have been removed from `me.Entity` and `me.Body`, as these are pure renderable function (shape objects do not support these functions), and are now available only through the entity renderable child component. So in a custom me.Entity object, you would flip via: `this.renderable.flipX(true);`
 
 # 1.0.x to 1.1.x (stable)
 
