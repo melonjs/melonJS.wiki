@@ -30,11 +30,11 @@ Since MelonJS is an HTML5 & Canvas based framework (WebGL in an early state), th
 
 The requestAnimationFrame is utilized to call two main operations: update & draw.
 
-The update function invokes the update on the `me.game.world` object, which is an ObjectContainer. The update function of the container loops through each of its child objects. If the child object is another container, then that container will invoke all its children's update function.
+The update function invokes the update on the `me.game.world` object, which is a `me.Container`. The update function of the container loops through each of its child objects. If the child object is another container, then that container will invoke all its children's update functions, etc.
 
-The update function goes through a couple checks before updating the object iself.
+The container update function goes through a couple checks before updating the child object:
 
-1. Will pass the update if the game state is set to paused, and the object is not set to update when paused.
+1. Will skip the update if the game state is set to paused, and the object is not set to update when paused.
 2. The object must be either in viewport, floating or set to alwaysUpdate.
 
 Delta time is passed to the update call since 1.0. If you are using 0.9.x and need to know the time change from the last frame. You can store a time object somewhere, and calculate the difference like so:
@@ -49,11 +49,13 @@ Delta time is passed to the update call since 1.0. If you are using 0.9.x and ne
     }
 ```
 
-The update method is expected to return a boolean or a falsey value. The update return value tells the engine if the particular object should be re-drawn. It is a good practice to only return true your update methods when you absolutely need to, such as having a `this.body.vel.x !== 0`. The tutorial mentions this with the HUD: https://github.com/melonjs/tutorial/blob/gh-pages/tutorial_step2/js/entities/HUD.js#L59.
+The update method is expected to return a boolean or a falsey value. The update return value tells the engine if the particular object should be re-drawn. It is a good practice to only return true from your update methods when you absolutely need to, such as having your entity fall (`this.body.vel.x !== 0`) due to gravity. The tutorial mentions this with the HUD: https://github.com/melonjs/tutorial/blob/gh-pages/tutorial_step2/js/entities/HUD.js#L59.
 
-Once all updates are complete, the draw cycle begins. The draw checks against the objects in the same way. Ensures the game is not paused, and that the object is either in view or set to always update. It also checks if the object has isRenderable set to true. There may be some objects you want to have update in the game loop, but not draw anything.
+Once all updates are complete, the draw cycle begins iff any of the update functions have returned `true`. If all update functions return some falsey value, all draws are skipped for this frame. This is an optimization for screens that have no activity.
 
-Each object in its draw calls the appropriate methods on the set renderer. In 1.2.0 will be the first version of our WebGL renderer. The canvas renderer is still the default. The game engine itself makes its calls agains `me.video.renderer` which is an instance of either `me.CanvasRenderer` or `me.WebGLRenderer`.
+The container draw function checks all of its child objects in the same way. Ensures the game is not paused, and that the object is either in view or set to always update. It also checks if the object is considered a renderable (`isRenderable` set to true). There may be some objects you want to have update in the game loop, but not draw anything.
+
+Each child object's draw function calls the appropriate methods on the current renderer. 1.2.0 will be the first version of our WebGL renderer. The canvas renderer is still the default. The game engine itself makes its calls against `me.video.renderer` which is an instance of either `me.CanvasRenderer` or `me.WebGLRenderer`.
 
 ### Details
 
