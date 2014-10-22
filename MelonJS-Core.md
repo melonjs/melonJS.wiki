@@ -24,9 +24,9 @@ There is also Tiled Map integration with MelonJS, the details on how to use are 
 
 ## Framework Workflow
 
-When you initialize melonjs via `me.video.init`, it sets up the camera, the world object (an instance of `me.ObjectContainer`), and the game loop.
+When you initialize melonjs via `me.video.init`, it sets up the camera, the world object (an instance of `me.Container`), and the game loop.
 
-Since MelonJS is an HTML5 & Canvas based framework, the engine depends on the `requestAnimationFrame` function that modern browsers provide. [Mozilla Developer Network](https://developer.mozilla.org/en-US/docs/Web/API/window.requestAnimationFrame?redirectlocale=en-US&redirectslug=DOM%2Fwindow.requestAnimationFrame) covers the details on the function pretty well, but the short of it is that the requestAnimationFrame tries to run at 60 frames per second. It accepts a function to execute each time a frame runs. So with melon, we tell it to update the game objects as we have defined and to execute all the draw calls.
+Since MelonJS is an HTML5 & Canvas based framework (WebGL in an early state), the engine depends on the `requestAnimationFrame` function that modern browsers provide. [Mozilla Developer Network](https://developer.mozilla.org/en-US/docs/Web/API/window.requestAnimationFrame?redirectlocale=en-US&redirectslug=DOM%2Fwindow.requestAnimationFrame) covers the details on the function pretty well, but the short of it is that the requestAnimationFrame tries to run at 60 frames per second. It accepts a function to execute each time a frame runs. So with melon, we tell it to update the game objects as we have defined and to execute all the draw calls.
 
 The requestAnimationFrame is utilized to call two main operations: update & draw.
 
@@ -37,7 +37,7 @@ The update function goes through a couple checks before updating the object isel
 1. Will pass the update if the game state is set to paused, and the object is not set to update when paused.
 2. The object must be either in viewport, floating or set to alwaysUpdate.
 
-Note that no delta time is passed to the update call. If you need to know the time change from the last frame, store a time object somewhere, and calculate the difference like so:
+Delta time is passed to the update call since 1.0. If you are using 0.9.x and need to know the time change from the last frame. You can store a time object somewhere, and calculate the difference like so:
 
 ```javascript
     init : function() {
@@ -49,13 +49,15 @@ Note that no delta time is passed to the update call. If you need to know the ti
     }
 ```
 
-The update method is expected to return a boolean or a falsey value. The update return value tells the engine if the particular object should be re-drawn. It is a good practice to only return true your update methods when you absolutely need to, such as having a velocity != 0. The tutorial mentions this with the HUD: https://github.com/melonjs/tutorial/blob/gh-pages/tutorial_step2/js/entities/HUD.js#L59.
+The update method is expected to return a boolean or a falsey value. The update return value tells the engine if the particular object should be re-drawn. It is a good practice to only return true your update methods when you absolutely need to, such as having a `this.body.vel.x !== 0`. The tutorial mentions this with the HUD: https://github.com/melonjs/tutorial/blob/gh-pages/tutorial_step2/js/entities/HUD.js#L59.
 
 Once all updates are complete, the draw cycle begins. The draw checks against the objects in the same way. Ensures the game is not paused, and that the object is either in view or set to always update. It also checks if the object has isRenderable set to true. There may be some objects you want to have update in the game loop, but not draw anything.
+
+Each object in its draw calls the appropriate methods on the set renderer. In 1.2.0 will be the first version of our WebGL renderer. The canvas renderer is still the default. The game engine itself makes its calls agains `me.video.renderer` which is an instance of either `me.CanvasRenderer` or `me.WebGLRenderer`.
 
 ### Details
 
 To learn more about the object types explained here, check out:
 
-* [Object Container](Object-Container)
+* [Container](Object-Container)
 * [Renderables](Renderables)
