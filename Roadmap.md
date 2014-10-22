@@ -2,13 +2,11 @@
 
 A quick look at some of the features we want to have completed by certain milestones. Including some API-breaking changes we expect.
 
-## Future
+## 1.3.0
 
 ### Improvements
 
-* Support size differences between map tiles and tileset tiles: Ticket [#105](https://github.com/melonjs/melonJS/issues/105)
-* Scrolling support with dirtyRegion (and performance): Ticket [#101](https://github.com/melonjs/melonJS/issues/101)
-* Performance: Multiple-phase collisions: Ticket [#103](https://github.com/melonjs/melonJS/issues/103)
+* WebGL Optimizations (#591)
 
 ### API breaks
 
