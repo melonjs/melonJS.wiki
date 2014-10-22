@@ -1,6 +1,6 @@
 As you create and work with various [renderable](Renderables) objects, you need to tell MelonJS that they need to be executed as part of the game loop. You can do this one of two ways.
 
-Since version `0.9.9`, MelonJS provides an `ObjectContainer` class, as well as an instance of it at `me.game.world`. You can add your game objects to it via:
+Since version `0.9.9`, MelonJS provides an `me.Container` class, as well as an instance of it at `me.game.world`. You can add your game objects to it via:
 
     me.game.world.addChild(new MySprite());
 
@@ -9,15 +9,15 @@ The legacy style of doing it is (required for 0.9.8 and older):
     me.game.add(new MySprite());
     me.game.sort();
 
-The ObjectContainer handles the sorting for you, and if you're in 0.9.9 or higher, so will the legacy style. It is advised when using an older version to call all your `add` statements first, then call `sort`.
+The Container handles the sorting for you, and if you're in 0.9.9 or higher, so will the legacy style. It is advised when using an older version to call all your `add` statements first, then call `sort`.
 
 You also need to tell MelonJS the draw order. By default, MelonJS uses the z property on your objects to sort. The lower the number gets updated & painted first, the highest number gets updated & painted last. You can tell MelonJS the draw order one of two ways.
 
 First, declare it in your object definitions:
 
-    var MySprite = me.SpriteObject.extend({
+    var MySprite = me.Sprite.extend({
         init : function() {
-            this.parent(0, 0, me.loader.getImage('sprite'), 64, 64);
+            this._super(me.Sprite, "init", [0, 0, me.loader.getImage('sprite'), 64, 64]);
             this.z = 2;
         }
     });
@@ -62,6 +62,6 @@ Then when you're done with it:
 
     me.game.world.removeChild(mainObject);
 
-Removing the child will remove it from the ObjectContainer, but it will keep it as an available object in the entity pool. Invoking pull, will simply reset it. 
+Removing the child will remove it from the Container, but it will keep it as an available object in the entity pool. Invoking pull, will simply reset it. 
 
 **Be sure that you properly initialize any data and variables in the init method of your objects.**
