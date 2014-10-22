@@ -26,7 +26,7 @@ There is also Tiled Map integration with MelonJS, the details on how to use are 
 
 When you initialize melonjs via `me.video.init`, it sets up the camera, the world object (an instance of `me.Container`), and the game loop.
 
-Since MelonJS is an HTML5 & Canvas based framework (WebGL in an early state), the engine depends on the `requestAnimationFrame` function that modern browsers provide. [Mozilla Developer Network](https://developer.mozilla.org/en-US/docs/Web/API/window.requestAnimationFrame?redirectlocale=en-US&redirectslug=DOM%2Fwindow.requestAnimationFrame) covers the details on the function pretty well, but the short of it is that the requestAnimationFrame tries to run at 60 frames per second. It accepts a function to execute each time a frame runs. So with melon, we tell it to update the game objects as we have defined and to execute all the draw calls.
+Since MelonJS is an HTML5 game engine, it depends on the `requestAnimationFrame` function that modern browsers provide. [Mozilla Developer Network](https://developer.mozilla.org/en-US/docs/Web/API/window.requestAnimationFrame?redirectlocale=en-US&redirectslug=DOM%2Fwindow.requestAnimationFrame) covers the details on the function pretty well, but the short of it is that the requestAnimationFrame tries to run at 60 frames per second. It accepts a function to execute each time a frame runs. So with melon, we tell it to update the game objects as we have defined and to execute all the draw calls.
 
 The requestAnimationFrame is utilized to call two main operations: update & draw.
 
