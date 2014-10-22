@@ -17,7 +17,7 @@ Welcome to the melonJS wiki, here you will find help, tutorial and documentation
 * [Collision Shapes (melonJS 1.x+ only)](wiki/Shapes)
 * [Adding and Mainting Your Game Objects](wiki/Adding-and-Maintaining-Your-Game-Objects)
 * [Resources](wiki/Resources)
-* [Building for production using the boilerplate](https://github.com/melonjs/boilerplate/wiki/Building)
+* [Building for production using the boilerplate (MelonJS boilerplate wiki)](https://github.com/melonjs/boilerplate/wiki/Building)
 
 ### External Links
 * [Introduction to Tiled](http://gamedev.tutsplus.com/tutorials/level-design/introduction-to-tiled-map-editor) : Nick Bruner gives a basic introduction to the Tiled Map Editor, and shows how to use it to make a  map!
