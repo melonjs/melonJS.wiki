@@ -6,7 +6,7 @@ A quick look at some of the features we want to have completed by certain milest
 
 ### Improvements
 
-* WebGL Optimizations [#591](https://github.com/melonjs/melonJS/issues/591)
+* WebGL Optimizations: Ticket [#591](https://github.com/melonjs/melonJS/issues/591)
 
 ### API breaks
 
