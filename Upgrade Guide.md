@@ -3,21 +3,34 @@ This page list the APIs change between melonJS release, and will provide you gui
 # 1.1.x to 1.2.x (development) [DRAFT]
 
 ### Collision Handling
-* world shape-based collision system : the former tile-based collision system has been replaced by the same SAT implementation used for entities. World collision shapes can be defined in Tiled using all standard objects like polygon (only convex with clockwise winding), ellipse, and polyline. Have a look at the [Platformer example](https://github.com/melonjs/melonJS/tree/99afd065b730712b6df0ec14a06fd5c1765d8cbc/examples/platformer) for details.
+* world shape-based collision system : the former tile-based collision system has been replaced by the same SAT implementation used for entities. World collision shapes can be defined in Tiled using all standard objects like polygon (only convex with clockwise winding), ellipse, and polyline. Have a look at the [Platformer example](https://github.com/melonjs/melonJS/tree/99afd065b730712b6df0ec14a06fd5c1765d8cbc/examples/platformer) for details. You need to replace your "collision" tile layer with a "collision" object layer; the name is important.
 
 * entities now automatically respond to collision, based on the return value of the `me.Entity.onCollision` callback (returns `false` by default, meaning "Do not respond to this collision") Due to this change, the body instance no longer needs an `onCollision` callback; move it to your Entity class.
 
 * the [`me.collision.check`](http://melonjs.github.io/docs/me.collision.html#check) function signature has changed: It now only takes two arguments: `obj`, and optionally `respObj`. Multiple collision checks are always performed; the `onCollision` callback is always called on both objects for every collision pair; and a response object will always be populated and provided to the `onCollision` callbacks.
 
+* the old `me.game.world.collide*()` functions are no longer available, superseded by `me.collision.check()`
+
 * platform tiles are no longer supported. They are implemented in the Platformer example by using the new collision response customization. [Here's the relevant code](https://github.com/melonjs/melonJS/blob/59ab585931d9a10de60a35d957f0577e17648b8f/examples/platformer/js/entities/entities.js#L123-L138)
 
 * ladder tiles are also no longer supported. If you need to implement ladders in your game, this forum post might help get you started: https://groups.google.com/d/msg/melonjs/YQ0zE8T3vsc/5YOT9BuRqe0J
 
+* `me.game.collisionMap` is no more.
+
+* `me.Entity` properties related to collision state have been removed: `onslope`, `onladder`, `disableTopLadderCollision`, `canBreakTile`, `onTileBreak`, and the private `collisionMap` have all been fully retired. These properties and features can now be reimplemented through clever use of the `onCollision` callback, as described above.
+
+* old (undocumented) properties on the collision response object have been removed: `x`, `y`, `type`, `obj`. Please use the documented properties instead: http://melonjs.github.io/docs/me.collision.html#ResponseObject
+
 ### Shapes
 * `me.PolyShape` has been renamed to `me.Polygon`. Its constructor also no longer has a fourth `closed` parameter; polygons are always closed shapes.
 
+### CanvasRenderer
+* all `fill*` and `stroke* `methods have removed the `color` and `lineWidth` parameters. Use the new `setColor()` and `setLineWidth()` methods.
+
 ### Renderable
-* the `me.Sprite.resize()` function has been renamed to `me.Sprite.scale()` in order to avoid confusion with the `me.Rect` `resize` function. By default, when scaling a renderable, the associated `me.Rect` object will keep the size of the original sprite. 
+* the `me.Sprite.resize()` function has been renamed to `me.Sprite.scale()` in order to avoid confusion with the `me.Rect` `resize` function. By default, when scaling a renderable, the associated `me.Rect` object will keep the size of the original sprite.
+
+* removed `strokeLine()`, was a duplicate of `drawLine()`.
 
 ### Entities
 * the `flipX`/`flipY`have been removed from `me.Entity` and `me.body`, as these are pure renderable function (shape objects do not support these functions), and are now available only through the entity renderable child component. So in a custom me.Entity object, you would flip via: `this.renderable.flipX(true);`
