@@ -35,6 +35,9 @@ This page list the APIs change between melonJS release, and will provide you gui
 
 * the `flipX`/`flipY`have been removed from `me.Entity` and `me.Body`, as these are pure renderable function (shape objects do not support these functions), and are now available only through the entity renderable child component. So in a custom me.Entity object, you would flip via: `this.renderable.flipX(true);`
 
+### Container
+* A "floating child" within a "non-floating container" will disappear when the screen is scrolled. In 1.1.x and older, there was a bug that allowed non-floating containers to always be within the viewport. This bug is now fixed, but it also means the previous HUD pattern needs to be changed so that the HUD (container) is floating, instead of its children.
+
 # 1.0.x to 1.1.x (stable)
 
 ### Inheritance Changes
