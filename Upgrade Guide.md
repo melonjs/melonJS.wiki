@@ -43,7 +43,7 @@ This page list the APIs change between melonJS release, and will provide you gui
 * A "floating child" within a "non-floating container" will disappear when the screen is scrolled. In 1.1.x and older, there was a bug that allowed non-floating containers to always be within the viewport. This bug is now fixed, but it also means the previous HUD pattern needs to be changed so that the HUD (container) is floating, instead of its children.
 
 ### Random Numbers
-The `Number.prototype.random()` function has been fixed to follow the standard JavaScript `Math.random()` in regard to its exclusive range. It will not longer return the `max` value provided, but instead `max-1`. You can offset this by adding 1 to the max number if you want it to be inclusive:
+The `Number.prototype.random()` function has been fixed to follow the standard JavaScript `Math.random()` in regard to its exclusive range. It will no longer return the `max` value provided, but instead `max-1`. You can offset this by adding 1 to the max number if you want it to be inclusive:
 
 ```javascript
 // melonJS 1.1.x and older
