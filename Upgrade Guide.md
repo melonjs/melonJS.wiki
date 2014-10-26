@@ -1,6 +1,6 @@
 This page list the APIs change between melonJS release, and will provide you guideline to easily upgrade :
 
-# 1.1.x to 1.2.x (development) [DRAFT]
+# 1.1.x to 2.0.x (beta) [DRAFT]
 
 ### Collision Handling
 * world shape-based collision system : the former tile-based collision system has been replaced by the same SAT implementation used for entities. World collision shapes can be defined in Tiled using all standard objects like polygon (only convex with clockwise winding), ellipse, and polyline. Have a look at the [Platformer example](https://github.com/melonjs/melonJS/tree/99afd065b730712b6df0ec14a06fd5c1765d8cbc/examples/platformer) for details. You need to replace your "collision" tile layer with a "collision" object layer; the name is important.
@@ -41,6 +41,26 @@ This page list the APIs change between melonJS release, and will provide you gui
 
 ### Container
 * A "floating child" within a "non-floating container" will disappear when the screen is scrolled. In 1.1.x and older, there was a bug that allowed non-floating containers to always be within the viewport. This bug is now fixed, but it also means the previous HUD pattern needs to be changed so that the HUD (container) is floating, instead of its children.
+
+### Random Numbers
+The `Number.prototype.random()` function has been fixed to follow the standard JavaScript `Math.random()` in regard to its exclusive range. It will not longer return the `max` value provided, but instead `max-1`. You can offset this by adding 1 to the max number if you want it to be inclusive:
+
+```javascript
+// melonJS 1.1.x and older
+Number.prototype.random(0, 2); // return a random number; one of 0, 1, 2
+
+// melonJS 2.0.0
+Number.prototype.random(0, 3); // return a random number; one of 0, 1, 2
+```
+
+This fixes a bug that makes it very easy to overflow array bounds by accident. E.g. The following now works as expected:
+
+```javascript
+// Select a random frame
+this.curFrame = this.frames[Number.prototype.random(0, this.frames.length)];
+```
+
+In older versions, you would have to *subtract 1* from the array length to make this kind of access safe.
 
 # 1.0.x to 1.1.x (stable)
 
