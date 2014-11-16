@@ -65,11 +65,11 @@ An animation object can be setup like so:
 ```javascript
     game.Runner = me.AnimationSheet.extend({
         init: function() {
-            this._super(me.AnimationSheet, "init" [0, 0, {
+            this._super(me.AnimationSheet, "init", [0, 0, {
                 image: me.loader.getImage('runner'),
                 spritewidth: 64,
                 spriteheight: 64
-            });
+            }]);
             this.addAnimation('running', [0,1,2,3,4,3,2,1], 1);
             this.setCurrentAnimation('running');
             this.z = 1;
