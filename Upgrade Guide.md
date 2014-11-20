@@ -1,6 +1,6 @@
 This page list the APIs change between melonJS release, and will provide you guideline to easily upgrade :
 
-# 1.1.x to 2.0.x (beta) [DRAFT]
+# 1.1.x to 2.0.x
 
 ### Collision Handling
 * world shape-based collision system : the former tile-based collision system has been replaced by the same SAT implementation used for entities. World collision shapes can be defined in Tiled using all standard objects like polygon (only convex with clockwise winding), ellipse, and polyline. Have a look at the [Platformer example](https://github.com/melonjs/melonJS/tree/99afd065b730712b6df0ec14a06fd5c1765d8cbc/examples/platformer) for details. You need to replace your "collision" tile layer with a "collision" object layer; the name is important.
@@ -62,7 +62,7 @@ this.curFrame = this.frames[Number.prototype.random(0, this.frames.length)];
 
 In older versions, you would have to *subtract 1* from the array length to make this kind of access safe.
 
-# 1.0.x to 1.1.x (stable)
+# 1.0.x to 1.1.x
 
 ### Inheritance Changes
 
