@@ -22,13 +22,13 @@ Welcome to the melonJS wiki, here you will find help, tutorial and documentation
 ### External Links
 * [Introduction to Tiled](http://gamedev.tutsplus.com/tutorials/level-design/introduction-to-tiled-map-editor) : Nick Bruner gives a basic introduction to the Tiled Map Editor, and shows how to use it to make a  map!
 * [melonJS Tutorial] (http://softwarelivre.org/relsi/tuxtilt/melonjs-%E2%80%93-desenvolvendo-jogos-para-html5-%E2%80%93-1a-parte) : an introduction to melonJS in Portuguese, by relsi (outdated)
-* [Upgrading to melonJS 1.0.x] (http://blog.ciangames.com/2014/08/upgrading-to-melonjs-10.html) : an article by Cian Games. for those still using older version version of melonJS.
-* [Upgrading to melonJS 1.1.x] (http://blog.ciangames.com/2014/09/upgrading-to-melonjs-11.html) : Cian Games' second upgrade article, and highly recommended for it's walk-through style.
+* [Upgrading to melonJS 1.0] (http://blog.ciangames.com/2014/08/upgrading-to-melonjs-10.html) : an article by Cian Games. for those still using older version of melonJS.
+* [Upgrading to melonJS 1.1] (http://blog.ciangames.com/2014/09/upgrading-to-melonjs-11.html) : Cian Games' second upgrade article, and highly recommended for it's walk-through style.
 * [Upgrading to melonJS 2.0] (http://blog.ciangames.com/2014/11/upgrading-to-melonjs-20.html) : Cian Games does it again! Another excellent upgrade article/walkthrough.
 * Using JavaScript and HTML5 to Develop Games: [Creating a Platformer Game with melonJS and Tiled] (http://www.informit.com/articles/article.aspx?p=2027857) [(PDF)](http://www.informit.com/content/images/9780321898388/samplepages/0321898389.pdf)
 * [melonJS: Anatomy of a Game Object] (http://blog.kodewerx.org/2013/04/melonjs-anatomy-of-game-object.html) : An article that dives into the inner workings of a game object, describing how they are updated and drawn.
 * [Lightweight Multiplayer HTML5 Games with PubNub and melonJS] (http://www.pubnub.com/blog/lightweight-multiplayer-html5-games-with-pubnub-and-melonjs/) : An article that shows how easy it is to create multiplayer games with melonJS using PubNub as the communication arbiter.
-* [Implementing Particles with melonJS] (https://www.packtpub.com/books/content/implementing-particles-melonjs) : an article by Andre Antonio Schmitz. 
+* [Implementing Particles with melonJS] (https://www.packtpub.com/books/content/implementing-particles-melonjs) : an article by Andre Antonio Schmitz using melonJS 1.0.x. 
 * [4 Realtime Elements Every Multiplayer Game Dev Needs] (http://www.pubnub.com/blog/4-realtime-elements-every-multiplayer-game-dev-needs/) : an article that covers different aspects of multiplayer game dev that require a reliable realtime connection for gaming.
 * [How to create a flappy bird clone using melonJS] (https://www.packtpub.com/books/content/how-to-create-flappy-bird-clone-using-melonjs) (1.0.x) : a step by step guide on how to create a flappy bird clone !
 * [Resources for develop games using HTML5, Javascript and WebGL] (https://html5-game-development.zeef.com/andre.antonio.schmitz) (Some resources can be used for general game development) by Andre Antonio Schmit, Game Developer at Cian Games.
