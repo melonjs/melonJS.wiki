@@ -15,7 +15,7 @@ Welcome to the melonJS wiki, here you will find help, tutorial and documentation
 * [The Core Engine Explained](wiki/MelonJS-Core)
 * [Renderables](wiki/Renderables)
 * [Collision Shapes (melonJS 2.x+ only)](wiki/Shapes)
-* [Adding and Mainting Your Game Objects](wiki/Adding-and-Maintaining-Your-Game-Objects)
+* [Adding and Maintaining Your Game Objects](wiki/Adding-and-Maintaining-Your-Game-Objects)
 * [Resources](wiki/Resources)
 * [Building for production using the boilerplate (MelonJS boilerplate wiki)](https://github.com/melonjs/boilerplate/wiki/Building)
 
