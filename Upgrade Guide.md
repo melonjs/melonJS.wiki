@@ -1,6 +1,12 @@
 This page list the APIs change between melonJS release, and will provide you guideline to easily upgrade :
 
-# 1.1.x to 2.0.x
+
+# 2.0.x to 2.1.x (dev)
+
+#### Renderable
+* Renamed spritewidth/-height to framewidth/-height in `me.Sprite` and `me.AnimationSheet`, this will clarify the api and limit confusion with the property name usage.
+
+# 1.1.x to 2.0.x (stable)
 
 ### Collision Handling
 * world shape-based collision system : the former tile-based collision system has been replaced by the same SAT implementation used for entities. World collision shapes can be defined in Tiled using all standard objects like polygon (only convex with clockwise winding), ellipse, and polyline. Have a look at the [Platformer example](https://github.com/melonjs/melonJS/tree/99afd065b730712b6df0ec14a06fd5c1765d8cbc/examples/platformer) for details. You need to replace your "collision" tile layer with a "collision" object layer; the name is important.
