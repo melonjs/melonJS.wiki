@@ -17,6 +17,8 @@ me.video.init(640, 480, {
     maintainAspectRatio: true, 
     transparent: true
 });
+````
+
 # 1.1.x to 2.0.x (stable)
 
 ### Collision Handling
