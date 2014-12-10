@@ -7,7 +7,7 @@ This page list the APIs change between melonJS release, and will provide you gui
 * Renamed spritewidth/-height to framewidth/-height in `me.Sprite` and `me.AnimationSheet`, this will clarify the api and limit confusion with the property name usage.
 
 ### me.video
-* the `me.video.init` has been refactored to be more flexible in terms of arguments. It now requires 3 parameters: `width`, `height` and a list of properties for the various options :
+* the `me.video.init` has been refactored to be more flexible in terms of arguments. It now requires 3 parameters: `width`, `height` and a list of properties for the various options, all of them being optional :
 ````javascript
 // init the video with a 640x480 canvas
 me.video.init(640, 480, {
