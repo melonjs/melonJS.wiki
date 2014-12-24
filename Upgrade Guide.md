@@ -18,6 +18,7 @@ me.video.init(640, 480, {
     transparent: true
 });
 ````
+* the video `me.sys.scalingInterpolation` setting, that is used to enable or disable anti-aliasing, has been renamed to 'antiAlias' and is now available as part of the here above list of video option settings.
 
 # 1.1.x to 2.0.x (stable)
 
