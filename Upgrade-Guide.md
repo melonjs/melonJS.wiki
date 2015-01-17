@@ -3,10 +3,15 @@ This page list the APIs change between melonJS release, and will provide you gui
 
 # 2.0.x to 2.1.x (dev)
 
-#### Renderable
+### General
+* Most keyword and name lookups have been made *case-sensitive*. This affects file names, pooling, and container child searches.
+
+### Renderable
 * Renamed spritewidth/-height to framewidth/-height in `me.Sprite` and `me.AnimationSheet`, this will clarify the api and limit confusion with the property name usage.
 
-### me.video
+### Video
+* `me.CanvasRenderer` and `me.WebGLRenderer` are now classes that can be instantiated with the `new` keyword. This allows creating renderer objects that can be passed to any draw method; the draw will be performed to the destination renderer instead of the screen renderer.
+
 * the `me.video.init` has been refactored to be more flexible in terms of arguments. It now requires 3 parameters: `width`, `height` and a list of properties for the various options, all of them being optional :
 ````javascript
 // init the video with a 640x480 canvas
@@ -18,7 +23,17 @@ me.video.init(640, 480, {
     transparent: true
 });
 ````
-* the video `me.sys.scalingInterpolation` setting, that is used to enable or disable anti-aliasing, has been renamed to 'antiAlias' and is now available as part of the here above list of video option settings.
+
+* the video `me.sys.scalingInterpolation` setting, that is used to enable or disable anti-aliasing, has been renamed to `antiAlias` and is now available as part of the here above list of video option settings.
+
+* `me.TextureAtlas` has been renamed to `me.video.renderer.Texture`. The Texture class no longer supports sprite-sheet-in-texture-atlas; games should now use textures with each frame identified by its own atlas region.
+
+* `me.video.shader.gltexture2d` has been renamed to `me.video.shader.createTexture`
+
+* `me.video.shader.createShader` has been updated to accept vertex and fragment shader GLSL source arguments.
+
+### Matrix
+* `me.Matrix3d` has been removed; please use `me.Matrix2d` instead.
 
 # 1.1.x to 2.0.x (stable)
 
