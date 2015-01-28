@@ -10,17 +10,14 @@ This page list the APIs change between melonJS release, and will provide you gui
 * Renamed spritewidth/-height to `framewidth`/`frameheight` in `me.Sprite` and `me.AnimationSheet`, this will clarify the api and limit confusion with the property name usage.
 * In an effort to normalize objects constructor in melonJS, `me.Sprite` and `me.AnimationSheet` constructor signature have been update to follow the following pattern : `(x, y, settings)`, with settings being an object containing additional parameters (please see related documentation for further details). 
 
-As an example, the following will now create a new `me.Sprite` object :
-
+** As an example, the following will now create a new `me.Sprite` object :
 ````javascript
 // create a static Sprite Object
     mySprite = new me.Sprite (100, 100, {
     image : me.loader.getImage("mySpriteImage")
 });
 ````
-
-and the following a new `me.AnimationSheet` object :
-
+** and the following a new `me.AnimationSheet` object :
 ````javascript
 // standalone image
 var animationSheet = new me.AnimationSheet(0, 0, {
