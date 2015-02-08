@@ -2,7 +2,7 @@
 
 A quick look at some of the features we want to have completed by certain milestones. Including some API-breaking changes we expect.
 
-## 1.3.0
+## 2.1.0
 
 ### Improvements
 
