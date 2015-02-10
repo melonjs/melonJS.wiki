@@ -1,4 +1,4 @@
-[ShoeBox](http://renderhjs.net/shoebox/) is a free windows & mac application for combining images into a texture atlas. Now, for it to work with MelonJS, you need to use our settings file. Otherwise Melon doesn't know how to recognize it.
+[ShoeBox](http://renderhjs.net/shoebox/) is a free windows & mac application for combining images into a texture atlas. Now, for it to work with MelonJS, you need to use our settings file. Otherwise melonJS doesn't know how to recognize it.
 
 Grab this JSON(ish) code here:
 
