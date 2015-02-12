@@ -17,8 +17,8 @@ me.game.world.getChildByProp("name", /case-insensitive/i);
 As an example, the following will now create a new `me.Sprite` object :
 ````javascript
 // create a static Sprite Object
-    mySprite = new me.Sprite (100, 100, {
-    image : me.loader.getImage("mySpriteImage")
+var mySprite = new me.Sprite(100, 100, {
+    image: "mySpriteImage"
 });
 ````
 
