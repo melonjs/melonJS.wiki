@@ -5,6 +5,7 @@
 4. [How to enable and use the object pooling feature](#object_pooling)
 5. [Handling mouse or touch events on multiple overlapping objects](#overlapping_touches)
 6. [Using form inputs in your game](#form_inputs)
+7. [Resolving collisions properly](#collisions)
 
 ***
 
@@ -188,3 +189,23 @@ You can also style the HTML inputs with background and font-color, font styles, 
 And of course you can always manipulate the HTML element contents using the jQuery element reference, eg. with this.$input.val() and so on.
 
 ***
+
+### <a name="collisions"></a> **7. Resolving collisions properly :**
+
+Collision detection is hard! The naïve approach to detecting collisions in a pixel-perfect manner is identical to the naïve approach of detecting collisions in a tile grid. The only difference between these cases is granularity; the area of a "solid" rectangle, and the tradeoff is how fast it can run with different granularities. As it turns out, the naïve approach is also the easiest to understand and implement.
+
+Naïve collision detection checks for overlaps between two rectangles. That might be a sprite rectangle overlapping a tile, or a pixel overlapping another pixel; it's just a matter of granularity! This is called an [AABB test](http://en.wikipedia.org/wiki/Minimum_bounding_box#Axis-aligned_minimum_bounding_box), and it involves comparing the top, left, right, and bottom coordinates of both rectangles in end-end order: top<=>bottom, bottom<=>top, left<=>right, right<=>left. That's four comparisons total. It's pretty fast when the granularity is large!
+
+With melonJS, we want the best of both worlds; the accuracy of pixel-perfect collision detection with very high performance. To achieve this, the engine uses a combination of algorithms; [QuadTree](http://en.wikipedia.org/wiki/Quadtree), AABB tests, [SAT](http://en.wikipedia.org/wiki/Hyperplane_separation_theorem#Use_in_collision_detection) ... in roughly that order. QuadTree allows fast lookups of *nearby* objects which are candidates for collisions, the AABB test further filters objects that are definitely not colliding, and SAT performs very fast pixel-perfect collisions against arbitrary polygons and circles.
+
+But wait! Collision *detection* is only one part of the issue. The other part is how objects *respond* to collisions. Some objects are solid, so no object may pass through them. Other objects are only there to trigger events when another object touches it (but may freely move through the object). The finish line on a race course is one example of the latter; you don't want cars to run into the finish line like a brick wall. But you do want the race to end when the player's car crosses the finish line, and that is triggered by collision detection.
+
+Collision responses aren't even that black-and-white! The Platformer Example implements platform objects that players can pass through, jump through, land on, and drop down from. Maybe you want some objects to be "squishy" instead of solid concrete... Whatever the case, these responses are all taken care of by collision handlers. In melonJS, the collision handler is [`me.Entity.onCollision`](http://melonjs.github.io/docs/me.Entity.html#onCollision). It's a callback that accepts two arguments: `response` and `other`, and the return value is a Boolean that informs melonJS whether the response should be *applied* (`true`) or *ignored* (`false`). `response` is a [`me.collision.ResponseObject`](http://melonjs.github.io/docs/me.collision.html#ResponseObject), and `other` is just a reference to the other entity that is overlapping.
+
+While melonJS does a decent job at handling collision responses by default in a sane manner, there are some things that will throw you off-guard if you are not prepared. Here's the list of collision gotchas:
+
+* When a moving Entity hits the corner of a solid world shape, it has a chance of "bumping" to the side instead of coming to a dead stop. The "bumping" is perpendicular to the direction of momentum as described in [this forum post](https://groups.google.com/d/msg/melonjs/mteMY5EydAw/8BEjf2fKLSUJ). It's caused by SAT choosing the "shortest depth" of the overlap for use as the collision response vector. When dealing with velocities that are high enough to penetrate into a rectangle more than the corner it clips, the "shortest depth" will be perpendicular to the momentum. It can be fixed by choosing a better heuristic than "shortest depth" in the collision handler, e.g. direction of momentum always wins over "shortest depth".
+
+* The "shortest depth" heuristic also causes Entities to slowly slide down slopes when gravity is enabled. This is described in detail in [another forum post](https://groups.google.com/d/msg/melonjs/fSvQ728YYW8/BfABpcwJZsAJ), along with a suggested solution that forces the collision response upward instead of left or right.
+
+* Collision shapes with aligned edges (like rectangles that cover adjacent tiles) can cause moving Entities to get stuck on the inner corners as the Entity slides across what should be a flat surface. This is a well-known problem where "internal edges" confuse the collision *detection* system because collision responses are not applied simultaneously to all overlapping shapes, but individually, one-at-a-time. The general fix is using larger collision shapes, but a second solution is provided in [this forum post](https://groups.google.com/forum/#!msg/melonjs/_bvI0Ksc04U/DsrKHWpl_MMJ) which describes a method of velocity limiting against the colliding axis to prevent collisions with internal edges.
