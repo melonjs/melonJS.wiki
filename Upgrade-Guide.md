@@ -32,6 +32,8 @@ var animationSheet = new me.AnimationSheet(0, 0, {
 });
 ````
 
+* the `me.Font` API has been changed to accept a Renderer reference (as opposed to a Context2D reference previously) to better match the `me.BitmapFont` API, but also to be compatible with the WebGL renderer.
+
 ### Video
 * `me.CanvasRenderer` and `me.WebGLRenderer` are now classes that can be instantiated with the `new` keyword. This allows creating renderer objects that can be passed to any draw method; the draw will be performed to the destination renderer instead of the screen renderer.
 
