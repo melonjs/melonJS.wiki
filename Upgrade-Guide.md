@@ -11,8 +11,10 @@ me.game.world.getChildByProp("name", /case-insensitive/i);
 ```
 
 ### Renderable
-* Renamed spritewidth/-height to `framewidth`/`frameheight` in `me.Sprite` and `me.AnimationSheet`, this will clarify the api and limit confusion with the property name usage.
-* In an effort to normalize objects constructor in melonJS, `me.Sprite` and `me.AnimationSheet` constructor signature have been update to follow the following pattern : `(x, y, settings)`, with settings being an object containing additional parameters (please see related documentation for further details). 
+
+* Renamed spritewidth/-height to `framewidth`/`frameheight` in `me.Sprite`, `me.AnimationSheet` and `me.ImageLayer`; this will clarify the api and limit confusion with the property name usage.
+
+* In an effort to normalize class constructor in melonJS, constructor signatures have been update to follow the following pattern : `(x, y, settings)`, with settings being an object containing additional parameters (please see related documentation for further details).
 
 As an example, the following will now create a new `me.Sprite` object :
 ````javascript
@@ -32,7 +34,7 @@ var animationSheet = new me.AnimationSheet(0, 0, {
 });
 ````
 
-* the `me.Font` API has been changed to accept a Renderer reference (as opposed to a Context2D reference previously) to better match the `me.BitmapFont` API, but also to be compatible with the WebGL renderer.
+* The `me.Font` API has been changed to accept a Renderer reference (as opposed to a Context2D reference previously) to better match the `me.BitmapFont` API, but also to be compatible with the WebGL renderer.
 
 ### Video
 * `me.CanvasRenderer` and `me.WebGLRenderer` are now classes that can be instantiated with the `new` keyword. This allows creating renderer objects that can be passed to any draw method; the draw will be performed to the destination renderer instead of the screen renderer.
