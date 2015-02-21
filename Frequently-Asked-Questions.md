@@ -33,7 +33,7 @@
 ### <a name="packaging"></a> **2. How to package your game for Windows, Mac, or Linux :**
   * There are several solutions out-there, but one that is known to work very well with melonJS is [Node-Webkit] (https://github.com/rogerwang/node-webkit), a stand-alone chromium wrapper that will let you package and distribute your games natively for Windows, Mac, and Linux.
   * [atom-shell](https://github.com/atom/atom-shell) is newer, more frequently updated, and backed by Github for Atom.
-  * [brackets-shell](https://github.com/adobe/brackets-shell) is pretty much the same thing, made by Adobe for Brackets.
+  * [brackets-shell](https://github.com/adobe/brackets-shell) is pretty much the same thing, made by Adobe for Brackets. This one is based on CEF, which is updated infrequently.
   * Another known solution is [cross-walk](https://crosswalk-project.org/) that uses Chromium to provides the same HTML5 features and capabilities you would expect to find in most modern web browsers.
 
 ***
