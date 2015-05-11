@@ -1,7 +1,6 @@
 This page list the APIs change between melonJS release, and will provide you guideline to easily upgrade :
 
-
-# 2.0.x to 2.1.x (dev)
+# 2.0.x to 2.1.x
 
 ### General
 * Most keyword and name lookups have been made *case-sensitive*. This affects file names, pooling, and container child searches. If you need case-INsensitive container child searches, `me.Container.getChildByProp` and friends now accepts RegExp values.
