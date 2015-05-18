@@ -16,8 +16,8 @@ A really simple implementation of a renderable can be done as follows:
     var myRenderable = me.Renderable.extend({
         init : function() {
             // position, width, height
-            this._super(me.Renderable, "init", [new me.Vector2d(100, 100), 50, 50]);
-            this.z = 1;
+            this._super(me.Renderable, "init", [100, 100, 50, 50]);
+            this.z = 100;
         },
 
         draw : function(renderer) {
