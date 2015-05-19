@@ -1,4 +1,4 @@
-First create your physics data, publish it by using the JSON (Lime+Corona) Exporter.
+First create your physics data using the PE Tool, and publish it by using the JSON (Lime+Corona) Exporter.
 
 This should give you a file looking like this one for example :
 ````javascript
