@@ -45,7 +45,7 @@ myEntity = me.Entity.extend({
         // call the super constructor
         this._super(me.Entity, 'init', [x, y, settings]);
 
-        // add the "hotdog" shape to the entity body
+        // add the "hotdog" shape(s) to the entity body
         this.body.addShapesFromJSON(me.loader.getJSON("shapesdef"), "hotdog");
 
         // add the hotdog sprite
@@ -53,5 +53,6 @@ myEntity = me.Entity.extend({
     }
 });
 ````
-
 and that's it !
+
+PS: As a side note, and as the PE tool will automatically decomposes concave shapes into convex polygons, this will most probably define several shapes representing your original shape. This is of course supported by melonJS when resolving collision, but keep this in mind if you need to perform any manual operations on these shapes.
