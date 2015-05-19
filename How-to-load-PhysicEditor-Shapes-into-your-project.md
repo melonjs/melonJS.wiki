@@ -1,5 +1,7 @@
-First create your physics data using the PE Tool, and publish it by using the JSON (Lime+Corona) Exporter.
+First create your physics data using the Physic Editor Tool :
+![](https://cdn.codeandweb.com/img/physicseditor/features.jpg)
 
+And make sure that when publishing you use the JSON (Lime+Corona) Exporter.
 This should give you a file looking like this one for example :
 ````javascript
 { 
