@@ -1,4 +1,4 @@
-First create your physics data using the (Physic Editor Tool)[https://www.codeandweb.com/physicseditor] :
+First create your physics data using the [Physic Editor Tool](https://www.codeandweb.com/physicseditor) :
 ![](https://cdn.codeandweb.com/img/physicseditor/features.jpg)
 
 And make sure that when publishing you use the JSON (Lime+Corona) Exporter.
