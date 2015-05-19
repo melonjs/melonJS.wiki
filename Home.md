@@ -26,6 +26,7 @@ Welcome to the melonJS wiki, here you will find help, tutorial and documentation
 * [Upgrading to melonJS 1.0] (http://blog.ciangames.com/2014/08/upgrading-to-melonjs-10.html) : an article by Cian Games. for those still using older version of melonJS.
 * [Upgrading to melonJS 1.1] (http://blog.ciangames.com/2014/09/upgrading-to-melonjs-11.html) : Cian Games' second upgrade article, and highly recommended for it's walk-through style.
 * [Upgrading to melonJS 2.0] (http://blog.ciangames.com/2014/11/upgrading-to-melonjs-20.html) : Cian Games does it again! Another excellent upgrade article/walkthrough.
+* [Upgrading to melonJS 2.1] (http://blog.ciangames.com/2015/05/upgrading-to-melonjs-21.html) : Another version, another Cian Games' upgrade guide!
 * Using JavaScript and HTML5 to Develop Games: [Creating a Platformer Game with melonJS and Tiled] (http://www.informit.com/articles/article.aspx?p=2027857) [(PDF)](http://www.informit.com/content/images/9780321898388/samplepages/0321898389.pdf)
 * [melonJS: Anatomy of a Game Object] (http://blog.kodewerx.org/2013/04/melonjs-anatomy-of-game-object.html) : An article that dives into the inner workings of a game object, describing how they are updated and drawn.
 * [Lightweight Multiplayer HTML5 Games with PubNub and melonJS] (http://www.pubnub.com/blog/lightweight-multiplayer-html5-games-with-pubnub-and-melonjs/) : An article that shows how easy it is to create multiplayer games with melonJS using PubNub as the communication arbiter.
