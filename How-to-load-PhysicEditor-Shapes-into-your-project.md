@@ -27,7 +27,7 @@ Now it's time to add the resulting JSON file to your resources list, I will call
 {name: "shapesdef", type:"json", src: "data/json/shapesdef.json"}
 ````
 
-and finally it's time to use it to define the collision shape of your entity, which is easily done by calling the (`me.body.addShapesFromJSON()`)[http://melonjs.github.io/docs/me.Body.html#addShapesFromJSON] function from your constructor :
+and finally it's time to use it to define the collision shape of your entity, which is easily done by calling the [`me.body.addShapesFromJSON()`](http://melonjs.github.io/docs/me.Body.html#addShapesFromJSON) function from your constructor :
 
 ````javascript
 myEntity = me.Entity.extend({
