@@ -17,9 +17,9 @@ Welcome to the melonJS wiki, here you will find help, tutorial and documentation
 * [Collision Shapes (melonJS 2.x+ only)](wiki/Shapes)
 * [Adding and Maintaining Your Game Objects](wiki/Adding-and-Maintaining-Your-Game-Objects)
 * [Resources](wiki/Resources)
-* [Building for production using the boilerplate (MelonJS boilerplate wiki)](https://github.com/melonjs/boilerplate/wiki/Building)
+* [Building for production using the boilerplate (MelonJS boilerplate wiki)](wiki/Building)
 * [Configuring Shoebox](wiki/shoebox)
-* [How to load PhysicEditor shapes into your melonjs project](wiki/physiceditor)
+* [How to load PhysicEditor shapes into your melonjs project](wiki/How-to-load-PhysicEditor-Shapes-into-your-project)
 
 ### External Links
 * [Introduction to Tiled](http://gamedev.tutsplus.com/tutorials/level-design/introduction-to-tiled-map-editor) : Nick Bruner gives a basic introduction to the Tiled Map Editor, and shows how to use it to make a  map!
