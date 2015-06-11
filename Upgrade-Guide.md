@@ -1,6 +1,6 @@
 This page list the APIs change between melonJS release, and will provide you guideline to easily upgrade :
 
-# 2.0.x to 2.1.x
+# 2.0.x to 2.1.x (stable)
 
 ### General
 * Most keyword and name lookups have been made *case-sensitive*. This affects file names, pooling, and container child searches. If you need case-INsensitive container child searches, `me.Container.getChildByProp` and friends now accepts RegExp values.
@@ -61,7 +61,7 @@ me.video.init(640, 480, {
 ### Matrix
 * `me.Matrix3d` has been removed; please use `me.Matrix2d` instead.
 
-# 1.1.x to 2.0.x (stable)
+# 1.1.x to 2.0.x
 
 ### Collision Handling
 * world shape-based collision system : the former tile-based collision system has been replaced by the same SAT implementation used for entities. World collision shapes can be defined in Tiled using all standard objects like polygon (only convex with clockwise winding), ellipse, and polyline. Have a look at the [Platformer example](https://github.com/melonjs/melonJS/tree/99afd065b730712b6df0ec14a06fd5c1765d8cbc/examples/platformer) for details. You need to replace your "collision" tile layer with a "collision" object layer; the name is important.
