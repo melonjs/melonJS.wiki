@@ -1,5 +1,11 @@
 This page list the APIs change between melonJS release, and will provide you guideline to easily upgrade :
 
+# 2.1.x to 2.2.x (developement)
+
+### General
+* `String.contains` has been replaced by its ES6 equivalent : `String.includes`
+
+
 # 2.0.x to 2.1.x (stable)
 
 ### General
