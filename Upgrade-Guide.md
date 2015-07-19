@@ -6,7 +6,9 @@ This page list the APIs change between melonJS release, and will provide you gui
 * `String.contains` has been replaced by its ES6 equivalent : `String.includes`
 
 * `me.game.currentLevel` has been removed, if you need any information on the current level please use :
+
 ** `me.game.world` (or any container in which you loaded your level) : will provide a reference to the "live" loaded level (instantiated objects, layers, etc...)
+
 ** `me.LevelDirector.getCurrentLevel()` : will return a reference to the current level definition (level size, amount of objects, etc...)
 
 
