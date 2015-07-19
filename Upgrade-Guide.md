@@ -5,6 +5,9 @@ This page list the APIs change between melonJS release, and will provide you gui
 ### General
 * `String.contains` has been replaced by its ES6 equivalent : `String.includes`
 
+### Input
+`me.input.mouse` has been renamed to `me.input.pointer`; this is more consistent with the melonJS input/pointer API, as this object can not only represent a mouse, but also a pen or a finger.  
+
 ### TMX / Level
 `me.game.currentLevel` has been removed, if you need any information on the current level please use :
 * `me.game.world` (or any container in which you loaded your level) : will provide a reference to the "live" loaded level (instantiated objects, layers, etc...)
