@@ -75,6 +75,8 @@ me.video.init(640, 480, {
 
 * `me.video.shader.createShader()` has been updated to accept vertex and fragment shader GLSL source arguments.
 
+* `me.video.renderer.globalAlpha()` has bee updated to be a property: `me.video.renderer.globalAlpha`. Update any of your draw method calls that pull that value from the renderer parameter.
+
 ### Matrix
 * `me.Matrix3d` has been removed; please use `me.Matrix2d` instead.
 
