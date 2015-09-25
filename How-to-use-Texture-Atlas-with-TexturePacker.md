@@ -1,7 +1,7 @@
 [WIP]
 
 In this tutorial we are gonna to see how to :
-- use (TexturePacker)[https://www.codeandweb.com/texturepacker] to create a texture atlas
+- use [TexturePacker](https://www.codeandweb.com/texturepacker) to create a texture atlas
 - import the generated texture into a melonJS project
 - add a static sprite
 - add an animation
