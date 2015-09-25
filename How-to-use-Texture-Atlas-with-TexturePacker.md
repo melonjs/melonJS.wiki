@@ -6,7 +6,7 @@ In this tutorial we are gonna to see how to :
 - add a static sprite
 - add an animation
 
-# Create your Texture atlas with TexturePacker
+# create a Texture atlas
 
 # melonJS boilerplate
 
