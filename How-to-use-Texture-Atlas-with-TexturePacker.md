@@ -8,6 +8,10 @@ In this tutorial we are gonna to see how to :
 
 # create a Texture atlas
 
+![create new project](https://cloud.githubusercontent.com/assets/4033090/10099955/0678ac64-63c1-11e5-9dd8-73284057405e.png)
+
+![imported files](https://cloud.githubusercontent.com/assets/4033090/10100023/7a659c04-63c1-11e5-8f83-8693de9d7ee5.png)
+
 # melonJS boilerplate
 
 # add the static background
