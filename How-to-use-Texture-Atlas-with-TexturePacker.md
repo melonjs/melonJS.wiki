@@ -1,6 +1,11 @@
 [WIP]
 
-[!](https://cdn.codeandweb.com/img/featurecarousel/featurecarousel_texturepacker.png)
+![featurecarousel_texturepacker](https://cloud.githubusercontent.com/assets/4033090/10114747/0c568f58-6429-11e5-975a-f32eedfc1505.png)
+
+Using a texture Atlas will generally allow you to :
+- save memory, by packing all your sprites into a single texture
+- increase your framerate, by optimising the GPU usage
+- make your game starts faster, by loading a single texture
 
 In this tutorial we are gonna to see how to :
 - use [TexturePacker](https://www.codeandweb.com/texturepacker) to create a texture atlas
