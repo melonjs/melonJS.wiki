@@ -68,7 +68,7 @@ background.pos.set(me.game.viewport.width / 2, me.game.viewport.height / 2, 1);
 // add to the scene
 me.game.world.addChild(background);
 ````
-Note that as the default settings in TexturePacker is to use `center` as the anchorPoint, we set also set the default position for the background to the center of the screen, but you can of course change it to top-left or whatever you need.
+Note that as the default settings in TexturePacker is to use `center` as the anchorPoint, we also set the default position for the background to the center of the screen, but you can of course change it to top-left or whatever you need, and change the default position accordingly (that would be `[0, 0]` if top-left coordinates are used for the anchor point).
 
 Also, note that melonJS 3.x provides an alternate and easier way of creating directly a [`me.Sprite`](http://melonjs.github.io/docs/me.Sprite.html) using a texture atlas, as shown below :
 
@@ -90,7 +90,7 @@ me.game.world.addChild(background, 1);
 
 Finally we are going to add a renderable [animation](http://melonjs.github.io/docs/me.AnimationSheet.html) for our CapGuy [Entity](http://melonjs.github.io/docs/me.Entity.html).
 
-In our example we use a very simple Entity, that is display in the middle of the screen and move along the x axis until it leaves the screen. To add the renderable component we just simply add the following :
+In our example we use a very simple Entity, that is displayed in the middle of the screen and move along the x axis until it leaves the screen. To add the renderable component to our Entity, we just simply add the following :
 
 ````javascript
     // create an animation using the cap guy sprites, and add as renderable
