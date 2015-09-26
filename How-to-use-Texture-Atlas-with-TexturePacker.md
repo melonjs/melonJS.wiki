@@ -1,5 +1,7 @@
 [WIP]
 
+[!](https://cdn.codeandweb.com/img/featurecarousel/featurecarousel_texturepacker.png)
+
 In this tutorial we are gonna to see how to :
 - use [TexturePacker](https://www.codeandweb.com/texturepacker) to create a texture atlas
 - import the generated texture into a melonJS project
