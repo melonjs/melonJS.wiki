@@ -13,7 +13,9 @@ To create a new texture atlas, simply start TexturePacker and select the generic
 
 ![imported files](https://cloud.githubusercontent.com/assets/4033090/10100023/7a659c04-63c1-11e5-8f83-8693de9d7ee5.png)
 
-Also we recommend not to use texture rotation when possible (although this will increase the final texture size), as it forces melonJS to apply a default rotation angle when drawing sprites and, based on how many sprites are to be displayed, can impact performance.
+Recommended settings :
+- use "Power of Two" size for the texture, to optimize the use of GPU memory
+- we recommend not to use texture rotation when possible (although this will increase the final texture size), as it forces melonJS to apply a default rotation angle when drawing sprites and, based on how many sprites are to be displayed, can impact performance.
 
 # melonJS boilerplate
 
