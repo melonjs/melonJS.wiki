@@ -10,19 +10,25 @@ Using a texture Atlas will generally allow you to :
 In this tutorial we are gonna to see how to :
 - use [TexturePacker](https://www.codeandweb.com/texturepacker) to create a texture atlas
 - import the generated texture into a melonJS project
-- add a static sprite
-- add an animation
+- add a static renderable sprite
+- add a renderable animation
 
 # create a Texture atlas
 
 To create a new texture atlas, simply start TexturePacker and select the generic JSON (Array) framework :
 ![create new project](https://cloud.githubusercontent.com/assets/4033090/10099955/0678ac64-63c1-11e5-9dd8-73284057405e.png)
 
+Then drag & drop the directory containing your sprite images to the Sprites area of TexturePacker. TexturePacker will automatically load and lay out all image files. For this example we use the assets from the texture packer example [here](https://github.com/melonjs/melonJS/tree/master/examples/texturepacker/data/img/assets) (see the cityscene folder).
+
 ![imported files](https://cloud.githubusercontent.com/assets/4033090/10100023/7a659c04-63c1-11e5-8f83-8693de9d7ee5.png)
 
+After that use the file selection button to enter a Data file, name it `cityscene.json` and place it in the [img] folder (to follow the melonJS boilerplate structure), and do the same for the texture file by choosing `cityscene.png` in Texture file's file selector (also place it in the same folder).
+
 Recommended settings :
-- use "Power of Two" size for the texture, to optimize the use of GPU memory
+- use "Power of Two" size for the texture, especially if you do plan to use the webGL renderer, to optimize the use of GPU memory
 - we recommend not to use texture rotation when possible (although this will increase the final texture size), as it forces melonJS to apply a default rotation angle when drawing sprites and, based on how many sprites are to be displayed, can impact performance.
+
+Finally press the [Publish sprite sheet] to create the sprite sheet, and we are done in TexturePacker !
 
 # melonJS boilerplate
 
