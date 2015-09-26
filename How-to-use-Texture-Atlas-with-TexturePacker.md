@@ -30,7 +30,29 @@ Recommended settings :
 
 Finally press the [Publish sprite sheet] to create the sprite sheet, and we are done in TexturePacker !
 
-# melonJS boilerplate
+# import the generated texture into a melonJS project
+
+As this tutorial is focusing on using TexturePacker, we will assume that you are already familiar with melonJS and that you have at least a first project up & running. If you need help on starting with melonJS, we recommend you to check either our [platformer](http://melonjs.github.io/tutorial-platformer/) or [space invaders](http://melonjs.github.io/tutorial-space-invaders/) tutorial.
+
+## Loading the texture atlas and sprite sheet in melonJS :
+
+the first step is of course to add our two files to the list of assets to be loaded :`
+````javascript
+game.resources = [
+    { name : "texture", type : "json", src : "data/img/cityscene.json" },
+    { name : "texture", type : "image", src : "data/img/cityscene.png" }
+];
+````
+(note that this is automatically managed by our [boilerplate](https://github.com/melonjs/boilerplate), as it builds the resources list and exposes it to your app as game.resources (build/js/resources.js) when using the grunt serve task)
+
+Then let's create a global reference of our [Texture](http://melonjs.github.io/docs/me.CanvasRenderer.Texture.html) under the `game` namespace, so that we can reuse it later : 
+````javascript
+// load the texture atlas file
+game.texture = new me.video.renderer.Texture(
+   me.loader.getJSON("texture"),
+   me.loader.getImage("texture")
+);
+````
 
 # add the static background
 
