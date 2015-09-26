@@ -50,8 +50,8 @@ Then let's create a global reference of our [Texture](http://melonjs.github.io/d
 ```javascript
 // load the texture atlas file
 game.texture = new me.video.renderer.Texture(
-   me.loader.getJSON("texture"),
-   me.loader.getImage("texture")
+    me.loader.getJSON("texture"),
+    me.loader.getImage("texture")
 );
 ```
 
@@ -99,13 +99,13 @@ Finally we are going to add a renderable [animation](http://melonjs.github.io/do
 In our example we use a very simple Entity, that is displayed in the middle of the screen and move along the x axis until it leaves the screen. To add the renderable component to our Entity, we just simply add the following to the Entity constructor :
 
 ```javascript
-    // create an animation using the cap guy sprites, and add as renderable
-    this.renderable = game.texture.createAnimationFromName([
-        "capguy/walk/0001", "capguy/walk/0002",
-        "capguy/walk/0003", "capguy/walk/0004",
-        "capguy/walk/0005", "capguy/walk/0006",
-        "capguy/walk/0007", "capguy/walk/0008"
-    ]);
+// create an animation using the cap guy sprites, and add as renderable
+this.renderable = game.texture.createAnimationFromName([
+    "capguy/walk/0001", "capguy/walk/0002",
+    "capguy/walk/0003", "capguy/walk/0004",
+    "capguy/walk/0005", "capguy/walk/0006",
+    "capguy/walk/0007", "capguy/walk/0008"
+]);
 ```
 
 We just use the default animation here, which contains all defined frames. Of course it's also possible to define other animations using the [`addAnimation`](http://melonjs.github.io/docs/me.AnimationSheet.html#addAnimation) function.
