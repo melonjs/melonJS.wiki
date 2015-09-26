@@ -54,7 +54,39 @@ game.texture = new me.video.renderer.Texture(
 );
 ````
 
+make sure of you course to do this after all resources have been preloaded (in our example we created from the `loaded` function callback).
+
 # add the static background
+
+Adding a static background is pretty easy, and for that we will use the sprite from our texture called background.
+From your play screen `onResetEvent` function :
+
+````javascript        
+// add the Background
+var background = game.texture.createSpriteFromName("background");
+// set position to the middle of the viewport
+// (as the sprite anchorPoint is (0.5, 0.5)
+background.pos.set(me.game.viewport.width / 2, me.game.viewport.height / 2, 1);
+// add to the scene
+me.game.world.addChild(background);
+````
+Note that as the default settings in TexturePacker is to use `center` as the anchorPoint, we set also set the default position for the background to the center of the screen, but you can of course change it to top-left or whatever you need.
+
+Also, note that melonJS 3.x provides an alternate and easier way of creating a [`me.Sprite`](http://melonjs.github.io/docs/me.Sprite.html) object from a texture atlas, as shown below :
+
+````javascript        
+// add the Background with default position to the middle of the viewport
+var background = new me.Sprite(
+    me.game.viewport.width / 2, 
+    me.game.viewport.height / 2,
+    {
+        image: game.texture,
+        region : ""background".png"
+    }
+);
+// add to the scene
+me.game.world.addChild(background, 1);
+````
 
 # add the cap guy animation
 
