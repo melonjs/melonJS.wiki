@@ -1,5 +1,3 @@
-[WIP]
-
 ![featurecarousel_texturepacker](https://cloud.githubusercontent.com/assets/4033090/10114747/0c568f58-6429-11e5-975a-f32eedfc1505.png)
 
 Using a texture Atlas will generally allow you to :
