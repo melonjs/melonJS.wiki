@@ -72,7 +72,7 @@ me.game.world.addChild(background);
 ````
 Note that as the default settings in TexturePacker is to use `center` as the anchorPoint, we set also set the default position for the background to the center of the screen, but you can of course change it to top-left or whatever you need.
 
-Also, note that melonJS 3.x provides an alternate and easier way of creating a [`me.Sprite`](http://melonjs.github.io/docs/me.Sprite.html) object from a texture atlas, as shown below :
+Also, note that melonJS 3.x provides an alternate and easier way of creating directly a [`me.Sprite`](http://melonjs.github.io/docs/me.Sprite.html) using a texture atlas, as shown below :
 
 ````javascript        
 // add the Background with default position to the middle of the viewport
