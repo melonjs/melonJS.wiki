@@ -90,5 +90,24 @@ me.game.world.addChild(background, 1);
 
 # add the cap guy animation
 
+Finally we are going to add a renderable [animation](http://melonjs.github.io/docs/me.AnimationSheet.html) for our CapGuy [Entity](http://melonjs.github.io/docs/me.Entity.html).
+
+In our example we use a very simple Entity, that is display in the middle of the screen and move along the x axis until it leaves the screen. To add the renderable component we just simply add the following :
+
+````javascript
+    // create an animation using the cap guy sprites, and add as renderable
+    this.renderable = game.texture.createAnimationFromName([
+        "capguy/walk/0001", "capguy/walk/0002",
+        "capguy/walk/0003", "capguy/walk/0004",
+        "capguy/walk/0005", "capguy/walk/0006",
+        "capguy/walk/0007", "capguy/walk/0008"
+    ]);
+````
+we just use the default animation here, but it's of course then possible to add specific animation using the regular [`addAnimation`](http://melonjs.github.io/docs/me.AnimationSheet.html#addAnimation) function.
+
+And voila !
+
 # source code
+
+Full source code of this example is available in our repository at :
 https://github.com/melonjs/melonJS/tree/master/examples/texturepacker
