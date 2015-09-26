@@ -83,7 +83,7 @@ var background = new me.Sprite(
     me.game.viewport.width / 2, 
     me.game.viewport.height / 2,
     {
-        image: game.texture,
+        image : game.texture,
         region : "background.png"
     }
 );
