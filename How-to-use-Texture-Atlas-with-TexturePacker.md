@@ -30,7 +30,7 @@ Finally press the [Publish sprite sheet] to create the sprite sheet, and we are 
 
 # import the generated texture into a melonJS project
 
-As this tutorial is focusing on using TexturePacker, we will assume that you are already familiar with melonJS and that you have at least a first project up & running. If you need help on starting with melonJS, we recommend you to check either our [platformer](http://melonjs.github.io/tutorial-platformer/) or [space invaders](http://melonjs.github.io/tutorial-space-invaders/) tutorial.
+As this tutorial is focusing on using TexturePacker, we will assume that you are already familiar with melonJS and that you have at least a first project up & running. If you need help on starting with melonJS, we recommend you to first check either our [platformer](http://melonjs.github.io/tutorial-platformer/) or [space invaders](http://melonjs.github.io/tutorial-space-invaders/) tutorial.
 
 ## Loading the texture atlas and sprite sheet in melonJS :
 
