@@ -17,7 +17,7 @@ Welcome to the melonJS wiki, here you will find help, tutorial and documentation
 * [Collision Shapes (melonJS 2.x+ only)](wiki/Shapes)
 * [Adding and Maintaining Your Game Objects](wiki/Adding-and-Maintaining-Your-Game-Objects)
 * [Resources](wiki/Resources)
-* [Building for production using the boilerplate (MelonJS boilerplate wiki)](wiki/Building)
+* [Building for production using the boilerplate](https://github.com/melonjs/boilerplate/wiki/Building)
 * [Configuring Shoebox](wiki/shoebox)
 * [How to load PhysicEditor shapes into your melonjs project](wiki/How-to-load-PhysicEditor-Shapes-into-your-project)
 * [How to use Texture Atlas with TexturePacker](wiki/How-to-use-Texture-Atlas-with-TexturePacker)
