@@ -9,3 +9,6 @@ Grab this JSON(ish) code here:
 And save it on your computer. Give it any name, but be sure it has the extension `sbx`. Once you have shoebox installed, double click the sbx file. The extension should register with shoebox, and it will load the settings.
 
 To use it in game, simply use the `me.TextureAtlas` class: [http://melonjs.github.io/docs/me.TextureAtlas.html](http://melonjs.github.io/docs/me.TextureAtlas.html)
+
+For a simple example of using Shoebox, you can also have a look at our github repository here :
+https://github.com/melonjs/melonJS/tree/master/examples/shoebox
