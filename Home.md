@@ -9,6 +9,7 @@ Welcome to the melonJS wiki, here you will find help, tutorial and documentation
 * [Blog] (http://blog.melonjs.org) : official melonJS blog
 * [Code Snippets] (https://github.com/melonjs/melonJS/wiki/Code-Snippets) : a collection of useful code snippets
 * [Upgrade Guide] (https://github.com/melonjs/melonJS/wiki/Upgrade-Guide) : APIs change guideline when upgrading from a previous version
+* [Tiled Wiki] (https://github.com/bjorn/tiled/wiki) : Link to Tiled wiki and related documentation/help.
 
 ### Details & Usage
 * [The Core Engine Explained](wiki/MelonJS-Core)
@@ -19,7 +20,6 @@ Welcome to the melonJS wiki, here you will find help, tutorial and documentation
 * [Building for production using the boilerplate](https://github.com/melonjs/boilerplate/wiki/Building)
 
 ### Third-Party Tools Usage
-* [Tiled Wiki] (https://github.com/bjorn/tiled/wiki) : Link to Tiled wiki and related documentation/help.
 * [How to configure Shoebox for melonJS](wiki/shoebox)
 * [How to use TexturePacker with melonJS](wiki/How-to-use-Texture-Atlas-with-TexturePacker)
 * [How to load PhysicEditor shapes into your melonjs project](wiki/How-to-load-PhysicEditor-Shapes-into-your-project)
