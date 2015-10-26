@@ -18,7 +18,7 @@ This page list the APIs change between melonJS release, and will provide you gui
 ### Input
 `me.input.mouse` has been renamed to `me.input.pointer`; this is more consistent with the melonJS input/pointer API, as this object can not only represent a mouse, but also a pen or a finger.  
 
-### TMX / Level
+### Containers
 * object containers now have an auto-depth feature that will automatically increment a child z value when added.
 
 ### TMX / Level
