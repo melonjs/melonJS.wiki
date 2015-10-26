@@ -9,7 +9,6 @@ Welcome to the melonJS wiki, here you will find help, tutorial and documentation
 * [Blog] (http://blog.melonjs.org) : official melonJS blog
 * [Code Snippets] (https://github.com/melonjs/melonJS/wiki/Code-Snippets) : a collection of useful code snippets
 * [Upgrade Guide] (https://github.com/melonjs/melonJS/wiki/Upgrade-Guide) : APIs change guideline when upgrading from a previous version
-* [Tiled Wiki] (https://github.com/bjorn/tiled/wiki) : Link to Tiled wiki and related documentation/help.
 
 ### Details & Usage
 * [The Core Engine Explained](wiki/MelonJS-Core)
@@ -18,9 +17,12 @@ Welcome to the melonJS wiki, here you will find help, tutorial and documentation
 * [Adding and Maintaining Your Game Objects](wiki/Adding-and-Maintaining-Your-Game-Objects)
 * [Resources](wiki/Resources)
 * [Building for production using the boilerplate](https://github.com/melonjs/boilerplate/wiki/Building)
-* [Configuring Shoebox](wiki/shoebox)
+
+### Third-Party Tools Usage
+* [Tiled Wiki] (https://github.com/bjorn/tiled/wiki) : Link to Tiled wiki and related documentation/help.
+* [How to configure Shoebox for melonJS](wiki/shoebox)
+* [How to use TexturePacker with melonJS](wiki/How-to-use-Texture-Atlas-with-TexturePacker)
 * [How to load PhysicEditor shapes into your melonjs project](wiki/How-to-load-PhysicEditor-Shapes-into-your-project)
-* [How to use Texture Atlas with TexturePacker](wiki/How-to-use-Texture-Atlas-with-TexturePacker)
 
 ### External Links
 * [Introduction to Tiled](http://gamedev.tutsplus.com/tutorials/level-design/introduction-to-tiled-map-editor) : Nick Bruner gives a basic introduction to the Tiled Map Editor, and shows how to use it to make a  map!
