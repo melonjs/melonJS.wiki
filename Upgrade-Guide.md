@@ -19,7 +19,7 @@ This page list the APIs change between melonJS release, and will provide you gui
 * `me.input.mouse` has been renamed to `me.input.pointer`; this is more consistent with the melonJS input/pointer API, as this object can not only represent a mouse, but also a pen or a finger.  
 
 ### Containers
-* object containers now have an auto-depth feature that will automatically increment a child z value when added.
+* object containers now have an `auto-depth` feature that will automatically increment a child z value when added.
 
 ### TMX / Level
 * `me.game.currentLevel` has been removed; if you need any information on the current level please use `me.game.world` (or any container in which you loaded your level) to get a reference to the "live" loaded level (instantiated objects, layers, etc...), or `me.LevelDirector.getCurrentLevel()` to get a reference to the current level definition (level size, amount of objects, etc...)
