@@ -16,15 +16,15 @@ This page list the APIs change between melonJS release, and will provide you gui
 * renderable are now positioned respectively to its anchor and the Entity's body anchor. Default value have also been changed to the center `[0.5, 0.5]`
 
 ### Input
-`me.input.mouse` has been renamed to `me.input.pointer`; this is more consistent with the melonJS input/pointer API, as this object can not only represent a mouse, but also a pen or a finger.  
+* `me.input.mouse` has been renamed to `me.input.pointer`; this is more consistent with the melonJS input/pointer API, as this object can not only represent a mouse, but also a pen or a finger.  
 
 ### Containers
 * object containers now have an auto-depth feature that will automatically increment a child z value when added.
 
 ### TMX / Level
-`me.game.currentLevel` has been removed, if you need any information on the current level please use :
-* `me.game.world` (or any container in which you loaded your level) : will provide a reference to the "live" loaded level (instantiated objects, layers, etc...)
-* `me.LevelDirector.getCurrentLevel()` : will return a reference to the current level definition (level size, amount of objects, etc...)
+* `me.game.currentLevel` has been removed, if you need any information on the current level please use :
+** `me.game.world` (or any container in which you loaded your level) : will provide a reference to the "live" loaded level (instantiated objects, layers, etc...)
+** `me.LevelDirector.getCurrentLevel()` : will return a reference to the current level definition (level size, amount of objects, etc...)
 * `me.ImageLayer` is now drawn relative to the viewport boundary, and can be anchored appropriately
 * the `me.TMXTileMap.moveToCenter` and `me.TMXTileMap.reset` methods have been removed 
 
