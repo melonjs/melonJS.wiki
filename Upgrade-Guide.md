@@ -22,9 +22,7 @@ This page list the APIs change between melonJS release, and will provide you gui
 * object containers now have an auto-depth feature that will automatically increment a child z value when added.
 
 ### TMX / Level
-* `me.game.currentLevel` has been removed, if you need any information on the current level please use :
-** `me.game.world` (or any container in which you loaded your level) : will provide a reference to the "live" loaded level (instantiated objects, layers, etc...)
-** `me.LevelDirector.getCurrentLevel()` : will return a reference to the current level definition (level size, amount of objects, etc...)
+* `me.game.currentLevel` has been removed, if you need any information on the current level please use `me.game.world` (or any container in which you loaded your level) to get a reference to the "live" loaded level (instantiated objects, layers, etc...), or `me.LevelDirector.getCurrentLevel()` to get a reference to the current level definition (level size, amount of objects, etc...)
 * `me.ImageLayer` is now drawn relative to the viewport boundary, and can be anchored appropriately
 * the `me.TMXTileMap.moveToCenter` and `me.TMXTileMap.reset` methods have been removed 
 
