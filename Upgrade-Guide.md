@@ -16,7 +16,8 @@ This page list the APIs change between melonJS release, and will provide you gui
 * renderable are now positioned respectively to its anchor and the Entity's body anchor. Default value have also been changed to the center `[0.5, 0.5]`
 
 ### Input
-* `me.input.mouse` has been renamed to `me.input.pointer`; this is more consistent with the melonJS input/pointer API, as this object can not only represent a mouse, but also a pen or a finger.  
+* `me.input.mouse` has been renamed to `me.input.pointer`; this is more consistent with the melonJS input/pointer API, as this object can not only represent a mouse, but also a pen or a finger.
+* the `me.event.MOVEMOVE`event name has been renamed to`me.event.POINTERMOVE`, as well to be more consistent with the pointer API.
 
 ### Containers
 * object containers now have an `auto-depth` feature that will automatically increment a child z value when added.
