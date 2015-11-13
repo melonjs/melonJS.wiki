@@ -1,4 +1,5 @@
-First create your physics data using the [Physic Editor Tool](https://cloud.githubusercontent.com/assets/4033090/11137962/ba1421fc-89f7-11e5-95d5-5e4d2b1a0295.png)
+First create your physics data using the [Physic Editor Tool](https://www.codeandweb.com/physicseditor)
+![featurecarousel_physiceditor](https://cloud.githubusercontent.com/assets/4033090/11137962/ba1421fc-89f7-11e5-95d5-5e4d2b1a0295.png)
 
 And make sure that when publishing you use the JSON (Lime+Corona) Exporter.
 This should give you a file looking like this one for example :
