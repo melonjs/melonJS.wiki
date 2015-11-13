@@ -13,8 +13,9 @@ In this tutorial we are going to see how to :
 
 # Create a Texture atlas
 
-To create a new texture atlas, simply start TexturePacker and select the generic JSON (Array) format :
-![create new project](https://cloud.githubusercontent.com/assets/4033090/10099955/0678ac64-63c1-11e5-9dd8-73284057405e.png)
+To create a new texture atlas, star by opening TexturePacker, and choose the melonJS data format (It works as well with the generic JSON Array data format but does not contain the optimizations and presets for melonJS). You should see a screen similar to the one below after you've installed TexturePacker:
+
+![create new project](https://cloud.githubusercontent.com/assets/4033090/11137431/921f57de-89f2-11e5-84d2-2ed1d0bbfc25.png)
 
 Then drag & drop the directory containing your sprite images to the Sprites area of TexturePacker. TexturePacker will automatically load and lay out all image files. For this example we use the assets from the texture packer example [here](https://github.com/melonjs/melonJS/tree/master/examples/texturepacker/data/img/assets) (see the cityscene folder).
 
