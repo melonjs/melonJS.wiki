@@ -111,6 +111,31 @@ this.renderable = game.texture.createAnimationFromName([
 
 We just use the default animation here, which contains all defined frames. Of course it's also possible to define other animations using the [`addAnimation`](http://melonjs.github.io/docs/me.AnimationSheet.html#addAnimation) function.
 
+If you start the demo now you'll see CapGuy walking... but he's not yet moving. Let's add the following code block to `entity.js`
+
+```javascript
+/**
+ * manage the enemy movement
+ */
+update : function (dt) {
+
+    // just manually change the guy position
+    this.pos.x += 0.3*dt;
+
+    // repeat once leaving the viewport
+    if (this.pos.x >= me.game.viewport.width) {
+        this.pos.x = 0;
+    }
+
+    // call the parent function
+    this._super(me.Entity, "update", [dt]);
+
+    return true;
+}
+````
+
+This will moves CapGuy a bit to the right. (`dt` is the time difference between the last frame and the current frame, and we use this here as a base for the update keeps the animation speed constant). The `if` block resets CapGuy to the left border after he left to the right.
+
 And voila !
 
 # Source code
