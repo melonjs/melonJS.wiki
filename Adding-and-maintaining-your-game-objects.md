@@ -40,7 +40,7 @@ When MelonJS changes state and loads another `me.ScreenObject`, the world object
 
 ## The entity pool
 
-The entity pool is a way of managing your objects without having to create new ones unless you absolutely need them. The [tutorial](http://melonjs.org/tutorial) uses examples on combining tiled with the entity pool. The docs also cover basic usage [here](http://melonjs.github.io/docs/me.entityPool.html).
+The entity pool is a way of managing your objects without having to create new ones unless you absolutely need them. The [tutorial](http://melonjs.org/tutorial) uses examples on combining tiled with the entity pool. The docs also cover basic usage [here](http://melonjs.github.io/docs/me.pool.html).
 
 The key is to tell the pool what objects you want. Just be sure to only call it once, such as in your screen setup:
 
