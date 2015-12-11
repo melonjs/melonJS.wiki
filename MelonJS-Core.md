@@ -51,7 +51,7 @@ Delta time is passed to the update call since 1.0. If you are using 0.9.x and ne
 
 The update method is expected to return a boolean or a falsey value. The update return value tells the engine if the particular object should be re-drawn. It is a good practice to only return true from your update methods when you absolutely need to, such as having your entity fall (`this.body.vel.x !== 0`) due to gravity. The tutorial mentions this with the HUD: https://github.com/melonjs/tutorial/blob/gh-pages/tutorial_step2/js/entities/HUD.js#L59.
 
-Once all updates are complete, the draw cycle begins iff any of the update functions have returned `true`. If all update functions return some falsey value, all draws are skipped for this frame. This is an optimization for screens that have no activity.
+Once all updates are complete, the draw cycle begins if any of the update functions have returned `true`. If all update functions return some falsey value, all draws are skipped for this frame. This is an optimization for screens that have no activity.
 
 The container draw function checks all of its child objects in the same way. Ensures the game is not paused, and that the object is either in view or set to always update. It also checks if the object is considered a renderable (`isRenderable` set to true). There may be some objects you want to have update in the game loop, but not draw anything.
 
