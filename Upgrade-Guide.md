@@ -11,6 +11,7 @@ This page list the APIs change between melonJS release, and will provide you gui
 
 ### Renderables
 * renderables are now using a 3d Vector for position, using the z axis for layer ordering, which means that the `z` value is now available as a component of the renderable `pos` property. This applies to all objects derivating from the `me.Renderable` class, including `me.Entity`.
+* Default value for the anchor point has been changed to the center [0.5, 0.5]
 
 ### Entity 
 * renderable are now positioned respectively to its anchor and the Entity's body anchor. Default value have also been changed to the center `[0.5, 0.5]`
