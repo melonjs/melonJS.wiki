@@ -1,6 +1,6 @@
 This page list the APIs change between melonJS release, and will provide you guideline to easily upgrade :
 
-# 2.1.x to 3.0.x (development)
+# 2.1.x to 3.0.x (stable)
 
 ### ES6
 * `String.contains` and `Number.sign` have been respectively replaced by their ES6 equivalent : `String.includes` and `Math.sign`
