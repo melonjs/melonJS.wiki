@@ -66,18 +66,20 @@ For short sound effects, Apple recommends using uncompressed PCM in a CAFF conta
 
 If you want convert your sound files to CAFF, use the following commands in your terminal:
 
-### sound effects should be in uncompressed PCM format:
-`afconvert -f caff -d LEI16@44100 -c 1 soundfile.wav`
+* sound effects should be in uncompressed PCM format:
 
-### music can be compressed with AAC
-`afconvert -f caff -d aac -c 1 music.wav`
+  `afconvert -f caff -d LEI16@44100 -c 1 soundfile.wav`
+* music can be compressed with AAC
+
+  `afconvert -f caff -d aac -c 1 music.wav`
+
 Ejecta will play all sound files < 512kb with OpenAL. Above 512kb Apple's AVAudioPlayer is used. You can change this limit in Classes/Ejecta/EJAudio/EJBindingAudio.h.
 
-Also make sure melonJS searches for .caf files instead of loading .mp3 or .m4a, make sure you put it in the list of supported file format when initialising the audio :
+Also make sure melonJS searches for .caf files instead of loading .mp3 or .ogg, make sure you put it in the list of supported file format when initialising the audio :
 
 ````javascript
 // initialize the "sound engine"
-me.audio.init(me.device.ejecta? "caf,m4a" : "mp3,ogg");
+me.audio.init(me.device.ejecta? "caf" : "mp3,ogg");
 ````
 
 Few final considerations to keep in mind as well :
