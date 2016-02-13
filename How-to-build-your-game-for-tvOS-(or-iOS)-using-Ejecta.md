@@ -58,6 +58,28 @@ game.onload();
 
 The `index.js` is the biggest part of the `porting` effort, once done, you are good to go and you should be able to compile and run your game under the Simulator.
 
+## Audio format 
+
+Ejecta loads MP3, M4A and Apple's CAFF format; Ogg Vorbis is not supported at this time.
+
+For short sound effects, Apple recommends using uncompressed PCM in a CAFF container while Music should be compressed with AAC. However, MP3 should work just fine as well.
+
+If you want convert your sound files to CAFF, use the following commands in your terminal:
+
+### sound effects should be in uncompressed PCM format:
+`afconvert -f caff -d LEI16@44100 -c 1 soundfile.wav`
+
+### music can be compressed with AAC
+`afconvert -f caff -d aac -c 1 music.wav`
+Ejecta will play all sound files < 512kb with OpenAL. Above 512kb Apple's AVAudioPlayer is used. You can change this limit in Classes/Ejecta/EJAudio/EJBindingAudio.h.
+
+Also make sure melonJS searches for .caf files instead of loading .mp3 or .m4a, make sure you put it in the list of supported file format when initialising the audio :
+
+````javascript
+// initialize the "sound engine"
+me.audio.init(me.device.ejecta? "caf,m4a" : "mp3,ogg");
+````
+
 Few final considerations to keep in mind as well :
 * Ejecta does not support TMX/XML loading, so be sure your levels are exported in JSON format
 * It's pretty easy to do step-by-step debugging for our own script, since as soon as the simulator is running, you can access it through your browser debugging tools (as if it was a real device connected).
