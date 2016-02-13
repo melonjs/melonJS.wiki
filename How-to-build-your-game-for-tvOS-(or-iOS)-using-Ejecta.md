@@ -82,7 +82,8 @@ Also make sure melonJS searches for .caf files instead of loading .mp3 or .ogg, 
 me.audio.init(me.device.ejecta? "caf" : "mp3,ogg");
 ````
 
-Few final considerations to keep in mind as well :
+## Few final considerations
+Additional things to keep in mind as well :
 * Ejecta does not support TMX/XML loading, so be sure your levels are exported in JSON format
 * It's pretty easy to do step-by-step debugging for our own script, since as soon as the simulator is running, you can access it through your browser debugging tools (as if it was a real device connected).
 * Performances under the simulator will be slower than the real hardware. So although the Simulator is always a good tool to check on your memory usage or profile your code, always make sure you check the final result on the real hardware if you have any concerns on perfomances
