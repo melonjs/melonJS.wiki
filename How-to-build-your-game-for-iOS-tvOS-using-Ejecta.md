@@ -1,0 +1,62 @@
+In this tutorial we will explain how to build your game under Xcode using [Ejecta](http://impactjs.com/ejecta) so that it can be deployed to the new Apple TV (or on any iOS device as well).  The below content is largely inspired by the Ejecta overview and adapted to work with melonJS.
+
+## Prerequisites :
+* a Mac (to run Xcode)
+* XCode 7.1 or Higher
+* [Ejecta 2.0](http://impactjs.com/files/ejecta-2.0.zip) (Stable release) or higher
+
+## Getting Started
+After you've downloaded and unzipped Ejecta and loaded the Ejecta.xcodeproj file in XCode, it's a good idea to rename the project: in XCode, select the project in the upper left corner of the sidebar and hit enter. You can now rename the project; hit enter again and XCode will ask you to rename a bunch of other stuff as well – choose Rename.
+
+The XCode project has two build targets: "Ejecta" - for the iOS version and "Ejecta-TV" for the tvOS version.
+
+To change the desired screen orientation of your iOS App (portrait or landscape), go to the project settings, select the "Ejecta" target and check the appropriate Device Orientation checkboxes. Note that iPad need to always support both portrait or both landscape modes (or all 4) as per the AppStore guidlines.
+
+Also in the target settings, be sure to change the Bundle Identifier setting to something that represents you or your company and product name.
+
+You should now be able to compile and run the project in the Simulator.
+
+## Add your game
+Ejecta fires up the JavaScriptCore VM, attaches all native Obj-C Classes that should be exposed to JavaScript. It then executes the `Source/Ejecta/Ejecta.js` file that sets up a bunch of things and finally loads the `App/index.js` file - which is where you do your stuff.
+
+Adding your game to the build is then pretty straightforward :
+
+All your JavaScript source files as well as your assets (sounds/music) should be placed into the `App/` directory. All files you reference from your code are relative to this directory
+
+Next step is to define the `App/index.js` file. Basically this is pretty similar to the `index.html` provided in our [boilerplate](https://github.com/melonjs/boilerplate), except than here we use the `ejecta.include()` function to load our scripts, and then we manually initialise melonJS and our game (this is due to Eject not providing a full DOM implementation and typically a `window.onReady()` function). 
+
+````javascript
+// Load the game
+
+<!-- melonJS Library -->
+ejecta.include('build/melonJS.js');
+
+<!-- Plugin(s) -->
+ejecta.include('plugins/debug/debugPanel.js');
+
+<!-- Game Scripts -->
+ejecta.include('js/game.js');
+ejecta.include('js/resources.js');
+
+ejecta.include('js/entities/player.js');
+ejecta.include('js/entities/coin.js');
+ejecta.include('js/entities/enemies.js');
+ejecta.include('js/entities/HUD.js');
+
+ejecta.include('js/screens/play.js');
+
+// start the game
+
+<!-- init the melonJS Library -->
+me.boot();
+
+<!-- run the game boostrap -->
+game.onload();
+````
+
+The `index.js` is the biggest part of the `porting` effort, once done, you are good to go and you should be able to compile and run your game under the Simulator.
+
+Few final considerations to keep in mind as well :
+* Ejecta does not support TMX/XML loading, so be sure your levels are exported in JSON format
+* It's pretty easy to do step-by-step debugging for our own script, since as soon as the simulator is running, you can access it through your browser debugging tools (as if it was a real device connected).
+* Performances under the simulator will be slower than the real hardware. So although the Simulator is always a good tool to check on your memory usage or profile your code, always make sure you check the final result on the real hardware if you have any concerns on perfomances
