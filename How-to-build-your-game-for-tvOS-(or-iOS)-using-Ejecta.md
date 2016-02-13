@@ -1,4 +1,4 @@
-In this tutorial we will explain how to build your game under Xcode using [Ejecta](http://impactjs.com/ejecta) so that it can be deployed to the new Apple TV (or on any iOS device as well).  The below content is largely inspired by the Ejecta overview and adapted to work with melonJS.
+In this tutorial we will explain how to build your game under Xcode using [Ejecta](http://impactjs.com/ejecta) so that it can be deployed to the new Apple TV (or on any iOS device as well).  The below content is largely inspired by the Ejecta [overview](http://impactjs.com/ejecta/overview) and adapted to work with melonJS.
 
 ## Prerequisites :
 * a Mac (to run Xcode)
