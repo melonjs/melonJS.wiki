@@ -2,11 +2,18 @@ In this tutorial we will explain how to build your game under Xcode using [Eject
 
 This tutorial does not cover the app submission part, but if you need further assistance on that, we suggest you to check the [iOS Developer Library](https://developer.apple.com/library/ios/documentation/IDEs/Conceptual/AppDistributionGuide/SubmittingYourApp/SubmittingYourApp.html).
 
+
+![melonjs-platformer-tvos](https://cloud.githubusercontent.com/assets/4033090/13031966/ea6240a6-d31b-11e5-9486-f233cff49459.png)
+````
+                        Platformer example running under the Apple TV Simulator
+````
+
 ## Prerequisites :
 * a Mac (to run Xcode)
 * XCode 7.1 or Higher
 * [Ejecta 2.0](http://impactjs.com/files/ejecta-2.0.zip) (Stable release) or higher
 * melonJS 3.0.1 or higher
+
 
 ## Getting Started
 After you've downloaded and unzipped Ejecta and loaded the Ejecta.xcodeproj file in XCode, it's a good idea to rename the project: in XCode, select the project in the upper left corner of the sidebar and hit enter. You can now rename the project; hit enter again and XCode will ask you to rename a bunch of other stuff as well – choose Rename.
