@@ -87,7 +87,7 @@ Also make sure melonJS searches for .caf files instead of loading .mp3 or .ogg, 
 
 ````javascript
 // initialize the "sound engine"
-me.audio.init(me.device.ejecta? "caf" : "mp3,ogg");
+me.audio.init("caf,mp3,ogg");
 ````
 
 ## Few final considerations
