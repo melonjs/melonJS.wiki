@@ -83,7 +83,7 @@ If you want convert your sound files to CAFF, use the following commands in your
 
 Ejecta will play all sound files < 512kb with OpenAL. Above 512kb Apple's AVAudioPlayer is used. You can change this limit in Classes/Ejecta/EJAudio/EJBindingAudio.h.
 
-Also make sure melonJS searches for .caf files instead of loading .mp3 or .ogg, make sure you put it in the list of supported file format when initialising the audio :
+Also make sure melonJS searches for .caf files first instead of loading .mp3 or .ogg, by adding it in the list of supported file format when initialising the audio :
 
 ````javascript
 // initialize the "sound engine"
