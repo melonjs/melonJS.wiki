@@ -2,11 +2,9 @@ In this tutorial we will explain how to build your game under Xcode using [Eject
 
 This tutorial does not cover the app submission part, but if you need further assistance on that, we suggest you to check the [iOS Developer Library](https://developer.apple.com/library/ios/documentation/IDEs/Conceptual/AppDistributionGuide/SubmittingYourApp/SubmittingYourApp.html).
 
-
+Here is below a screenshot of our platformer example running under the apple TV Simulator :
 ![melonjs-platformer-tvos](https://cloud.githubusercontent.com/assets/4033090/13031966/ea6240a6-d31b-11e5-9486-f233cff49459.png)
-````
-                        Platformer example running under the Apple TV Simulator
-````
+
 
 ## Prerequisites :
 * a Mac (to run Xcode)
