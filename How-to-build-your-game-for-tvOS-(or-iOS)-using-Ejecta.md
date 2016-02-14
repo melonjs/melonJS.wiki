@@ -33,7 +33,7 @@ Adding your game to the build is then pretty straightforward :
 
 All your JavaScript source files as well as your assets (sounds/music) should be placed into the `App/` directory. All files you reference from your code are relative to this directory
 
-Next step is to define the `App/index.js` file. Basically this is pretty similar to the `index.html` provided in our [boilerplate](https://github.com/melonjs/boilerplate), except than here we use the `ejecta.include()` function to load our scripts, and then we manually initialise melonJS and our game (this is due to Eject not providing a full DOM implementation and typically a `window.onReady()` function). 
+Next step is to define the `App/index.js` file. Basically this is pretty similar to the `index.html` provided in our [boilerplate](https://github.com/melonjs/boilerplate), except than here we use the `ejecta.include()` function to load our scripts, and then we manually initialise melonJS and our game (this is due to Ejecta not providing a full DOM implementation and typically a `window.onReady()` function). 
 
 ````javascript
 // Load the game
