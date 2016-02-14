@@ -64,7 +64,7 @@ me.boot();
 game.onload();
 ````
 
-The `index.js` is the biggest part of the `porting` effort, once done, you are good to go and you should be able to compile and run your game under the Simulator.
+The `index.js` is the biggest part of the "porting" effort, once done, you are good to go and you should be able to compile and run your game under the Simulator.
 
 ## Audio format 
 
