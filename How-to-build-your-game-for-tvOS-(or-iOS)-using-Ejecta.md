@@ -1,3 +1,5 @@
+(note: this is a work in progress)
+
 In this tutorial we will explain how to build your game under Xcode using [Ejecta](http://impactjs.com/ejecta) so that it can be deployed to the new Apple TV (or on any iOS device as well).  The below content is largely inspired by the Ejecta [overview](http://impactjs.com/ejecta/overview) and adapted to work with melonJS.
 
 This tutorial does not cover the app submission part, but if you need further assistance on that, we suggest you to check the [iOS Developer Library](https://developer.apple.com/library/ios/documentation/IDEs/Conceptual/AppDistributionGuide/SubmittingYourApp/SubmittingYourApp.html).
@@ -10,7 +12,7 @@ Here is below a screenshot of our platformer example running under the apple TV 
 * a Mac (to run Xcode)
 * XCode 7.1 or Higher
 * [Ejecta 2.0](http://impactjs.com/files/ejecta-2.0.zip) (Stable release) or higher
-* melonJS 3.0.1 or higher
+* melonJS 3.0.1 (current development branch) or higher 
 
 
 ## Getting Started
