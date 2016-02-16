@@ -97,7 +97,7 @@ me.audio.init("caf,mp3,ogg");
 ````
 
 ## Remote and Gamepad support
-Both the Apple TV remote and any paired MFi compatible controller are working out of the box, as Ejecta provides [support for it](ejecta/gamepad) through the [W3C Gamepad APIs](http://www.w3.org/TR/gamepad/).
+Both the Apple TV remote and any paired MFi compatible controller are working out of the box, as Ejecta provides [support for it](http://impactjs.com/ejecta/gamepad) through the [W3C Gamepad APIs](http://www.w3.org/TR/gamepad/).
 
 When using the remote as controller, the controller has the following mapping :
 * The touchpad on the remote can be used as a D-pad. The D-pad provides analog input data.
