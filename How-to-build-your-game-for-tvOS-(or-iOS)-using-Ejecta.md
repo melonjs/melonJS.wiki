@@ -106,6 +106,18 @@ When using the remote as controller, the controller has the following mapping :
 
 Since you could have at least two controllers connected simultaneously, a good practice in melonJS is to take this in account when binding gamepad input through [`me.input.bindGamepad()`](http://melonjs.github.io/melonJS/docs/me.input.html#bindGamepad), and use both id `0` and `1` (respectivelly for the remote and a potential additional controller).
 
+````javascript
+// Click on touchpad or press face 1
+me.input.bindGamepad(0, me.input.GAMEPAD.BUTTONS.FACE_1, me.input.KEY.UP);
+me.input.bindGamepad(1, me.input.GAMEPAD.BUTTONS.FACE_1, me.input.KEY.UP);
+                                     
+// left/right on the touchpad/d-pad
+me.input.bindGamepad(0, me.input.GAMEPAD.BUTTONS.LEFT, me.input.KEY.LEFT);
+me.input.bindGamepad(0, me.input.GAMEPAD.BUTTONS.RIGHT, me.input.KEY.RIGHT);
+me.input.bindGamepad(1, me.input.GAMEPAD.BUTTONS.LEFT, me.input.KEY.LEFT);
+me.input.bindGamepad(1, me.input.GAMEPAD.BUTTONS.RIGHT, me.input.KEY.RIGHT);
+````
+
 Finally, please keep in mind that a maximum of two game controllers (plus one remote) can be connected to an Apple TV at any given time. Your game designs should keep these limitations in mind.
 
 
