@@ -90,6 +90,19 @@ Also make sure melonJS searches for .caf files first instead of loading .mp3 or 
 me.audio.init("caf,mp3,ogg");
 ````
 
+# Remote and Gamepad support
+Both the Apple TV remote and any paired MFi compatible controller are working out of the box, as Ejecta provides [support for it](ejecta/gamepad) through the [W3C Gamepad APIs](http://www.w3.org/TR/gamepad/).
+
+When using the remote as controller, the controller has the following mapping :
+* The touchpad on the remote can be used as a D-pad. The D-pad provides analog input data.
+* The touchpad is available as a digital button (button A), by firmly pressing on the touchpad.
+* The Play/Pause button on the remote is a digital button (button X).
+
+Since you could have at least two controllers connected simultaneously, a good practice in melonJS is to take this in account when binding gamepad input through [`me.input.bindGamepad()`](http://melonjs.github.io/melonJS/docs/me.input.html#bindGamepad), and use both id `0` and `1` (respectivelly for the remote and a potential additional controller).
+
+Finally, please keep in mind that a maximum of two game controllers (plus one remote) can be connected to an Apple TV at any given time. Your game designs should keep these limitations in mind.
+
+
 ## Few final considerations
 Additional things to keep in mind as well :
 * Ejecta does not support TMX/XML loading, so be sure your levels are exported in JSON format
