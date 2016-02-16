@@ -33,7 +33,7 @@ Adding your game to the build is then pretty straightforward :
 
 All your JavaScript source files as well as your assets (sounds/music) should be placed into the `App/` directory. All files you reference from your code are relative to this directory
 
-Next step is to define the `App/index.js` file. Basically this is pretty similar to the `index.html` provided in our [boilerplate](https://github.com/melonjs/boilerplate), except than here we use the `ejecta.include()` function to load our scripts, and then we manually initialise melonJS and our game (this is due to Ejecta not providing a full DOM implementation and typically a `window.onReady()` function). 
+Next step is to define the `App/index.js` file. Basically this is pretty similar to the `index.html` provided in our [boilerplate](https://github.com/melonjs/boilerplate), except than here we use the `ejecta.include()` function to load our scripts, and then we manually initialise melonJS and our game (at the time of writing this article, this is currently required due to a small [issue](https://github.com/phoboslab/Ejecta/issues/613) in the DOM implementation provided by Ejecta, and will most certainly be fixed in a next version). 
 
 ````javascript
 // Load the game
