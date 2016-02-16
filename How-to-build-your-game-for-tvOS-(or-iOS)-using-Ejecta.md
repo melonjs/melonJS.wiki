@@ -12,7 +12,7 @@ Here is below a screenshot of our platformer example running under the apple TV 
 * a Mac (to run Xcode)
 * XCode 7.1 or Higher
 * [Ejecta 2.0](http://impactjs.com/files/ejecta-2.0.zip) (Stable release) or higher
-* melonJS 3.0.1 (current development branch) or higher 
+* [melonJS 3.0.1](https://github.com/melonjs/melonJS/tree/3.0.x) (current development branch at the time of writing this article)
 
 
 ## Getting Started
@@ -72,8 +72,6 @@ Note that you can also load a custom TTF font, similary to a CSS @font-face decl
 ejecta.loadFont("path/to/my/font.ttf");
 ````
 
-http://melonjs.github.io/melonJS/docs/me.input.html#bindGamepad
-
 ## Audio format 
 
 Ejecta loads MP3, M4A and Apple's CAFF format; Ogg Vorbis is not supported at this time.
@@ -91,7 +89,7 @@ If you want convert your sound files to CAFF, use the following commands in your
 
 Ejecta will play all sound files < 512kb with OpenAL. Above 512kb Apple's AVAudioPlayer is used. You can change this limit in Classes/Ejecta/EJAudio/EJBindingAudio.h.
 
-Also make sure melonJS searches for .caf files first instead of loading .mp3 or .ogg, by adding it in the list of provided file formats when initialising the audio :
+Also make sure melonJS searches for .caf files first instead of loading .mp3 or .ogg, by adding it in the list of provided file formats when [initialising](http://melonjs.github.io/melonJS/docs/me.audio.html#init) the audio :
 
 ````javascript
 // initialize the "sound engine"
