@@ -66,6 +66,14 @@ game.onload();
 
 The `index.js` is the biggest part of the "porting" effort, once done, you are good to go and you should be able to compile and run your game under the Simulator.
 
+Note that you can also load a custom TTF font, similary to a CSS @font-face declaration :
+````javascript
+// load a custom TTF font
+ejecta.loadFont("path/to/my/font.ttf");
+````
+
+http://melonjs.github.io/melonJS/docs/me.input.html#bindGamepad
+
 ## Audio format 
 
 Ejecta loads MP3, M4A and Apple's CAFF format; Ogg Vorbis is not supported at this time.
