@@ -101,7 +101,7 @@ Both the Apple TV remote and any paired MFi compatible controller are working ou
 
 When using the remote as controller, the controller has the following mapping :
 * The touchpad on the remote can be used as a D-pad. The D-pad provides analog input data.
-* The touchpad is available as a digital button (button A), by firmly pressing on the touchpad.
+* The touchpad is available as a digital button ([`me.input.GAMEPAD.BUTTONS.FACE_1`](http://melonjs.github.io/melonJS/docs/me.input.GAMEPAD.html#BUTTONS)), by firmly pressing on the touchpad.
 * The Play/Pause button on the remote is a digital button (button X).
 
 Since you could have at least two controllers connected simultaneously, a good practice in melonJS is to take this in account when binding gamepad input through [`me.input.bindGamepad()`](http://melonjs.github.io/melonJS/docs/me.input.html#bindGamepad), and use both id `0` and `1` (respectivelly for the remote and a potential additional controller).
