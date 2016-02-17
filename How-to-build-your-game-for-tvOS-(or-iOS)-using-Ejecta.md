@@ -10,7 +10,7 @@ Here is below a screenshot of our platformer example running under the apple TV 
 
 ## Prerequisites :
 * a Mac (to run Xcode)
-* XCode 7.1 or Higher
+* [XCode](https://developer.apple.com/xcode/download/) 7.1 or Higher
 * [Ejecta 2.0](http://impactjs.com/files/ejecta-2.0.zip) (Stable release) or higher
 * [melonJS 3.0.1](https://github.com/melonjs/melonJS/tree/3.0.x) (current development branch at the time of writing this article)
 
