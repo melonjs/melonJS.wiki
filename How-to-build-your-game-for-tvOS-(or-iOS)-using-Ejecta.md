@@ -78,7 +78,7 @@ Ejecta loads MP3, M4A and Apple's CAFF format; Ogg Vorbis is not supported at th
 
 For short sound effects, Apple recommends using uncompressed PCM in a CAFF container while Music should be compressed with AAC. However, MP3 should work just fine as well.
 
-If you want convert your sound files to CAFF, use the following commands in your terminal:
+If you want convert your sound files to CAFF, use the following commands in your terminal (OSX) :
 
 * sound effects should be in uncompressed PCM format:
 
