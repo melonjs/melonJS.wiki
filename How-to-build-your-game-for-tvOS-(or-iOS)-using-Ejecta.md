@@ -1,4 +1,3 @@
-(note: this is a work in progress)
 
 In this tutorial we will explain how to build your game under Xcode using [Ejecta](http://impactjs.com/ejecta) so that it can be deployed to the new Apple TV (or on any iOS device as well).  The below content is largely inspired by the Ejecta [overview](http://impactjs.com/ejecta/overview) and adapted to work with melonJS.
 
@@ -97,7 +96,7 @@ me.audio.init("caf,mp3,ogg");
 ````
 
 ## Remote and Gamepad support
-Both the Apple TV remote and any paired MFi compatible controller are working out of the box, as Ejecta provides [support for it](http://impactjs.com/ejecta/gamepad) through the [W3C Gamepad APIs](http://www.w3.org/TR/gamepad/).
+Both the Apple TV remote and any paired MFi compatible controller, like the [Nimbus](https://steelseries.com/gaming-controllers/nimbus) one, are working out of the box, as Ejecta provides [support for it](http://impactjs.com/ejecta/gamepad) through the [W3C Gamepad APIs](http://www.w3.org/TR/gamepad/).
 
 When using the remote as controller, the controller has the following mapping :
 * The touchpad on the remote can be used as a D-pad. The D-pad provides analog input data.
@@ -118,11 +117,11 @@ me.input.bindGamepad(1, me.input.GAMEPAD.BUTTONS.LEFT, me.input.KEY.LEFT);
 me.input.bindGamepad(1, me.input.GAMEPAD.BUTTONS.RIGHT, me.input.KEY.RIGHT);
 ````
 
-Finally, please keep in mind that a maximum of two game controllers (plus one remote) can be connected to an Apple TV at any given time. Your game designs should keep these limitations in mind.
+If you need more "advanced" control on the gamepad, "standard" gamepad information is available through [navigator.getGamepads()](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/getGamepads) as under any other browser supporting the gamepad API. Finally, please keep in mind that a maximum of two game controllers (plus one remote) can be connected to an Apple TV at any given time. Your game designs should keep these limitations in mind.
 
 
 ## Few final considerations
 Additional things to keep in mind as well :
-* Ejecta does not support TMX/XML loading, so be sure your levels are exported in JSON format
+* Ejecta does not support TMX/XML loading, so be sure your levels are exported in JSON format (e.g. the 1st level of the Platformer does use a XML map, so it had to be re-exported in JSON before using it here)
 * It's pretty easy to do step-by-step debugging for our own script, since as soon as the simulator is running, you can access it through your browser debugging tools (as if it was a real device connected).
 * Performances under the simulator will be slower than the real hardware. So although the Simulator is always a good tool to check on your memory usage or profile your code, always make sure you check the final result on the real hardware if you have any concerns on perfomances
