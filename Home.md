@@ -9,6 +9,7 @@ Welcome to the melonJS wiki, here you will find help, tutorial and documentation
 * [Blog] (http://blog.melonjs.org) : official melonJS blog
 * [Code Snippets] (https://github.com/melonjs/melonJS/wiki/Code-Snippets) : a collection of useful code snippets
 * [Upgrade Guide] (https://github.com/melonjs/melonJS/wiki/Upgrade-Guide) : APIs change guideline when upgrading from a previous version
+* [made with melonJS] (https://github.com/melonjs/melonJS/wiki/made-with-melonJS) : a non exhaustive list of games and demos made with melonJS
 
 ### Details & Usage
 * [The Core Engine Explained](wiki/MelonJS-Core)
