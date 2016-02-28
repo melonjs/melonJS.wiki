@@ -1,8 +1,13 @@
 this page lists games and demos that were made using melonJS. If you want to share you work with the library, feel free to modify this page and add your game!
 
 ### Bad Company Party by Michael Wilson (Ponywolf)
-![bad-company-party](https://cloud.githubusercontent.com/assets/4033090/13378877/bafb9706-de4f-11e5-8430-4a5d6aa9ea48.gif)A pixel platformer holiday card, released by Ponywolf as season greetings for their parent company (Drake Coooper).
-Play it here, see here for more information on the forum related anouncement, or click here for the source code on the Github page !
+<img src="https://cloud.githubusercontent.com/assets/4033090/13378877/bafb9706-de4f-11e5-8430-4a5d6aa9ea48.gif" width="200" align="right"/>
+A pixel platformer holiday card, released by Ponywolf as season greetings for their parent company (Drake Cooper).
+
+Website : http://www.badcompanyparty.com/
+
+Source code : https://github.com/ponywolf/badholidayparty
+
 Worth noting that each time the game was shared (until Dec 31st, 2014), $1 was donated to the Idaho Food Bank (up to total donation of a $1000)
 
 ### Peter Acorn by #Fellows
