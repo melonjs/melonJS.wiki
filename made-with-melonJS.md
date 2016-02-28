@@ -11,8 +11,8 @@ Worth noting that each time the game was shared (until Dec 31st, 2014), $1 was d
 ### Peter Acorn by #Fellows
 <img src="https://cloud.githubusercontent.com/assets/4033090/13378912/e56fe78e-de50-11e5-9de5-fa8a81ba6915.png" width="200" align="right"/>
 Join in and help Peter escape from the clutches of his arch enemy Jack Gnash. Gain speed by dodging obstacles and use Peters tuxedo to glide between platforms. Use the PeterCopter mode to fly across canyons taking care to avoid collisions.
-* **Website:**
-* **Source code:**
+* **AppStore:** https://itunes.apple.com/us/app/peter-acorn/id920395272?ls=1&mt=8
+* **Google Play:** https://play.google.com/store/apps/details?id=com.sharpfellows.peteracorn&hl=en_GB
 
 ### Pipe Animus by fall deaf
 <img src="https://cloud.githubusercontent.com/assets/4033090/13378914/f5a4bea4-de50-11e5-9223-275f55aded49.png" width="200" align="right"/>
