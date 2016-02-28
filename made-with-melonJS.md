@@ -17,8 +17,8 @@ Join in and help Peter escape from the clutches of his arch enemy Jack Gnash. Ga
 ### Pipe Animus by fall deaf
 <img src="https://cloud.githubusercontent.com/assets/4033090/13378914/f5a4bea4-de50-11e5-9223-275f55aded49.png" width="200" align="right"/>
 A demo of an upcoming indie RPG game about following your stupid dreams. The final version of the game will be desktop based but the author has released a web version for this first demo in the hope to reach more people.
-* **Website:**
-* **Source code:** 
+* **Website:** http://pipeanimus.falldeaf.com/
+* **Steam:** http://www.google.com/url?q=http%3A%2F%2Fsteamcommunity.com%2Fsharedfiles%2Ffiledetails%2F%3Fid%3D320758538&sa=D&sntz=1&usg=AFQjCNEiXVZGwXGIvJ_lDFpe9k2LhXa6dQ
 
 Features: 
 - Story-based RPG with interesting locations, characters and travel. 
