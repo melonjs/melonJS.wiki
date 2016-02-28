@@ -1,4 +1,4 @@
-this page lists games and demos using melonJS that were made using melonJS. If you want to share you work with the library, feel free to modify this page and add your game!
+this page lists games and demos that were made using melonJS. If you want to share you work with the library, feel free to modify this page and add your game!
 
 ### Bad Company Party by Michael Wilson (Ponywolf)
 A pixel platformer holiday card, released by Ponywolf as season greetings for their parent company (Drake Coooper).
