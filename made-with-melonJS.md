@@ -56,6 +56,16 @@ Ludum dare 33 entry by RADMARS! In Micromancer, You are a grim tormented necroma
 One more time Captain DJ is involved into the eternal battle between good and evil. Dr. Noise has sparked off a new attack to the planet unleashing hordes of eccentric troopers who invaded the cities with the intent of stealing the music from inhabitants of the planet earth and switch sound into a lethal weapon. Only you, in the shoes of tecno-ninja Captain DJ, can fend off the attack of the invader picking the notes scattered in each level and neutralizing the enemies by jumping on all of them. This time Captain DJ can count on new superpowers, mixing some elements in the right sequence, he can transform himself into the massive Captain Bowling, who fight the opponents with his physical power and launching deadly balls like steamrollers.
 * **Website:** http://www.ffx.it/captainDj2.html
 
+### Leaving
+<img src="https://cloud.githubusercontent.com/assets/4033090/13386380/b9cabf96-dee6-11e5-9edf-cc823dd6a73c.png" width="200" align="right"/>
+Meet Lucien, Pedro and Marine, three blobs perfectly happy to live inside their tiny little screen. Unfortunately, you want to leave this place. But how? 
+
+Build your escape from the screen by trading items and assistance with your neighbors! Smash rocks and blobs with your hammer! Wear a moustache!
+
+This game was created for the [Ludum Dare #31](http://ludumdare.com/compo/ludum-dare-31/?action=preview&uid=11347).
+
+* **Website (itch.io):** https://mysweetwhomp.itch.io/leaving
+
 ### Bad Company Party by Michael Wilson (Ponywolf)
 <img src="https://cloud.githubusercontent.com/assets/4033090/13378877/bafb9706-de4f-11e5-8430-4a5d6aa9ea48.gif" width="200" align="right"/>
 A pixel platformer holiday card, released by Ponywolf as season greetings for their parent company (Drake Cooper).
