@@ -92,7 +92,7 @@ WWW is a low-resolution (32x32) HTML5 clone of the famous VVVVVV game ! It's an 
 <br><br><br>
 
 ### Jaspy little caveman 2
-<img src="https://cloud.githubusercontent.com/assets/4033090/13385534/0e2e90f8-dedd-11e5-8d19-a29ec91e32d0.jpeg" width="160" height="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13385534/0e2e90f8-dedd-11e5-8d19-a29ec91e32d0.jpeg" width="200" align="right"/>
 Jaspy is a kiddy caveman who loves eating eggs at lunch. Jump from one cloud to the next and try climbing the higher peak, where pterodactyls deposed their delicious eggs. Be careful, cliffs are dangerous places and pterodactyls don't like little thieves who wish to steal their treasure. Collect fruity bonuses along the way, they will increase your score.
 * **Website:** http://www.ffx.it/jaspy2.html
 * **AppStore:** http://apple.co/1Re7OFQ
@@ -124,6 +124,15 @@ Clumsy Bird is a clone of the now world famous Flappy Bird, and created in only 
 "Clumsy Bird is the new open source Flappy Bird" ([ComputerWeekly.com](http://www.computerweekly.com/blogs/open-source-insider/2014/02/clumsy-bird-is-the-new-open-source-flappy-bird.html), Feb 2014) 
 * **Website:** http://ellisonleao.github.io/clumsy-bird/
 * **Source code:** https://github.com/ellisonleao/clumsy-bird
+
+### FFX Jumper
+<img src="https://cloud.githubusercontent.com/assets/4033090/13385607/de9dee0a-dedd-11e5-8c18-9f96d48636bd.jpeg" width="200" align="right"/>
+FFX Jumper is a side-scrolling platform game with a car/action twist. Your goal is to accomplish each mission, as stated in brief at the beginning of each level. The enemy cars will try to prevent you from doing that. Get rid of enemy cars by jumping over them, each kind of vehicle has different stamina, you will need hit them more times in order to kill'em. Avoid to get bumped from above by them otherwise your car will be damaged. You will find bonuses spread across the landscape, pick up them as they will give you extra score or car repairs.Bombs will be activates when you pass over them, you can use them for destroying enemies or, in some cases, for jumping in that places you can't reach otherwise.
+* **Website:** http://www.ffx.it/ffxJumper.html
+* **AppStore:** http://apple.co/1n9TvKl
+* **Google Play:** http://bit.ly/1oRIUW1
+* **Amazon:** http://amzn.to/1QnstaB
+
 
 ### Psiral by @petarov
 <img src="https://cloud.githubusercontent.com/assets/4033090/13378923/4946ddbc-de51-11e5-9381-b6d6c65ab79f.png" width="200" align="right"/>
