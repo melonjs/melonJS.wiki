@@ -137,12 +137,6 @@ A demo of an upcoming indie RPG game about following your stupid dreams. The fin
 * **Website:** http://pipeanimus.falldeaf.com/
 * **Steam:** http://steamcommunity.com/sharedfiles/filedetails/?id=320758538
 
-Features: 
-- Story-based RPG with interesting locations, characters and travel. 
-- Pipe Puzzle based combat 
-- Tons of items to collect, like Wrenches, Stealth suits and tools that have meaningful effects in combat. 
-- Original Art, Music and Story! 
-
 ***
 
 ### Grim Gateway
