@@ -3,7 +3,7 @@ this page contains a non exhaustive list of games and demos that were made using
 *** 
 
 ### Dead Can't dance
-<img src="https://cloud.githubusercontent.com/assets/4033090/13385793/071e29ce-dee0-11e5-9402-31a14a609e71.png" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13385793/071e29ce-dee0-11e5-9402-31a14a609e71.png" width="240" align="right"/>
 Can you spot the heretic in your crowd of dancers ?
 "Dead Can't dance" is a multiplayer game entry for the Global Game Jam January 29 - 31, 2016, using MelonJs + Node + Socket.io (see installation instruction on github : https://github.com/aziegler/ggj16Lille)
 
