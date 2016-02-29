@@ -549,7 +549,7 @@ A 48 Hour Compo Entry for the Ludum Dare 23
 <img src="https://cloud.githubusercontent.com/assets/4033090/13379490/c8625e22-de61-11e5-9f6e-0e4d9d9b9fa7.png" width="240" align="right"/>
 A megaman style platformer game dedicated to a former co-worker at LSU, Adam Zapletal.
 * **Website:** http://zap-it.appspot.com/
-<br><br><br><br><br>
+<br><br><br><br><br><br>
 
 ***
 
@@ -613,7 +613,7 @@ Top Wing demo An example of vertical Shooter by Michael Jasper.
 <img src="https://cloud.githubusercontent.com/assets/4033090/13379525/87abd3a8-de62-11e5-8544-cf95e4820265.png" width="240" align="right"/>
 Chronicles of Link demo A very nice WIP zelda remake/clone by Anthony Dietrich.
 * **Website:** http://linkclone.netai.net/
-<br><br><br>
+<br><br><br><br><br>
 
 ***
 
