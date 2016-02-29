@@ -1,5 +1,15 @@
 this page contains a non exhaustive list of games and demos that were made using melonJS (Commercial and non-Commercial). If you want to share you work with the library, feel free to modify this page and add your game!
 
+### Dead Can't dance
+<img src="https://cloud.githubusercontent.com/assets/4033090/13385793/071e29ce-dee0-11e5-9402-31a14a609e71.png" width="160" height="200" align="right"/>
+Can you spot the heretic in your crowd of dancers ?
+"Dead Can't dance" is a multiplayer game entry for the Global Game Jam January 29 - 31, 2016, using MelonJs + Node + Socket.io (see installation instruction on github : https://github.com/aziegler/ggj16Lille)
+
+* **Website:** http://www.chwthewke.net:3000/
+* **Source Code:** https://github.com/aziegler/ggj16Lille
+* **GameJam Entry:** http://globalgamejam.org/2016/games/dead-cant-dance
+
+
 ### Escape the Fuzz
 <img src="https://cloud.githubusercontent.com/assets/4033090/13385359/e06356ec-deda-11e5-8a70-35a183d3b036.png" width="160" height="200" align="right"/>
 Want to engage yourself into the ultimate high speed chase against the cops? Escape the Fuzz allows you to do all of that, all while testing your reflexes and improving your reaction speed! The main idea in Escape the Fuzz is simple, you just need to control the hero using the arrow keys and send him through the city as he tries to escape the cops.
