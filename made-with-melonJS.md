@@ -74,7 +74,7 @@ In Grim Gateway, you are a necromancer collecting souls from the weird native wi
 <img src="https://cloud.githubusercontent.com/assets/4033090/13385521/e559c6ac-dedc-11e5-98fc-820c66530db3.jpeg" width="160" height="200" align="right"/>
 Jelly Invaders goes to beach! Gameplay is still very simple, just defeat the invasors by painting them! Align 3 or more aliens of the same color for destroy them. The more aliens you will destroy together the more score you will get. Defend cabins from the alien fire and use special balls for defeating enemy waves.
 * **Website:** http://jellyinvaders2.ffx.it
-<br>
+<br><br>
 
 ### Jelly Invaders from Outer Space by Officine Pixel
 <img src="https://cloud.githubusercontent.com/assets/4033090/13378917/09c6f550-de51-11e5-9cb3-2490a08d8de7.png" width="200" align="right"/>
