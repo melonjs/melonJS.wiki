@@ -416,6 +416,7 @@ Guide your guinea pig through a cholesterol clogged artery, while weakening and 
 ### Beyond the horizon by Jamie Gault
 <img src="https://cloud.githubusercontent.com/assets/4033090/13379441/cff20e22-de60-11e5-9879-2ba9dc4fd3f7.png" width="240" align="right"/>
 Beyond the Horizon is a HTML5 game made as the January game for 1GAM.
+<br><br>
 * **Website:** http://jamiegault.com/Beyond/
 
 ***
@@ -423,7 +424,7 @@ Beyond the Horizon is a HTML5 game made as the January game for 1GAM.
 ### Shooter - a GGJ 2013 entry
 <img src="https://cloud.githubusercontent.com/assets/4033090/13379445/fd01ca92-de60-11e5-8928-36d19ca8b6b6.png" width="240" align="right"/>
 A "comic" style shooter developed as part of the Global Game Jam 2013, by Aaron McLeod , Anthony Wong , Evan Doherty & Tyler Akey.
-<br>
+<br><br>
 * **Website:** http://projects.agmprojects.com/ggj2013/
 <br><br>
 
@@ -432,7 +433,7 @@ A "comic" style shooter developed as part of the Global Game Jam 2013, by Aaron 
 ### Breakouts by Matt Greer
 <img src="https://cloud.githubusercontent.com/assets/4033090/13379450/0cce698a-de61-11e5-8127-99bff101e20e.png" height="240" align="right"/>
 As part of a project managed by Matt Greer and aiming to get some insight into the various engines out there, by implementing a simple version of the game Breakout in various engines.
-<br><br><br><br>
+<br><br><br><br><br>
 * **Website:** http://www.jsbreakouts.org/melonjs/index.html
 * **Source code:** https://github.com/city41/breakouts/tree/master/breakouts/melonjs
 
