@@ -11,7 +11,7 @@ Welcome to the melonJS wiki, here you will find help, tutorial and documentation
 * [Upgrade Guide] (https://github.com/melonjs/melonJS/wiki/Upgrade-Guide) : APIs change guideline when upgrading from a previous version
 * [made with melonJS] (https://github.com/melonjs/melonJS/wiki/made-with-melonJS) : a non exhaustive list of games and demos made with melonJS
 
-### Tutorial
+#### Tutorial
 * [Platformer] (http://melonjs.github.io/tutorial-platformer) step by step Tutorial
 * [Space Invaders] (http://melonjs.github.io/tutorial-space-invaders/) step by step Tutorial
 
