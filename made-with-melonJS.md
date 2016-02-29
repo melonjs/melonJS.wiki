@@ -11,7 +11,7 @@ Can you spot the heretic in your crowd of dancers ?
 
 ### Beatrice
 <img src="https://cloud.githubusercontent.com/assets/4033090/13386139/19114234-dee4-11e5-8a7d-830ff6d1d97b.png" width="200" align="right"/>
-ecover all Beatrice's virtues and complete the ritual to save her soul from hell
+Recover all Beatrice's virtues and complete the ritual to save her soul from hell.
 "Beatrice" was developed in 48 hours during the Global GameJam (Caracas - Venezuela).
 
 * **itch.io:** https://shonenki.itch.io/beatrice
