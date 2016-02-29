@@ -8,8 +8,8 @@ Ludum dare 34 entry by RADMARS! In The Uncertainty Principle, you awaken on a st
 * **LD Entry:** http://ludumdare.com/compo/ludum-dare-34/?action=preview&uid=18627
 * **Source code:** https://github.com/radmars/ld34
 
-### Zombie Island from Outer Space by Officine Pixel
-<img src="https://cloud.githubusercontent.com/assets/4033090/13385205/1983f758-ded9-11e5-803e-338b5ac4d86d.jpg" width="200" align="right"/>
+### Zombie Island by Officine Pixel
+<img src="https://cloud.githubusercontent.com/assets/4033090/13385214/3c7a0824-ded9-11e5-9898-04f334c36c84.jpg" width="200" align="right"/>
 You were on solo flying over the sea when an engine fault forced you to an emergency landing on unknown island in the middle of Pacific ocean, but, instead of the aid you were looking for from the inhabitants, you discovered the horror hidden by the island.
 * **Website:** http://zombieisland.ffx.it
 
