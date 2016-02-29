@@ -174,7 +174,8 @@ Jelly Invaders goes to beach! Gameplay is still very simple, just defeat the inv
 
 ### Jelly Invaders from Outer Space by Officine Pixel
 <img src="https://cloud.githubusercontent.com/assets/4033090/13378917/09c6f550-de51-11e5-9cb3-2490a08d8de7.png" width="240" align="right"/>
-A shoot'em up game with a "Zuma" twist : just shoot the aliens to paint them, and align 3 or more aliens of the same color for destroy them !<br>
+A shoot'em up game with a "Zuma" twist : just shoot the aliens to paint them, and align 3 or more aliens of the same color for destroy them !
+<br><br>
 * **Website:** http://ffx.it/jellyInvaders.html
 * **AppStore:** http://apple.co/1n9NAEX
 * **Google Play:** http://bit.ly/1TJlblX
@@ -187,7 +188,7 @@ A shoot'em up game with a "Zuma" twist : just shoot the aliens to paint them, an
 WWW is a low-resolution (32x32) HTML5 clone of the famous VVVVVV game ! It's an open-source 2D HTML5 platformer, made with melonJS and created for the 2014 Low Resolution GameJam (#lowrezjam 2014).
 * **Website:** http://alexdantas.net/games/www/
 * **Source code:** https://github.com/alexdantas/www
-<br><br><br>
+<br><br><br><br>
 
 ***
 
