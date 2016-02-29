@@ -54,7 +54,8 @@ In Grim Gateway, you are a necromancer collecting souls from the weird native wi
 
 ### Jelly Invaders from Outer Space by Officine Pixel
 <img src="https://cloud.githubusercontent.com/assets/4033090/13378917/09c6f550-de51-11e5-9cb3-2490a08d8de7.png" width="200" align="right"/>
-A shoot'em up game with a "Zuma" twist : just shoot the aliens to paint them, and align 3 or more aliens of the same color for destroy them !
+A shoot'em up game with a "Zuma" twist : just shoot the aliens to paint them, and align 3 or more aliens of the same color for destroy them !<br>
+* **Website:** http://ffx.it/jellyInvaders.html
 * **AppStore:** http://apple.co/1n9NAEX
 * **Google Play:** http://bit.ly/1TJlblX
 * **Amazon:** http://amzn.to/1TLRJgG
