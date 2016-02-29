@@ -88,6 +88,12 @@ Join in and help Peter escape from the clutches of his arch enemy Jack Gnash. Ga
 * **AppStore:** http://apple.co/1OGPYJJ
 * **Google Play:** http://bit.ly/1UtgLR2
 
+### Kung Fu Trainer
+<img src="https://cloud.githubusercontent.com/assets/4033090/13386591/fa658b6a-dee8-11e5-94ed-d0371e489847.png" width="200" align="right"/>
+Improve your fighting skills guided by a great Kung Fu Master. From the simple moves of the white belt to the ultimate combos of the black belt challenges, 18 levels are available to increase your speed, precision and coordination. Compare your results on the leader board with those of other Kung Fu practitioners from all over the world and share your high scores with your friends!
+* **AppStore:** http://apple.co/1pjG6RI
+* **Google Play:** http://bit.ly/1QPXObu
+
 ### Quiz Goose Science
 <img src="https://cloud.githubusercontent.com/assets/4033090/13386303/cc2a7952-dee5-11e5-9c97-a9cde61fc6db.jpeg" width="200" align="right"/>
 The game of goose and trivia mixed together.
