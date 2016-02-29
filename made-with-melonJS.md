@@ -19,11 +19,15 @@ Recover all Beatrice's virtues and complete the ritual to save her soul from hel
 * **itch.io:** https://shonenki.itch.io/beatrice
 * **GameJam Entry:** http://globalgamejam.org/2016/games/beatrice
 
+***
+
 ### Escape the Fuzz
 <img src="https://cloud.githubusercontent.com/assets/4033090/13385359/e06356ec-deda-11e5-8a70-35a183d3b036.png" width="160" height="200" align="right"/>
 Want to engage yourself into the ultimate high speed chase against the cops? Escape the Fuzz allows you to do all of that, all while testing your reflexes and improving your reaction speed! The main idea in Escape the Fuzz is simple, you just need to control the hero using the arrow keys and send him through the city as he tries to escape the cops.
 This game is the perfect combination of GTA and PacMan, offered in a stellar, exciting manner that you will surely love and appreciate.
 * **Website:** http://www.ffx.it/escapeTheFuzz.html
+
+***
 
 ### Joe Volcano
 <img src="https://cloud.githubusercontent.com/assets/4033090/13385324/5640e4c0-deda-11e5-88d2-f446f5122b71.png" width="160" height="200" align="right"/>
@@ -31,6 +35,8 @@ Joe Volcano is a supremely addictive, yet easy to learn game. This browser-based
 In this heated, fast-paced scroller game, the player controls Joe Volcano as he scurries along to avoid lava traps and pitfalls, collecting polished diamonds as he hops from level to level.
 Once you start you won't be able to stop!
 * **Website:** http://www.ffx.it/joeVolcano.html
+
+***
 
 ### The Uncertainty Principle
 <img src="https://cloud.githubusercontent.com/assets/4033090/13385092/ce74fa6a-ded7-11e5-8275-fd3c91739b20.jpg" width="200" align="right"/>
@@ -40,10 +46,14 @@ Ludum dare 34 entry by RADMARS! In The Uncertainty Principle, you awaken on a st
 * **LD Entry:** http://ludumdare.com/compo/ludum-dare-34/?action=preview&uid=18627
 * **Source code:** https://github.com/radmars/ld34
 
+***
+
 ### Zombie Island by Officine Pixel
 <img src="https://cloud.githubusercontent.com/assets/4033090/13385214/3c7a0824-ded9-11e5-9898-04f334c36c84.jpg" width="200" align="right"/>
 You were on solo flying over the sea when an engine fault forced you to an emergency landing on unknown island in the middle of Pacific ocean, but, instead of the aid you were looking for from the inhabitants, you discovered the horror hidden by the island.
 * **Website:** http://zombieisland.ffx.it
+
+***
 
 ### Micromancer
 <img src="https://cloud.githubusercontent.com/assets/4033090/13385061/6c08f764-ded7-11e5-8411-b60a37f1fb20.jpg" width="200" align="right"/>
@@ -52,6 +62,8 @@ Ludum dare 33 entry by RADMARS! In Micromancer, You are a grim tormented necroma
 * **Website:** http://radmars.com/micromancer/submission/
 * **LD Entry:** http://ludumdare.com/compo/ludum-dare-33/?action=preview&uid=18627
 * **Source code:** https://github.com/radmars/ld33
+
+***
 
 ### Captain DJ 2
 <img src="https://cloud.githubusercontent.com/assets/4033090/13385666/a1958ab2-dede-11e5-8281-03476867aaa3.jpeg" width="200" align="right"/>
