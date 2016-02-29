@@ -124,6 +124,15 @@ In Grim Gateway, you are a necromancer collecting souls from the weird native wi
 * **LD Entry:** http://ludumdare.com/compo/ludum-dare-30/?action=preview&uid=18627
 * **Source code:** https://github.com/Adhesion/ld30
 
+### Totem
+<img src="https://cloud.githubusercontent.com/assets/4033090/13386665/ba233560-dee9-11e5-914c-2d151ade6348.png" width="200" align="right"/>
+Know the spirits animals by becoming like them. Complete the trials to reach enlightenment.
+Reach the Totem Pole and pick up talismans imbued with the spirit animal's power.
+
+<br>
+* **Website:** http://gamejolt.com/games/totem/31915#close
+
+
 ### Jelly Invaders Beach Line
 <img src="https://cloud.githubusercontent.com/assets/4033090/13385521/e559c6ac-dedc-11e5-98fc-820c66530db3.jpeg" width="160" height="200" align="right"/>
 Jelly Invaders goes to beach! Gameplay is still very simple, just defeat the invasors by painting them! Align 3 or more aliens of the same color for destroy them. The more aliens you will destroy together the more score you will get. Defend cabins from the alien fire and use special balls for defeating enemy waves.
