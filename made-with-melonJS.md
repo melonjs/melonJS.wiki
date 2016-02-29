@@ -246,6 +246,15 @@ Clumsy Bird is a clone of the now world famous Flappy Bird, and created in only 
 
 ***
 
+### Kung Fu Star
+<img src="https://cloud.githubusercontent.com/assets/4033090/13389932/26e0400a-df06-11e5-8b24-52f7d19d78c4.png" width="200" align="right"/>
+Built in 48 hours for LD48 #28.
+This is a game about being a Kung Fu Star. A Kung Fu Star that only has one tool. A Ninja Rope? Maybe. 
+* **Website:** http://blipjoy.github.io/kungfustar/public/index.html
+* **Source code:** https://github.com/blipjoy/kungfustar
+
+***
+
 ### FFX Jumper
 <img src="https://cloud.githubusercontent.com/assets/4033090/13385607/de9dee0a-dedd-11e5-8c18-9f96d48636bd.jpeg" width="200" align="right"/>
 FFX Jumper is a side-scrolling platform game with a car/action twist. Your goal is to accomplish each mission, as stated in brief at the beginning of each level. The enemy cars will try to prevent you from doing that. Get rid of enemy cars by jumping over them, each kind of vehicle has different stamina, you will need hit them more times in order to kill'em. Avoid to get bumped from above by them otherwise your car will be damaged. You will find bonuses spread across the landscape, pick up them as they will give you extra score or car repairs.Bombs will be activates when you pass over them, you can use them for destroying enemies or, in some cases, for jumping in that places you can't reach otherwise.
