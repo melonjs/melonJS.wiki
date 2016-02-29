@@ -1,5 +1,12 @@
 this page contains a non exhaustive list of games and demos that were made using melonJS (Commercial and non-Commercial). If you want to share you work with the library, feel free to modify this page and add your game!
 
+### Joe Volcano
+<img src="https://https://cloud.githubusercontent.com/assets/4033090/13385312/298c8754-deda-11e5-9f39-996cac6e2104.png" width="200" height ="200" align="right"/>
+Joe Volcano is a supremely addictive, yet easy to learn game. This browser-based game is designed to test your reflexes, truly a game of pure skill.
+In this heated, fast-paced scroller game, the player controls Joe Volcano as he scurries along to avoid lava traps and pitfalls, collecting polished diamonds as he hops from level to level.
+Once you start you won't be able to stop!
+* **Website:** http://www.ffx.it/joeVolcano.html
+
 ### The Uncertainty Principle
 <img src="https://cloud.githubusercontent.com/assets/4033090/13385092/ce74fa6a-ded7-11e5-8275-fd3c91739b20.jpg" width="200" align="right"/>
 Ludum dare 34 entry by RADMARS! In The Uncertainty Principle, you awaken on a strange spaceship! Try and find a way out of this horrible nightmare~ Make your choices, or choose BOTH! Splitting the timeline can be dangerous, but saves precious time. 
