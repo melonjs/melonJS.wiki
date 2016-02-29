@@ -1,4 +1,4 @@
-this page lists games and demos that were made using melonJS. If you want to share you work with the library, feel free to modify this page and add your game!
+this page contains a non exhaustive list of games and demos that were made using melonJS (Commercial and non-Commercial). If you want to share you work with the library, feel free to modify this page and add your game!
 
 ### Bad Company Party by Michael Wilson (Ponywolf)
 <img src="https://cloud.githubusercontent.com/assets/4033090/13378877/bafb9706-de4f-11e5-8430-4a5d6aa9ea48.gif" width="200" align="right"/>
