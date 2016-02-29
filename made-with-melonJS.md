@@ -195,6 +195,13 @@ A RPG (Role Playing Game) with very unique educational RPG feature, where to ach
 A preview version of a fun and exciting new game : "Rise of the monsters"
 * **Website:** http://www.rentermonsters.com/games.php/
 
+### transformerz_elementz by Roman Luks
+<img src="https://cloud.githubusercontent.com/assets/4033090/13385729/2732ac18-dedf-11e5-9126-63e6fd2116ad.png" width="200" align="right"/>
+Use your knowledge of elements to solve this puzzle game
+<br>
+* **itch.io:** https://lookshgood.itch.io/transformerz-elementz
+<br>
+
 ### Sprung Fever by blip joy
 <img src="https://cloud.githubusercontent.com/assets/4033090/13379422/5c1bcd44-de60-11e5-8d5a-6e23264994f0.png" width="200" align="right"/>
 Struggle through the life of a young man who suffers from spring fever. Everywhere he goes, the boy can't help himself around girls. He is very impressionable and easily attracted by the young women. Help the young man in the fight for his life as he goes on exciting adventures to the grocery store, the mailbox, and returning rental videos! Just don't let him get sidetracked by cute girls, or he'll fail his exams. The cuter they are, the worse is gets!. Sprung Fever was built in three weeks for One Game A Month April 2013.
