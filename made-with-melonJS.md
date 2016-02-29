@@ -549,7 +549,7 @@ A 48 Hour Compo Entry for the Ludum Dare 23
 <img src="https://cloud.githubusercontent.com/assets/4033090/13379490/c8625e22-de61-11e5-9f6e-0e4d9d9b9fa7.png" width="240" align="right"/>
 A megaman style platformer game dedicated to a former co-worker at LSU, Adam Zapletal.
 * **Website:** http://zap-it.appspot.com/
-<br><br><br><br>
+<br><br><br><br><br>
 
 ***
 
@@ -586,6 +586,7 @@ Fish War ! demo A simple game where the goal is too eat as much fish as you can,
 * **Website:** http://obiot.github.io/fishwar/
 * **Source code:** https://github.com/obiot/fishwar
 
+<br>
 How much can you eat ?
 
 ***
@@ -594,6 +595,7 @@ How much can you eat ?
 <img src="https://cloud.githubusercontent.com/assets/4033090/13379516/6ca4a602-de62-11e5-92bf-0f4e6f9031db.jpeg" width="240" align="right"/>
 A game prototype for the 2012's Global Game Jam , made using the melonJS.
 Frangoi is an old Alchemist who wishes to find the secret formula of a potion that can give the immortality. He can travel between 2 parallel words in order to find the elements for the immortallity potion.
+<br>
 * **Website:** http://globalgamejam.org/2012/frangois-journey
 * **Source code:** https://github.com/ellisonleao/frangois
 
