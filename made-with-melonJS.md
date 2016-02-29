@@ -1,8 +1,9 @@
 this page contains a non exhaustive list of games and demos that were made using melonJS (Commercial and non-Commercial). If you want to share you work with the library, feel free to modify this page and add your game!
 
 ### Dead Can't dance
+<img src="https://cloud.githubusercontent.com/assets/4033090/13385793/071e29ce-dee0-11e5-9402-31a14a609e71.png" width="200" align="right"/>
 Can you spot the heretic in your crowd of dancers ?
-"Dead Can't dance" is a multiplayer game entry for the Global Game Jam January 29 - 31, 2016, using MelonJs + Node + Socket.io (see installation instruction on github : https://github.com/aziegler/ggj16Lille) ![alt text](https://cloud.githubusercontent.com/assets/4033090/13385793/071e29ce-dee0-11e5-9402-31a14a609e71.png "Dead Can't dance")
+"Dead Can't dance" is a multiplayer game entry for the Global Game Jam January 29 - 31, 2016, using MelonJs + Node + Socket.io (see installation instruction on github : https://github.com/aziegler/ggj16Lille)
 
 * **Website:** http://www.chwthewke.net:3000/
 * **Source Code:** https://github.com/aziegler/ggj16Lille
