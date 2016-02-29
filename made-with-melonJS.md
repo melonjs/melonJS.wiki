@@ -70,6 +70,12 @@ In Grim Gateway, you are a necromancer collecting souls from the weird native wi
 * **LD Entry:** http://ludumdare.com/compo/ludum-dare-30/?action=preview&uid=18627
 * **Source code:** https://github.com/Adhesion/ld30
 
+### Jelly Invaders Beach Line
+<img src="https://cloud.githubusercontent.com/assets/4033090/13385521/e559c6ac-dedc-11e5-98fc-820c66530db3.jpeg" width="160" height="200" align="right"/>
+Jelly Invaders goes to beach! Gameplay is still very simple, just defeat the invasors by painting them! Align 3 or more aliens of the same color for destroy them. The more aliens you will destroy together the more score you will get. Defend cabins from the alien fire and use special balls for defeating enemy waves.
+* **Website:** http://jellyinvaders2.ffx.it
+
+
 ### Jelly Invaders from Outer Space by Officine Pixel
 <img src="https://cloud.githubusercontent.com/assets/4033090/13378917/09c6f550-de51-11e5-9cb3-2490a08d8de7.png" width="200" align="right"/>
 A shoot'em up game with a "Zuma" twist : just shoot the aliens to paint them, and align 3 or more aliens of the same color for destroy them !<br>
@@ -84,6 +90,15 @@ WWW is a low-resolution (32x32) HTML5 clone of the famous VVVVVV game ! It's an 
 * **Website:** http://alexdantas.net/games/www/
 * **Source code:** https://github.com/alexdantas/www
 <br><br><br>
+
+### Jaspy little caveman 2
+<img src="https://cloud.githubusercontent.com/assets/4033090/13385534/0e2e90f8-dedd-11e5-8d19-a29ec91e32d0.jpeg" width="160" height="200" align="right"/>
+Jaspy is a kiddy caveman who loves eating eggs at lunch. Jump from one cloud to the next and try climbing the higher peak, where pterodactyls deposed their delicious eggs. Be careful, cliffs are dangerous places and pterodactyls don't like little thieves who wish to steal their treasure. Collect fruity bonuses along the way, they will increase your score.
+* **Website:** http://www.ffx.it/jaspy2.html
+* **AppStore:** http://apple.co/1Re7OFQ
+* **Chrome Web Store:** http://bit.ly/1SbiMka
+* **Firefox Marketplace:** http://mzl.la/1QPVGAK
+
 
 ### Tenkosei ROBO
 <img src="https://cloud.githubusercontent.com/assets/4033090/13384939/dc3981f4-ded5-11e5-9408-b9d91bd6c7f4.jpg" width="200" align="right"/>
