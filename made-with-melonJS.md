@@ -34,6 +34,11 @@ Ludum dare 33 entry by RADMARS! In Micromancer, You are a grim tormented necroma
 * **LD Entry:** http://ludumdare.com/compo/ludum-dare-33/?action=preview&uid=18627
 * **Source code:** https://github.com/radmars/ld33
 
+### Captain DJ 2
+<img src="https://cloud.githubusercontent.com/assets/4033090/13385666/a1958ab2-dede-11e5-8281-03476867aaa3.jpeg" width="160" height="200" align="right"/>
+One more time Captain DJ is involved into the eternal battle between good and evil. Dr. Noise has sparked off a new attack to the planet unleashing hordes of eccentric troopers who invaded the cities with the intent of stealing the music from inhabitants of the planet earth and switch sound into a lethal weapon. Only you, in the shoes of tecno-ninja Captain DJ, can fend off the attack of the invader picking the notes scattered in each level and neutralizing the enemies by jumping on all of them. This time Captain DJ can count on new superpowers, mixing some elements in the right sequence, he can transform himself into the massive Captain Bowling, who fight the opponents with his physical power and launching deadly balls like steamrollers.
+* **Website:** http://www.ffx.it/captainDj2.html
+
 ### Bad Company Party by Michael Wilson (Ponywolf)
 <img src="https://cloud.githubusercontent.com/assets/4033090/13378877/bafb9706-de4f-11e5-8430-4a5d6aa9ea48.gif" width="200" align="right"/>
 A pixel platformer holiday card, released by Ponywolf as season greetings for their parent company (Drake Cooper).
@@ -45,8 +50,8 @@ Worth noting that each time the game was shared (until Dec 31st, 2014), $1 was d
 ### Peter Acorn by #Fellows
 <img src="https://cloud.githubusercontent.com/assets/4033090/13378912/e56fe78e-de50-11e5-9de5-fa8a81ba6915.png" width="200" align="right"/>
 Join in and help Peter escape from the clutches of his arch enemy Jack Gnash. Gain speed by dodging obstacles and use Peters tuxedo to glide between platforms. Use the PeterCopter mode to fly across canyons taking care to avoid collisions.
-* **AppStore:** https://itunes.apple.com/us/app/peter-acorn/id920395272?ls=1&mt=8
-* **Google Play:** https://play.google.com/store/apps/details?id=com.sharpfellows.peteracorn&hl=en_GB
+* **AppStore:** http://apple.co/1OGPYJJ
+* **Google Play:** http://bit.ly/1UtgLR2
 
 ### Pipe Animus by fall deaf
 <img src="https://cloud.githubusercontent.com/assets/4033090/13378914/f5a4bea4-de50-11e5-9223-275f55aded49.png" width="200" align="right"/>
