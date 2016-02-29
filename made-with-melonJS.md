@@ -35,7 +35,7 @@ Ludum dare 33 entry by RADMARS! In Micromancer, You are a grim tormented necroma
 * **Source code:** https://github.com/radmars/ld33
 
 ### Captain DJ 2
-<img src="https://cloud.githubusercontent.com/assets/4033090/13385666/a1958ab2-dede-11e5-8281-03476867aaa3.jpeg" width="160" height="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13385666/a1958ab2-dede-11e5-8281-03476867aaa3.jpeg" width="200" align="right"/>
 One more time Captain DJ is involved into the eternal battle between good and evil. Dr. Noise has sparked off a new attack to the planet unleashing hordes of eccentric troopers who invaded the cities with the intent of stealing the music from inhabitants of the planet earth and switch sound into a lethal weapon. Only you, in the shoes of tecno-ninja Captain DJ, can fend off the attack of the invader picking the notes scattered in each level and neutralizing the enemies by jumping on all of them. This time Captain DJ can count on new superpowers, mixing some elements in the right sequence, he can transform himself into the massive Captain Bowling, who fight the opponents with his physical power and launching deadly balls like steamrollers.
 * **Website:** http://www.ffx.it/captainDj2.html
 
