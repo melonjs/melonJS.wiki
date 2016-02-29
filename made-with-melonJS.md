@@ -26,6 +26,16 @@ Features:
 - Tons of items to collect, like Wrenches, Stealth suits and tools that have meaningful effects in combat. 
 - Original Art, Music and Story! 
 
+### Grim Gateway
+<img src="https://cloud.githubusercontent.com/assets/4033090/13384990/78209a44-ded6-11e5-8656-2ec9016dea87.jpg" width="200" align="right"/>
+Ludum dare 30 entry by RADMARS
+
+In Grim Gateway, you are a necromancer collecting souls from the weird native wildlife. Kill creatures in the physical world & collect their souls in the underworld! 
+<br>
+* **Website:** http://radmars.com/grimGateway/submission/
+* **LD Entry:** http://ludumdare.com/compo/ludum-dare-30/?action=preview&uid=18627
+* **Source code:** https://github.com/Adhesion/ld30
+
 ### Jelly Invaders from Outer Space by Officine Pixel
 <img src="https://cloud.githubusercontent.com/assets/4033090/13378917/09c6f550-de51-11e5-9cb3-2490a08d8de7.png" width="200" align="right"/>
 A shoot'em up game with a "Zuma" twist : just shoot the aliens to paint them, and align 3 or more aliens of the same color for destroy them !
@@ -38,7 +48,7 @@ A shoot'em up game with a "Zuma" twist : just shoot the aliens to paint them, an
 WWW is a low-resolution (32x32) HTML5 clone of the famous VVVVVV game ! It's an open-source 2D HTML5 platformer, made with melonJS and created for the 2014 Low Resolution GameJam (#lowrezjam 2014).
 * **Website:** http://alexdantas.net/games/www/
 * **Source code:** https://github.com/alexdantas/www
-
+<br>
 ### Tenkosei ROBO
 <img src="https://cloud.githubusercontent.com/assets/4033090/13384939/dc3981f4-ded5-11e5-9408-b9d91bd6c7f4.jpg" width="200" align="right"/>
 Ludum dare 29 entry by RADMARS
