@@ -4,12 +4,16 @@ Welcome to the melonJS wiki, here you will find help, tutorial and documentation
 * [FAQ] (https://github.com/melonjs/melonJS/wiki/Frequently-Asked-Questions) : a useful list of melonJS Frequently Asked Questions.
 * [Roadmap] (https://github.com/melonjs/melonJS/wiki/Roadmap) : A glimpse at the future of melonJS.
 * [Documentation] (http://melonjs.github.io/docs/index.html) : official melonJS online documentation (html).
-* [Tutorial] (http://melonjs.github.io/tutorial-platformer) : A step by step game creation tutorial
 * [Forum] (https://groups.google.com/forum/#!forum/melonjs) : official melonJS forum
 * [Blog] (http://blog.melonjs.org) : official melonJS blog
+* [Boilerplate] (https://github.com/melonjs/boilerplate) : When starting your own projects
 * [Code Snippets] (https://github.com/melonjs/melonJS/wiki/Code-Snippets) : a collection of useful code snippets
 * [Upgrade Guide] (https://github.com/melonjs/melonJS/wiki/Upgrade-Guide) : APIs change guideline when upgrading from a previous version
 * [made with melonJS] (https://github.com/melonjs/melonJS/wiki/made-with-melonJS) : a non exhaustive list of games and demos made with melonJS
+
+### Tutorial
+* [Platformer] (http://melonjs.github.io/tutorial-platformer) step by step Tutorial
+* [Space Invaders] (http://melonjs.github.io/tutorial-space-invaders/) step by step Tutorial
 
 ### Details & Usage
 * [The Core Engine Explained](wiki/MelonJS-Core)
