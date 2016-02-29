@@ -161,14 +161,13 @@ As part of a project managed by Matt Greer and aiming to get some insight into t
 <br><br><br><br>
 * **Website:** http://www.jsbreakouts.org/melonjs/index.html
 * **Source code:** https://github.com/city41/breakouts/tree/master/breakouts/melonjs
-<br><br><br><br>
 
 ### the BRINK by team RADMARS
 <img src="https://cloud.githubusercontent.com/assets/4033090/13379452/1bc2aafa-de61-11e5-8187-9072c2c2a7df.png" width="200" align="right"/>
 A Great Jam Entry for the Lundum Dare 25, where you are the villain !
 * **Website:** http://radmars.com/theBrink/sub/
 * **Source code:** https://github.com/Adhesion/ld25
-<br>
+<br><br>
 
 ### I AM EAGLE by Jamie Gault
 <img src="https://cloud.githubusercontent.com/assets/4033090/13379455/2cf9a62a-de61-11e5-8fd5-a99ea2932b44.png" width="200" align="right"/>
@@ -216,13 +215,14 @@ CommandoJS is a study on HTML5 canvas and audio capabilities implemented using C
 A Great Jam Entry for the Lundum Dare 23.
 * **Website:** http://adhesion.mu/games/escapefromminimars/
 * **Source code:** https://github.com/Adhesion/ld23
-<br>
+<br><br>
 
 ### Exolon by newagebegins
 <img src="https://cloud.githubusercontent.com/assets/4033090/13379475/9570f712-de61-11e5-9fde-aeb2316edabb.png" width="200" align="right"/>
 A Remake of the ZX Spectrum game (published in 1987) made with melonJS, and featuring 75 of the orginal screens screens.
 * **Website:** http://newagebegins.github.com/exolon/exolon.html
 * **Source code:** https://github.com/newagebegins/exolon
+<br>
 
 ### Cachania by Christian N.
 <img src="https://cloud.githubusercontent.com/assets/4033090/13379478/a172f1f0-de61-11e5-8a14-b8531560b9fd.png" width="200" align="right"/>
@@ -240,7 +240,7 @@ A clone of the 1986 ZX Spectrum game made with melonJS.
 ### Tiny Neutrino by Allusion
 <img src="https://cloud.githubusercontent.com/assets/4033090/13379486/bbf6adf0-de61-11e5-8026-10f4eb09b0b4.png" width="200" align="right"/>
 A 48 Hour Compo Entry for the Ludum Dare 23
-<br><br>
+<br><br><br><br>
 * **Website:** http://www.allusiondesign.com/games/tinyworld/
 * **Source code:** http://www.allusiondesign.com/games/tinyworld/src/tinyNeutrino_20120422.zip
 
@@ -253,6 +253,7 @@ A megaman style platformer game dedicated to a former co-worker at LSU, Adam Zap
 ### Electro Tank by Allusion
 <img src="https://cloud.githubusercontent.com/assets/4033090/13379494/d5361a12-de61-11e5-8c98-57d9dcc9ce02.png" width="200" align="right"/>
 A game inspired by an old Apple II game called Bolo, where you have to destroy enemy bases in each level.
+<br><br>
 * **Website:** http://www.allusiondesign.com/games/electrontank/index.html
 
 ### Bitzz by Tiago Almeida
