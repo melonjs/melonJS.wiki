@@ -254,6 +254,16 @@ FFX Jumper is a side-scrolling platform game with a car/action twist. Your goal 
 * **Google Play:** http://bit.ly/1oRIUW1
 * **Amazon:** http://amzn.to/1QnstaB
 
+***
+
+### A Walk in the Park: Turbo
+<img src="https://cloud.githubusercontent.com/assets/4033090/13389832/b2d85fda-df05-11e5-81b8-365df815b7f4.gif" width="200" align="right"/>
+Built for One Game A Month November 2013 and Charity Game Jam.
+
+Just another ordinary day, you decide to take a walk in the park. In classic text adventure tradition, you are given free reign to explore the world around you, and interact with everything you can see. The story unfolds naturally as a work of interactive fiction. "A Walk in the Park" is a beautifully orchestrated tale of peace and quiet..
+* **Website:** http://blipjoy.github.io/awitp/public/index.html
+* **Source code:** https://github.com/blipjoy/awitp
+* **postmortem:** http://blog.kodewerx.org/2013/12/a-walk-in-park-turbo-1gam-november-and.html
 
 ***
 
