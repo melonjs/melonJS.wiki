@@ -14,7 +14,7 @@ Can you spot the heretic in your crowd of dancers ?
 ***
 
 ### Beatrice
-<img src="https://cloud.githubusercontent.com/assets/4033090/13386139/19114234-dee4-11e5-8a7d-830ff6d1d97b.png" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13386139/19114234-dee4-11e5-8a7d-830ff6d1d97b.png" width="240" align="right"/>
 Recover all Beatrice's virtues and complete the ritual to save her soul from hell.
 "Beatrice" was developed in 48 hours during the Global GameJam (Caracas - Venezuela).
 
@@ -41,7 +41,7 @@ Once you start you won't be able to stop!
 ***
 
 ### The Uncertainty Principle
-<img src="https://cloud.githubusercontent.com/assets/4033090/13385092/ce74fa6a-ded7-11e5-8275-fd3c91739b20.jpg" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13385092/ce74fa6a-ded7-11e5-8275-fd3c91739b20.jpg" width="240" align="right"/>
 Ludum dare 34 entry by RADMARS! In The Uncertainty Principle, you awaken on a strange spaceship! Try and find a way out of this horrible nightmare~ Make your choices, or choose BOTH! Splitting the timeline can be dangerous, but saves precious time. 
 
 * **Website:** http://radmars.com/TUP/submission/
@@ -51,14 +51,14 @@ Ludum dare 34 entry by RADMARS! In The Uncertainty Principle, you awaken on a st
 ***
 
 ### Zombie Island by Officine Pixel
-<img src="https://cloud.githubusercontent.com/assets/4033090/13385214/3c7a0824-ded9-11e5-9898-04f334c36c84.jpg" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13385214/3c7a0824-ded9-11e5-9898-04f334c36c84.jpg" width="240" align="right"/>
 You were on solo flying over the sea when an engine fault forced you to an emergency landing on unknown island in the middle of Pacific ocean, but, instead of the aid you were looking for from the inhabitants, you discovered the horror hidden by the island.
 * **Website:** http://zombieisland.ffx.it
 
 ***
 
 ### Micromancer
-<img src="https://cloud.githubusercontent.com/assets/4033090/13385061/6c08f764-ded7-11e5-8411-b60a37f1fb20.jpg" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13385061/6c08f764-ded7-11e5-8411-b60a37f1fb20.jpg" width="240" align="right"/>
 Ludum dare 33 entry by RADMARS! In Micromancer, You are a grim tormented necromancer king! Raise the dead, kill all the humans. Fight on, right on. 
 
 * **Website:** http://radmars.com/micromancer/submission/
@@ -68,14 +68,14 @@ Ludum dare 33 entry by RADMARS! In Micromancer, You are a grim tormented necroma
 ***
 
 ### Captain DJ 2
-<img src="https://cloud.githubusercontent.com/assets/4033090/13385666/a1958ab2-dede-11e5-8281-03476867aaa3.jpeg" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13385666/a1958ab2-dede-11e5-8281-03476867aaa3.jpeg" width="240" align="right"/>
 One more time Captain DJ is involved into the eternal battle between good and evil. Dr. Noise has sparked off a new attack to the planet unleashing hordes of eccentric troopers who invaded the cities with the intent of stealing the music from inhabitants of the planet earth and switch sound into a lethal weapon. Only you, in the shoes of tecno-ninja Captain DJ, can fend off the attack of the invader picking the notes scattered in each level and neutralizing the enemies by jumping on all of them. This time Captain DJ can count on new superpowers, mixing some elements in the right sequence, he can transform himself into the massive Captain Bowling, who fight the opponents with his physical power and launching deadly balls like steamrollers.
 * **Website:** http://www.ffx.it/captainDj2.html
 
 ***
 
 ### Leaving
-<img src="https://cloud.githubusercontent.com/assets/4033090/13386380/b9cabf96-dee6-11e5-9edf-cc823dd6a73c.png" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13386380/b9cabf96-dee6-11e5-9edf-cc823dd6a73c.png" width="240" align="right"/>
 Meet Lucien, Pedro and Marine, three blobs perfectly happy to live inside their tiny little screen. Unfortunately, you want to leave this place. But how? 
 
 Build your escape from the screen by trading items and assistance with your neighbors! Smash rocks and blobs with your hammer! Wear a moustache!
@@ -87,7 +87,7 @@ This game was created for the [Ludum Dare #31](http://ludumdare.com/compo/ludum-
 ***
 
 ### Bad Company Party by Michael Wilson (Ponywolf)
-<img src="https://cloud.githubusercontent.com/assets/4033090/13378877/bafb9706-de4f-11e5-8430-4a5d6aa9ea48.gif" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13378877/bafb9706-de4f-11e5-8430-4a5d6aa9ea48.gif" width="240" align="right"/>
 A pixel platformer holiday card, released by Ponywolf as season greetings for their parent company (Drake Cooper).
 * **Website:** http://www.badcompanyparty.com/
 * **Source code:** https://github.com/ponywolf/badholidayparty
@@ -97,7 +97,7 @@ Worth noting that each time the game was shared (until Dec 31st, 2014), $1 was d
 ***
 
 ### Gravity World
-<img src="https://cloud.githubusercontent.com/assets/4033090/13386465/96b1e326-dee7-11e5-9042-71d76a62f7e9.png" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13386465/96b1e326-dee7-11e5-9042-71d76a62f7e9.png" width="240" align="right"/>
 An awesome puzzle game that plays with Gravity !
 * **Faceboox:** https://www.facebook.com/gravityworldgame/
 * **Website:** http://labs.luiscoms.com.br/gravity-world/
@@ -106,7 +106,7 @@ An awesome puzzle game that plays with Gravity !
 ***
 
 ### Peter Acorn by #Fellows
-<img src="https://cloud.githubusercontent.com/assets/4033090/13378912/e56fe78e-de50-11e5-9de5-fa8a81ba6915.png" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13378912/e56fe78e-de50-11e5-9de5-fa8a81ba6915.png" width="240" align="right"/>
 Join in and help Peter escape from the clutches of his arch enemy Jack Gnash. Gain speed by dodging obstacles and use Peters tuxedo to glide between platforms. Use the PeterCopter mode to fly across canyons taking care to avoid collisions.
 * **AppStore:** http://apple.co/1OGPYJJ
 * **Google Play:** http://bit.ly/1UtgLR2
@@ -122,7 +122,7 @@ Improve your fighting skills guided by a great Kung Fu Master. From the simple m
 ***
 
 ### Quiz Goose Science
-<img src="https://cloud.githubusercontent.com/assets/4033090/13386303/cc2a7952-dee5-11e5-9c97-a9cde61fc6db.jpeg" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13386303/cc2a7952-dee5-11e5-9c97-a9cde61fc6db.jpeg" width="240" align="right"/>
 The game of goose and trivia mixed together.
 Choose how many players and how many of them are humans or controlled by the computer. Write your name and select your character. When your turn, roll the dice for advancing into the boxes. If you stop on a quiz box will pop up the question window where you must select the right answer, if so, you will be rewarded by advancing some more positions, otherwise, you will recede. Try to reach the goal before your opponents.
 
@@ -132,7 +132,7 @@ Choose how many players and how many of them are humans or controlled by the com
 ***
 
 ### Pipe Animus by fall deaf
-<img src="https://cloud.githubusercontent.com/assets/4033090/13378914/f5a4bea4-de50-11e5-9223-275f55aded49.png" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13378914/f5a4bea4-de50-11e5-9223-275f55aded49.png" width="240" align="right"/>
 A demo of an upcoming indie RPG game about following your stupid dreams. The final version of the game will be desktop based but the author has released a web version for this first demo in the hope to reach more people.
 * **Website:** http://pipeanimus.falldeaf.com/
 * **Steam:** http://steamcommunity.com/sharedfiles/filedetails/?id=320758538
@@ -140,7 +140,7 @@ A demo of an upcoming indie RPG game about following your stupid dreams. The fin
 ***
 
 ### Grim Gateway
-<img src="https://cloud.githubusercontent.com/assets/4033090/13384990/78209a44-ded6-11e5-8656-2ec9016dea87.jpg" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13384990/78209a44-ded6-11e5-8656-2ec9016dea87.jpg" width="240" align="right"/>
 Ludum dare 30 entry by RADMARS
 
 In Grim Gateway, you are a necromancer collecting souls from the weird native wildlife. Kill creatures in the physical world & collect their souls in the underworld! 
@@ -152,7 +152,7 @@ In Grim Gateway, you are a necromancer collecting souls from the weird native wi
 ***
 
 ### Totem
-<img src="https://cloud.githubusercontent.com/assets/4033090/13386665/ba233560-dee9-11e5-914c-2d151ade6348.png" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13386665/ba233560-dee9-11e5-914c-2d151ade6348.png" width="240" align="right"/>
 Know the spirits animals by becoming like them. Complete the trials to reach enlightenment.
 Reach the Totem Pole and pick up talismans imbued with the spirit animal's power.
 
@@ -171,7 +171,7 @@ Jelly Invaders goes to beach! Gameplay is still very simple, just defeat the inv
 ***
 
 ### Jelly Invaders from Outer Space by Officine Pixel
-<img src="https://cloud.githubusercontent.com/assets/4033090/13378917/09c6f550-de51-11e5-9cb3-2490a08d8de7.png" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13378917/09c6f550-de51-11e5-9cb3-2490a08d8de7.png" width="240" align="right"/>
 A shoot'em up game with a "Zuma" twist : just shoot the aliens to paint them, and align 3 or more aliens of the same color for destroy them !<br>
 * **Website:** http://ffx.it/jellyInvaders.html
 * **AppStore:** http://apple.co/1n9NAEX
@@ -181,7 +181,7 @@ A shoot'em up game with a "Zuma" twist : just shoot the aliens to paint them, an
 ***
 
 ### WWW by Alexandre Dantas
-<img src="https://cloud.githubusercontent.com/assets/4033090/13378918/180aca7e-de51-11e5-9da3-0818bf50de3b.gif" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13378918/180aca7e-de51-11e5-9da3-0818bf50de3b.gif" width="240" align="right"/>
 WWW is a low-resolution (32x32) HTML5 clone of the famous VVVVVV game ! It's an open-source 2D HTML5 platformer, made with melonJS and created for the 2014 Low Resolution GameJam (#lowrezjam 2014).
 * **Website:** http://alexdantas.net/games/www/
 * **Source code:** https://github.com/alexdantas/www
@@ -190,7 +190,7 @@ WWW is a low-resolution (32x32) HTML5 clone of the famous VVVVVV game ! It's an 
 ***
 
 ### Jaspy little caveman 2
-<img src="https://cloud.githubusercontent.com/assets/4033090/13385534/0e2e90f8-dedd-11e5-8d19-a29ec91e32d0.jpeg" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13385534/0e2e90f8-dedd-11e5-8d19-a29ec91e32d0.jpeg" width="240" align="right"/>
 Jaspy is a kiddy caveman who loves eating eggs at lunch. Jump from one cloud to the next and try climbing the higher peak, where pterodactyls deposed their delicious eggs. Be careful, cliffs are dangerous places and pterodactyls don't like little thieves who wish to steal their treasure. Collect fruity bonuses along the way, they will increase your score.
 * **Website:** http://www.ffx.it/jaspy2.html
 * **AppStore:** http://apple.co/1Re7OFQ
@@ -200,7 +200,7 @@ Jaspy is a kiddy caveman who loves eating eggs at lunch. Jump from one cloud to 
 ***
 
 ### Search for Hope
-<img src="https://cloud.githubusercontent.com/assets/4033090/13386021/a9ec2b22-dee2-11e5-8ec6-51352cdcdd72.png" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13386021/a9ec2b22-dee2-11e5-8ec6-51352cdcdd72.png" width="240" align="right"/>
 This game started out as an entry for Ludum Dare 29. Over the past year, I continued to work on it further. I wanted to build a game that didn't emphasize violence as a solution. Enemies can be more avoided instead of killed. So I made the game interesting by adding a requirement of timing and accuracy. The game has a steadily improving mood with its environment. The idea that there is hope, and that you are getting warmer.
 <br>
 * **Website:** http://projects.agmprojects.com/searchforhope
@@ -210,7 +210,7 @@ This game started out as an entry for Ludum Dare 29. Over the past year, I conti
 ***
 
 ### Tenkosei ROBO
-<img src="https://cloud.githubusercontent.com/assets/4033090/13384939/dc3981f4-ded5-11e5-9408-b9d91bd6c7f4.jpg" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13384939/dc3981f4-ded5-11e5-9408-b9d91bd6c7f4.jpg" width="240" align="right"/>
 Ludum dare 29 entry by RADMARS
 
 You, a robotic schoolgirl, have just transferred to a new school - but something seems amiss. What could be lurking... beneath the surface?
@@ -223,7 +223,7 @@ You, a robotic schoolgirl, have just transferred to a new school - but something
 ***
 
 ### Hairland by Dadalab
-<img src="https://cloud.githubusercontent.com/assets/4033090/13378920/300cb826-de51-11e5-9668-b9d100c262bb.png" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13378920/300cb826-de51-11e5-9668-b9d100c262bb.png" width="240" align="right"/>
 Hairland is the first of a serie of "minigame" packs sponsored by a hairdressing company near Barcelona (though the game is by no means a game about cutting hair). Hairland is a free game, developed both using melonJS and CocoonJS for deployment on both the appStore and Google Play ! (see links below)
 * **Website:** http://www.carolbruguera.com/hairland/
 * **AppStore:** http://bit.ly/1qBTJaV
@@ -232,7 +232,7 @@ Hairland is the first of a serie of "minigame" packs sponsored by a hairdressing
 ***
 
 ### Clumsy Bird by Ellison Leao
-<img src="https://cloud.githubusercontent.com/assets/4033090/13378922/3c8ba5b2-de51-11e5-969d-bad2d5600c84.png" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13378922/3c8ba5b2-de51-11e5-969d-bad2d5600c84.png" width="240" align="right"/>
 Clumsy Bird is a clone of the now world famous Flappy Bird, and created in only two days for studying purposes. As the hype-ness on the Flappy Bird theme was growing, its author decided to host the code on Github, to give more visibility about how its easy to implement such a game.
 "Clumsy Bird is the new open source Flappy Bird" ([ComputerWeekly.com](http://www.computerweekly.com/blogs/open-source-insider/2014/02/clumsy-bird-is-the-new-open-source-flappy-bird.html), Feb 2014) 
 * **Website:** http://ellisonleao.github.io/clumsy-bird/
@@ -241,7 +241,7 @@ Clumsy Bird is a clone of the now world famous Flappy Bird, and created in only 
 ***
 
 ### Kung Fu Star
-<img src="https://cloud.githubusercontent.com/assets/4033090/13389932/26e0400a-df06-11e5-8b24-52f7d19d78c4.png" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13389932/26e0400a-df06-11e5-8b24-52f7d19d78c4.png" width="240" align="right"/>
 Built in 48 hours for LD48 #28.
 This is a game about being a Kung Fu Star. A Kung Fu Star that only has one tool. A Ninja Rope? Maybe. 
 * **Website:** http://blipjoy.github.io/kungfustar/public/index.html
@@ -250,7 +250,7 @@ This is a game about being a Kung Fu Star. A Kung Fu Star that only has one tool
 ***
 
 ### FFX Jumper
-<img src="https://cloud.githubusercontent.com/assets/4033090/13385607/de9dee0a-dedd-11e5-8c18-9f96d48636bd.jpeg" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13385607/de9dee0a-dedd-11e5-8c18-9f96d48636bd.jpeg" width="240" align="right"/>
 FFX Jumper is a side-scrolling platform game with a car/action twist. Your goal is to accomplish each mission, as stated in brief at the beginning of each level. The enemy cars will try to prevent you from doing that. Get rid of enemy cars by jumping over them, each kind of vehicle has different stamina, you will need hit them more times in order to kill'em. Avoid to get bumped from above by them otherwise your car will be damaged. You will find bonuses spread across the landscape, pick up them as they will give you extra score or car repairs.Bombs will be activates when you pass over them, you can use them for destroying enemies or, in some cases, for jumping in that places you can't reach otherwise.
 * **Website:** http://www.ffx.it/ffxJumper.html
 * **AppStore:** http://apple.co/1n9TvKl
@@ -260,7 +260,7 @@ FFX Jumper is a side-scrolling platform game with a car/action twist. Your goal 
 ***
 
 ### A Walk in the Park: Turbo
-<img src="https://cloud.githubusercontent.com/assets/4033090/13389832/b2d85fda-df05-11e5-81b8-365df815b7f4.gif" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13389832/b2d85fda-df05-11e5-81b8-365df815b7f4.gif" width="240" align="right"/>
 Built for One Game A Month November 2013 and Charity Game Jam.
 
 Just another ordinary day, you decide to take a walk in the park. In classic text adventure tradition, you are given free reign to explore the world around you, and interact with everything you can see. The story unfolds naturally as a work of interactive fiction. "A Walk in the Park" is a beautifully orchestrated tale of peace and quiet..
@@ -271,7 +271,7 @@ Just another ordinary day, you decide to take a walk in the park. In classic tex
 ***
 
 ### Psiral by @petarov
-<img src="https://cloud.githubusercontent.com/assets/4033090/13378923/4946ddbc-de51-11e5-9381-b6d6c65ab79f.png" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13378923/4946ddbc-de51-11e5-9381-b6d6c65ab79f.png" width="240" align="right"/>
 One of the winning entry from the last GitHub Game-Off 2013 challenge !
 
 Psiral is a turn based strategy game in which four wizards battle to reach the fountain of endless energy. This, of course, will bring them eternity and power beyond human imagination. Each wizard controls the powers of one of the four known elements - earth, water, fire and wood... uhm, I mean air. So, which one will get there first? Choose and find out.
@@ -281,7 +281,7 @@ Psiral is a turn based strategy game in which four wizards battle to reach the f
 ***
 
 ### Space Janitor: Custodial Marine
-<img src="https://cloud.githubusercontent.com/assets/4033090/13384875/369dd0b0-ded5-11e5-9e60-6977d309a042.png" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13384875/369dd0b0-ded5-11e5-9e60-6977d309a042.png" width="240" align="right"/>
 Ludum dare 27 entry by RADMARS
 
 Get to the mainframe to shut down the evil robots!
@@ -293,7 +293,7 @@ Get to the mainframe to shut down the evil robots!
 ***
 
 ### Master Spy by TurboGun
-<img src="https://cloud.githubusercontent.com/assets/4033090/13378924/5c2f1340-de51-11e5-88c8-151af0950834.png" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13378924/5c2f1340-de51-11e5-88c8-151af0950834.png" width="240" align="right"/>
 Master Spy is a stealth-based precision platformer with old school cutscenes, slated for release in 2014.
 * **Website:** http://masterspygame.com/
 * **Steam:** http://store.steampowered.com/app/331190
@@ -307,7 +307,7 @@ Features :
 ***
 
 ### Node Mayhen a Node Knockout hackathon entry
-<img src="https://cloud.githubusercontent.com/assets/4033090/13378925/6b9ce03c-de51-11e5-9b03-c9903bc8820a.png" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13378925/6b9ce03c-de51-11e5-9b03-c9903bc8820a.png" width="240" align="right"/>
 A tiny shooter made with melon.js that features multiplayer support powered by Node.js and Socket.io.
 
 Built over one weekend by Helen Zeng, Timothy Strimple & Felix Rieseberg, as an easy and fun shooter for Node Knockout 2013.
@@ -318,7 +318,7 @@ Check out their blog entry for more details, or GitHub, as the whole package is 
 ***
 
 ### Tilly's Horrible Halloween by Gareth Williams
-<img src="https://cloud.githubusercontent.com/assets/4033090/13378927/7c9c69a2-de51-11e5-8f6b-8914de7d7eac.png" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13378927/7c9c69a2-de51-11e5-8f6b-8914de7d7eac.png" width="240" align="right"/>
 An Halloween themed platformer entry for the 1GAM October challenge, which takes inspiration from the original Great Giana Sisters game. The main character is Tilly, who makes the leap from the Dreamland RPG to become an arcade platforming heroine. The idea is to collect candy and beat up the denizens that also emerged from the world of Dreamland.
 * **Website:** http://team-mango.com/stuff/1gam/thh
 * **Source code:** https://github.com/GarethIW/MelonTest
@@ -326,7 +326,7 @@ An Halloween themed platformer entry for the 1GAM October challenge, which takes
 ***
 
 ### Learning Adventure by ITSimples Games
-<img src="https://cloud.githubusercontent.com/assets/4033090/13378928/964ea9b4-de51-11e5-8dc9-77949ce99063.png" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13378928/964ea9b4-de51-11e5-8dc9-77949ce99063.png" width="240" align="right"/>
 A RPG (Role Playing Game) with very unique educational RPG feature, where to achieve objectives, the player has to spend several challenges such as answering questions or solving problems.
 * **Website:** http://jads.itsimples.pt/
 * **Source code:** https://github.com/ITSimples/jads
@@ -334,7 +334,7 @@ A RPG (Role Playing Game) with very unique educational RPG feature, where to ach
 ***
 
 ### Rise of the monsters by Michael Luyties
-<img src="https://cloud.githubusercontent.com/assets/4033090/13378932/a8263c10-de51-11e5-80a1-70574191532a.png" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13378932/a8263c10-de51-11e5-80a1-70574191532a.png" width="240" align="right"/>
 A preview version of a fun and exciting new game : "Rise of the monsters"
 * **Website:** http://www.rentermonsters.com/games.php/
 <br><br>
@@ -342,7 +342,7 @@ A preview version of a fun and exciting new game : "Rise of the monsters"
 ***
 
 ### transformerz_elementz by Roman Luks
-<img src="https://cloud.githubusercontent.com/assets/4033090/13385729/2732ac18-dedf-11e5-9126-63e6fd2116ad.png" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13385729/2732ac18-dedf-11e5-9126-63e6fd2116ad.png" width="240" align="right"/>
 Use your knowledge of elements to solve this puzzle game
 <br>
 * **itch.io:** https://lookshgood.itch.io/transformerz-elementz
@@ -351,7 +351,7 @@ Use your knowledge of elements to solve this puzzle game
 ***
 
 ### Sprung Fever by blip joy
-<img src="https://cloud.githubusercontent.com/assets/4033090/13379422/5c1bcd44-de60-11e5-8d5a-6e23264994f0.png" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13379422/5c1bcd44-de60-11e5-8d5a-6e23264994f0.png" width="240" align="right"/>
 Struggle through the life of a young man who suffers from spring fever. Everywhere he goes, the boy can't help himself around girls. He is very impressionable and easily attracted by the young women. Help the young man in the fight for his life as he goes on exciting adventures to the grocery store, the mailbox, and returning rental videos! Just don't let him get sidetracked by cute girls, or he'll fail his exams. The cuter they are, the worse is gets!. Sprung Fever was built in three weeks for One Game A Month April 2013.
 * **Website:** http://blipjoy.github.io/sprung_fever/public/index.html
 * **Source code:** https://github.com/blipjoy/sprung_fever
@@ -359,14 +359,14 @@ Struggle through the life of a young man who suffers from spring fever. Everywhe
 ***
 
 ### Mini Sim Hotel by Jason Oster
-<img src="https://cloud.githubusercontent.com/assets/4033090/13379423/698e1ad6-de60-11e5-9075-18044053d763.png" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13379423/698e1ad6-de60-11e5-9075-18044053d763.png" width="240" align="right"/>
 hotel management simulation game where the player builds a hotel from designing the floor plan to hiring staff and fulfilling customer satisfaction. Start with a limited budget as you grow your hotel, keeping a watchful eye on your finances. See to customer needs by directing staff to take care of complaints; a happy guest is a guest that will stay again, increasing your overall revenue. This game presents a tricky and addictive balance between creativity and resource management. Mini Sim Hotel has been built for the Radisson Hackathon 2013. 
 * **Website:** http://parasyte.kodewerx.org/projects/mini_sim_hotel/public/index.html
 
 ***
 
 ### Hammers, swords & Steel by FightTime.net
-<img src="https://cloud.githubusercontent.com/assets/4033090/13379424/7696eb18-de60-11e5-8653-0129e3c60495.png" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13379424/7696eb18-de60-11e5-8653-0129e3c60495.png" width="240" align="right"/>
 HSS is the first MMO RT TBS (Real Time Turn Based Strategy) game. Like a lot of TBS games, the goal is to conquer the world. This game could be considered as a mix of Travian and Civilization.
 * **AppStore:** https://itunes.apple.com/ca/app/id599114454?mt=8&s=143455
 * **Google Play:** https://play.google.com/store/apps/details?id=net.fighttime.civan2
@@ -374,7 +374,7 @@ HSS is the first MMO RT TBS (Real Time Turn Based Strategy) game. Like a lot of 
 ***
 
 ### Alienauts by blip joy
-<img src="https://cloud.githubusercontent.com/assets/4033090/13379426/8d4cedbc-de60-11e5-912e-cdf26e4408b4.png" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13379426/8d4cedbc-de60-11e5-912e-cdf26e4408b4.png" width="240" align="right"/>
 Play as a stranded alien survivor, attempting to outsmart the lab coats as they keep a keen watch on your every move. The scientists studying you are most interested in your escape pod's ability to create a temporary but exact replica of certain materials.
 Alienauts is a HTML5 A 2D physics puzzle-adventure.game made for the Github Game-off 2012. 
 * **Website:** http://blipjoy.github.io/alienauts/public/index.html
@@ -383,7 +383,7 @@ Alienauts is a HTML5 A 2D physics puzzle-adventure.game made for the Github Game
 ***
 
 ### Simpleman by Justin Oblak
-<img src="https://cloud.githubusercontent.com/assets/4033090/13379432/a9286d54-de60-11e5-994e-a7ab06a74912.png" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13379432/a9286d54-de60-11e5-994e-a7ab06a74912.png" width="240" align="right"/>
 A simple 5 level platformer, featuring a sprite composition engine based off of Jason Oster's Neverwell Moor !
 <br><br>
 * **Website:** http://justinoblak.com/games/simple/index.html
@@ -393,7 +393,7 @@ A simple 5 level platformer, featuring a sprite composition engine based off of 
 ***
 
 ### Invasion by Robin Rateau
-<img src="https://cloud.githubusercontent.com/assets/4033090/13379435/b6b036aa-de60-11e5-92b6-a90df71615ee.png" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13379435/b6b036aa-de60-11e5-92b6-a90df71615ee.png" width="240" align="right"/>
 A game in which you drive a spaceship and where you must destroy all incoming aliens !
 Note : this game does not use Tiled and shows how easy it can be to create simple games with melonJS.
 * **Website:** http://invasion.semche.com/
@@ -402,7 +402,7 @@ Note : this game does not use Tiled and shows how easy it can be to create simpl
 ***
 
 ### Guinea Pig Guinea Pig - a GGJ 2013 entry
-<img src="https://cloud.githubusercontent.com/assets/4033090/13379440/c39c7d4c-de60-11e5-895c-3af644359344.png" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13379440/c39c7d4c-de60-11e5-895c-3af644359344.png" width="240" align="right"/>
 A Global Game Jam 2013 entry that won the first prize in the open web category.
 Guide your guinea pig through a cholesterol clogged artery, while weakening and collecting germs to develop a delicious vaccine. Take note of your insurance rate.
 * **Website:** http://notlaura.com/games/ggj2013/
@@ -411,14 +411,14 @@ Guide your guinea pig through a cholesterol clogged artery, while weakening and 
 ***
 
 ### Beyond the horizon by Jamie Gault
-<img src="https://cloud.githubusercontent.com/assets/4033090/13379441/cff20e22-de60-11e5-9879-2ba9dc4fd3f7.png" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13379441/cff20e22-de60-11e5-9879-2ba9dc4fd3f7.png" width="240" align="right"/>
 Beyond the Horizon is a HTML5 game made as the January game for 1GAM.
 * **Website:** http://jamiegault.com/Beyond/
 
 ***
 
 ### Shooter - a GGJ 2013 entry
-<img src="https://cloud.githubusercontent.com/assets/4033090/13379445/fd01ca92-de60-11e5-8928-36d19ca8b6b6.png" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13379445/fd01ca92-de60-11e5-8928-36d19ca8b6b6.png" width="240" align="right"/>
 A "comic" style shooter developed as part of the Global Game Jam 2013, by Aaron McLeod , Anthony Wong , Evan Doherty & Tyler Akey.
 <br>
 * **Website:** http://projects.agmprojects.com/ggj2013/
@@ -427,7 +427,7 @@ A "comic" style shooter developed as part of the Global Game Jam 2013, by Aaron 
 ***
 
 ### Breakouts by Matt Greer
-<img src="https://cloud.githubusercontent.com/assets/4033090/13379450/0cce698a-de61-11e5-8127-99bff101e20e.png" height="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13379450/0cce698a-de61-11e5-8127-99bff101e20e.png" height="240" align="right"/>
 As part of a project managed by Matt Greer and aiming to get some insight into the various engines out there, by implementing a simple version of the game Breakout in various engines.
 <br><br><br><br>
 * **Website:** http://www.jsbreakouts.org/melonjs/index.html
@@ -436,7 +436,7 @@ As part of a project managed by Matt Greer and aiming to get some insight into t
 ***
 
 ### the BRINK by team RADMARS
-<img src="https://cloud.githubusercontent.com/assets/4033090/13379452/1bc2aafa-de61-11e5-8187-9072c2c2a7df.png" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13379452/1bc2aafa-de61-11e5-8187-9072c2c2a7df.png" width="240" align="right"/>
 A Great Jam Entry for the Lundum Dare 25, where you are the villain !
 * **Website:** http://radmars.com/theBrink/sub/
 * **Source code:** https://github.com/Adhesion/ld25
@@ -445,7 +445,7 @@ A Great Jam Entry for the Lundum Dare 25, where you are the villain !
 ***
 
 ### I AM EAGLE by Jamie Gault
-<img src="https://cloud.githubusercontent.com/assets/4033090/13379455/2cf9a62a-de61-11e5-8fd5-a99ea2932b44.png" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13379455/2cf9a62a-de61-11e5-8fd5-a99ea2932b44.png" width="240" align="right"/>
 I AM EAGLE is a free 2-D touch-based platformer game for Windows 8 (available on the Windows Store).
 Point where you want Eagle to fly. When pointed down, Eagle goes into a dive that helps him speed through levels and attack enemies. Collect feathers and try to get to the end of the level as fast as possible for a high score. The initial release has 15 levels across 3 worlds, and future updates will add more levels..
 * **Windows Store:** http://apps.microsoft.com/windows/en-US/app/i-am-eagle/9385a6a5-b162-4d86-b86f-5618c642ffe1
@@ -453,7 +453,7 @@ Point where you want Eagle to fly. When pointed down, Eagle goes into a dive tha
 ***
 
 ### Vibrant Recycling by Cian Games
-<img src="https://cloud.githubusercontent.com/assets/4033090/13379459/3ab9d898-de61-11e5-878f-f707888ab0d8.png" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13379459/3ab9d898-de61-11e5-878f-f707888ab0d8.png" width="240" align="right"/>
 Vibrant Recycling is an educational arcade game for HTML5 compatible browsers where the player will help fun bins to collect and recycle the wastes.
 * **Website:** http://vibrantrecycling.ciangames.com/
 * **Chrome Store:** https://chrome.google.com/webstore/detail/vibrant-recycling/mgimagdfimfpdjojopcpfnahlhpjpnjm
@@ -461,7 +461,7 @@ Vibrant Recycling is an educational arcade game for HTML5 compatible browsers wh
 ***
 
 ### Neverwell Moor by Jason Oster
-<img src="https://cloud.githubusercontent.com/assets/4033090/13379461/4bec4cea-de61-11e5-8db8-1981a7d8f42e.png" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13379461/4bec4cea-de61-11e5-8db8-1981a7d8f42e.png" width="240" align="right"/>
 Built in 3 weeks for the Liberated Pixel Cup 2012 competition with JavaScript (HTML5) using melonJS and Chipmunk-js.
 * **Website:** http://parasyte.kodewerx.org/projects/lpcgame/
 * **Source code:** http://www.kodewerx.org/projects/index.html
@@ -470,7 +470,7 @@ Built in 3 weeks for the Liberated Pixel Cup 2012 competition with JavaScript (H
 ***
 
 ### Death Death Evolution by team RADMARS
-<img src="https://cloud.githubusercontent.com/assets/4033090/13379468/5cc6c0f4-de61-11e5-9e16-53d58574c2af.png" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13379468/5cc6c0f4-de61-11e5-9e16-53d58574c2af.png" width="240" align="right"/>
 The Third place entry in LD24 is yet another great title and has been created by Adhesion.
 Death Death Evolution is firstly a great name along with being a very interesting spin on the puzzle platformer genre as a whole.
 Generally death is bad in any game, however in Death Death Evolution it is somewhat encouraged.
@@ -480,7 +480,7 @@ Generally death is bad in any game, however in Death Death Evolution it is somew
 ***
 
 ### Human Fatality by Quantum Softwares
-<img src="https://cloud.githubusercontent.com/assets/4033090/13379471/6a5362ae-de61-11e5-86f0-40ca6ee86e7a.png" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13379471/6a5362ae-de61-11e5-86f0-40ca6ee86e7a.png" width="240" align="right"/>
 A Jam entry for the Lundum Dare 24 !
 From the prehistory to the modern era : Human Fatality is a game which is a "double travel" : A travel inside the human history and, in parallel, inside the video game history.
 * **Website:** http://www.ludumdare.com/compo/ludum-dare-24/?action=preview&uid=15080
@@ -489,7 +489,7 @@ From the prehistory to the modern era : Human Fatality is a game which is a "dou
 ***
 
 ### CommandoJS by the Commando team !
-<img src="https://cloud.githubusercontent.com/assets/4033090/13379472/7914562c-de61-11e5-9a9c-d9efea8f71a1.png" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13379472/7914562c-de61-11e5-9a9c-d9efea8f71a1.png" width="240" align="right"/>
 CommandoJS is a study on HTML5 canvas and audio capabilities implemented using CoffeeScript. It is also a nostalgic glimpse in the past in a form of Commodore 64 game "Commando".
 * **Website:** http://commandojs.org/
 * **Source code:** https://github.com/commandojs/CommandoJS
@@ -498,7 +498,7 @@ CommandoJS is a study on HTML5 canvas and audio capabilities implemented using C
 ***
 
 ### Escape from Minimars by team RADMARS
-<img src="https://cloud.githubusercontent.com/assets/4033090/13379473/85a26c3a-de61-11e5-8b2d-84d5395dddea.png" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13379473/85a26c3a-de61-11e5-8b2d-84d5395dddea.png" width="240" align="right"/>
 A Great Jam Entry for the Lundum Dare 23.
 * **Website:** http://adhesion.mu/games/escapefromminimars/
 * **Source code:** https://github.com/Adhesion/ld23
@@ -507,7 +507,7 @@ A Great Jam Entry for the Lundum Dare 23.
 ***
 
 ### Exolon by newagebegins
-<img src="https://cloud.githubusercontent.com/assets/4033090/13379475/9570f712-de61-11e5-9fde-aeb2316edabb.png" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13379475/9570f712-de61-11e5-9fde-aeb2316edabb.png" width="240" align="right"/>
 A Remake of the ZX Spectrum game (published in 1987) made with melonJS, and featuring 75 of the orginal screens screens.
 * **Website:** http://newagebegins.github.com/exolon/exolon.html
 * **Source code:** https://github.com/newagebegins/exolon
@@ -516,7 +516,7 @@ A Remake of the ZX Spectrum game (published in 1987) made with melonJS, and feat
 ***
 
 ### Cachania by Christian N.
-<img src="https://cloud.githubusercontent.com/assets/4033090/13379478/a172f1f0-de61-11e5-8a14-b8531560b9fd.png" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13379478/a172f1f0-de61-11e5-8a14-b8531560b9fd.png" width="240" align="right"/>
 A game made for the world wide scavenger hunt "Geocaching", where you have to search treasures in the game to find the lost parts of the coordinates for the real world cache.
 * **Website:** http://cachania.ravetracer.de/
 
@@ -524,7 +524,7 @@ A game made for the world wide scavenger hunt "Geocaching", where you have to se
 ***
 
 ### Action Reflex by newagebegins
-<img src="https://cloud.githubusercontent.com/assets/4033090/13379483/afb55fd2-de61-11e5-84da-e71569d205a6.png" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13379483/afb55fd2-de61-11e5-84da-e71569d205a6.png" width="240" align="right"/>
 A clone of the 1986 ZX Spectrum game made with melonJS.
 <br><br><br><br><br><br>
 * **Website:** http://newagebegins.github.com/ActionReflex/ActionReflex.html
@@ -533,7 +533,7 @@ A clone of the 1986 ZX Spectrum game made with melonJS.
 ***
 
 ### Tiny Neutrino by Allusion
-<img src="https://cloud.githubusercontent.com/assets/4033090/13379486/bbf6adf0-de61-11e5-8026-10f4eb09b0b4.png" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13379486/bbf6adf0-de61-11e5-8026-10f4eb09b0b4.png" width="240" align="right"/>
 A 48 Hour Compo Entry for the Ludum Dare 23
 <br><br><br><br>
 * **Website:** http://www.allusiondesign.com/games/tinyworld/
@@ -542,7 +542,7 @@ A 48 Hour Compo Entry for the Ludum Dare 23
 ***
 
 ### Zap IT by LSU
-<img src="https://cloud.githubusercontent.com/assets/4033090/13379490/c8625e22-de61-11e5-9f6e-0e4d9d9b9fa7.png" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13379490/c8625e22-de61-11e5-9f6e-0e4d9d9b9fa7.png" width="240" align="right"/>
 A megaman style platformer game dedicated to a former co-worker at LSU, Adam Zapletal.
 * **Website:** http://zap-it.appspot.com/
 <br><br><br><br>
@@ -550,7 +550,7 @@ A megaman style platformer game dedicated to a former co-worker at LSU, Adam Zap
 ***
 
 ### Electro Tank by Allusion
-<img src="https://cloud.githubusercontent.com/assets/4033090/13379494/d5361a12-de61-11e5-8c98-57d9dcc9ce02.png" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13379494/d5361a12-de61-11e5-8c98-57d9dcc9ce02.png" width="240" align="right"/>
 A game inspired by an old Apple II game called Bolo, where you have to destroy enemy bases in each level.
 <br><br>
 * **Website:** http://www.allusiondesign.com/games/electrontank/index.html
@@ -558,7 +558,7 @@ A game inspired by an old Apple II game called Bolo, where you have to destroy e
 ***
 
 ### Bitzz by Tiago Almeida
-<img src="https://cloud.githubusercontent.com/assets/4033090/13379507/33c94a36-de62-11e5-913c-1a2fda4534c6.jpeg" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13379507/33c94a36-de62-11e5-913c-1a2fda4534c6.jpeg" width="240" align="right"/>
 Chaos is an evil virus that infected Bitzz. You must be fast and help Bitzz escaping, reaching the portal, in the less time possible! What are you waiting for? Go!
 Bitzz was built with HTML5 and Javascript using MelonJS, and scoreoid for Global Scores, Best Scores and Player Management.
 * **Website:** http://bitzz.pt.la/
@@ -567,7 +567,7 @@ Bitzz was built with HTML5 and Javascript using MelonJS, and scoreoid for Global
 ***
 
 ### Alex the Allegator 4 - web edition
-<img src="https://cloud.githubusercontent.com/assets/4033090/13379509/43ed6988-de62-11e5-9036-d0c4ba6c7de5.png" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13379509/43ed6988-de62-11e5-9036-d0c4ba6c7de5.png" width="240" align="right"/>
 a HTML5 remake of the classic "alex the allegator 4" game, available here and created by Johan Peitz from Free Lunch Design.
 
 Although featuring only the 6 first original levels, it reproduces almost all of the original game mechanisms, and uses mostly all the features available in melonJS !
@@ -577,7 +577,7 @@ Although featuring only the 6 first original levels, it reproduces almost all of
 ***
 
 ### Fish War !
-<img src="https://cloud.githubusercontent.com/assets/4033090/13379511/51fb2fba-de62-11e5-85c3-64606df3b104.png" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13379511/51fb2fba-de62-11e5-85c3-64606df3b104.png" width="240" align="right"/>
 Fish War ! demo A simple game where the goal is too eat as much fish as you can, while avoiding the jellyfish.
 * **Website:** http://obiot.github.io/fishwar/
 * **Source code:** https://github.com/obiot/fishwar
@@ -587,7 +587,7 @@ How much can you eat ?
 ***
 
 ### Frangoi's Journey by Ellison Leão
-<img src="https://cloud.githubusercontent.com/assets/4033090/13379516/6ca4a602-de62-11e5-92bf-0f4e6f9031db.jpeg" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13379516/6ca4a602-de62-11e5-92bf-0f4e6f9031db.jpeg" width="240" align="right"/>
 A game prototype for the 2012's Global Game Jam , made using the melonJS.
 Frangoi is an old Alchemist who wishes to find the secret formula of a potion that can give the immortality. He can travel between 2 parallel words in order to find the elements for the immortallity potion.
 * **Website:** http://globalgamejam.org/2012/frangois-journey
@@ -596,7 +596,7 @@ Frangoi is an old Alchemist who wishes to find the secret formula of a potion th
 ***
 
 ### Top Wing
-<img src="https://cloud.githubusercontent.com/assets/4033090/13379521/78d0620e-de62-11e5-80ce-a5bce7b3c4a8.png" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13379521/78d0620e-de62-11e5-80ce-a5bce7b3c4a8.png" width="240" align="right"/>
 Top Wing demo An example of vertical Shooter by Michael Jasper.
 * **Website:** http://www.mikedoesweb.com/2012/javascript-game-programming/
 <br><br><br>
@@ -604,7 +604,7 @@ Top Wing demo An example of vertical Shooter by Michael Jasper.
 ***
 
 ### Chronicles of Link
-<img src="https://cloud.githubusercontent.com/assets/4033090/13379525/87abd3a8-de62-11e5-8544-cf95e4820265.png" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13379525/87abd3a8-de62-11e5-8544-cf95e4820265.png" width="240" align="right"/>
 Chronicles of Link demo A very nice WIP zelda remake/clone by Anthony Dietrich.
 * **Website:** http://linkclone.netai.net/
 <br><br><br>
@@ -612,7 +612,7 @@ Chronicles of Link demo A very nice WIP zelda remake/clone by Anthony Dietrich.
 ***
 
 ### TMW.js by Thorbjørn Lindeijer
-<img src="https://cloud.githubusercontent.com/assets/4033090/13379528/9b3a2014-de62-11e5-89ab-06015e8079e7.png" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13379528/9b3a2014-de62-11e5-89ab-06015e8079e7.png" width="240" align="right"/>
 tmw demo An experimental client/server HTML5 remake of The Mana World, by Thorbjørn Lindeijer, the author of Tiled.
 * **Website:** http://mana.jit.su/
 * **Source code:** https://github.com/bjorn/mana.js
