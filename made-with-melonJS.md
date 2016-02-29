@@ -70,6 +70,14 @@ Join in and help Peter escape from the clutches of his arch enemy Jack Gnash. Ga
 * **AppStore:** http://apple.co/1OGPYJJ
 * **Google Play:** http://bit.ly/1UtgLR2
 
+### Quiz Goose Science
+<img src="https://cloud.githubusercontent.com/assets/4033090/13386303/cc2a7952-dee5-11e5-9c97-a9cde61fc6db.jpeg" width="200" align="right"/>
+The game of goose and trivia mixed together.
+Choose how many players and how many of them are humans or controlled by the computer. Write your name and select your character. When your turn, roll the dice for advancing into the boxes. If you stop on a quiz box will pop up the question window where you must select the right answer, if so, you will be rewarded by advancing some more positions, otherwise, you will recede. Try to reach the goal before your opponents.
+
+* **Website:** http://ffx.it/quizGooseScience.html
+
+
 ### Pipe Animus by fall deaf
 <img src="https://cloud.githubusercontent.com/assets/4033090/13378914/f5a4bea4-de50-11e5-9223-275f55aded49.png" width="200" align="right"/>
 A demo of an upcoming indie RPG game about following your stupid dreams. The final version of the game will be desktop based but the author has released a web version for this first demo in the hope to reach more people.
