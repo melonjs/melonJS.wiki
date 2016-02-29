@@ -160,7 +160,7 @@ In Grim Gateway, you are a necromancer collecting souls from the weird native wi
 Know the spirits animals by becoming like them. Complete the trials to reach enlightenment.
 Reach the Totem Pole and pick up talismans imbued with the spirit animal's power.
 
-<br>
+<br><br>
 * **Website:** http://gamejolt.com/games/totem/31915#close
 <br>
 
