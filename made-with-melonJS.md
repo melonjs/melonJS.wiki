@@ -115,7 +115,7 @@ Jaspy is a kiddy caveman who loves eating eggs at lunch. Jump from one cloud to 
 * **Firefox Marketplace:** http://mzl.la/1QPVGAK
 
 ### Search for Hope
-<img src="https://cloud.githubusercontent.com/assets/4033090/13384939/dc3981f4-ded5-11e5-9408-b9d91bd6c7f4.jpg" width="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13386021/a9ec2b22-dee2-11e5-8ec6-51352cdcdd72.png" width="200" align="right"/>
 This game started out as an entry for Ludum Dare 29. Over the past year, I continued to work on it further. I wanted to build a game that didn't emphasize violence as a solution. Enemies can be more avoided instead of killed. So I made the game interesting by adding a requirement of timing and accuracy. The game has a steadily improving mood with its environment. The idea that there is hope, and that you are getting warmer.
 <br>
 * **Website:** http://projects.agmprojects.com/searchforhope
