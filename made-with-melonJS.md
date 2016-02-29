@@ -1,5 +1,11 @@
 this page contains a non exhaustive list of games and demos that were made using melonJS (Commercial and non-Commercial). If you want to share you work with the library, feel free to modify this page and add your game!
 
+### Escape the Fuzz
+<img src="https://cloud.githubusercontent.com/assets/4033090/13385359/e06356ec-deda-11e5-8a70-35a183d3b036.png" width="160" height="200" align="right"/>
+Want to engage yourself into the ultimate high speed chase against the cops? Escape the Fuzz allows you to do all of that, all while testing your reflexes and improving your reaction speed! The main idea in Escape the Fuzz is simple, you just need to control the hero using the arrow keys and send him through the city as he tries to escape the cops.
+This game is the perfect combination of GTA and PacMan, offered in a stellar, exciting manner that you will surely love and appreciate.
+* **Website:** http://www.ffx.it/escapeTheFuzz.html
+
 ### Joe Volcano
 <img src="https://cloud.githubusercontent.com/assets/4033090/13385324/5640e4c0-deda-11e5-88d2-f446f5122b71.png" width="160" height="200" align="right"/>
 Joe Volcano is a supremely addictive, yet easy to learn game. This browser-based game is designed to test your reflexes, truly a game of pure skill.
