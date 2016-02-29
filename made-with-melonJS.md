@@ -4,7 +4,6 @@ this page contains a non exhaustive list of games and demos that were made using
 <img src="https://cloud.githubusercontent.com/assets/4033090/13385061/6c08f764-ded7-11e5-8411-b60a37f1fb20.jpg" width="200" align="right"/>
 Ludum dare 33 entry by RADMARS! In Micromancer, You are a grim tormented necromancer king! Raise the dead, kill all the humans. Fight on, right on. 
 
-<br>
 * **Website:** http://radmars.com/micromancer/submission/
 * **LD Entry:** http://ludumdare.com/compo/ludum-dare-33/?action=preview&uid=18627
 * **Source code:** https://github.com/radmars/ld33
