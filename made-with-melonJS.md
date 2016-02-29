@@ -591,7 +591,7 @@ Top Wing demo An example of vertical Shooter by Michael Jasper.
 <img src="https://cloud.githubusercontent.com/assets/4033090/13379525/87abd3a8-de62-11e5-8544-cf95e4820265.png" width="200" align="right"/>
 Chronicles of Link demo A very nice WIP zelda remake/clone by Anthony Dietrich.
 * **Website:** http://linkclone.netai.net/
-<br>
+<br><br><br>
 
 ***
 
