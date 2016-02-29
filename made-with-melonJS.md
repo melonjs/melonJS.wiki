@@ -68,6 +68,7 @@ Ludum dare 27 entry by RADMARS
 Get to the mainframe to shut down the evil robots!
 <br>
 * **Website:** http://radmars.com/spaceJanitor/
+* **LD Entry:** http://ludumdare.com/compo/ludum-dare-27/?action=preview&uid=18627
 * **Source code:** https://github.com/Adhesion/ld27
 
 ### Master Spy by TurboGun
