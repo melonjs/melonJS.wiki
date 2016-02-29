@@ -74,6 +74,14 @@ A pixel platformer holiday card, released by Ponywolf as season greetings for th
 
 Worth noting that each time the game was shared (until Dec 31st, 2014), $1 was donated to the Idaho Food Bank (up to total donation of a $1000)
 
+### Gravity World
+<img src="https://cloud.githubusercontent.com/assets/4033090/13386465/96b1e326-dee7-11e5-9042-71d76a62f7e9.png" width="200" align="right"/>
+An awesome puzzle game that plays with Gravity !
+* **Faceboox:** https://www.facebook.com/gravityworldgame/
+* **Website:** http://labs.luiscoms.com.br/gravity-world/
+* **Android:** http://bit.ly/lcsGWgp
+
+
 ### Peter Acorn by #Fellows
 <img src="https://cloud.githubusercontent.com/assets/4033090/13378912/e56fe78e-de50-11e5-9de5-fa8a81ba6915.png" width="200" align="right"/>
 Join in and help Peter escape from the clutches of his arch enemy Jack Gnash. Gain speed by dodging obstacles and use Peters tuxedo to glide between platforms. Use the PeterCopter mode to fly across canyons taking care to avoid collisions.
