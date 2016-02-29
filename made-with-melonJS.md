@@ -64,12 +64,14 @@ Psiral is a turn based strategy game in which four wizards battle to reach the f
 ### Master Spy by TurboGun
 <img src="https://cloud.githubusercontent.com/assets/4033090/13378924/5c2f1340-de51-11e5-88c8-151af0950834.png" width="200" align="right"/>
 Master Spy is a stealth-based precision platformer with old school cutscenes, slated for release in 2014.
+* **Website:** http://masterspygame.com/
+* **Steam:** http://store.steampowered.com/app/331190
+
 Features : 
 - 50 levels across 5 unique environments, with each mission increasing in thumb-shredding difficulty.
 - Cinematic Pixel Art Cutscenes full of Action, Conspiracy, Betrayal, and Intrigue. You could skip these, but why?
 - Original Spy-Fi Soundtrack by Sferro!
-* **Website:** http://masterspygame.com/
-* **Steam:** http://store.steampowered.com/app/331190
+
 
 ### Node Mayhen a Node Knockout hackathon entry
 <img src="https://cloud.githubusercontent.com/assets/4033090/13378925/6b9ce03c-de51-11e5-9b03-c9903bc8820a.png" width="200" align="right"/>
