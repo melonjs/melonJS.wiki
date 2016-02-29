@@ -322,7 +322,7 @@ A RPG (Role Playing Game) with very unique educational RPG feature, where to ach
 <img src="https://cloud.githubusercontent.com/assets/4033090/13378932/a8263c10-de51-11e5-80a1-70574191532a.png" width="200" align="right"/>
 A preview version of a fun and exciting new game : "Rise of the monsters"
 * **Website:** http://www.rentermonsters.com/games.php/
-<br>
+<br><br>
 
 ***
 
