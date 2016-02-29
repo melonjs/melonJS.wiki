@@ -9,6 +9,13 @@ Can you spot the heretic in your crowd of dancers ?
 * **Source Code:** https://github.com/aziegler/ggj16Lille
 * **GameJam Entry:** http://globalgamejam.org/2016/games/dead-cant-dance
 
+### Beatrice
+<img src="https://cloud.githubusercontent.com/assets/4033090/13386139/19114234-dee4-11e5-8a7d-830ff6d1d97b.png" width="200" align="right"/>
+ecover all Beatrice's virtues and complete the ritual to save her soul from hell
+"Beatrice" was developed in 48 hours during the Global GameJam (Caracas - Venezuela).
+
+* **itch.io:** https://shonenki.itch.io/beatrice
+* **GameJam Entry:** http://globalgamejam.org/2016/games/beatrice
 
 ### Escape the Fuzz
 <img src="https://cloud.githubusercontent.com/assets/4033090/13385359/e06356ec-deda-11e5-8a70-35a183d3b036.png" width="160" height="200" align="right"/>
