@@ -134,6 +134,7 @@ Choose how many players and how many of them are humans or controlled by the com
 ### Pipe Animus by fall deaf
 <img src="https://cloud.githubusercontent.com/assets/4033090/13378914/f5a4bea4-de50-11e5-9223-275f55aded49.png" width="240" align="right"/>
 A demo of an upcoming indie RPG game about following your stupid dreams. The final version of the game will be desktop based but the author has released a web version for this first demo in the hope to reach more people.
+<br>
 * **Website:** http://pipeanimus.falldeaf.com/
 * **Steam:** http://steamcommunity.com/sharedfiles/filedetails/?id=320758538
 
@@ -158,7 +159,7 @@ Reach the Totem Pole and pick up talismans imbued with the spirit animal's power
 
 <br><br>
 * **Website:** http://gamejolt.com/games/totem/31915#close
-<br>
+<br><br>
 
 ***
 
