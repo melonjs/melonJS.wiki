@@ -233,13 +233,14 @@ A game made for the world wide scavenger hunt "Geocaching", where you have to se
 ### Action Reflex by newagebegins
 <img src="https://cloud.githubusercontent.com/assets/4033090/13379483/afb55fd2-de61-11e5-84da-e71569d205a6.png" width="200" align="right"/>
 A clone of the 1986 ZX Spectrum game made with melonJS.
-<br><br><br><br><br><br><br>
+<br><br><br><br><br><br>
 * **Website:** http://newagebegins.github.com/ActionReflex/ActionReflex.html
 * **Source code:** https://github.com/newagebegins/ActionReflex
 
 ### Tiny Neutrino by Allusion
 <img src="https://cloud.githubusercontent.com/assets/4033090/13379486/bbf6adf0-de61-11e5-8026-10f4eb09b0b4.png" width="200" align="right"/>
 A 48 Hour Compo Entry for the Ludum Dare 23
+<br><br>
 * **Website:** http://www.allusiondesign.com/games/tinyworld/
 * **Source code:** http://www.allusiondesign.com/games/tinyworld/src/tinyNeutrino_20120422.zip
 
@@ -247,6 +248,7 @@ A 48 Hour Compo Entry for the Ludum Dare 23
 <img src="https://cloud.githubusercontent.com/assets/4033090/13379490/c8625e22-de61-11e5-9f6e-0e4d9d9b9fa7.png" width="200" align="right"/>
 A megaman style platformer game dedicated to a former co-worker at LSU, Adam Zapletal.
 * **Website:** http://zap-it.appspot.com/
+<br><br><br><br>
 
 ### Electro Tank by Allusion
 <img src="https://cloud.githubusercontent.com/assets/4033090/13379494/d5361a12-de61-11e5-8c98-57d9dcc9ce02.png" width="200" align="right"/>
@@ -287,13 +289,13 @@ Frangoi is an old Alchemist who wishes to find the secret formula of a potion th
 <img src="https://cloud.githubusercontent.com/assets/4033090/13379521/78d0620e-de62-11e5-80ce-a5bce7b3c4a8.png" width="200" align="right"/>
 Top Wing demo An example of vertical Shooter by Michael Jasper.
 * **Website:** http://www.mikedoesweb.com/2012/javascript-game-programming/
-
+<br><br><br>
 
 ### Chronicles of Link
 <img src="https://cloud.githubusercontent.com/assets/4033090/13379525/87abd3a8-de62-11e5-8544-cf95e4820265.png" width="200" align="right"/>
 Chronicles of Link demo A very nice WIP zelda remake/clone by Anthony Dietrich.
 * **Website:** http://linkclone.netai.net/
-
+<br>
 
 ### TMW.js by Thorbjørn Lindeijer
 <img src="https://cloud.githubusercontent.com/assets/4033090/13379528/9b3a2014-de62-11e5-89ab-06015e8079e7.png" width="200" align="right"/>
