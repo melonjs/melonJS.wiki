@@ -49,7 +49,7 @@ Hairland is the first of a serie of "minigame" packs sponsored by a hairdressing
 ### Clumsy Bird by Ellison Leao
 <img src="https://cloud.githubusercontent.com/assets/4033090/13378922/3c8ba5b2-de51-11e5-969d-bad2d5600c84.png" width="200" align="right"/>
 Clumsy Bird is a clone of the now world famous Flappy Bird, and created in only two days for studying purposes. As the hype-ness on the Flappy Bird theme was growing, its author decided to host the code on Github, to give more visibility about how its easy to implement such a game.
-"Clumsy Bird is the new open source Flappy Bird" ((ComputerWeekly.com)[http://www.computerweekly.com/blogs/open-source-insider/2014/02/clumsy-bird-is-the-new-open-source-flappy-bird.html], Feb 2014) 
+"Clumsy Bird is the new open source Flappy Bird" ([ComputerWeekly.com](http://www.computerweekly.com/blogs/open-source-insider/2014/02/clumsy-bird-is-the-new-open-source-flappy-bird.html), Feb 2014) 
 * **Website:** http://ellisonleao.github.io/clumsy-bird/
 * **Source code:** https://github.com/ellisonleao/clumsy-bird
 
