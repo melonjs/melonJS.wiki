@@ -367,7 +367,7 @@ Alienauts is a HTML5 A 2D physics puzzle-adventure.game made for the Github Game
 
 ***
 
-### Simpleton by Justin Oblak
+### Simpleman by Justin Oblak
 <img src="https://cloud.githubusercontent.com/assets/4033090/13379432/a9286d54-de60-11e5-994e-a7ab06a74912.png" width="200" align="right"/>
 A simple 5 level platformer, featuring a sprite composition engine based off of Jason Oster's Neverwell Moor !
 <br><br>
