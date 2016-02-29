@@ -154,10 +154,7 @@ Beyond the Horizon is a HTML5 game made as the January game for 1GAM.
 A "comic" style shooter developed as part of the Global Game Jam 2013, by Aaron McLeod , Anthony Wong , Evan Doherty & Tyler Akey.
 * **Website:** http://projects.agmprojects.com/ggj2013/
 
-
-
-
-
+<br><br><br><br><br>
 ### Breakouts by Matt Greer
 <img src="https://cloud.githubusercontent.com/assets/4033090/13379450/0cce698a-de61-11e5-8127-99bff101e20e.png" width="200" align="right"/>
 As part of a project managed by Matt Greer and aiming to get some insight into the various engines out there, by implementing a simple version of the game Breakout in various engines.
