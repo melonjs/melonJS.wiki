@@ -1,7 +1,7 @@
 this page contains a non exhaustive list of games and demos that were made using melonJS (Commercial and non-Commercial). If you want to share you work with the library, feel free to modify this page and add your game!
 
 ### Joe Volcano
-<img src="https://https://cloud.githubusercontent.com/assets/4033090/13385312/298c8754-deda-11e5-9f39-996cac6e2104.png" width="200" height ="200" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/13385324/5640e4c0-deda-11e5-88d2-f446f5122b71.png" width="200" height="200" align="right"/>
 Joe Volcano is a supremely addictive, yet easy to learn game. This browser-based game is designed to test your reflexes, truly a game of pure skill.
 In this heated, fast-paced scroller game, the player controls Joe Volcano as he scurries along to avoid lava traps and pitfalls, collecting polished diamonds as he hops from level to level.
 Once you start you won't be able to stop!
