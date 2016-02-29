@@ -161,14 +161,14 @@ As part of a project managed by Matt Greer and aiming to get some insight into t
 <br><br><br><br>
 * **Website:** http://www.jsbreakouts.org/melonjs/index.html
 * **Source code:** https://github.com/city41/breakouts/tree/master/breakouts/melonjs
-<br><br><br>
+<br><br><br><br>
 
 ### the BRINK by team RADMARS
 <img src="https://cloud.githubusercontent.com/assets/4033090/13379452/1bc2aafa-de61-11e5-8187-9072c2c2a7df.png" width="200" align="right"/>
 A Great Jam Entry for the Lundum Dare 25, where you are the villain !
 * **Website:** http://radmars.com/theBrink/sub/
 * **Source code:** https://github.com/Adhesion/ld25
-
+<br>
 
 ### I AM EAGLE by Jamie Gault
 <img src="https://cloud.githubusercontent.com/assets/4033090/13379455/2cf9a62a-de61-11e5-8fd5-a99ea2932b44.png" width="200" align="right"/>
@@ -216,7 +216,7 @@ CommandoJS is a study on HTML5 canvas and audio capabilities implemented using C
 A Great Jam Entry for the Lundum Dare 23.
 * **Website:** http://adhesion.mu/games/escapefromminimars/
 * **Source code:** https://github.com/Adhesion/ld23
-
+<br>
 
 ### Exolon by newagebegins
 <img src="https://cloud.githubusercontent.com/assets/4033090/13379475/9570f712-de61-11e5-9fde-aeb2316edabb.png" width="200" align="right"/>
@@ -233,6 +233,7 @@ A game made for the world wide scavenger hunt "Geocaching", where you have to se
 ### Action Reflex by newagebegins
 <img src="https://cloud.githubusercontent.com/assets/4033090/13379483/afb55fd2-de61-11e5-84da-e71569d205a6.png" width="200" align="right"/>
 A clone of the 1986 ZX Spectrum game made with melonJS.
+<br><br><br><br><br><br><br>
 * **Website:** http://newagebegins.github.com/ActionReflex/ActionReflex.html
 * **Source code:** https://github.com/newagebegins/ActionReflex
 
