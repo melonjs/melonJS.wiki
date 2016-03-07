@@ -11,7 +11,7 @@ Here is below a screenshot of our platformer example running under the apple TV 
 * a Mac (or any machine able to run XCode)
 * [XCode](https://developer.apple.com/xcode/download/) 7.1 or higher
 * [Ejecta 2.0](http://impactjs.com/files/ejecta-2.0.zip) or higher
-* [melonJS 3.0.x](https://github.com/melonjs/melonJS/releases/tag/3.0.1) (for melonJS 3.x and higher, you also need Ejecta latest [https://github.com/phoboslab/Ejecta/archive/master.zip](version))
+* [melonJS 3.0.x](https://github.com/melonjs/melonJS/releases/tag/3.0.1) (for melonJS 3.x and higher, you also need Ejecta latest [https://github.com/phoboslab/Ejecta/archive/master.zip](version) )
 
 ## Getting Started
 After you've downloaded and unzipped Ejecta and loaded the Ejecta.xcodeproj file in XCode, it's a good idea to rename the project: in XCode, select the project in the upper left corner of the sidebar and hit enter. You can now rename the project; hit enter again and XCode will ask you to rename a bunch of other stuff as well – choose Rename.
