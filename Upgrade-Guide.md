@@ -1,5 +1,19 @@
 This page list the APIs change between melonJS release, and will provide you guideline to easily upgrade :
 
+# 3.0.x to 3.1.x (unstable)
+
+# Input
+* although backward compatible with the 3.0.x API, the (bindGamepad)[http://melonjs.github.io/melonJS/docs/me.input.html#bindGamepad] function has been improved to allow binding of axes :
+before
+````javascript
+* me.input.bindGamepad(0, me.input.GAMEPAD.BUTTONS.FACE_1, me.input.KEY.X);
+````
+now
+````javascript
+* me.input.bindGamepad(0, {type:"buttons", code: me.input.GAMEPAD.BUTTONS.FACE_1}, me.input.KEY.X);
+````
+
+
 # 2.1.x to 3.0.x (stable)
 
 ### ES6
