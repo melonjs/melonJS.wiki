@@ -13,8 +13,29 @@ This page list the APIs change between melonJS release, and will provide you gui
   </script>
 ```` 
 
+# Preloader
+* the [`me.loader.preloader`](http://melonjs.github.io/melonJS/docs/me.loader.html#preload) function now takes two additional (and optional) parameters that allow to directly specify the unload callback and if you want to switch to the built-in loading screen/state (default being yes). Note that both the following examples are still working, this just provide a shorter way to perform the same operation
+before :
+````javascript
+// set all resources to be loaded
+me.loader.onload = this.loaded.bind(this);
+
+// set all resources to be loaded
+me.loader.preload(game.assets);
+
+// load everything & display a loading screen
+me.state.change(me.state.LOADING);
+````
+now :
+````javascript
+// load all assets and switch to the default loading screen
+me.loader.preload(game.assets, this.loaded.bind(this));
+````
+
+
+
 # Input
-* The [bindGamepad](http://melonjs.github.io/melonJS/docs/me.input.html#bindGamepad) function has been improved to allow binding of axes. Note that the function is still backward compatible with the 3.0.x API and will still accept the old parameter definition (it is recommended to follow the new parameter signature, as the deprecated one will be removed in future versions)
+* The [`bindGamepad`](http://melonjs.github.io/melonJS/docs/me.input.html#bindGamepad) function has been improved to allow binding of axes. Note that the function is still backward compatible with the 3.0.x API and will still accept the old parameter definition (it is recommended to follow the new parameter signature, as the deprecated one will be removed in future versions)
 
 before (now deprecated) :
 ````javascript
