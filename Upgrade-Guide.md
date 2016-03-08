@@ -3,7 +3,7 @@ This page list the APIs change between melonJS release, and will provide you gui
 # 3.0.x to 3.1.x (unstable)
 
 # Bootstrap
-* in order the simplify and minize the amount of code required to launch a melonJS game, the [mobile optimisation tricks](https://github.com/melonjs/boilerplate/blob/master/index.html#L39-L51) we previously had in the [boilerplate](https://github.com/melonjs/boilerplate) have been moved directly into the melonJS codebase, shrinking down the "bootstrap" code to its following :
+* in order the simplify and minize the amount of code required to launch a melonJS game, the [mobile optimisation tricks](https://github.com/melonjs/boilerplate/blob/master/index.html#L39-L51) we previously had in the [boilerplate](https://github.com/melonjs/boilerplate) have been moved directly into the melonJS codebase, shrinking down the "bootstrap" code to its bare minimum :
 ````javascript
   <!-- Bootstrap -->
   <script type="text/javascript">
