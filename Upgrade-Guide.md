@@ -2,6 +2,17 @@ This page list the APIs change between melonJS release, and will provide you gui
 
 # 3.0.x to 3.1.x (unstable)
 
+# Bootstrap
+* in order the simplify and minis the amount of code required to launch a melonJS game, the [mobile optimisation tricks](https://github.com/melonjs/boilerplate/blob/master/index.html#L39-L51) we previously had in the boilerplate have been moved into the melonJS codebase, shrinking down the "bootstrap" code to its following :
+````javascript
+  <!-- Bootstrap -->
+  <script type="text/javascript">
+      window.onReady(function onReady() {
+          game.onload();
+      });
+  </script>
+```` 
+
 # Input
 * The [bindGamepad](http://melonjs.github.io/melonJS/docs/me.input.html#bindGamepad) function has been improved to allow binding of axes. Note that the function is still backward compatible with the 3.0.x API and will still accept the old parameter definition (it is recommended to follow the new parameter signature, as the deprecated one will be removed in future versions)
 
