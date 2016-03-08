@@ -5,16 +5,17 @@ This page list the APIs change between melonJS release, and will provide you gui
 # Bootstrap
 * in order the simplify and minize the amount of code required to launch a melonJS game, the [mobile optimisation tricks](https://github.com/melonjs/boilerplate/blob/master/index.html#L39-L51) we previously had in the [boilerplate](https://github.com/melonjs/boilerplate) have been moved directly into the melonJS codebase, shrinking down the "bootstrap" code to its bare minimum :
 ````javascript
-  <!-- Bootstrap -->
-  <script type="text/javascript">
-      window.onReady(function onReady() {
-          game.onload();
-      });
-  </script>
+<!-- Bootstrap -->
+<script type="text/javascript">
+    window.onReady(function onReady() {
+        game.onload();
+    });
+</script>
 ```` 
 
 # Preloader
 * the [`me.loader.preloader`](http://melonjs.github.io/melonJS/docs/me.loader.html#preload) function now takes two additional (and optional) parameters that allow to directly specify the unload callback and if you want to switch to the built-in loading screen/state (default being yes). Note that both the following examples are still working, this just provide a shorter way to perform the same operation
+
 before :
 ````javascript
 // set all resources to be loaded
