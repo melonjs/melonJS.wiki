@@ -26,6 +26,9 @@ now :
 ````
 
 
+***
+
+
 # 2.1.x to 3.0.x (stable)
 
 ### ES6
@@ -54,6 +57,8 @@ now :
 * `me.ImageLayer` is now drawn relative to the viewport boundary, and can be anchored appropriately
 * the `me.TMXTileMap.moveToCenter` and `me.TMXTileMap.reset` methods have been removed 
 
+
+***
 
 # 2.0.x to 2.1.x (stable)
 
@@ -119,6 +124,9 @@ me.video.init(640, 480, {
 ### Matrix
 * `me.Matrix3d` has been removed; please use `me.Matrix2d` instead.
 
+
+***
+
 # 1.1.x to 2.0.x
 
 ### Collision Handling
@@ -180,6 +188,9 @@ this.curFrame = this.frames[Number.prototype.random(0, this.frames.length)];
 ```
 
 In older versions, you would have to *subtract 1* from the array length to make this kind of access safe.
+
+
+***
 
 # 1.0.x to 1.1.x
 
@@ -394,6 +405,9 @@ catch (e) {
 
 For additional reading on these changes, also check out the wonderful post by [Andre Antonio Schmitz](https://github.com/aaschmitz) http://blog.ciangames.com/2014/09/upgrading-to-melonjs-11.html
 
+
+***
+
 # 0.9.1x to 1.0.x
 
 * `me.audio.play()` Callback no longer works as expected. See [#515](https://github.com/melonjs/melonJS/issues/515) for details. Here is a workaround that will allow `callback` to work as it did pre-1.0.0:
@@ -478,8 +492,13 @@ shape.resize(32, shape.height);
 
 * The `visible` property has been removed from `me.Renderable`. Now if you do not want a renderable object to be visible, the recommended way is either to actually remove the object from the stage, or make it fully transparent (using `setOpacity`).
 
+
+***
+
 # 0.9.9 to 0.9.1x
 * No API Change
+
+***
 
 # 0.9.8 to 0.9.9
 * the `me.video.createCanvasSurface()` function has been removed and superseed by a `me.video.getContext2d(canvas)` function, that will also now enable/disable antialiasing option when required. To update your code just replace the current (for example) `var ctx = me.video.createCanvasSurface(100, 20);` by `var ctx = me.video.getContext2d(me.video.createCanvas(100, 20));`
@@ -515,6 +534,8 @@ if (window.devicePixelRatio > 1) {
 
 * `me.HUD` and `me.HUD_Object` have been removed in favor of the new `me.ObjectContainer` class. A full implementation is available in the [Platformer Example](https://github.com/melonjs/melonJS/blob/master/examples/platformer/js/entities/HUD.js).
 
+***
+
 # 0.9.7 to 0.9.8
 * the `tps` data type used when preloading "Atlas" file has been redefined into a generic `json` data type (Atlas file format supported in melonJS are anyway JSON based formatted).
 
@@ -523,6 +544,8 @@ if (window.devicePixelRatio > 1) {
 * the `me.Rect.containsPoint()` function has been renamed to `me.Rect.containsPointV()`, in order to indicate that the expected parameter is a `me.Vector2d` object. The former ``me.Rect.containsPoint()` now expect two integer as parameter.
 
 * the `me.input.registerMouseEvent` and `me.input.releaseMouseEvent` have been removed to `me.input.registerPointerEvent` and `me.input.releasePointerEvent` in order to be more generic in terms of naming
+
+***
 
 # 0.9.6 to 0.9.7
 * default alignment for [`me.BitmapFont`](http://melonjs.github.io/docs/me.BitmapFont.html) has been changed to 'left', in order to be inline with [`me.Font`](http://melonjs.github.io/docs/me.Font.html) and the corresponding default CSS text align property.
@@ -549,8 +572,12 @@ if (window.devicePixelRatio > 1) {
 
 * `me.ObjectEntity` [`collidable`](http://melonjs.github.io/docs/me.ObjectEntity.html#collidable) property is now also used, when resolving collision, to determine if the object should collide with the environment (was previously only used for entities against entities collision detection). 
 
+***
+
 # 0.9.5 to 0.9.6
 * no API change
+
+***
 
 # 0.9.4 to 0.9.5
 * [`me.GUI_Object`] (http://melonjs.github.io/docs/me.GUI_Object.html) :<br>
@@ -573,12 +600,18 @@ the function also takes an optional parameter to specify if melonJS should check
 * Parallax Layers :<br> 
 The previous (hackish) parallax layer implementation has been rewritten using the new Image Layer feature available in Tiled 0.9.0.
 
+***
+
 # 0.9.3 to 0.9.4
 
 * Map rendering : melonJS added a dynamic layer rendering feature (configurable [globally] (http://melonjs.github.io/docs/me.sys.html#.preRender) or per layer through Tiled by adding the `preRender` property in your layer property list). Layers are now using the dynamic renderer by default (while previous version of melonJS was using off-screen rendering)
 
+***
+
 # 0.9.2 to 0.9.3
 * no API change
+
+***
 
 # 0.9.1 to 0.9.2
 * **[`ObjectEntity.updateMovement()` function](http://melonjs.github.io/docs/me.ObjectEntity.html#updateMovement) :**<br>
@@ -629,6 +662,8 @@ now :<br>
 // set a fade transition effect
 me.state.transition("fade","#000000", 500); // 500ms
 ```
+
+***
 
 # 0.9.0 to 0.9.1
 * no API change
