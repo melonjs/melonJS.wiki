@@ -1,5 +1,20 @@
 this page contains a non exhaustive list of games and demos that were made using melonJS (Commercial and non-Commercial). If you want to share you work with the library, feel free to modify this page and add your game!
 
+
+*** 
+
+### Ducky momo
+<img src="http://duckymomo.moviesbox.co/screens/duckymomo1.jpg" width="240" align="right"/>
+Ducky momo bird game
+"Ducky momo" is a bird game like flappy bird, build using MelonJs + HTML5 if you like it please contribute on github : https://github.com/codex8/duckymomo :+1: 
+
+* **Website:** http://duckymomo.moviesbox.co/
+* **Source Code:**https://github.com/codex8/duckymomo
+
+***
+
+
+
 *** 
 
 ### Dead Can't dance
