@@ -6,7 +6,7 @@ this page contains a non exhaustive list of games and demos that were made using
 ### Ducky momo
 <img src="http://duckymomo.moviesbox.co/screens/duckymomo1.jpg" width="240" align="right"/>
 Ducky momo bird game
-"Ducky momo" is a bird game like flappy bird, build using MelonJs + HTML5 if you like it please contribute on github : https://github.com/codex8/duckymomo :+1: 
+"Ducky momo" is a bird game like flappy bird, build using melonJS + HTML5 if you like it please contribute on github : https://github.com/codex8/duckymomo :+1: 
 
 * **Website:** http://duckymomo.moviesbox.co/
 * **Source Code:**https://github.com/codex8/duckymomo
@@ -14,13 +14,10 @@ Ducky momo bird game
 ***
 
 
-
-*** 
-
 ### Dead Can't dance
 <img src="https://cloud.githubusercontent.com/assets/4033090/13385793/071e29ce-dee0-11e5-9402-31a14a609e71.png" width="240" align="right"/>
 Can you spot the heretic in your crowd of dancers ?
-"Dead Can't dance" is a multiplayer game entry for the Global Game Jam January 29 - 31, 2016, using MelonJs + Node + Socket.io (see installation instruction on github : https://github.com/aziegler/ggj16Lille)
+"Dead Can't dance" is a multiplayer game entry for the Global Game Jam January 29 - 31, 2016, using melonJS + Node + Socket.io (see installation instruction on github : https://github.com/aziegler/ggj16Lille)
 
 * **Website:** http://www.chwthewke.net:3000/
 * **Source Code:** https://github.com/aziegler/ggj16Lille
