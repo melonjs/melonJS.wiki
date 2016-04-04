@@ -51,18 +51,17 @@ me.loader.preload(game.assets, this.loaded.bind(this));
 
 before (now deprecated) :
 ````javascript
-* me.input.bindGamepad( 0, me.input.GAMEPAD.BUTTONS.FACE_1, me.input.KEY.X);
+me.input.bindGamepad( 0, me.input.GAMEPAD.BUTTONS.FACE_1, me.input.KEY.X);
 ````
 now :
 ````javascript
-* me.input.bindGamepad(
-      0, 
-      {
-          type:"buttons", 
-          code: me.input.GAMEPAD.BUTTONS.FACE_1
-      }, 
-      me.input.KEY.X 
-  );
+me.input.bindGamepad(
+    0,      {
+        type:"buttons", 
+        code: me.input.GAMEPAD.BUTTONS.FACE_1
+    },      
+    me.input.KEY.X 
+);
 ````
 
 
