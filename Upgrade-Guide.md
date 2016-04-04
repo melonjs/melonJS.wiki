@@ -55,7 +55,10 @@ before (now deprecated) :
 ````
 now :
 ````javascript
-* me.input.bindGamepad(0, {type:"buttons", code: me.input.GAMEPAD.BUTTONS.FACE_1}, me.input.KEY.X);
+* me.input.bindGamepad(0, {
+          type:"buttons", 
+          code: me.input.GAMEPAD.BUTTONS.FACE_1
+      }, me.input.KEY.X);
 ````
 
 
