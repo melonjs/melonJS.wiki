@@ -14,7 +14,7 @@ This page list the APIs change between melonJS release, and will provide you gui
 ````
 
 # Debug
-* the debug panels will now automatically register themselves upon loading, which means that the following code is _**not**_ required anymore in your [game.js](https://github.com/melonjs/boilerplate/blob/master/js/game.js) file :
+* the [debug panels](https://github.com/melonjs/melonJS/tree/master/plugins/debug) will now automatically register themselves upon loading, which means that the following code is _**not**_ required anymore in your [game.js](https://github.com/melonjs/boilerplate/blob/master/js/game.js) file :
 ````javascript
         // add "#debug" to the URL to enable the debug Panel
         if (me.game.HASH.debug === true) {
