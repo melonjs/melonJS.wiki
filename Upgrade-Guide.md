@@ -11,7 +11,18 @@ This page list the APIs change between melonJS release, and will provide you gui
         game.onload();
     });
 </script>
-```` 
+````
+
+# Debug
+* the debug panels will now automatically register themselves upon loading, which means that the following code is _**not **_ anymore required in your [game.js](https://github.com/melonjs/boilerplate/blob/master/js/game.js) file :
+````javascript
+        // add "#debug" to the URL to enable the debug Panel
+        if (me.game.HASH.debug === true) {
+            window.onReady(function () {
+                me.plugin.register.defer(this, me.debug.Panel, "debug", me.input.KEY.V);
+            });
+        }
+````
 
 # Preloader
 * the [`me.loader.preloader`](http://melonjs.github.io/melonJS/docs/me.loader.html#preload) function now takes two additional (and optional) parameters that allow to directly specify the unload callback and if you want to switch to the built-in loading screen/state (default being yes). Note that both the following examples are still working, this just provide a shorter way to perform the same operation
