@@ -16,12 +16,12 @@ This page list the APIs change between melonJS release, and will provide you gui
 # Debug
 * the [debug panels](https://github.com/melonjs/melonJS/tree/master/plugins/debug) will now automatically register themselves upon loading, which means that the following code is _**not**_ required anymore in your [game.js](https://github.com/melonjs/boilerplate/blob/master/js/game.js) file :
 ````javascript
-        // add "#debug" to the URL to enable the debug Panel
-        if (me.game.HASH.debug === true) {
-            window.onReady(function () {
-                me.plugin.register.defer(this, me.debug.Panel, "debug", me.input.KEY.V);
-            });
-        }
+// add "#debug" to the URL to enable the debug Panel
+if (me.game.HASH.debug === true) {
+    window.onReady(function () {
+        me.plugin.register.defer(this, me.debug.Panel, "debug", me.input.KEY.V);
+    });
+}
 ````
 
 # Preloader
@@ -56,10 +56,11 @@ me.input.bindGamepad( 0, me.input.GAMEPAD.BUTTONS.FACE_1, me.input.KEY.X);
 now :
 ````javascript
 me.input.bindGamepad(
-    0,      {
+    0,
+    {
         type:"buttons", 
         code: me.input.GAMEPAD.BUTTONS.FACE_1
-    },      
+    },
     me.input.KEY.X 
 );
 ````
