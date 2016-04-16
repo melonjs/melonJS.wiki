@@ -39,7 +39,7 @@ To explain the details, the extend is called. The init function is used as a con
 
 The `me.Sprite` class takes the Renderable steps further. It is an ideal object of choice when you want to work with a static image. It gives you features such as flipping the image, scaling, easier rotation, a flicker effect, and just makes it easier to draw a simple image over implementing it yourself with the `me.Renderable`.
 
-It's worth checking out the docs to see what methods are available for Sprite class: [http://melonjs.github.io/docs/me.Sprite.html](http://melonjs.github.io/docs/me.Sprite.html)
+It's worth checking out the docs to see what methods are available for Sprite class: <http://melonjs.github.io/melonJS/docs/me.Sprite.html>
 
 And it requires very little code to get going:
 
@@ -59,7 +59,7 @@ As explained in the [resources](Resources) section, the me.loader.getImage() acc
 
 **Overview** - The AnimationSheet uses the image functionality that SpriteObject provides. Instead of accepting a width & height of the total image, it accepts the width & height for dimensions of a single frame. Then it parses the source image size, and keeps track of the coordinates for each frame.
 
-Once the animation sheet is setup, you can create animations by telling it which index to use. The docs explain this fairly well, under the `addAnimation` method: http://melonjs.github.io/docs/me.AnimationSheet.html
+Once the animation sheet is setup, you can create animations by telling it which index to use. The docs explain this fairly well, under the `addAnimation` method: <http://melonjs.github.io/melonJS/docs/me.AnimationSheet.html>
 
 An animation object can be setup like so: 
 ```javascript
