@@ -31,6 +31,7 @@ Recover all of Beatrice's virtues and complete the ritual to save her soul from 
 "Beatrice" was developed in 48 hours during the Global GameJam (Caracas - Venezuela).
 
 * **itch.io:** https://shonenki.itch.io/beatrice
+* **Source Code:**https://github.com/shonenki/beatrice
 * **GameJam Entry:** http://globalgamejam.org/2016/games/beatrice
 
 ***
