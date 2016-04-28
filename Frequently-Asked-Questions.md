@@ -11,7 +11,7 @@
 
 
 ### <a name="optimization"></a> **1. How to optimize your game for performance :**
-  * Try a lower fps rate. does your game really requiring 60fps ?
+  * Try a lower fps rate. Does your game really require 60fps?
   * Make sure to use a [rendering method] (http://melonjs.github.io/docs/me.sys.html#preRender) adapted to your game, enabling it per layer (layers with sparse tiles should not have the pre rendering enabled). Layers with very few tiles draw faster dynamically, because only a few small draw operations occur, instead of one giant draw operation using mostly invisible pixels (context.drawImage() is not optimized for invisible pixels).
   * Enabling [double buffering] (http://melonjs.github.io/docs/me.video.html#init) could help as well to decrease the amount of draw operations (works entirely with an off-DOM canvas and it is copied to the visible canvas at the end of the rendering cycle).
   * Enabling and using [Object Pooling] (http://melonjs.github.io/docs/me.pool.html) will help reducing memory usage by reusing object and lowering the use of garbage collector.
