@@ -30,7 +30,7 @@ Welcome to the melonJS wiki, here you will find help, tutorial and documentation
 * [Using sprite sheets in melonJS](https://www.codeandweb.com/blog/2015/11/08/using-sprite-sheets-with-melonjs-tutorial) (by [codeandweb](https://www.codeandweb.com))
 * [How to load PhysicEditor shapes into your melonjs project](wiki/How-to-load-PhysicEditor-Shapes-into-your-project)
 * [How to build your game for the new Apple TV (4th Gen) using Ejecta](https://github.com/melonjs/melonJS/wiki/How-to-build-your-game-for-tvOS-(or-iOS)-using-Ejecta)
-* How to generate and use Bitmap Font](wiki/How-to-generate-and-use-Bitmap-Font)
+* [How to generate and use Bitmap Font](wiki/How-to-generate-and-use-Bitmap-Font)
 
 ### External Links
 * [Introduction to Tiled](http://gamedev.tutsplus.com/tutorials/level-design/introduction-to-tiled-map-editor) : Nick Bruner gives a basic introduction to the Tiled Map Editor, and shows how to use it to make a  map!
