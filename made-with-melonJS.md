@@ -131,7 +131,9 @@ An awesome puzzle game that plays with Gravity!
 * **Faceboox:** https://www.facebook.com/gravityworldgame/
 * **Website:** http://labs.luiscoms.com.br/gravity-world/
 * **Android:** http://bit.ly/lcsGWgp
+
 <br>
+
 ***
 
 ### Peter Acorn by #Fellows
