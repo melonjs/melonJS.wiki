@@ -192,6 +192,8 @@ Reach the Totem Pole and pick up talismans imbued with the spirit animal's power
 
 * **Website:** http://gamejolt.com/games/totem/31915#close
 
+<br><br> 
+
 ***
 
 ### Jelly Invaders Beach Line
@@ -199,6 +201,8 @@ Reach the Totem Pole and pick up talismans imbued with the spirit animal's power
 Jelly Invaders goes to beach! Gameplay is still very simple, just defeat the invasors by painting them! Align 3 or more aliens of the same color for destroy them. The more aliens you will destroy together the more score you will get. Defend cabins from the alien fire and use special balls for defeating enemy waves.
 
 * **Website:** http://jellyinvaders2.ffx.it
+
+<br> 
 
 ***
 
