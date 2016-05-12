@@ -1,6 +1,14 @@
 this page contains a non exhaustive list of games and demos that were made using melonJS (Commercial and non-Commercial). If you want to share you work with the library, feel free to modify this page and add your game!
 
+### Vax Pack Hero
+<img src="https://cloud.githubusercontent.com/assets/4033090/15206029/96568f80-184e-11e6-9ca6-f74d0746b680.png" width="240" align="right"/>
+Beat the Germs! Vax Pack Hero is an educational game for Children's Hospital of Philadelphia, and where you can team up with vaccine heroes to beat the germs and keep your patient healthy. The more you play, the more heroes you get to help you. Collect all 50! And, after you save ten patients, you’ll earn a special prize. Start playing now!
 
+* **Website:** http://http://vaxpackhero.com/
+
+
+
+***
 ### Flesh Mess
 <img src="https://cloud.githubusercontent.com/assets/4033090/14882358/ae6d124a-0d38-11e6-9be5-9ccf5c3167f8.png" width="240" align="right"/>
 Ludum dare 35 entry by RADMARS! You start as a wimpy skeleton, collect flesh to SHAPE SHIFT! Defeat 6 levels of horrific crimes against nature, to defeat the evil flesh lord. 
