@@ -1,0 +1,14 @@
+There's a lot of good tools out there for building web apps into mobile apps, by loading static html, css and javascript. MelonJS is no different. There's a couple tools we recommend to doing this.
+
+## 1. [Cocoon JS](https://cocoon.io/). 
+
+If you need to support iOS 8 and older, you may want to have a look at this. Ludei has a cocoonjs app out on both android & ios, which can load a zip file of static web assets. Put your index.html in the zip, and give it a try. Be sure to select canvas+, as that's the most optimized for games.
+
+The downside to cocoonjs is it has a bit more limitations on what you can do functionality wise. Canvas+ disables most DOM manipulation, and typical browser functions. It has its own implementation of canvas draw calls, and webgl.
+
+Building a cocoon app is all done in the cloud with their platform. Makes it easier for handling icons and binaries. Ludei also adds their own splash screen in builds to your game. You can remove this, but have to have a paid plan.
+
+## 2. Cordova
+
+This is a great choice if you can support iOS 9 or higher, and Android 4.4 or higher which has chrome backing the android webview. On the iOS side you'll want to enable the wkwebview. This runs much faster than UIWebView. You can do this by adding the plugin: https://github.com/apache/cordova-plugins/tree/master/wkwebview-engine-localhost. If you get a black screen when your game loads, check the console using Safari debugging to see if there are any xhr errors.
+
