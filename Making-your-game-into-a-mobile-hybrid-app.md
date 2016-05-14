@@ -1,6 +1,6 @@
 There's a lot of good tools out there for building web apps into mobile apps, by loading static html, css and javascript. MelonJS is no different. There's a couple tools we recommend to doing this.
 
-## [Cocoon JS](https://cocoon.io/). 
+## [Cocoon JS](https://cocoon.io/)
 
 If you need to support iOS 8 and older, you may want to have a look at this. Ludei has a cocoonjs app out on both android & ios, which can load a zip file of static web assets. Put your index.html in the zip, and give it a try. Be sure to select canvas+, as that's the most optimized for games.
 
