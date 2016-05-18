@@ -1,7 +1,7 @@
 This page list the APIs change between melonJS release, and will provide you guideline to easily upgrade :
 
 # 3.x.x to 4.0.0 (unstable)
-* renderer function `prepareSurface()`, `clearSurface()` and `blit()` have been respectively renamed to `clear()`, `clearColor()` and `flush`. Additionally the `clearColor()` function now only takes 2 arguments (a color, and optional boolean to allow or not transparency). This allows simplifying the api (and be closer from the WebGL one) and also align both renderer (for the `clearColor` function).
+* renderer functions `prepareSurface()`, `clearSurface()` and `blit()` have been respectively renamed to `clear()`, `clearColor()` and `flush`. Additionally the `clearColor()` function now only takes 2 arguments (a color, and optional boolean to allow or not transparency). This allows simplifying the api (and be closer from the WebGL one) and also align both renderer (for the `clearColor` function).
 
 # 3.0.x to 3.1.x (Stable)
 
