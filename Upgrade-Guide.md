@@ -1,6 +1,9 @@
 This page list the APIs change between melonJS release, and will provide you guideline to easily upgrade :
 
-# 3.0.x to 3.1.x (unstable)
+# 3.x.x to 4.0.0 (unstable)
+* renderer function `prepareSurface()`, `clearSurface()` and `blit()` have been respectively renamed to `clear()`, `clearColor()` and `flush`. Additionally the `clearColor()` function now only takes 2 arguments (a color, and optional boolean to allow or not transparency). This allows simplifying the api (and be closer from the WebGL one) and also align both renderer (for the `clearColor` function).
+
+# 3.0.x to 3.1.x (Stable)
 
 # Bootstrap
 * in order the simplify and minize the amount of code required to launch a melonJS game, the [mobile optimisation tricks](https://github.com/melonjs/boilerplate/blob/master/index.html#L39-L51) we previously had in the [boilerplate](https://github.com/melonjs/boilerplate) have been moved directly into the melonJS codebase, shrinking down the "bootstrap" code to its bare minimum :
