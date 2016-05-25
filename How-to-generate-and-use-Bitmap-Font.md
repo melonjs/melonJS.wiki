@@ -7,7 +7,7 @@ TBD - see ticket #279
 - https://www.bmglyph.com/ (Pay once)
 
 **Windows**
-- http://www.angelcode.com/products/bmfont/
+- http://www.angelcode.com/products/bmfont/ (free)
 
 **Crossplatform**
 - https://libgdx.badlogicgames.com/nightlies/runnables/runnable-hiero.jar (need to have java installed, but it's free)
