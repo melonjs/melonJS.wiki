@@ -10,6 +10,7 @@ TBD - see ticket #279
 - http://www.angelcode.com/products/bmfont/ (free)
 
 **Crossplatform**
+- http://kvazars.com/littera/ (web based, free)
 - https://libgdx.badlogicgames.com/nightlies/runnables/runnable-hiero.jar (need to have java installed, but it's free)
 
 ## Font Resources
