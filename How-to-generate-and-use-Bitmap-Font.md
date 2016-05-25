@@ -1,8 +1,16 @@
 TBD - see ticket #279
 
-tools :
-- https://71squared.com/glyphdesigner
+## Tools
+
+**OSX**
+- https://71squared.com/glyphdesigner (ongoing paid license)
+- https://www.bmglyph.com/ (Pay once)
+
+**Windows**
 - http://www.angelcode.com/products/bmfont/
 
-resources :
+**Crossplatform**
+- https://libgdx.badlogicgames.com/nightlies/runnables/runnable-hiero.jar (need to have java installed, but it's free)
+
+## Font Resources
 - https://www.fontsquirrel.com/ (100% free commercial use, and webfont generation tool)
