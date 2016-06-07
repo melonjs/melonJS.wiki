@@ -1,5 +1,10 @@
 TBD - see ticket #279
 
+
+# Exporting options
+- File format (Font Descriptor) : Text 
+
+
 ## Tools
 
 **OSX**
