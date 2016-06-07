@@ -14,6 +14,7 @@ TBD - see ticket #279
 **Crossplatform**
 - http://kvazars.com/littera/ (web based, free)
 - https://libgdx.badlogicgames.com/nightlies/runnables/runnable-hiero.jar (need to have java installed, but it's free)
+- https://github.com/andryblack/fontbuilder
 
 ## Font Resources
 - https://www.fontsquirrel.com/ (100% free commercial use, and webfont generation tool)
