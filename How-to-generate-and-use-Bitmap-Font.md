@@ -11,9 +11,6 @@ TBD - see ticket #279
 - https://71squared.com/glyphdesigner (ongoing paid license)
 - https://www.bmglyph.com/ (Pay once)
 
-**Windows**
-- http://www.angelcode.com/products/bmfont/ (free)
-
 **Crossplatform**
 - http://kvazars.com/littera/ (web based, free)
 - https://libgdx.badlogicgames.com/nightlies/runnables/runnable-hiero.jar (need to have java installed, but it's free)
