@@ -2,8 +2,8 @@ TBD - see ticket #279
 
 
 ## Exporting options
-- File format (Font Descriptor) : Text
-- Image Size : melonJS does not currently support multiple pages, so be sure to choose a size where all the character table fits into one single image (additionally, make sure it has a power of 2 size)
+- **File format** (Font Descriptor) : Text
+- **Image Size** : melonJS does not currently support multiple pages, so be sure to choose a size where all the character table fits into one single image (additionally, make sure it has a power of 2 size)
 
 
 ## Tools
