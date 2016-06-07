@@ -1,7 +1,7 @@
 TBD - see ticket #279
 
 
-# Exporting options
+## Exporting options
 - File format (Font Descriptor) : Text 
 
 
@@ -10,6 +10,9 @@ TBD - see ticket #279
 **OSX**
 - https://71squared.com/glyphdesigner (ongoing paid license)
 - https://www.bmglyph.com/ (Pay once)
+
+**Windows**
+- http://www.angelcode.com/products/bmfont/
 
 **Crossplatform**
 - http://kvazars.com/littera/ (web based, free)
