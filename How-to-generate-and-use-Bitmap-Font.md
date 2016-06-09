@@ -14,6 +14,7 @@ pretty straightforward here, assuming that the font name is PressStart2P, you ju
 { name: "PressStart2P", type:"image", src: "data/fnt/PressStart2P.png" },
 { name: "PressStart2P", type:"binary", src: "data/fnt/PressStart2P.fnt"},
 ````
+be careful here, as the `.FNT` file type need to be set to `binary`.
 
 ## using your bitmap font
 quite easy as well, as all we need is to instantiante a `me.BitmapFont object`, and specify the two files we previously loaaded :
