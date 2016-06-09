@@ -1,4 +1,3 @@
-TBD - see ticket #279
 
 ## convert your truetype font
 The first step is to convert your `.TTF` fine into a `.PNG` (the actual texture) and a `.FNT` (the font definition file) that can be later used in melonJS.  As you can see below (in the tools section), there are several converters available, but for its ease of use (and also because it's free) we have been using Littera sucessfully on our side and therefore currently recommend that one. We won't go here into exhaustive details on how to use any of these tools, but make sure you respect the following points when configuring it :
