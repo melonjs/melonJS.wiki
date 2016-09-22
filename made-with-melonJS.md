@@ -1,10 +1,20 @@
 this page contains a non exhaustive list of games and demos that were made using melonJS (Commercial and non-Commercial). If you want to share you work with the library, feel free to modify this page and add your game!
 
+### Labyrinth survival
+<img src="https://cloud.githubusercontent.com/assets/4033090/18735660/2f8e8fce-80b2-11e6-83f8-40713c7e9450.png" width="240" align="right"/>
+A mini-game where you have to find your way out of a labyrinth. This game features random level generation, with difficulty and map size increasing at each level, making it infinite, as there is actually no end  !
+
+* **Website:** http://www.codekonami.fr/labyrinth-survival-a-melonjs-game/
+* **Timelapse:** http://labyrinth.codekonami.fr/
+* **Source code:** https://github.com/codeKonami/labyrinth
+
+
+***
 ### Vax Pack Hero
 <img src="https://cloud.githubusercontent.com/assets/4033090/15206029/96568f80-184e-11e6-9ca6-f74d0746b680.png" width="240" align="right"/>
 Beat the Germs! Vax Pack Hero is an educational game for the Children's Hospital of Philadelphia, where you can team up with vaccine heroes to beat the germs and keep your patient healthy. The more you play, the more heroes you get to help you. Collect all 50! And, after you save ten patients, you’ll earn a special prize. Start playing now!
 
-* **Website:** http://http://vaxpackhero.com/
+* **Website:** http://vaxpackhero.com/
 
 
 ***
