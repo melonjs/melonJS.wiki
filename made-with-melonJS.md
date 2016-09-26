@@ -1,5 +1,16 @@
 this page contains a non exhaustive list of games and demos that were made using melonJS (Commercial and non-Commercial). If you want to share you work with the library, feel free to modify this page and add your game!
 
+### Gik
+<img src="https://cloud.githubusercontent.com/assets/4033090/18836174/1bea7050-83ff-11e6-8e27-c7e5344b6632.png" width="240" align="right"/>
+GIK created in 2014, realizing a project of games that tell about the history of the four villages: Radzyn Podlaski, Niedrzwica Big, Zakrzówek and Jabłonna. The aim of the project "Digital Land" was to tell about local history with the help of digital tools involving the youngest residents.
+
+GIK is a tool enabling the transition from the world players in the world game designers. Editor established technology HMTL5, allowing its use in all popular browsers. Our tool built on open source software - engine Melon JS. Editor tested also with the youngest users of preparing for them animation workshops.
+
+* **Website:** https://gik.laboratorium.ee/
+
+
+***
+
 ### Labyrinth survival
 <img src="https://cloud.githubusercontent.com/assets/4033090/18735660/2f8e8fce-80b2-11e6-83f8-40713c7e9450.png" width="240" align="right"/>
 A mini-game where you have to find your way out of a labyrinth. This game features random level generation, with difficulty and map size increasing at each level, making it infinite, as there is actually no end  !
