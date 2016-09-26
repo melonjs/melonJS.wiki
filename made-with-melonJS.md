@@ -1,6 +1,6 @@
 this page contains a non exhaustive list of games and demos that were made using melonJS (Commercial and non-Commercial). If you want to share you work with the library, feel free to modify this page and add your game!
 
-### Gik
+### GIK
 <img src="https://cloud.githubusercontent.com/assets/4033090/18836174/1bea7050-83ff-11e6-8e27-c7e5344b6632.png" width="240" align="right"/>
 GIK created in 2014, realizing a project of games that tell about the history of the four villages: Radzyn Podlaski, Niedrzwica Big, Zakrzówek and Jabłonna. The aim of the project "Digital Land" was to tell about local history with the help of digital tools involving the youngest residents.
 
