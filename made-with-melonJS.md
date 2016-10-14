@@ -9,6 +9,7 @@ Horizontal shooter and god-killing simulator. Developed by the [@radmars](http:/
 * **Website:** https://radmars.itch.io/mars-type-i
 * **Source code:** https://github.com/radmars/gbjam5
 
+<br>
 
 ***
 ### GIK
