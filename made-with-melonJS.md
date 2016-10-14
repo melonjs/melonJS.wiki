@@ -420,7 +420,9 @@ A RPG (Role Playing Game) with very unique educational RPG feature, where to ach
 A preview version of a fun and exciting new game: "Rise of the monsters"
 
 * **Website:** http://www.rentermonsters.com/games.php/
+
 <br>
+
 ***
 
 ### transformerz_elementz by Roman Luks
@@ -428,7 +430,9 @@ A preview version of a fun and exciting new game: "Rise of the monsters"
 Use your knowledge of elements to solve this puzzle game
 
 * **itch.io:** https://lookshgood.itch.io/transformerz-elementz
+
 <br>
+
 ***
 
 ### Sprung Fever by blip joy
