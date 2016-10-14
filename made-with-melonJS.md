@@ -19,6 +19,15 @@ A mini-game where you have to find your way out of a labyrinth. This game featur
 * **Timelapse:** http://labyrinth.codekonami.fr/
 * **Source code:** https://github.com/codeKonami/labyrinth
 
+***
+
+### Schweinballons
+<img src="https://cloud.githubusercontent.com/assets/4033090/19374309/3514bd9a-91fd-11e6-915f-9060b55fc3fd.png" width="240" align="right"/>
+Follow a pig dad in his journey to free his sons who've been kidnapped by evil boars. Schweinballons has been developed during [#GBJam](http://gamejolt.com/tag/GBJam) 4 by [@DJPIE1337](http://gamejolt.com/@DJPIE1337), [@Kokonaught](http://gamejolt.com/@Kokonaught), [@iLambda2](http://gamejolt.com/@iLambda2) and [@pauljoannon](http://gamejolt.com/@pauljoannon).
+
+* **Website:** http://gamejolt.com/games/schweinballons/86874
+* **Source code:** https://github.com/MySweetWhomp/gbjam4
+
 
 ***
 ### Vax Pack Hero
