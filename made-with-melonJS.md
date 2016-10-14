@@ -222,7 +222,7 @@ Reach the Totem Pole and pick up talismans imbued with the spirit animal's power
 
 * **Website:** http://gamejolt.com/games/totem/31915#close
 
-<br><br> 
+<br><br><br>
 
 ***
 
