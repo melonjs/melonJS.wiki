@@ -232,7 +232,7 @@ Jelly Invaders goes to beach! Gameplay is still very simple, just defeat the inv
 
 * **Website:** http://jellyinvaders2.ffx.it
 
-<br> 
+<br> <br>
 
 ***
 
