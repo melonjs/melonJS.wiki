@@ -4,8 +4,10 @@ this page contains a non exhaustive list of games and demos that were made using
 <img src="https://cloud.githubusercontent.com/assets/4033090/19375643/cbea3cda-9208-11e6-8951-eed88ff80382.png" width="240" align="right"/>
 Horizontal shooter and god-killing simulator. Developed by the [@radmars](http://twitter.com/teamradmars) team, as part of the [#GBJAM](https://itch.io/jam/gbjam-5) 5 .
 
-* **Website:** http://gamejolt.com/games/schweinballons/86874
-* **Source code:** https://github.com/MySweetWhomp/gbjam4
+<br>
+
+* **Website:** https://radmars.itch.io/mars-type-i
+* **Source code:** https://github.com/radmars/gbjam5
 
 
 ***
