@@ -480,6 +480,8 @@ A simple 5 level platformer, featuring a sprite composition engine based off of 
 * **Website:** http://justinoblak.com/games/simple/index.html
 * **Source code:** https://github.com/jroblak/adventure
 
+<br> 
+
 ***
 
 ### Invasion by Robin Rateau
@@ -508,6 +510,8 @@ Beyond the Horizon is a HTML5 game made as the January game for 1GAM.
 
 * **Website:** http://jamiegault.com/Beyond/
 
+<br> 
+
 ***
 
 ### Shooter - a GGJ 2013 entry
@@ -515,6 +519,8 @@ Beyond the Horizon is a HTML5 game made as the January game for 1GAM.
 A "comic" style shooter developed as part of the Global Game Jam 2013, by Aaron McLeod , Anthony Wong , Evan Doherty & Tyler Akey.
 
 * **Website:** http://projects.agmprojects.com/ggj2013/
+
+<br> 
 
 ***
 
@@ -524,6 +530,8 @@ As part of a project managed by Matt Greer and aiming to get some insight into t
 
 * **Website:** http://www.jsbreakouts.org/melonjs/index.html
 * **Source code:** https://github.com/city41/breakouts/tree/master/breakouts/melonjs
+
+<br> 
 
 ***
 
