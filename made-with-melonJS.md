@@ -251,8 +251,10 @@ A shoot'em up game with a "Zuma" twist: just shoot the aliens to paint them, and
 <img src="https://cloud.githubusercontent.com/assets/4033090/13378918/180aca7e-de51-11e5-9da3-0818bf50de3b.gif" width="240" align="right"/>
 WWW is a low-resolution (32x32) HTML5 clone of the famous VVVVVV game! It's an open-source 2D HTML5 platformer, made with melonJS and created for the 2014 Low Resolution GameJam (#lowrezjam 2014).
 
+
 * **Website:** http://alexdantas.net/games/www/
 * **Source code:** https://github.com/alexdantas/www
+
 
 ***
 
