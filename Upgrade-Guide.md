@@ -9,7 +9,7 @@ This page list the APIs change between melonJS release, and will provide you gui
 * Canvas & WebGL renderer functions `prepareSurface()`, `clearSurface()` and `blit()` have been respectively renamed to `clear()`, `clearColor()` and `flush`. Additionally the `clearColor()` function now only takes 2 arguments (a color, and optional boolean to allow or not transparency). This allows simplifying the api (and be closer from the WebGL one) and also align both renderer (for the `clearColor` function).
 
 ### Renderable
-* `me.Renderable` objects now have a new `currentTransform` property that defines the renderable transformation matrix. this can be used for more "advanced" transformation use cases, or to retrieve the current object transformation matrix.
+* `me.Renderable` objects now have a new `currentTransform` property that defines the renderable transformation matrix. this can be used for more "advanced" transformation use cases (on top of the existing functions), or to retrieve the current object transformation matrix.
 * Transformation can now be automatically applied for `me.Renderable`, through the `autoTransform` flag. Once enabled, the engine will automatically apply any transformation set (through `currentTransform`) when calling the renderable `draw()` function. this is currently off by default for end-user defined objects. 
 * `me.AnimationSheet` has been merged into `me.Sprite`, providing a single object for both static and animated objects. `me.AnimationSheet` still exists for backward compatibility purpose, but is nothing more than an alias, so you can just safely rename all your `me.AnimationSheet` objects to `me.Sprite`
 
