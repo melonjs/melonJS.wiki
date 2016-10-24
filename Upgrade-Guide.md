@@ -1,11 +1,21 @@
 This page list the APIs change between melonJS release, and will provide you guideline to easily upgrade :
 
 # 3.x.x to 4.0.0 (unstable)
-* renderer functions `prepareSurface()`, `clearSurface()` and `blit()` have been respectively renamed to `clear()`, `clearColor()` and `flush`. Additionally the `clearColor()` function now only takes 2 arguments (a color, and optional boolean to allow or not transparency). This allows simplifying the api (and be closer from the WebGL one) and also align both renderer (for the `clearColor` function).
+
+### BitmapFont
+* the `me.BitmapFont` has been greatly improved, and now supports non fixed font size. The caveat is however that a new font data is now required when calling the constructor, but the rest of the API did not change. See [here](https://github.com/melonjs/melonJS/wiki/How-to-generate-and-use-Bitmap-Font-in-melonJS) for a quick guide on how to generate and use the new format.
+
+### Renderer
+* Canvas & WebGL renderer functions `prepareSurface()`, `clearSurface()` and `blit()` have been respectively renamed to `clear()`, `clearColor()` and `flush`. Additionally the `clearColor()` function now only takes 2 arguments (a color, and optional boolean to allow or not transparency). This allows simplifying the api (and be closer from the WebGL one) and also align both renderer (for the `clearColor` function).
+
+### Renderable
+* `me.Renderable` objects now have a new `currentTransform` property that defines the renderable transformation matrix. this can be used to use more "advanced" transformation use cases, or retreive the current object transformation matrix.
+* Transformation can now be automatically applied for `me.Renderable`, through the `autoTransform` flag. Once enabled, the engine will automatically apply any transformation set (through `currentTransform`) when calling the renderable `draw()` function. this is currently off by default for end-user defined objects. 
+* `me.AnimationSheet` has been merged into `me.Sprite`, providing a single object for both static and animated objects. `me.AnimationSheet` still exists for backward compatibility purpose, but is nothing more than an alias, so you can just safely rename all your `me.AnimationSheet` objects to `me.Sprite`
 
 # 3.0.x to 3.1.x (Stable)
 
-# Bootstrap
+### Bootstrap
 * in order the simplify and minize the amount of code required to launch a melonJS game, the [mobile optimisation tricks](https://github.com/melonjs/boilerplate/blob/master/index.html#L39-L51) we previously had in the [boilerplate](https://github.com/melonjs/boilerplate) have been moved directly into the melonJS codebase, shrinking down the "bootstrap" code to its bare minimum :
 ````javascript
 <!-- Bootstrap -->
@@ -16,7 +26,7 @@ This page list the APIs change between melonJS release, and will provide you gui
 </script>
 ````
 
-# Debug
+### Debug
 * the [debug panels](https://github.com/melonjs/melonJS/tree/master/plugins/debug) will now automatically register themselves upon loading, which means that the following code is _**not**_ required anymore in your [game.js](https://github.com/melonjs/boilerplate/blob/master/js/game.js) file :
 ````javascript
 // add "#debug" to the URL to enable the debug Panel
@@ -27,7 +37,7 @@ if (me.game.HASH.debug === true) {
 }
 ````
 
-# Input
+### Input
 * The [`bindGamepad`](http://melonjs.github.io/melonJS/docs/me.input.html#bindGamepad) function has been improved to allow binding of axes. Note that the function is still backward compatible with the 3.0.x API and will still accept the old parameter definition (it is recommended to follow the new parameter signature, as the deprecated one will be removed in future versions)
 
 before (now deprecated) :
@@ -46,7 +56,7 @@ me.input.bindGamepad(
 );
 ````
 
-# Preloader
+### Preloader
 * the [`me.loader.preloader`](http://melonjs.github.io/melonJS/docs/me.loader.html#preload) function now takes two additional (and optional) parameters that allow to directly specify the unload callback and if you want to switch to the built-in loading screen/state (default being yes). Note that both the following examples are still working, this just provide a shorter way to perform the same operation
 
 before :
@@ -66,7 +76,7 @@ now :
 me.loader.preload(game.assets, this.loaded.bind(this));
 ````
 
-# State
+### State
 * the behavior of the `me.state.change` function has changed as nothing will now happen if you try to change again to the current state. If you need/want to call again the current state screen object `onResetEvent` function, you can do so using `me.state.current().onResetEvent();` (and eventually call as well `me.game.reset()` if required).
 
 ***
