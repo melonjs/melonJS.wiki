@@ -6,7 +6,9 @@ This page list the APIs change between melonJS release, and will provide you gui
 * the `me.BitmapFont` has been greatly improved, and now supports non fixed font size. The caveat is however that a new font data is now required when calling the constructor, but the rest of the API did not change. See [here](https://github.com/melonjs/melonJS/wiki/How-to-generate-and-use-Bitmap-Font-in-melonJS) for a quick guide on how to generate and use the new format.
 
 ### Renderer
-* Canvas & WebGL renderer functions `prepareSurface()`, `clearSurface()` and `blit()` have been respectively renamed to `clear()`, `clearColor()` and `flush`. Additionally the `clearColor()` function now only takes 2 arguments (a color, and optional boolean to allow or not transparency). This allows simplifying the api (and be closer from the WebGL one) and also align both renderer (for the `clearColor` function).
+* Canvas & WebGL renderer functions `prepareSurface()`, `clearSurface()` and `blit()` have been respectively renamed to `clear()`, `clearColor()` and `flush`. 
+* `clearColor()` function now only takes 2 arguments (a color, and optional boolean to allow or not transparency). This allows simplifying the api (and be closer from the WebGL one) and also align both renderer (for the `clearColor` function).
+* a `getColor()` function has been added to match the existing `setColor()` one, returning the current fill and stroke style. 
 
 ### Renderable
 * `me.Renderable` objects now have a new `currentTransform` property that defines the renderable transformation matrix. this can be used for more "advanced" transformation use cases (on top of the existing functions), or to retrieve the current object transformation matrix.
