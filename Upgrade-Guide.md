@@ -9,6 +9,7 @@ This page list the APIs change between melonJS release, and will provide you gui
 * Canvas & WebGL renderer functions `prepareSurface()`, `clearSurface()` and `blit()` have been respectively renamed to `clear()`, `clearColor()` and `flush`. 
 * `clearColor()` function now only takes 2 arguments (a color, and optional boolean to allow or not transparency). This allows simplifying the api (and be closer from the WebGL one) and also align both renderer (for the `clearColor` function).
 * a `getColor()` function has been added to match the existing `setColor()` one, returning the current fill and stroke style. 
+* the WebGL renderer now has a `verbose` flag, that allows to display additional details as to what the renderer is doing. The flag is now off by default (as opposed to the previous behavior, where the renderer was always outputting additional messages)
 
 ### Renderable
 * `me.Renderable` objects now have a new `currentTransform` property that defines the renderable transformation matrix. this can be used for more "advanced" transformation use cases (on top of the existing functions), or to retrieve the current object transformation matrix.
