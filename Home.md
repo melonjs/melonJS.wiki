@@ -25,6 +25,7 @@ Welcome to the melonJS wiki, here you will find help, tutorial and documentation
 
 ### Third-Party Tools Usage
 * [Tiled Wiki] (https://github.com/bjorn/tiled/wiki) : Link to Tiled wiki and related documentation/help.
+* [melonJS Particle Studio Editor] (http://melonjs.github.io/melonJS/examples/particles/) : Visual Particle Editor for melonJS
 * [How to configure Shoebox for melonJS](wiki/shoebox)
 * [How to use TexturePacker with melonJS](wiki/How-to-use-Texture-Atlas-with-TexturePacker)
 * [Using sprite sheets in melonJS](https://www.codeandweb.com/blog/2015/11/08/using-sprite-sheets-with-melonjs-tutorial) (by [codeandweb](https://www.codeandweb.com))
