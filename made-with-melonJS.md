@@ -660,7 +660,7 @@ A Megaman style platformer game dedicated to a former co-worker at LSU, Adam Zap
 
 * **Website:** http://zap-it.appspot.com/
 
-<br><br><br>
+<br><br><br><br><br>
 
 ***
 
@@ -669,6 +669,8 @@ A Megaman style platformer game dedicated to a former co-worker at LSU, Adam Zap
 A game inspired by an old Apple II game called Bolo, where you have to destroy enemy bases in each level.
 
 * **Website:** http://www.allusiondesign.com/games/electrontank/index.html
+
+<br><br><br>
 
 ***
 
