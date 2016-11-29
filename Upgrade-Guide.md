@@ -1,6 +1,6 @@
 This page list the APIs change between melonJS release, and will provide you guideline to easily upgrade :
 
-# 3.x.x to 4.0.0
+# 3.x.x to 4.0.0 (Stable)
 
 ### BitmapFont
 * the `me.BitmapFont` has been greatly improved, and now supports non fixed font size. The caveat is however that a new font data is now required when calling the constructor, but the rest of the API did not change. See [here](https://github.com/melonjs/melonJS/wiki/How-to-generate-and-use-Bitmap-Font-in-melonJS) for a quick guide on how to generate and use the new format.
