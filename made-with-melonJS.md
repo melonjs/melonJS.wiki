@@ -481,7 +481,7 @@ A simple 5 level platformer, featuring a sprite composition engine based off of 
 * **Website:** http://justinoblak.com/games/simple/index.html
 * **Source code:** https://github.com/jroblak/adventure
 
-<br> 
+<br><br>
 
 ***
 
@@ -570,6 +570,8 @@ Built in 3 weeks for the Liberated Pixel Cup 2012 competition with JavaScript (H
 
 * **Website:** http://blipjoy.github.io/nm-prototype/
 * **Source code:** https://github.com/blipjoy/nm-prototype
+
+<br><br>
 
 ***
 
