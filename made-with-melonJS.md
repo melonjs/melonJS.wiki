@@ -315,7 +315,7 @@ Clumsy Bird is a clone of the now world famous Flappy Bird, and created in only 
 
 ***
 
-### Kung Fu Star
+### Kung Fu Star by Blipjoy
 <img src="https://cloud.githubusercontent.com/assets/4033090/13389932/26e0400a-df06-11e5-8b24-52f7d19d78c4.png" width="240" align="right"/>
 Built in 48 hours for LD48 #28.
 
@@ -436,7 +436,7 @@ Use your knowledge of elements to solve this puzzle game
 
 ***
 
-### Sprung Fever by blip joy
+### Sprung Fever by Blipjoy
 <img src="https://cloud.githubusercontent.com/assets/4033090/13379422/5c1bcd44-de60-11e5-8d5a-6e23264994f0.png" width="240" align="right"/>
 Struggle through the life of a young man who suffers from spring fever. Everywhere he goes, the boy can't help himself around girls. He is very impressionable and easily attracted by the young women. Help the young man in the fight for his life as he goes on exciting adventures to the grocery store, the mailbox, and returning rental videos! Just don't let him get sidetracked by cute girls, or he'll fail his exams. The cuter they are, the worse is gets!. Sprung Fever was built in three weeks for One Game A Month April 2013.
 
@@ -462,7 +462,7 @@ HSS is the first MMO RT TBS (Real Time Turn Based Strategy) game. Like a lot of 
 
 ***
 
-### Alienauts by blip joy
+### Alienauts by Blipjoy
 <img src="https://cloud.githubusercontent.com/assets/4033090/13379426/8d4cedbc-de60-11e5-912e-cdf26e4408b4.png" width="240" align="right"/>
 Play as a stranded alien survivor, attempting to outsmart the lab coats as they keep a keen watch on your every move. The scientists studying you are most interested in your escape pod's ability to create a temporary but exact replica of certain materials.
 
@@ -720,6 +720,8 @@ Top Wing demo An example of vertical Shooter by Michael Jasper.
 
 * **Website:** http://www.mikedoesweb.com/2012/javascript-game-programming/
 
+<br><br><br>
+
 ***
 
 ### Chronicles of Link
@@ -727,6 +729,8 @@ Top Wing demo An example of vertical Shooter by Michael Jasper.
 Chronicles of Link demo A very nice WIP zelda remake/clone by Anthony Dietrich.
 
 * **Website:** http://linkclone.netai.net/
+
+<br><br><br>
 
 ***
 
