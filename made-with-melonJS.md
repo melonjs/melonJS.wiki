@@ -521,7 +521,7 @@ A "comic" style shooter developed as part of the Global Game Jam 2013, by Aaron 
 
 * **Website:** http://projects.agmprojects.com/ggj2013/
 
-<br> 
+<br><br><br>
 
 ***
 
@@ -613,6 +613,8 @@ A Great Jam Entry for the Lundum Dare 23.
 * **Website:** http://adhesion.mu/games/escapefromminimars/
 * **Source code:** https://github.com/Adhesion/ld23
 
+<br><br><br>
+
 ***
 
 ### Exolon by newagebegins
@@ -621,6 +623,8 @@ A Remake of the ZX Spectrum game (published in 1987) made with melonJS, and feat
 
 * **Website:** http://newagebegins.github.com/exolon/exolon.html
 * **Source code:** https://github.com/newagebegins/exolon
+
+<br><br><br>
 
 ***
 
