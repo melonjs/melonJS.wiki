@@ -337,7 +337,7 @@ FFX Jumper is a side-scrolling platform game with a car/action twist. Your goal 
 
 ***
 
-### A Walk in the Park: Turbo
+### A Walk in the Park: Turbo by Blipjoy
 <img src="https://cloud.githubusercontent.com/assets/4033090/13389832/b2d85fda-df05-11e5-81b8-365df815b7f4.gif" width="240" align="right"/>
 Built for One Game A Month November 2013 and Charity Game Jam.
 
@@ -445,11 +445,11 @@ Struggle through the life of a young man who suffers from spring fever. Everywhe
 
 ***
 
-### Mini Sim Hotel by Jason Oster
+### Mini Sim Hotel by Blipjoy
 <img src="https://cloud.githubusercontent.com/assets/4033090/13379423/698e1ad6-de60-11e5-9075-18044053d763.png" width="240" align="right"/>
 Hotel management simulation game where the player builds a hotel from designing the floor plan to hiring staff and fulfilling customer satisfaction. Start with a limited budget as you grow your hotel, keeping a watchful eye on your finances. See to customer needs by directing staff to take care of complaints; a happy guest is a guest that will stay again, increasing your overall revenue. This game presents a tricky and addictive balance between creativity and resource management. Mini Sim Hotel has been built for the Radisson Hackathon 2013. 
 
-* **Website:** http://parasyte.kodewerx.org/projects/mini_sim_hotel/public/index.html
+* **Source code:** https://bitbucket.org/parasyte/mini_sim_hotel/src
 
 ***
 
@@ -564,12 +564,12 @@ Vibrant Recycling is an educational arcade game for HTML5 compatible browsers wh
 
 ***
 
-### Neverwell Moor by Jason Oster
+### Neverwell Moor by Blipjoy
 <img src="https://cloud.githubusercontent.com/assets/4033090/13379461/4bec4cea-de61-11e5-8db8-1981a7d8f42e.png" width="240" align="right"/>
 Built in 3 weeks for the Liberated Pixel Cup 2012 competition with JavaScript (HTML5) using melonJS and Chipmunk-js.
 
-* **Website:** http://parasyte.kodewerx.org/projects/lpcgame/
-* **Source code:** http://www.kodewerx.org/projects/index.html
+* **Website:** http://blipjoy.github.io/nm-prototype/
+* **Source code:** https://github.com/blipjoy/nm-prototype
 
 ***
 
