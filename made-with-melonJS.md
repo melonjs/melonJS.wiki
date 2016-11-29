@@ -61,17 +61,6 @@ Ludum dare 35 entry by RADMARS! You start as a wimpy skeleton, collect flesh to 
 
 ***
 
-### Ducky momo
-<img src="http://duckymomo.moviesbox.co/screens/duckymomo1.jpg" width="240" align="right"/>
-Ducky momo bird game
-"Ducky momo" is a bird game like flappy bird, build using melonJS + HTML5 if you like it please contribute on github : https://github.com/codex8/duckymomo :+1: 
-
-* **Website:** http://duckymomo.moviesbox.co/
-* **Source Code:**https://github.com/codex8/duckymomo
-
-***
-
-
 ### Dead Can't dance
 <img src="https://cloud.githubusercontent.com/assets/4033090/13385793/071e29ce-dee0-11e5-9402-31a14a609e71.png" width="240" align="right"/>
 Can you spot the heretic in your crowd of dancers?
