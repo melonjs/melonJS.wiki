@@ -670,7 +670,7 @@ A game inspired by an old Apple II game called Bolo, where you have to destroy e
 
 * **Website:** http://www.allusiondesign.com/games/electrontank/index.html
 
-<br><br><br>
+<br><br>
 
 ***
 
@@ -706,6 +706,8 @@ How much can you eat?
 
 * **Website:** http://obiot.github.io/fishwar/
 * **Source code:** https://github.com/obiot/fishwar
+
+<br><br>
 
 ***
 
