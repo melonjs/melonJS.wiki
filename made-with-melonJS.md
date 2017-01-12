@@ -251,6 +251,19 @@ A shoot'em up game with a "Zuma" twist: just shoot the aliens to paint them, and
 <br><br>
 ***
 
+
+### Rick Dangerous II by Rémy Boulanouar
+<img src="https://cloud.githubusercontent.com/assets/4033090/21879908/bf5c23e2-d8d6-11e6-9aac-ba6c138093d8.png" width="240" align="right"/>
+a Work-In-Progres portage of Rick Dangerous II in HTML5 !
+
+
+* **Website:** http://dblk.org/rick2
+* **Play it here :** http://rick2.dblk.org/
+
+<br><br>
+***
+
+
 ### WWW by Alexandre Dantas
 <img src="https://cloud.githubusercontent.com/assets/4033090/13378918/180aca7e-de51-11e5-9da3-0818bf50de3b.gif" width="240" align="right"/>
 WWW is a low-resolution (32x32) HTML5 clone of the famous VVVVVV game! It's an open-source 2D HTML5 platformer, made with melonJS and created for the 2014 Low Resolution GameJam (#lowrezjam 2014).
