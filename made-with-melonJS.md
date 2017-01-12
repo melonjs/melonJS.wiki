@@ -254,7 +254,7 @@ A shoot'em up game with a "Zuma" twist: just shoot the aliens to paint them, and
 
 ### Rick Dangerous II by Rémy Boulanouar
 <img src="https://cloud.githubusercontent.com/assets/4033090/21879908/bf5c23e2-d8d6-11e6-9aac-ba6c138093d8.png" width="240" align="right"/>
-a Work-In-Progres portage of Rick Dangerous II in HTML5 !
+a Work-In-Progres portage of Rick Dangerous II in HTML5 ! Developed using the "official" sounds, graphics and maps of the game available at rickdangerous.co.uk. 
 
 
 * **Website:** http://dblk.org/rick2
