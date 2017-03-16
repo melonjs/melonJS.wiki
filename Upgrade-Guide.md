@@ -566,7 +566,7 @@ shape.resize(32, shape.height);
 
 * the [`animationspeed`](http://melonjs.github.io/docs/me.AnimationSheet.html#animationspeed) property and `animationspeed` parameter of the [`addAnimation`](http://melonjs.github.io/docs/me.AnimationSheet.html#addAnimation) function, now both define the delay between frames in terms of milliseconds (as opposed to framecount, in previous version)
 
-* the tween code has been updated to the last official [r11 version] (https://github.com/sole/Tween.js). Besides new added functions, Easing constants `EaseNone`, `EaseIn`, `EaseOut` and `EaseInOut` have been renamed to `None`, `In`, `Out` and `InOut`.
+* the tween code has been updated to the last official [r11 version](https://github.com/sole/Tween.js). Besides new added functions, Easing constants `EaseNone`, `EaseIn`, `EaseOut` and `EaseInOut` have been renamed to `None`, `In`, `Out` and `InOut`.
 
 * a new [`me.device`](http://melonjs.github.io/docs/me.device.html) object has been added that contains device capabilities flag and device specific events management (device motion/orientation).  As a consequence, accelerometer events are now managed through `me.device` (as opposed to `me.input`), and all read-only capabilities flag from `me.sys` have been moved to `me.device`. A particular point of attention is on the previous `me.sys.isMobile` flag that is now `me.device.isMobile` as this one is commonly used (especially in the previous boilerplate html file).  Also, the `me.sys.gyro` capability detection flag has been renamed to `me.device.hasAccelerometer`.
 
@@ -637,10 +637,10 @@ if (window.devicePixelRatio > 1) {
 ***
 
 # 0.9.4 to 0.9.5
-* [`me.GUI_Object`] (http://melonjs.github.io/docs/me.GUI_Object.html) :<br>
+* [`me.GUI_Object`](http://melonjs.github.io/docs/me.GUI_Object.html) :<br>
 the `onClicked()` function has been renamed to `onClick()`
 
-* [`me.sys.scale`] (http://melonjs.github.io/docs/me.sys.html#.scale) :<br>
+* [`me.sys.scale`](http://melonjs.github.io/docs/me.sys.html#.scale) :<br>
 is now a [`me.Vector2d`](http://melonjs.github.io/docs/me.Vector2d.html) object, allowing the engine to use different scaling factor on both X and Y axis`.
 
 * floating object :<br>
@@ -661,7 +661,7 @@ The previous (hackish) parallax layer implementation has been rewritten using th
 
 # 0.9.3 to 0.9.4
 
-* Map rendering : melonJS added a dynamic layer rendering feature (configurable [globally] (http://melonjs.github.io/docs/me.sys.html#.preRender) or per layer through Tiled by adding the `preRender` property in your layer property list). Layers are now using the dynamic renderer by default (while previous version of melonJS was using off-screen rendering)
+* Map rendering : melonJS added a dynamic layer rendering feature (configurable [globally](http://melonjs.github.io/docs/me.sys.html#.preRender) or per layer through Tiled by adding the `preRender` property in your layer property list). Layers are now using the dynamic renderer by default (while previous version of melonJS was using off-screen rendering)
 
 ***
 
@@ -704,7 +704,7 @@ return false;
 
 As you can see, we replaced the `updated` variable by a check on `(this.vel.x!=0 || this.vel.y!=0)`, and since this what was returned by the `updateMovement()` in the previous version, it gives us exactly the same behavior.
 
-* **[`me.state.transition()` fadeIn/fadeout functions] (http://melonjs.github.io/docs/me.state.html#transition) :**<br>
+* **[`me.state.transition()` fadeIn/fadeout functions](http://melonjs.github.io/docs/me.state.html#transition) :**<br>
 
 in melonJS 0.9.2, the fade effect are now taking as input a duration in ms, where it was in framecount for the previous version :
 
