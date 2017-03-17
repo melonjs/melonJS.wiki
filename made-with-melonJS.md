@@ -12,7 +12,9 @@ An old-Style Pokemon RPG Game Engine written in MelonJS and Tiled Maps.
 * **Play it here:** https://metaunicorn.com/poketiled/
 * **Source code:** https://github.com/metaunicorn/poketiled
 
-<br><br>
+<br>
+
+***
 
 ### MARS Type 1
 <img src="https://cloud.githubusercontent.com/assets/4033090/19375643/cbea3cda-9208-11e6-8951-eed88ff80382.png" width="240" align="right"/>
