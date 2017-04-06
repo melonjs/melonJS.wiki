@@ -2,6 +2,17 @@ this page contains a non exhaustive list of games and demos that were made using
 
 ***
 
+### The Snowball Effect by AgmProjects
+<img src="https://cloud.githubusercontent.com/assets/4033090/24736613/9130b024-1abb-11e7-9f5d-0be41194efc2.png" width="240" align="right"/>
+
+Snowball Effect is a free to play mobile game, developed by Aaron McLeod (meember of the melonJS team), where you try to make it as far as possible. Run over objects to gain energy. Use energy to mitigate damage. Avoid objects like fire pits and snowplows that will hurt you. Find coins to buy items to better your chance at survival.
+
+Download The Snowball Effect on your smartphone today!
+* **AppStore:** https://itunes.apple.com/us/app/the-snowball-effect/id889050422?mt=8
+* **Google Play:** https://play.google.com/store/apps/details?id=com.agmcleod.snowballeffect2
+
+***
+
 ### Poketile
 <img src="https://cloud.githubusercontent.com/assets/4033090/24027888/b7f53dbc-0b05-11e7-92fa-feba0d735bed.png" width="240" align="right"/>
 
