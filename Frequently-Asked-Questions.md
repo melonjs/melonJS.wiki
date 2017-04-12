@@ -189,7 +189,7 @@ The real magic comes from using CSS to position the elements as expected within 
 
 You can also style the HTML inputs with background and font-color, font styles, border styles, etc. to better match your game.
 
-And of course you can always manipulate the HTML element contents using the jQuery element reference, eg. with this.$input.val() and so on.
+And of course you can always manipulate the HTML element contents using the jQuery element reference, eg. with `this.$input.val()` and so on.
 
 ***
 
