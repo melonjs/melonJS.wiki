@@ -5,9 +5,7 @@ this page contains a non exhaustive list of games and demos that were made using
 ### Super Kaiju Dunk City
 <img src="https://cloud.githubusercontent.com/assets/4033090/25788130/7143073a-33d9-11e7-8f61-eaf4620160a9.gif" width="240" align="right"/>
 
-Super Kaiju Dunk City is an indie game made for Ludum Dare 38, a theme-based game development event. It mixes elements of basketball, rhythmic actions, pixel art animation, and a rich soundtrack with an overall kaiju theme to create a unique and fast paced gameplay experience
-
-The overall objective of the game is to match the various actions with the rhythmic actions prompted on-screen, or the player loses energy and die. There are only 3 levels in the game, which can be accessed without beating level 1 or 2 thanks to web links given by the creators of the game.
+Super Kaiju Dunk City is an indie game made for Ludum Dare 38, a theme-based game that mixes elements of basketball, rhythmic actions, pixel art animation, and a rich soundtrack with an overall kaiju theme to create a unique and fast paced gameplay experience. The overall objective of the game is to match the various actions with the rhythmic actions prompted on-screen, or the player loses energy and die. 
 
 * **Website:** http://radmars.com/superkaijudunkcity/submission/
 * **itch.io:** https://radmars.itch.io/super-kaiju-dunk-city
