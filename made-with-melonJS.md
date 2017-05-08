@@ -10,6 +10,7 @@ Super Kaiju Dunk City is an indie game made for Ludum Dare 39, a theme-based gam
 The overall objective of the game is to match the various actions with the rhythmic actions prompted on-screen, or the player loses energy and die. There are only 3 levels in the game, which can be accessed without beating level 1 or 2 thanks to web links given by the creators of the game.
 
 * **Website:** http://radmars.com/superkaijudunkcity/submission/
+* **itch.io:** https://radmars.itch.io/super-kaiju-dunk-city
 * **Source code:** https://github.com/radmars/ld38
 
 ***
