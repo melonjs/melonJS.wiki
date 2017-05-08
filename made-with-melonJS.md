@@ -3,7 +3,7 @@ this page contains a non exhaustive list of games and demos that were made using
 ***
 
 ### Super Kaiju Dunk City
-<img src="https://cloud.githubusercontent.com/assets/4033090/25788130/7143073a-33d9-11e7-8f61-eaf4620160a9.gi" width="240" align="right"/>
+<img src="https://cloud.githubusercontent.com/assets/4033090/25788130/7143073a-33d9-11e7-8f61-eaf4620160a9.gif" width="240" align="right"/>
 
 Super Kaiju Dunk City is an indie game made for Ludum Dare 39, a theme-based game development event. It mixes elements of basketball, rhythmic actions, pixel art animation, and a rich soundtrack with an overall kaiju theme to create a unique and fast paced gameplay experience
 
