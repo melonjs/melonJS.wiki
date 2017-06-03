@@ -2,6 +2,17 @@ this page contains a non exhaustive list of games and demos that were made using
 
 ***
 
+### Contra 2000
+<img src="http://i.imgur.com/5IDgDI1.png" width="240" align="right"/>
+
+Here I was playing around with an Online Multiplayer game. The idea was multiplayer contra. Like the NES classic....with this spin: everybody would hop into the same level, play as the contra guy, and try to shoot each other.
+
+* **Source code:** https://github.com/chrisDaniel/contra-2000
+* **Multiplayer video:** https://youtu.be/60zqe3LxqGM
+* **Single player video:** https://youtu.be/2Bsm8jT5KpY
+
+***
+
 ### Super Kaiju Dunk City
 <img src="https://cloud.githubusercontent.com/assets/4033090/25788130/7143073a-33d9-11e7-8f61-eaf4620160a9.gif" width="240" align="right"/>
 
