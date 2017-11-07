@@ -45,20 +45,6 @@ Download The Snowball Effect on your smartphone today!
 * **AppStore:** https://itunes.apple.com/us/app/the-snowball-effect/id889050422?mt=8
 * **Google Play:** https://play.google.com/store/apps/details?id=com.agmcleod.snowballeffect2
 
-***
-
-### Poketile
-<img src="https://cloud.githubusercontent.com/assets/4033090/24027888/b7f53dbc-0b05-11e7-92fa-feba0d735bed.png" width="240" align="right"/>
-
-An old-Style Pokemon RPG Game Engine made with melonJS 4.0 and Tiled Maps.
-
-<br>
-<br>
-
-* **Play it here:** https://metaunicorn.com/poketiled/
-* **Source code:** https://github.com/metaunicorn/poketiled
-
-<br>
 
 ***
 
