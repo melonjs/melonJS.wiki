@@ -3,7 +3,7 @@ This page list the APIs change between melonJS release, and will provide you gui
 # 4.x.x to 5.0.0 (Development)
 
 ### Device
-* the orientation related functions have been updated to match the draft [Orientation API](https://developer.mozilla.org/en-US/docs/Web/API/Screen/orientation); as a consequence, current device orientation can be now obtained through the `me.device.getScreenOrientation()` function.
+* the orientation related functions have been updated to match the new draft [Orientation API](https://developer.mozilla.org/en-US/docs/Web/API/Screen/orientation); as a consequence, current device orientation can be now obtained through the `me.device.getScreenOrientation()` function. The former `me.device orientation` property has been removed as it was relying on a deprecated [Orientation API](https://developer.mozilla.org/en-US/docs/Web/API/Window/orientation).
 
 ### Input
 * remove deprecated argument type for `me.input.bindGamepad()`
