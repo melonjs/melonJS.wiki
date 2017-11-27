@@ -61,3 +61,4 @@ Welcome to the melonJS wiki, here you will find help, tutorial and documentation
 * [How-To](http://www.netmagazine.com/tutorials/javascript-debugging-beginners) : JavaScript debugging for Beginners (English)
 * [How-To](http://www.alistapart.com/articles/advanced-debugging-with-javascript/) : Advanced debugging with JavaScript (English)
 * [Debugging Tips](https://groups.google.com/forum/#!topic/melonjs/ZvsPXiEYnvI) : a collection of useful tips to get you unstuck when debugging your game
+* [Remotely debugging Chrome Desktop](https://developer.mozilla.org/en-US/docs/Tools/Remote_Debugging/Chrome_Desktop) : Introduction to remote debugging using Firefox and Chrome 
