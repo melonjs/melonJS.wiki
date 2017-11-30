@@ -6,9 +6,8 @@ This page list the APIs change between melonJS release, and will provide you gui
 * the orientation related functions have been updated to match the new draft [Orientation API](https://developer.mozilla.org/en-US/docs/Web/API/Screen/orientation); as a consequence, current device orientation can be now obtained through the `me.device.getScreenOrientation()` function. The former `me.device orientation` property has been removed as it was relying on a deprecated [Orientation API](https://developer.mozilla.org/en-US/docs/Web/API/Window/orientation).
 
 ### Input
-* remove deprecated argument type for `me.input.bindGamepad()`
-* remove deprecated `mousewheel` event
-* remove deprecated `MS` prefixed Pointer Event
+* remove a set of deprecated items : argument type for `me.input.bindGamepad()`, `mousewheel` event, and `MS` prefixed Pointer Event
+* melonJS will now provide a [me.Pointer](http://melonjs.github.io/melonJS/docs/me.Pointer.html) object to callback (when registering on pointer event), instead of providing the corresponding Event Object. Implementation is still backward compatible as most of the useful standard properties are provided directly through me.Pointer
 
 # 3.x.x to 4.0.0 (Stable)
 
