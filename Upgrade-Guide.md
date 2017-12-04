@@ -1,6 +1,6 @@
 This page list the APIs change between melonJS release, and will provide you guideline to easily upgrade :
 
-# 4.x.x to 5.0.0 (Stable)
+# 4.x.x to 5.0.x (Stable)
 
 ### Device
 * the orientation related functions have been updated to match the new draft [Orientation API](https://developer.mozilla.org/en-US/docs/Web/API/Screen/orientation); as a consequence, current device orientation can be now obtained through the `me.device.getScreenOrientation()` function. The former `me.device orientation` property has been removed as it was relying on a deprecated [Orientation API](https://developer.mozilla.org/en-US/docs/Web/API/Window/orientation).
@@ -9,7 +9,7 @@ This page list the APIs change between melonJS release, and will provide you gui
 * remove a set of deprecated items : argument type for `me.input.bindGamepad()`, `mousewheel` event, and `MS` prefixed Pointer Event
 * melonJS will now provide a [me.Pointer](http://melonjs.github.io/melonJS/docs/me.Pointer.html) object to callback (when registering on pointer event), instead of providing the corresponding Event Object. Implementation is still backward compatible as most of the useful standard properties are provided directly through me.Pointer
 
-# 3.x.x to 4.0.0 (Stable)
+# 3.x.x to 4.0.x (Stable)
 
 ### BitmapFont
 * the `me.BitmapFont` has been greatly improved, and now supports non fixed font size. The caveat is however that a new font data is now required when calling the constructor, but the rest of the API did not change. See [here](https://github.com/melonjs/melonJS/wiki/How-to-generate-and-use-Bitmap-Font-in-melonJS) for a quick guide on how to generate and use the new format.
