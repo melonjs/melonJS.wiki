@@ -40,7 +40,7 @@
 
 
 ### <a name="property_access"></a> **3. How to access object properties or methods from another object :**
-  * First step is to get a reference to the *target* object using [me.game.world.getChildByName()](http://melonjs.github.io/melonJS/docs/me.ObjectContainer.html#getChildByName).
+  * First step is to get a reference to the *target* object using [me.game.world.getChildByName()](http://melonjs.github.io/melonJS/docs/me.Container.html#getChildByName).
   * **`me.game.world.getChildByName()` should only be called once**, and the result saved to your game's global namespace.
   * For example, to get a reference to an object named "player", you should call `me.game.world.getChildByName()` in your [onLevelLoaded](http://melonjs.github.io/melonJS/docs/me.game.html#onLevelLoaded) callback. If your global namespace is called `game` like in the [melonJS boilerplate](https://github.com/melonjs/boilerplate), save the result there:
 
