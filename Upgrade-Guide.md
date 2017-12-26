@@ -1,5 +1,10 @@
 This page list the APIs change between melonJS release, and will provide you guideline to easily upgrade :
 
+# 4.x.x to 5.1.0 (Development)
+
+### Renderable
+* [`isKinematic`](http://melonjs.github.io/melonJS/docs/me.Renderable.html#isKinematic) is now true by default except for me.Entity, me.Container and me.GUI object. Which means that if you use the base `me.Renderable` as a base for a custom object responding to collision or pointer event, you will need to set it back to false within the constructor 
+
 # 4.x.x to 5.0.x (Stable)
 
 ### Device
