@@ -6,7 +6,7 @@ This page list the APIs change between melonJS release, and will provide you gui
 * `window.onReady` has been deprecated, in favor of [`me.device.onReady`](http://melonjs.github.io/melonJS/docs/me.device.html#onReady). This is to ensure that melonJS is contained as much as possible under the `me` namespace.
 
 ### Renderable
-* [`isKinematic`](http://melonjs.github.io/melonJS/docs/me.Renderable.html#isKinematic) is now true by default except for me.Entity, me.Container and me.GUI object. Which means that if you use `me.Renderable` as a base for a custom object responding to collision or pointer event, you will need to set it back to false within the constructor.
+* [`isKinematic`](http://melonjs.github.io/melonJS/docs/me.Renderable.html#isKinematic) is now true by default except for `me.Entity`, `me.Container` and `me.GUI` objects. Which means that if you use `me.Renderable` as a base for a custom object responding to collision or pointer event, you will need to set it back to false within the constructor.
 
 # 4.x.x to 5.0.x (Stable)
 
