@@ -16,6 +16,9 @@ Welcome to the melonJS wiki, here you will find help, tutorial and documentation
 * [Platformer](http://melonjs.github.io/tutorial-platformer) step by step Tutorial
 * [Space Invaders](http://melonjs.github.io/tutorial-space-invaders/) step by step Tutorial
 
+### Third-Party Tutorial
+* [Dig Dug game](https://medium.freecodecamp.org/lets-build-the-dig-dug-game-using-melonjs-5fc0c9fd7132) Let’s build the Dig Dug game using MelonJS
+
 ### Details & Usage
 * [The Core Engine Explained](wiki/MelonJS-Core)
 * [Renderables](wiki/Renderables)
