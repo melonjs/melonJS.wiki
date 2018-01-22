@@ -1,6 +1,8 @@
 This page list the APIs change between melonJS release, and will provide you guideline to easily upgrade :
 
-# 5.0.x to 5.1.0 (Development)
+# 5.x.x to 6.0.0 (Development branch)
+
+# 5.0.x to 5.1.0 (Stable)
 
 ### Bootstrap
 * `window.onReady` has been deprecated, in favor of [`me.device.onReady`](http://melonjs.github.io/melonJS/docs/me.device.html#onReady). This is to ensure that melonJS is contained as much as possible under the `me` namespace.
