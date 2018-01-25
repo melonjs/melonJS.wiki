@@ -35,7 +35,7 @@ As this tutorial is focusing on using TexturePacker, we will assume that you are
 
 ## Loading the texture atlas and sprite sheet in melonJS :
 
-The first step is of course to add our two files to the list of assets to be loaded :
+The first step is of course to add our two files to the list of assets to be loaded (be sure to respect name as defined in your project, so that they match with the JSON meta data) :
 
 ```javascript
 game.resources = [
