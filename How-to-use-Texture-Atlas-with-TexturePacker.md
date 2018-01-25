@@ -39,8 +39,8 @@ The first step is of course to add our two files to the list of assets to be loa
 
 ```javascript
 game.resources = [
-    { name : "texture", type : "json",  src : "data/img/cityscene.json" },
-    { name : "texture", type : "image", src : "data/img/cityscene.png" }
+    { name : "cityscene", type : "json",  src : "data/img/cityscene.json" },
+    { name : "cityscene", type : "image", src : "data/img/cityscene.png" }
 ];
 ```
 
