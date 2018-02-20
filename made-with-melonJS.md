@@ -1,6 +1,16 @@
 this page contains a non exhaustive list of games and demos that were made using melonJS (Commercial and non-Commercial). If you want to share you work with the library, feel free to modify this page and add your game!
 
 ***
+### Fight of Dwarves
+<img src="http://mbarde.bplaced.de/www/img/fod-screen.jpg" width="240" align="right"/>
+
+A simple beat-‘em-up game for 2 to 4 players with dwarves.
+Supports customizing controls and gamepad input.
+
+* **Play it here:** http://mbarde.bplaced.de/fod/
+* **Source code:** https://github.com/mbarde/fightOfDwarves
+
+***
 
 ### NewBark
 <img src="https://github.com/pokettomonstaa/NewBark/raw/master/screenshot.png" width="240" align="right"/>
