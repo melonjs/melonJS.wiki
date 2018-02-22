@@ -4,7 +4,7 @@ this page contains a non exhaustive list of games and demos that were made using
 ### Fight of Dwarves
 <img src="http://mbarde.bplaced.de/www/img/fod-screen.jpg" width="240" align="right"/>
 
-A simple beat-‘em-up game for 2 to 4 players with dwarves and (currently) 8 different maps.
+An arena fighting game for 2 to 4 players with dwarves and (currently) 8 different maps.
 Supports customizing controls and even gamepad input.
 
 Dwarves can: Move, jump, attack and block
