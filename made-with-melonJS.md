@@ -1,6 +1,19 @@
 this page contains a non exhaustive list of games and demos that were made using melonJS (Commercial and non-Commercial). If you want to share you work with the library, feel free to modify this page and add your game!
 
 ***
+### chess-js
+<img src="https://user-images.githubusercontent.com/4033090/37442948-0d9aaab6-2844-11e8-8586-3085a9e3d50d.png" width="240" align="right"/>
+
+<br> 
+
+A quick chess game built with melonJS !
+
+<br>
+
+* **Play it here:** https://davidjheberle.github.io/chess-js/
+* **Source code:** https://github.com/davidjheberle/chess-js
+
+***
 ### Fight of Dwarves
 <img src="http://mbarde.bplaced.de/www/img/fod-screen.jpg" width="240" align="right"/>
 
