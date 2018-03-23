@@ -16,45 +16,35 @@ Once step 3 is done, you are ready to play your game through Messenger!
 At this stage, it is assumed that you already have a Facebook developer account, if not, you can simply go to the following URL and sign up for a new account:  
 [Facebook Developer account](https://developers.facebook.com/)
 
-Once logged in your developer account, let’s first **Create a new app ID**, name it, and click on the [Create App ID] button: 
+Once logged in your developer account, let’s first **Create a new app ID**, name it, and click on the [Create App ID] button:
+
 ![picture1](https://user-images.githubusercontent.com/4033090/37807866-97bcd3e2-2e82-11e8-9b88-8b51f3d3c71f.png)
-
-
-
-
-
 
 Once done, click on settings in the dashboard on the left, and on the right panel choose the “game” category:
 
- 
+![picture1](https://user-images.githubusercontent.com/4033090/37807888-bd75a014-2e82-11e8-9fb6-f0a92fbb558e.png) 
 
 Then choose a Sub-Category fitting with the style of your game (Puzzle here), and finally do not forget to click on [Save Changes]
 
-
-
+![picture1](https://user-images.githubusercontent.com/4033090/37807900-cd017206-2e82-11e8-94fa-9840e5fa4d50.png)
 
 
 
 Then back on the dashboard (on the left), click on +add Product, and choose “Instant-Game” from the available choices on the right:
 
+![picture1](https://user-images.githubusercontent.com/4033090/37807913-e19e2bd2-2e82-11e8-8ff1-b71a46370e56.png)
 
 
+Finally, the last step is to fill the form that will appear when clicking on “Set Up”:
 
 
-Then last step is to fill the form that will appear when clicking on “Set Up”:
+![picture1](https://user-images.githubusercontent.com/4033090/37807928-f6ed4284-2e82-11e8-8a9f-7e4397586bb4.png)
 
 
-
-
-
-
-
-
-IMPORTANT NOTE: Make sure you choose “Yes” for “use Instant Games”, and also make sure to choose the appropriate Orientation for your game.
+> IMPORTANT NOTE: Make sure you choose “Yes” for “use Instant Games”, and also make sure to choose the appropriate Orientation for your game.
 
 Once done, scroll down to the bottom of the page and click on save changes, if all done properly you should then see the following message appearing.
 
- 
 
 We are not done yet though, as before uploading our game, we then need to integrate the Facebook API into our melonJS game. 
 
