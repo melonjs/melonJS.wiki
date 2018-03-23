@@ -2,7 +2,7 @@
 
 This guide will take you through the basic steps required to make a Facebook Instant Games based on your existing melonJS game, and allowing to play it directly through Facebook and Messenger.
  
-Note: to ensure the highest compatibility when integrating melonJS with the Facebook API and deploying games on the “Instant-Game” platform, minimum requirements for melonJS is version 5.1.0
+> Note: to ensure the highest compatibility when integrating melonJS with the Facebook API and deploying games on the “Instant-Game” platform, minimum requirements for melonJS is version 5.1.0
 
 The whole process relies on 3 simple steps that will only take a few minutes to complete:
 1. Create a new App through your Facebook developer account and configure it as an “Instant-game” product
