@@ -60,7 +60,7 @@ Now that our app is setup, we can start modifying our existing melonJS game. Fir
 
 Simply modify your root index.html, and add the following script in the melonJS index.html file, for example before the melonJS script, as shown below.
 
-````javascript
+```javascript
   <!-- Canvas placeholder -->
   <div id="screen"></div>
 
@@ -68,14 +68,14 @@ Simply modify your root index.html, and add the following script in the melonJS 
   <script type="text/javascript" src="lib/es5-shim.min.js"></script>
 
   <!-- FB instant Gaming -->
-
-  <script src="https://connect.facebook.net/en_US/fbinstant.4.1.js"></script>
+  <script src="https://connect.facebook.net/en_US/fbinstant.6.1.js"></script>
 
   <!-- melonJS Library -->
   <script type="text/javascript" src="lib/melonjs.js"></script>
 
   <!-- Game Scripts -->
-`
+```
+
 
 ## Initializing
 
