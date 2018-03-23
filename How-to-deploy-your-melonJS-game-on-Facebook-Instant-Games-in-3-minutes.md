@@ -79,8 +79,9 @@ Simply modify your root index.html, and add the following script in the melonJS 
 
 ## Initializing
 
-First thing to do is Initializing the SDK library, through the FBInstant.initializeAsync() function. This should be called before any other SDK functions. In the example below we call the function and then retrieve the player information
+First thing to do is Initializing the SDK library, through the > _FBInstant.initializeAsync()_< function. This should be called before any other SDK functions. In the example below we call the function and then retrieve the player information
 
+```javascript
 FBInstant.initializeAsync()
   .then(function() {
     playerInfo.name = FBInstant.player.getName();
@@ -88,7 +89,7 @@ FBInstant.initializeAsync()
     playerInfo.id = FBInstant.player.getID();
     playerInfo.locale = FBInstant.getLocale();
   });
- 
+```
 
 Back In our melonJS example, this should be inserted, still in index.html file, but this time in the bootstrap window.onReady function, and in our case we call game.onload() once the promised is solved, as shown below :
 
