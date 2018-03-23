@@ -131,7 +131,7 @@ FBInstant.startGameAsync().then(function() {
 });
 ````
 
-Note : two things we observed (1) it's sometime useful to force a resize event by adding a call to `me.event.publish(me.event.WINDOW_ONRESIZE)` within the promise, as messenger sometimes "fails" as returning the correct full canvas size. (2) a better place where to call the `startGameAsync()` function is probably after the state were changed, as sometimes, the melonJS loading screen (normally hidden by the Facebook loading screen) might still briefly be visible.
+> Note : two things to be noted (1) it's sometime useful to force a resize event by adding a call to `me.event.publish(me.event.WINDOW_ONRESIZE)` within the promise, as messenger sometimes "fails" as returning the correct full canvas size. (2) a better place where to call the `startGameAsync()` function is probably after the state were changed, as sometimes, the melonJS loading screen (normally hidden by the Facebook loading screen) might still briefly be visible.
 
 And we are done, now the only remaining task is to upload your game and play it in messenger!
  
