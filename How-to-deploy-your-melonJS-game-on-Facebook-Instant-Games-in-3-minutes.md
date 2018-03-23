@@ -1,6 +1,8 @@
 # Introduction 
 
 This guide will take you through the basic steps required to deploy your existing melonJS game(s) onto the Facebook Instant Games platform, and thus allowing to play it directly through Facebook and Messenger.
+
+![20215865_401372756927198_9018771683342811136_n](https://user-images.githubusercontent.com/4033090/37810298-370f9d7a-2e8e-11e8-9e9b-1af3ab3f3783.png)
  
 > Note: to ensure the highest compatibility when integrating melonJS with the Facebook API and deploying games on the “Instant-Game” platform, minimum requirements for melonJS is version 5.1.0
 
@@ -49,9 +51,10 @@ We are not done yet though, as before uploading our game, we then need to integr
 
 # 2. Instant-Game Facebook API Integration
 
-The following instructions is based on the getting-started page from the instant-game online documentation (where further information or links to the SDK documentation is also available)
+The following instructions is based on the [getting-started](https://developers.facebook.com/docs/games/instant-games/getting-started) page of the Instant Games online documentation (where you can find further information and links to the SDK documentation)
 
-> Note : when loading an Instant-Game, it will search for a main root file (index.html), so you need to make sure to use the same naming, but as well for a configuration file (fbapp-config.json); an example of the latter can be found in the tic-tac-toe example available here, and should therefore be placed in the root level of your game beside the index.html file.
+> Note : when loading an Instant Game, it will search for a main root file `index.html`, so you need to make sure to use the same naming, but as well for the
+ configuration file `fbapp-config.json`; an example of the latter can be found in the tic-tac-toe example available in the Quickstart section [here](https://developers.facebook.com/docs/games/instant-games/getting-started/quickstart), and should therefore be placed in the root level of your game beside the index.html file.
 
 ## Importing 
 
