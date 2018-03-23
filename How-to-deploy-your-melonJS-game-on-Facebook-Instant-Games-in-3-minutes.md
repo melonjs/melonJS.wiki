@@ -150,3 +150,5 @@ After that, the build will process the file, which should only take a few second
 ![picture1](https://user-images.githubusercontent.com/4033090/37808621-4894c1c2-2e86-11e8-8a70-68b57de2baa9.png)
 
 Once uploaded and in production, the game should appear in the Games Tab of Messenger under the “In Development section”.
+
+More information about testing, publishing, and sharing your Instant Games are available [here] (https://developers.facebook.com/docs/games/instant-games/test-publish-share).
