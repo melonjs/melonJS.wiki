@@ -52,14 +52,30 @@ We are not done yet though, as before uploading our game, we then need to integr
 
 The following instructions is based on the getting-started page from the instant-game online documentation (where further information or links to the SDK documentation is also available)
 
-Note : when loading an Instant-Game, it will search for a main root file (index.html), so you need to make sure to use the same naming, but as well for a configuration file (fbapp-config.json); an example of the latter can be found in the tic-tac-toe example available here, and should therefore be placed in the root level of your game beside the index.html file.
+> Note : when loading an Instant-Game, it will search for a main root file (index.html), so you need to make sure to use the same naming, but as well for a configuration file (fbapp-config.json); an example of the latter can be found in the tic-tac-toe example available here, and should therefore be placed in the root level of your game beside the index.html file.
 
-## 3. Importing 
+## Importing 
 
 Now that our app is setup, we can start modifying our existing melonJS game. First step being to import the Instant Games SDK.
 
 Simply modify your root index.html, and add the following script in the melonJS index.html file, for example before the melonJS script, as shown below.
 
+````javascript
+  <!-- Canvas placeholder -->
+  <div id="screen"></div>
+
+  <!-- ES5-Shim -->
+  <script type="text/javascript" src="lib/es5-shim.min.js"></script>
+
+  <!-- FB instant Gaming -->
+
+  <script src="https://connect.facebook.net/en_US/fbinstant.4.1.js"></script>
+
+  <!-- melonJS Library -->
+  <script type="text/javascript" src="lib/melonjs.js"></script>
+
+  <!-- Game Scripts -->
+```
 
 ## Initializing
 
@@ -91,7 +107,7 @@ Finally to tells the SDK to end the loading view and start a game, all we need i
 And we are done, now the only remaining task is to upload your game and play it in messenger!
  
 
-# Game upload and Testing
+# 3. Game upload and Testing
 
 Instant Games content is hosted on Facebook infrastructure, so you don't need to host the game content on your own or use third-party services. Once the game is ready for testing, package all game files into a single .zip file. Please note that the index.html file should be in the root of this archive and not in any sub-folders.
 
