@@ -13,8 +13,7 @@ Once step 3 is done, you are ready to play your game through Messenger!
 
 # 1. Setting up a new Instant-Game 
 
-At this stage, it is assumed that you already have a Facebook developer account, if not, you can simply go to the following URL and sign up for a new account:  
-[Facebook Developer account](https://developers.facebook.com/)
+At this stage, it is assumed that you already have a Facebook developer account, if not, you can simply go to the following URL and sign up for a new account: [Facebook Developer account](https://developers.facebook.com/)
 
 Once logged in your developer account, let’s first **Create a new app ID**, name it, and click on the [Create App ID] button:
 
