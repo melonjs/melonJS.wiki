@@ -11,7 +11,7 @@ The whole process relies on 3 simple steps that will only take a few minutes to 
 
 Once step 3 is done, you are ready to play your game through Messenger!
 
-# Setting up a new Instant-Game 
+# 1. Setting up a new Instant-Game 
 
 At this stage, it is assumed that you already have a Facebook developer account, if not, you can simply go to the following URL and sign up for a new account:  
 [Facebook Developer account](https://developers.facebook.com/)
@@ -48,13 +48,13 @@ Once done, scroll down to the bottom of the page and click on save changes, if a
 
 We are not done yet though, as before uploading our game, we then need to integrate the Facebook API into our melonJS game. 
 
-# Instant-Game Facebook API Integration
+# 2. Instant-Game Facebook API Integration
 
 The following instructions is based on the getting-started page from the instant-game online documentation (where further information or links to the SDK documentation is also available)
 
 Note : when loading an Instant-Game, it will search for a main root file (index.html), so you need to make sure to use the same naming, but as well for a configuration file (fbapp-config.json); an example of the latter can be found in the tic-tac-toe example available here, and should therefore be placed in the root level of your game beside the index.html file.
 
-## Importing 
+## 3. Importing 
 
 Now that our app is setup, we can start modifying our existing melonJS game. First step being to import the Instant Games SDK.
 
