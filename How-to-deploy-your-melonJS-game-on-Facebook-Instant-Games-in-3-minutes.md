@@ -75,7 +75,7 @@ Simply modify your root index.html, and add the following script in the melonJS 
   <script type="text/javascript" src="lib/melonjs.js"></script>
 
   <!-- Game Scripts -->
-```
+`
 
 ## Initializing
 
