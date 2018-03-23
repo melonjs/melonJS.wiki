@@ -51,7 +51,7 @@ We are not done yet though, as before uploading our game, we then need to integr
 
 # 2. Instant-Game Facebook API Integration
 
-The following instructions is based on the [getting-started](https://developers.facebook.com/docs/games/instant-games/getting-started) page of the Instant Games online documentation (where you can find further information and links to the SDK documentation)
+The following instructions is based on the [getting-started](https://developers.facebook.com/docs/games/instant-games/getting-started) page of the Instant Games online documentation (where you can find further information and also links to the [SDK](https://developers.facebook.com/docs/games/instant-games/sdk) documentation)
 
 > Note : when loading an Instant Game, it will search for a main root file `index.html`, so you need to make sure to use the same naming, but as well for the
  configuration file `fbapp-config.json`; an example of the latter can be found in the tic-tac-toe example available in the Quickstart section [here](https://developers.facebook.com/docs/games/instant-games/getting-started/quickstart), and should therefore be placed in the root level of your game beside the index.html file.
