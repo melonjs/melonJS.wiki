@@ -79,7 +79,7 @@ Simply modify your root index.html, and add the following script in the melonJS 
 
 ## Initializing
 
-First thing to do is Initializing the SDK library, through the > _FBInstant.initializeAsync()_< function. This should be called before any other SDK functions. In the example below we call the function and then retrieve the player information
+First thing to do is Initializing the SDK library, through the `FBInstant.initializeAsync()` function. This should be called before any other SDK functions. In the example below we call the function and then retrieve the player information
 
 ```javascript
 FBInstant.initializeAsync()
@@ -91,19 +91,48 @@ FBInstant.initializeAsync()
   });
 ```
 
-Back In our melonJS example, this should be inserted, still in index.html file, but this time in the bootstrap window.onReady function, and in our case we call game.onload() once the promised is solved, as shown below :
+Back In our melonJS example, this should be inserted, still in `index.html` file, but this time in the bootstrap [`me.device.onReady`](http://melonjs.github.io/melonJS/docs/me.device.html#onReady) function, and in our case we call `game.onload()` once the promised is solved, as shown below :
 
- 
-
+```javascript
+  <!-- Bootstrap -->
+  <script type="text/javascript">
+      me.device.onReady(function onReady() {
+          FBInstant.initializeAsync()
+            .then(function() {
+              game.onload();
+          });
+      });
+  </script>
+```
 
 Next and final step is to make sure we inform the SDK of the loading progress, and once all assets are loaded, tells the SDK to end loading view and start the game.
 
-Informing the SDK about the loading process is done through the FBInstant.setLoadingProgress(progress); function.
+Informing the SDK about the loading process is done through the `FBInstant.setLoadingProgress(progress)` function.
 
-As melonJS already has a built-in mechanism for such a progess event, it is as simple as connecting both together by simply adding the following code before calling the melonJS preload() function :
+As melonJS already has a [built-in mechanism for such a progess event](http://melonjs.github.io/melonJS/docs/me.event.html#LOADER_PROGRESS), it is as simple as connecting both together by simply adding the following code before calling the melonJS `preload()` function :
 
-Finally to tells the SDK to end the loading view and start a game, all we need is to insert a call for the startGameAsync()function, from within the onload callback, and right before changing (for example) to your title screen :
+```javascript
+// notify the facebook API of the loading progress
+me.event.subscribe(me.event.LOADER_PROGRESS, function (progress) {
+    FBInstant.setLoadingProgress(Math.round(progress * 100));
+});
+```
 
+Finally to tells the SDK to end the loading view and start a game, all we need is to insert a call for the `startGameAsync()` function, from within the onload callback, and right before changing (for example) to your title screen :
+
+```javascript
+// tells the SDK to end loading view and start the game
+FBInstant.startGameAsync().then(function() {
+    // trigger a window resize event to adapt to the given CANVAS
+    // since messenger does not give us the correct fullsize CANVAS size
+    // unless the startGameAsync promise is
+    me.event.publish(me.event.WINDOW_ONRESIZE);
+    // The player is now guaranteed to have already tapped "play".
+    me.state.change(me.state.PLAY);
+});
+````
+
+Note : two things we observed (1) it's sometime useful to force a resize event by adding a call to `me.event.publish(me.event.WINDOW_ONRESIZE)` within the promise, as messenger sometimes "fails" as returning the correct full canvas size. (2) a better place where to call the `startGameAsync()` function is probably after the state were changed, as sometimes, the melonJS loading screen (normally hidden by the Facebook loading screen) might still briefly be visible.
 
 And we are done, now the only remaining task is to upload your game and play it in messenger!
  
@@ -116,5 +145,6 @@ To upload the .zip file, click the Canvas Hosting tab in the App Dashboard. From
 
 After that, the build will process the file, which should only take a few seconds. When the state changes to "Standby", click the "★" button to push the build to production.
 
+![picture1](https://user-images.githubusercontent.com/4033090/37808621-4894c1c2-2e86-11e8-8a70-68b57de2baa9.png)
 
 Once uploaded and in production, the game should appear in the Games Tab of Messenger under the “In Development section”.
