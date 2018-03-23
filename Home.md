@@ -37,6 +37,7 @@ Welcome to the melonJS wiki, here you will find help, tutorial and documentation
 * [How to load PhysicEditor shapes into your melonjs project](wiki/How-to-load-PhysicEditor-Shapes-into-your-project)
 * [How to build your game for the new Apple TV (4th Gen) using Ejecta](https://github.com/melonjs/melonJS/wiki/How-to-build-your-game-for-tvOS-(or-iOS)-using-Ejecta)
 * [How to make your HTML5 game run as a native Android TV app using Android Studio and Cordova](http://www.emanueleferonato.com/2018/01/09/how-to-make-your-html5-game-run-as-a-native-android-tv-app-using-android-studio-and-cordova/)
+* [How to deploy your melonJS game on Facebook Instant Games in 3 minutes](https://github.com/melonjs/melonJS/wiki/How-to-build-your-game-for-tvOS-(or-iOS)-using-Ejecta)
 
 * [How to generate and use Bitmap Font in melonJS](wiki/How-to-generate-and-use-Bitmap-Font-in-melonJS)
 * [Making your game into a mobile hybrid app](wiki/Making-your-game-into-a-mobile-hybrid-app)
