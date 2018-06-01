@@ -4,8 +4,8 @@ This page list the APIs change between melonJS release, and will provide you gui
 
 * API update to sandbox all previous language extension under the me namespace
 
-  * * Array.prototype.random -> me.utils.array.random()
-* *   Array.prototype.remove
+    * Array.prototype.random -> me.utils.array.random()
+    * Array.prototype.remove
 * *   Array.prototype.weightedRandom -> me.utils.array.weightedRandom()
 * *   Error.extend -> me.Object.extend
 * *   Function.prototype.defer -> window.postMessage
