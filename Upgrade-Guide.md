@@ -3,6 +3,7 @@ This page list the APIs change between melonJS release, and will provide you gui
 # 5.x.x to 6.0.0 (Development branch)
 
 * API update to sandbox all previous language extension under the me namespace
+
 * * Array.prototype.random -> me.utils.array.random()
 * *   Array.prototype.remove
 * *   Array.prototype.weightedRandom -> me.utils.array.weightedRandom()
