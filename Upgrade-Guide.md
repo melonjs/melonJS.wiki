@@ -18,7 +18,7 @@ This page list the APIs change between melonJS release, and will provide you gui
     * `Number.prototype.round` -> `me.Math.round()`
     * `Number.prototype.sign` -> safe `Math.sign` ES6 polyfill
     * `Number.prototype.toHex`
-    * `String.prototype.contains` -> String.prototype.includes`
+    * `String.prototype.contains` -> `String.prototype.includes`
     * `String.prototype.isBoolean` -> `me.utils.string.isBoolean()`
     * `String.prototype.isNumeric` -> `me.utils.string.isNumeric()`
     * `String.prototype.toHex` -> `me.utils.string.toHex()`
