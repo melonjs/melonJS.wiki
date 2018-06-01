@@ -4,29 +4,29 @@ This page list the APIs change between melonJS release, and will provide you gui
 
 * API update to sandbox all previous language extension under the me namespace :
 
-    * Array.prototype.random -> me.utils.array.random()
+    * `Array.prototype.random` -> `me.utils.array.random()`
     * `Array.prototype.remove`
-    * `Array.prototype.weightedRandom` -> me.utils.array.weightedRandom()
-    * `Error.extend` -> me.Object.extend
-    * `Function.prototype.defer` -> window.postMessage
-    * `Number.prototype.clamp` -> me.Math.clamp()
-    * `Number.prototype.degToRad` -> me.Math.degToRad()
-    * `Number.prototype.radToDeg` -> me.Math.radToDeg()
-    * `Number.prototype.random` -> me.Math.random()
-    * `Number.prototype.randomFloat` -> me.Math.randomFloat()
-    * `Number.prototype.weightedRandom` -> me.Math.weightedRandom()
-    * `Number.prototype.round` -> me.Math.roun()
-    * `Number.prototype.sign` -> safe Math.sign ES6 polyfill
+    * `Array.prototype.weightedRandom` -> `me.utils.array.weightedRandom()`
+    * `Error.extend` -> `me.Object.extend`
+    * `Function.prototype.defer` -> `me.utils.array.defer()`
+    * `Number.prototype.clamp` -> `me.Math.clamp()`
+    * `Number.prototype.degToRad` -> `me.Math.degToRad()`
+    * `Number.prototype.radToDeg` -> `me.Math.radToDeg()`
+    * `Number.prototype.random` -> `me.Math.random()`
+    * `Number.prototype.randomFloat` -> `me.Math.randomFloat()`
+    * `Number.prototype.weightedRandom` -> `me.Math.weightedRandom()`
+    * `Number.prototype.round` -> `me.Math.round()`
+    * `Number.prototype.sign` -> safe `Math.sign` ES6 polyfill
     * `Number.prototype.toHex`
-    * `String.prototype.contains` -> String.prototype.includes
-    * `String.prototype.isBoolean` -> me.utils.string.isBoolean()
-    * `String.prototype.isNumeric` -> me.utils.string.isNumeric()
-    * `String.prototype.toHex` -> me.utils.string.toHex()
-    * `String.prototype.trim` -> (safe ES6 polyfill)
-    * `String.prototype.trimLeft` -> me.utils.string.trimLeft()
-    * `String.prototype.trimRight` -> me.utils.string.trimRight()
+    * `String.prototype.contains` -> String.prototype.includes`
+    * `String.prototype.isBoolean` -> `me.utils.string.isBoolean()`
+    * `String.prototype.isNumeric` -> `me.utils.string.isNumeric()`
+    * `String.prototype.toHex` -> `me.utils.string.toHex()`
+    * `String.prototype.trim` -> safe ES6 polyfill
+    * `String.prototype.trimLeft` -> `me.utils.string.trimLeft()`
+    * `String.prototype.trimRight` -> `me.utils.string.trimRight()`
     * `window.onReady`, deprecated and replaced by `me.device.onReady`
-    * `window.throttle` -> me.utils.function.throttle()
+    * `window.throttle` -> `me.utils.function.throttle()
 
 # 5.0.x to 5.1.0 (Stable)
 
