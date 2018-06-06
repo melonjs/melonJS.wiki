@@ -30,7 +30,8 @@ This page list the APIs change between melonJS release, and will provide you gui
 
 ### Physic Body
 * `me.body.gravity` is now a `me.Vector2d` object, allowing to define gravity on both axis
-* `me.Body.accel` and `me.Body.setVelocit`y are now deprecated and to be replaced by `me.Body.force`
+*  Solid bodies now defines a new `me.Body.force` property allowing to automatically apply a force or acceleration
+* `me.Body.accel` and `me.Body.setVelocity` are now deprecated and to be replaced by `me.Body.force`
 
 # 5.0.x to 5.1.0 (Stable)
 
