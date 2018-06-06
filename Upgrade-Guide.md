@@ -29,7 +29,7 @@ This page list the APIs change between melonJS release, and will provide you gui
     * `window.throttle` -> `me.utils.function.throttle()
 
 ### Physic Body
-* `me.body.gravity` is not a me.Vector2d object, allowing to define gravity on both axis
+* `me.body.gravity` is now a `me.Vector2d` object, allowing to define gravity on both axis
 
 # 5.0.x to 5.1.0 (Stable)
 
