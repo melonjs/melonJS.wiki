@@ -34,7 +34,7 @@ This page list the APIs change between melonJS release, and will provide you gui
 * `me.Body.accel` and `me.Body.setVelocity` are now deprecated and to be replaced by `me.Body.force`
 
 ### me.device
-* `me.device.getPixelRatio()` has been move under the renderer class. Once the video is initialized, it can be accessed using `me.video.renderer.getPixelRatio`
+* `me.device.getPixelRatio()` has been move under the renderer class. Once the video is initialized, it can be accessed using `me.video.renderer.getPixelRatio()`
 
 # 5.0.x to 5.1.0 (Stable)
 
