@@ -1,1 +1,13 @@
-PLACEHOLDER
+# Requirements
+* melonJS 6.x
+* [WeChat app-adapter](https://github.com/loryxia/weapp-adapter)
+
+# Current Limitations
+* **WebGL** : due to compatibility [issue](https://github.com/melonjs/melonJS/issues/933), the melonJS WebGL renderer is currently disable when running under WeChat
+* **Audio** : melonJS built-in Audio [does not currently work](https://github.com/melonjs/melonJS/issues/934), however you can use provided by the weapp-adapter Audio component :
+````javascript
+let au = new Audio('path/to/audio.mp3');
+au.play();
+au.pause();
+````
+* **scaling mode** : the basic "fit" scaling mode does not work, as the display is stretched to the canvas size, causing errors in the touch event detection (as melonJS rightly assume the canvas is not stretched). Use the "fill" scaling mode or other matching with your needs.
