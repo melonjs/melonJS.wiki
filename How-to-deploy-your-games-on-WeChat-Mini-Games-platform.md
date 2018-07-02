@@ -2,7 +2,7 @@
 * melonJS 6.x
 * [WeChat app-adapter](https://github.com/loryxia/weapp-adapter)
 
-# Current Limitations
+# Limitations
 * **WebGL** : due to compatibility [issue](https://github.com/melonjs/melonJS/issues/933), the melonJS WebGL renderer is currently disabled when running under WeChat
 * **Audio** : melonJS built-in Audio [does not currently work](https://github.com/melonjs/melonJS/issues/934), however you can use provided by the weapp-adapter Audio component :
 ````javascript
