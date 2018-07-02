@@ -41,6 +41,7 @@ Welcome to the melonJS wiki, here you will find help, tutorial and documentation
 * [How to generate and use Bitmap Font in melonJS](wiki/How-to-generate-and-use-Bitmap-Font-in-melonJS)
 * [Making your game into a mobile hybrid app](wiki/Making-your-game-into-a-mobile-hybrid-app)
 * [How to deploy your melonJS game on Facebook Instant Games in 3 minutes](https://github.com/melonjs/melonJS/wiki/How-to-deploy-your-melonJS-game-on-Facebook-Instant-Games-in-3-minutes)
+* [How to deploy your games on the WeChat "Mini Games" platform](https://github.com/melonjs/melonJS/wiki/How-to-deploy-your-games-on-WeChat-Mini-Games-platform)
 
 ### External Links
 * [Introduction to Tiled](http://gamedev.tutsplus.com/tutorials/level-design/introduction-to-tiled-map-editor) : Nick Bruner gives a basic introduction to the Tiled Map Editor, and shows how to use it to make a  map!
