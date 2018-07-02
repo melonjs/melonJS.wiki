@@ -4,7 +4,7 @@
 
 # Limitations
 * **WebGL** : due to compatibility [issue](https://github.com/melonjs/melonJS/issues/933), the melonJS WebGL renderer is currently disabled when running under WeChat, and the Canvas renderer therefore forced by default.
-* **Audio** : melonJS built-in Audio [does not currently work](https://github.com/melonjs/melonJS/issues/934), however you can use provided by the weapp-adapter Audio component :
+* **Audio** : melonJS built-in Audio [does not currently work](https://github.com/melonjs/melonJS/issues/934), however you can use the Audio component provided by the weapp-adapter :
 ````javascript
 let au = new Audio('path/to/audio.mp3');
 au.play();
