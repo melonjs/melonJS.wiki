@@ -11,4 +11,4 @@ au.play();
 au.pause();
 ````
 * **scaling mode** : the basic "fit" scaling mode does not work, as the display is stretched to the canvas size, causing errors in the touch event detection (as melonJS rightly assume the canvas is not stretched). Use the "fill" scaling mode or other matching with your needs.
-* preloader : JSON and other binary files require a full URL (relative path does not work, as WeChat throws a invalid URL error)
+* **preloader** : JSON and other binary files require a full URL (relative path does not work, as WeChat throws a invalid URL error)
