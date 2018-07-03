@@ -1,8 +1,8 @@
 # Requirements
-* melonJS 6.x
+* melonJS [6.0.0](https://github.com/melonjs/melonJS/releases) or higher
 * [WeChat app-adapter (see below)](https://github.com/finscn/weapp-adapter/blob/master/README_EN.md)
 
-# How-To
+# Quick How-To
 
 * **Introduction**
 
@@ -59,6 +59,13 @@ me.device.onReady(function onReady() {
 });
 ````
 
+the game.json file is a simple configuration file for now that only contains the device orientation :
+````javascript
+{
+    "deviceOrientation": "portrait"
+}
+````
+
 the main index.js file, is the equivalent to the `game.js` file in the boilerplate, only different here is the ES6 syntax to export `game` by default.
 
 ````javascript
@@ -93,6 +100,21 @@ export let game = {
 }
 ````
 
+last but not least here is an example of entity definition (notice that we are importing game from index, so that we can declare myEntity under that namespace) :
+````javascript
+import { game } from '../index.js'
+
+// myEntity definition under the `game` namespace
+game.myEntity = me.Sprite.extend(
+{
+    init:function (x, y) {
+        // call the constructor
+        this._super(me.Sprite, "init", [x, y , { image: me.loader.getImage("my Image"), framewidth: 178, frameheight: 140}]);
+        ...
+    }
+    ...
+}
+````
 
 
 # Limitations
