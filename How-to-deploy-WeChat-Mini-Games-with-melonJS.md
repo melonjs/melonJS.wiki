@@ -4,7 +4,7 @@
 
 # Quick How-To
 
-*##  **Introduction**
+##  **Introduction**
 
 the WeChat Mini Game environment is based on JavaScriptCore on iOS, and V8 on Android. All of them are running environments without both BOM and DOM. There is no global document ad no window object. So, if you want to use the DOM API to create elements like Canvas and Image, it will throw an error.
 
