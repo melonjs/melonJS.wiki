@@ -4,6 +4,8 @@
 
 # Quick How-To
 
+The following How-To provides basic information on how to use an existing melonJS game on an already setup WeChat dev environment. For more complete tutorial on WeChat, please do refer below to the Link section.
+
 ##  **Introduction**
 
 the WeChat Mini Game environment is based on JavaScriptCore on iOS, and V8 on Android. All of them are running environments without both BOM and DOM. There is no global document ad no window object. So, if you want to use the DOM API to create elements like Canvas and Image, it will throw an error.
@@ -15,7 +17,7 @@ To include the weapp-adapter, just download it from the link here above, and jus
 import './js/libs/weapp-adapter/index.js'
 ````
 
-* **Project Structure**
+## **Project Structure**
 
 Folder Structure is a bit different from the regular melonJS boilerplate, with the following differences :
 
@@ -37,7 +39,7 @@ Folder Structure is a bit different from the regular melonJS boilerplate, with t
 
 ````
 
-* **ES6 and melonJS classes**
+## **ES6 and melonJS classes**
 
 WeChat expect a ES6 syntax by default, which melonJS is compatible with, and it can be imported directly using `import`.
 
