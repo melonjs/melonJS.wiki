@@ -1,6 +1,99 @@
 # Requirements
 * melonJS 6.x
-* [WeChat app-adapter](https://github.com/loryxia/weapp-adapter)
+* [WeChat app-adapter (see below)](https://github.com/finscn/weapp-adapter/blob/master/README_EN.md)
+
+# How-To
+
+* **Introduction**
+
+the WeChat Mini Game environment is based on JavaScriptCore on iOS, and V8 on Android. All of them are running environments without both BOM and DOM. There is no global document ad no window object. So, if you want to use the DOM API to create elements like Canvas and Image, it will throw an error.
+
+To bridge the gap between the Web and WeChat Mini Games, the WeChat team has released a [weapp-adapter](https://github.com/finscn/weapp-adapter/blob/master/README_EN.md), with the goal to make web libraries compatible with Minigames.
+
+To include the weapp-adapter, just download it from the link here above, and just import it first in your project.
+```javascript
+import './js/libs/weapp-adapter/index.js'
+````
+
+* **Project Structure**
+Folder Structure is a bit different from the regular melonJS boilerplate, with the following differences :
+
+````
+├───game.js : main entry point, equivalent to the index.html page
+├───game.json : minigame configuration
+├───data : asset folder (as in the boilerplate)
+└───js
+    ├───index.js : the game "main" file
+    │   ├───entities 
+    │   │   ├───player.js : object definitions
+    │   │   ├───enemies.js : object definitions
+    │   ├───screens 
+    │   ├───play.js : main play screee
+    │   ├───title : title screee
+    └───libs
+        ├───weapp-adapter.js
+        └───melonJS.js
+
+````
+
+* **ES6 and melonJS classes**
+
+WeChat expect a ES6 syntax by default, which melonJS is compatible with, and it can be imported directly using `import`.
+
+the root game.js file (see above) :
+````javascript
+import './js/libs/weapp-adapter'
+import './js/libs/melonjs'
+
+import './js/index'
+
+import './js/entities/entities'
+import './js/entities/HUD'
+import './js/screens/play'
+
+import { game } from './js/index.js'
+
+/* Bootstrap */
+me.device.onReady(function onReady() {
+  game.onload();
+});
+````
+
+the main index.js file, is the equivalent to the `game.js` file in the boilerplate, only different here is the ES6 syntax to export `game` by default.
+
+````javascript
+export let game = {
+
+    /**
+     * local game data
+     */
+    data : {
+        // score information
+        score : 0,
+        hiscore : 0,
+    },
+
+    /**
+     * some Initialization
+     */
+    onload: function() {
+
+
+        // Initialize the video.
+        if (!me.video.init(1024, 768, {wrapper : "screen", scale : "auto", scaleMethod : "stretch", subPixel : false })) {
+            alert("Your browser does not support HTML5 canvas.");
+            return;
+        }
+
+        // initialize the "sound engine"
+        me.audio.init("mp3,ogg");
+    }
+    ...
+    ...
+}
+````
+
+
 
 # Limitations
 * **WebGL** : due to compatibility [issue](https://github.com/melonjs/melonJS/issues/933), the melonJS WebGL renderer is currently disabled when running under WeChat, and the Canvas renderer therefore forced by default.
@@ -12,3 +105,7 @@ au.pause();
 ````
 * **scaling mode** : the basic "fit" scaling mode does not work, as the display is stretched to the canvas size, causing errors in the touch event detection (as melonJS rightly assume the canvas is not stretched). Use the "fill" scaling mode or other matching with your needs.
 * **preloader** : JSON and other binary files require a full URL (relative path does not work, as WeChat throws a invalid URL error)
+
+* Links
+ * [Complete manual on Wechat Mini Program development (English)](https://medium.com/@yelin.qiu/a-complete-manual-on-wechat-mini-program-development-8fd28a85ee0d)
+* [Official Minigame documentation (Chinese)](https://developers.weixin.qq.com/minigame/dev/tutorial/base/adapter.html?t=201832)
