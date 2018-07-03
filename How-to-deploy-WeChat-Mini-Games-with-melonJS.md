@@ -131,6 +131,6 @@ au.pause();
 * **scaling mode** : the basic "fit" scaling mode does not work, as the display is stretched to the canvas size, causing errors in the touch event detection (as melonJS rightly assume the canvas is not stretched). Use the "fill" scaling mode or other matching with your needs.
 * **preloader** : JSON and other binary files require a full URL (relative path does not work, as WeChat throws a invalid URL error)
 
-* Links
+# Links
  * [Complete manual on Wechat Mini Program development (English)](https://medium.com/@yelin.qiu/a-complete-manual-on-wechat-mini-program-development-8fd28a85ee0d)
 * [Official Minigame documentation (Chinese)](https://developers.weixin.qq.com/minigame/dev/tutorial/base/adapter.html?t=201832)
