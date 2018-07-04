@@ -1,10 +1,15 @@
-# Requirements
-* melonJS [6.0.0](https://github.com/melonjs/melonJS/releases) or higher
-* [WeChat app-adapter (see below)](https://github.com/finscn/weapp-adapter/blob/master/README_EN.md)
-
 # Quick How-To
 
 The following How-To provides basic information on how to use an existing melonJS game on an already setup WeChat dev environment. For more complete tutorial on WeChat, please do refer below to the Link section.
+
+
+![](https://user-images.githubusercontent.com/4033090/42258316-b0032d1e-7f8d-11e8-8bce-20e693777827.png)</center>
+
+
+
+# Requirements
+* melonJS [6.0.0](https://github.com/melonjs/melonJS/releases) or higher
+* [WeChat app-adapter (see below)](https://github.com/finscn/weapp-adapter/blob/master/README_EN.md)
 
 ##  **Introduction**
 
@@ -121,6 +126,9 @@ game.myEntity = me.Sprite.extend(
 
 
 # Limitations
+
+As the WeChat Mini Game platform and especially the `weapp-adapter` is still in alpha stage, some issues are to be unfortunately expected when running melonJS or any other framework :
+
 * **WebGL** : due to compatibility [issue](https://github.com/melonjs/melonJS/issues/933), the melonJS WebGL renderer is currently disabled when running under WeChat, and the Canvas renderer therefore forced by default.
 * **Audio** : melonJS built-in Audio [does not currently work](https://github.com/melonjs/melonJS/issues/934), however you can use the Audio component provided by the weapp-adapter :
 ````javascript
@@ -134,3 +142,6 @@ au.pause();
 # Links
  * [Complete manual on Wechat Mini Program development (English)](https://medium.com/@yelin.qiu/a-complete-manual-on-wechat-mini-program-development-8fd28a85ee0d)
 * [Official Minigame documentation (Chinese)](https://developers.weixin.qq.com/minigame/dev/tutorial/base/adapter.html?t=201832)
+
+# Credits
+Thank you to [qichuren](https://github.com/qichunren), a web developer from Shanghai, for his help on identifying and fixing various initial issues between melonJS and WeChat.
