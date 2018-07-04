@@ -8,7 +8,7 @@ The following How-To provides basic information on how to use an existing melonJ
 
 
 # Requirements
-* melonJS [6.0.0](https://github.com/melonjs/melonJS/releases) or higher
+* melonJS [6.0.0](https://github.com/melonjs/melonJS/releases) (upcoming release) or higher
 * [WeChat app-adapter (see below)](https://github.com/finscn/weapp-adapter/blob/master/README_EN.md)
 
 ##  **Introduction**
