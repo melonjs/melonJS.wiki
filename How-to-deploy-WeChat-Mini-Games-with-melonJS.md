@@ -142,6 +142,8 @@ au.pause();
 # Links
  * [Complete manual on Wechat Mini Program development (English)](https://medium.com/@yelin.qiu/a-complete-manual-on-wechat-mini-program-development-8fd28a85ee0d)
 * [Official Minigame documentation (Chinese)](https://developers.weixin.qq.com/minigame/dev/tutorial/base/adapter.html?t=201832)
+* [Official melonJS forum](http://www.html5gamedevs.com/forum/32-melonjs/)
+* [Official melonJS documentation)[http://melonjs.github.io/melonJS/docs/]
 
 # Credits
 Thank you to [qichuren](https://github.com/qichunren), a web developer from Shanghai, for his help on identifying and fixing various initial issues between melonJS and WeChat.
