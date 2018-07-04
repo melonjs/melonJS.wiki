@@ -136,8 +136,8 @@ let au = new Audio('http://url/to/audio.mp3');
 au.play();
 au.pause();
 ````
-* **scaling mode** : the basic "fit" scaling mode does not work, as the display is stretched to the canvas size, causing errors in the touch event detection (as melonJS rightly assume the canvas is not stretched). Use the "fill" scaling mode or other matching with your needs.
-* **preloader** : JSON, audio and other binary files require a full URL (relative path does not work, as WeChat throws a invalid URL error)
+* **scaling mode** : the basic "fit" scaling mode does not work as expected, as the canvas is stretched to the full display size, causing errors in the touch event detection (as melonJS rightly assume the canvas is not stretched). Use the "fill" scaling mode or other matching with your needs.
+* **preloader** : JSON, audio and other binary files require a full URL (relative path does not work, as WeChat throws a invalid URL error). Also be careful that the behaviour might be different between the simulator and a real mobile when it comes to relative path (e.g. `./data/to/file` will only work in the simulator, where `/data/to/file` will work on both)
 
 # Links
  * [Complete manual on Wechat Mini Program development (English)](https://medium.com/@yelin.qiu/a-complete-manual-on-wechat-mini-program-development-8fd28a85ee0d)
