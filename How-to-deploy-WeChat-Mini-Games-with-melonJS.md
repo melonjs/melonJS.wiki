@@ -129,7 +129,6 @@ game.myEntity = me.Sprite.extend(
 
 As the WeChat Mini Game platform and especially the `weapp-adapter` is still in alpha stage, some issues are to be unfortunately expected when running melonJS or any other framework :
 
-* **WebGL** : due to compatibility [issue](https://github.com/melonjs/melonJS/issues/933), the melonJS WebGL renderer is currently disabled when running under WeChat, and the Canvas renderer therefore forced by default.
 * **Audio** : melonJS built-in Audio [does not currently work](https://github.com/melonjs/melonJS/issues/934), however you can use the Audio component provided by the weapp-adapter :
 ````javascript
 let au = new Audio('http://url/to/audio.mp3');
