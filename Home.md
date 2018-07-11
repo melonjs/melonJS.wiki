@@ -2,7 +2,7 @@ Welcome to the melonJS wiki, here you will find help, tutorial and documentation
 
 ### Official Links
 * [FAQ](https://github.com/melonjs/melonJS/wiki/Frequently-Asked-Questions) : a useful list of melonJS Frequently Asked Questions.
-* [Roadmap](https://github.com/melonjs/melonJS/wiki/Roadmap) : A glimpse at the future of melonJS.
+* [Roadmap](https://github.com/melonjs/melonJS/projects) : A glimpse at the future of melonJS.
 * [Documentation](http://melonjs.github.io/docs/index.html) : official melonJS online documentation (html).
 * [Forum](http://www.html5gamedevs.com/forum/32-melonjs/) : official melonJS forum
 * [Blog](http://blog.melonjs.org) : official melonJS blog
