@@ -46,7 +46,7 @@ And it requires very little code to get going:
 ```javascript
     game.MySprite = me.Sprite.extend({
         init : function() {
-            this._super(me.Sprite, "init", [100, 100, { me.loader.getImage('workstation') }]);
+            this._super(me.Sprite, "init", [100, 100, { image: me.loader.getImage('workstation') }]);
             this.z = 1;
         }
     });
