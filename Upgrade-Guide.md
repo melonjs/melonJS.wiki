@@ -36,8 +36,9 @@ This page list the APIs change between melonJS release, and will provide you gui
 ### me.device
 * `me.device.getPixelRatio()` has been removed, and replaced by a `me.device.devicePixelRatio` property that can directly be used.
 
-### me.device
+### me.game.viewport
 * the camera system now supports damping for smoother movement. On top of the new `damping` property, the `me.Viewport.follow(target, axis, damping)` function accepts an optional third parameter to specify a damping value between 0 and 1.
+* the base me.Viewport class has been renamed to me.Camera2d to prepare for future changes. `me.game.viewport` stays however as the main reference to the game viewport.
 
 
 # 5.0.x to 5.1.0 (Stable)
