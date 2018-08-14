@@ -1,6 +1,6 @@
 This page list the APIs change between melonJS release, and will provide you guideline to easily upgrade :
 
-# 5.x.x to 6.0.0 (Development branch)
+# 5.x.x to 6.0.0
 
 * API update to sandbox all previous language extension under the me namespace :
 
