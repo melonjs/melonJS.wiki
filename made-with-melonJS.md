@@ -1,6 +1,17 @@
 this page contains a non exhaustive list of games and demos that were made using melonJS (Commercial and non-Commercial). If you want to share you work with the library, feel free to modify this page and add your game!
 
 ***
+### Urban Survival RPG
+<img src="https://user-images.githubusercontent.com/4033090/47641218-72148d80-dba0-11e8-811e-f4a64995c499.png" width="240" align="right"/>
+
+a work in progress RPG survival game :
+A natural disaster has broken out.  The  Military has declared martial law in the area.      Major roads into and out of cities have been blockaded with checkpoints.      Roving gangs, and isolated individuals are potentially hostile.      You were initially fleeing the hurricane, but now your vehicle has run out of gas,  on a back road and you are within 20 miles of a city.    Your mission is to acquire basic food, water and shelter in an urban enviornment.    Your secondary mission is to establish a base of operations to contact other survivors.     Your third mission is to travel to other cities and establish communities there.
+<br>
+
+* **Play it here:** https://jerryartist.itch.io/urban-survivor
+* **Source code:** https://github.com/jkalkhof/urban-survivor-rpg
+
+***
 ### chess-js
 <img src="https://user-images.githubusercontent.com/4033090/37442948-0d9aaab6-2844-11e8-8586-3085a9e3d50d.png" width="240" align="right"/>
 
