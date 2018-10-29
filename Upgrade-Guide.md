@@ -2,7 +2,7 @@ This page list the APIs change between melonJS release, and will provide you gui
 
 # 6.1.0 to 6.2.0
 
-#### State
+### State
 * me.ScreenObject is now deprecated and replaced by me.Stage (me.ScreenObject still available as an alias for backward compatibility)
 
 # 6.0.0 to 6.1.0
