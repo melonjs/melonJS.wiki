@@ -6,7 +6,7 @@ This page list the APIs change between melonJS release, and will provide you gui
 * me.ScreenObject is now deprecated and replaced by me.Stage (me.ScreenObject still available as an alias for backward compatibility)
 
 ### Renderable
-* me.Font and me.BitmapFont are now deprecated and replaced by me.Text and me.BitmapText (former object are still available to guarantee backward compatibility). The new [me.Text](http://melonjs.github.io/melonJS/docs/me.Text.html) and [me.BitmapText](http://melonjs.github.io/melonJS/docs/me.BitmapText.html) objects are now much more generic, can be added directly to a container, and the corresponding bounding box is now properly computed. Additionally it allows melonJS to support the Text Object Feature introduced recently in Tiled.
+* me.Font and me.BitmapFont are now deprecated and replaced by me.Text and me.BitmapText (former object are still available to guarantee backward compatibility). The new [me.Text](http://melonjs.github.io/melonJS/docs/me.Text.html) and [me.BitmapText](http://melonjs.github.io/melonJS/docs/me.BitmapText.html) objects are now much more generic, can be added directly to a container, and their corresponding bounding boxes are now properly computed. Additionally it allows melonJS to add support for the Text Object Feature introduced recently in Tiled.
 
 # 6.0.0 to 6.1.0
 
