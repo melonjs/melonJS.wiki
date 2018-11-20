@@ -13,6 +13,15 @@ A natural disaster has broken out.  The  Military has declared martial law in th
 
 ***
 ### chess-js
+<img src="https://user-images.githubusercontent.com/4033090/48747868-e75f1400-ecaf-11e8-8d2d-ec6ba344563d.png" width="240" align="right"/>
+
+<br> 
+
+A WebGL 2D RPG game based on MelonJS !
+
+<br>
+***
+### chess-js
 <img src="https://user-images.githubusercontent.com/4033090/37442948-0d9aaab6-2844-11e8-8586-3085a9e3d50d.png" width="240" align="right"/>
 
 <br> 
