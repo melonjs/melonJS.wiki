@@ -3,7 +3,7 @@ This page list the APIs change between melonJS release, and will provide you gui
 # 6.2.0 to 6.3.0
 
 ### Renderer
-* `drawShape()` is deprecated and has been replaced by a `fill()` and `stroke() methods (for backward compatibility, calling `drawShape()` will call the `stroke` method).
+* `drawShape()` is deprecated and has been replaced by a `fill()` and `stroke()` methods (for backward compatibility, calling `drawShape()` will call the `stroke` method).
 
 # 6.1.0 to 6.2.0
 
