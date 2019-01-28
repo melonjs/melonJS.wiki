@@ -1,6 +1,5 @@
 * [Renderable](Renderables#renderable)
 * [Sprite](Renderables#sprite)
-* [Animation Sheet](Renderables#animation-sheet)
 
 ### Renderable
 
@@ -20,13 +19,13 @@ A really simple implementation of a renderable can be done as follows:
             this.z = 100;
         },
 
+        update : function() {
+            return false;
+        },
+
         draw : function(renderer) {
             renderer.setColor('#000');
             renderer.fillRect(this.pos.x, this.pos.y, this.width, this.height);
-        },
-
-        update : function() {
-            return false;
         }
     });
     me.game.world.addChild(new myRenderable());
@@ -35,7 +34,7 @@ To explain the details, the extend is called. The init function is used as a con
 
 ### Sprite
 
-**Overview** Useful for single static image to be drawn on screen.
+**Overview** Useful to draw sprite image, from single static sprite, to complex spritesheet and packed sprite texture.
 
 The `me.Sprite` class takes the Renderable steps further. It is an ideal object of choice when you want to work with a static image. It gives you features such as flipping the image, scaling, easier rotation, a flicker effect, and just makes it easier to draw a simple image over implementing it yourself with the `me.Renderable`.
 
@@ -55,11 +54,10 @@ And it requires very little code to get going:
 ```
 As explained in the [resources](Resources) section, the me.loader.getImage() accepts the name specified of an image in the resources hash.
 
-### Animation Sheet
 
-**Overview** - The AnimationSheet uses the image functionality that SpriteObject provides. Instead of accepting a width & height of the total image, it accepts the width & height for dimensions of a single frame. Then it parses the source image size, and keeps track of the coordinates for each frame.
+To setup an animation, instead of accepting a width & height of the total image, it accepts the width & height for dimensions of a single frame. Then it parses the source image size, and keeps track of the coordinates for each frame.
 
-Once the animation sheet is setup, you can create animations by telling it which index to use. The docs explain this fairly well, under the `addAnimation` method: <http://melonjs.github.io/melonJS/docs/me.AnimationSheet.html>
+Once the animation sheet is setup, you can create animations by telling it which index to use. The docs explain this fairly well, under the `addAnimation` method: <http://melonjs.github.io/melonJS/docs/me.Sprite.html#addAnimation>
 
 An animation object can be setup like so: 
 ```javascript
@@ -73,33 +71,6 @@ An animation object can be setup like so:
             this.addAnimation('running', [0,1,2,3,4,3,2,1], 1);
             this.setCurrentAnimation('running');
             this.z = 1;
-        }
-    });
-    me.game.world.addChild(new game.Runner());
-```
-
-It is important to note that with the animation sheet if you overwrite the update method with your own, the `_super` update is what processes the animation. So be sure to invoke the parent and return true if you need your own update method:
-
-```javascript
-    game.Runner = me.AnimationSheet.extend({
-        init: function() {
-            this._super(me.AnimationSheet, "init" [0, 0, {
-                image: me.loader.getImage('runner'),
-                spritewidth: 64,
-                spriteheight: 64
-            });
-            this.addAnimation('running', [0,1,2,3,4,3,2,1], 1);
-            this.setCurrentAnimation('running');
-            this.z = 1;
-        },
-        update: function() {
-            if(this.vel.x !== 0) {
-                this._super(me.Renderable, "update", []);
-                return true;
-            }
-            else {
-                return false;
-            }
         }
     });
     me.game.world.addChild(new game.Runner());
