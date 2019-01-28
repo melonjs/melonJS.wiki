@@ -1,6 +1,5 @@
-since version 1.x, melonJS introduced the concept of Collision shape, that replaced the old `collisionBox` implementation by a more generic and flexible API. Entity class hierarchy was changed significantly; as all "physics" properties now belong to the entity's "Body", including the collision shape.
 
-A collision shape is either a `me.Rect`, `me.Ellipse`, `me.Line` or `me.Polygon` object attached to the object entity body, and (when using Tiled), a collision Shape is automatically added to your entity based on the object size and shape defined in Tiled.
+A collision shape is either a `me.Rect`, `me.Ellipse`, `me.Line` or `me.Polygon` object attached to the object physic [body](http://melonjs.github.io/melonJS/docs/me.Body.html), and (when using Tiled), a collision Shape is automatically added to your renderable based on the object size and shape defined in Tiled.
 
 Collision shape can also be manually managed through the following functions :
 - `addShape()` to add a new shape to your objects
