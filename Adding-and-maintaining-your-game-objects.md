@@ -1,17 +1,10 @@
-As you create and work with various [renderable](Renderables) objects, you need to tell MelonJS that they need to be executed as part of the game loop. You can do this one of two ways.
+As you create and work with various [renderable](Renderables) objects, you need to tell MelonJS that they need to be executed as part of the game loop.
 
-Since version `0.9.9`, MelonJS provides an `me.Container` class, as well as an instance of it at `me.game.world`. You can add your game objects to it via:
+melonJS provides an [`me.Container`](http://melonjs.github.io/melonJS/docs/me.Container.html) class, as well as an instance of it at `me.game.world`, in which you can add your game objects to it via:
 
     me.game.world.addChild(new MySprite());
 
-The legacy style of doing it is (required for 0.9.8 and older):
-
-    me.game.add(new MySprite());
-    me.game.sort();
-
-The Container handles the sorting for you, and if you're in 0.9.9 or higher, so will the legacy style. It is advised when using an older version to call all your `add` statements first, then call `sort`.
-
-You also need to tell MelonJS the draw order. By default, MelonJS uses the z property on your objects to sort. The lower the number gets updated & painted first, the highest number gets updated & painted last. You can tell MelonJS the draw order one of two ways.
+The Container will handle the sorting for you, but you can also tell MelonJS the draw order. By default, MelonJS uses the z property on your objects to sort. The lower the number gets updated & painted first, the highest number gets updated & painted last. You can tell MelonJS the draw order one of two ways.
 
 First, declare it in your object definitions:
 
@@ -24,19 +17,14 @@ First, declare it in your object definitions:
 
 The second way is by using `me.game.add` and passing the z-index as the second parameter:
 
-    me.game.add(new MySprite(), 2);
+    me.game.world.addChild(new MySprite(), 2);
 
-This effectively accomplishes the same thing, the latter simply sets the z-index property on the object. You can of course alter the z property on your objects at any time in game. Just be sure to call sort.
+This effectively accomplishes the same thing, the latter simply sets the z-index property on the object. You can of course alter the z property on your objects at any time in game.
 
-**Note**
-
-It's generally considered a good practice to use `defer` to ensure that the sort is not called mid loop:
-
-    me.game.sort.defer();
 
 ## Object Persistence
 
-When MelonJS changes state and loads another `me.ScreenObject`, the world object container will be reset. Any object that is not set to be persisted, will be removed from the container. If you need to have an object that exists across multiple screens, simply set `isPersistent` to be true on the object, before you switch states.
+When MelonJS changes state and loads another `me.Stage`, the world object container will be reset. Any object that is not set to be persisted, will be removed from the container. If you need to have an object that exists across multiple screens, simply set `isPersistent` to be true on the object, before you switch states.
 
 ## The entity pool
 
