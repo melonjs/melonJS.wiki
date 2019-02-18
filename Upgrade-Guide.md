@@ -1,6 +1,6 @@
 This page list the APIs change between melonJS release, and will provide you guideline to easily upgrade :
 
-# 6.4.0 to 7.0.0
+# 6.4.0 to 7.0.0 (WIP)
 
 * CocoonJS : following the service shutdown (https://blog.cocoon.io/shutting-down-cocoon/) the support for CocoonJS has been removed from melonJS
 
