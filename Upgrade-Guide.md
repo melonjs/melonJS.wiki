@@ -3,6 +3,7 @@ This page list the APIs change between melonJS release, and will provide you gui
 # 6.4.0 to 7.0.0 (WIP)
 
 * CocoonJS : following the service shutdown (https://blog.cocoon.io/shutting-down-cocoon/) the support for CocoonJS has been removed from melonJS
+* Renderer : although not a API change, the renderer selection is now set to AUTO by default (Attempt WebGL first, with fallback to Canvas). The WebGL renderer is now stable since several releases, and offer multiple advantages over the Canvas one, including both higher performances and additional features (e.g. shader, color tinting, ...)
 
 
 # 6.3.0 to 6.4.0
