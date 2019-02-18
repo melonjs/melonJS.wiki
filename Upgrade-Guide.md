@@ -1,5 +1,10 @@
 This page list the APIs change between melonJS release, and will provide you guideline to easily upgrade :
 
+# 6.4.0 to 7.0.0
+
+* CocoonJS : following the service shutdown (https://blog.cocoon.io/shutting-down-cocoon/) the support for CocoonJS has been removed from melonJS
+
+
 # 6.3.0 to 6.4.0
 
 * `me.WebGLRenderer.Texture` and `me.CanvasRenderer.Texture` have been merged into a single `me.Renderer.Texture` object. this does not really break the current API as the `me.Renderer.Texture` reference was already available before as a global reference for Texture object, but `me.WebGLRenderer.Texture` and `me.CanvasRenderer.Texture` are now only aliases and will be removed in the future.
