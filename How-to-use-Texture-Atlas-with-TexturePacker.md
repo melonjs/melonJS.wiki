@@ -47,10 +47,10 @@ game.resources = [
 > Note: when using multipack texture, please make sure to follow the filename pattern as defined in TexturePacker, for example if using {n-1} then the above example would need to be changed as follow (assuming the texture and atlas is split into 2 textures) :
 > ```javascript
 > game.resources = [
->     { name : "cityscene-0", type : "json",  src : "data/img/cityscene.json-0" },
->     { name : "cityscene-1", type : "json",  src : "data/img/cityscene.json-1" },
->     { name : "cityscene-0", type : "image", src : "data/img/cityscene.png-0" },
->     { name : "cityscene-1", type : "image", src : "data/img/cityscene.png-1" }
+>     { name : "cityscene-0", type : "json",  src : "data/img/cityscene-0.json" },
+>     { name : "cityscene-1", type : "json",  src : "data/img/cityscene-1.json" },
+>     { name : "cityscene-0", type : "image", src : "data/img/cityscene-0.png" },
+>     { name : "cityscene-1", type : "image", src : "data/img/cityscene-1.png" }
 > ];
 > ```
 
