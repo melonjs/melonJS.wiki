@@ -4,6 +4,28 @@ This page list the APIs change between melonJS release, and will provide you gui
 
 * CocoonJS : following the service shutdown (https://blog.cocoon.io/shutting-down-cocoon/) the support for CocoonJS has been removed from melonJS
 * Renderer : although not a API change, the renderer selection is now set to AUTO by default (Attempt WebGL first, with fallback to Canvas). The WebGL renderer is now stable since several releases, and offer multiple advantages over the Canvas one, including both higher performances and additional features (e.g. shader, color tinting, ...)
+* WebGL Shaders : the shader implementation in melonJS has been totally revamped to allow for a much more generic approach, and ease the use of custom shader with the [Compositor](http://melonjs.github.io/melonJS/docs/me.WebGLRenderer.Compositor.html). Custom shaders can now be created by extending or using the base http://melonjs.github.io/melonJS/docs/me.GLShader.html object as follow :
+````javascript
+// create a basic shader
+var myShader = new me.GLShader(
+    // WebGL rendering context
+    gl,
+    // vertex shader
+    [
+        "void main() {",
+        "    gl_Position = doMathToMakeClipspaceCoordinates;",
+        "}"
+    ].join("\n"),
+    // fragment shader
+    [
+        "void main() {",
+        "    gl_FragColor = doMathToMakeAColor;",
+        "}"
+    ].join("\n")
+  )
+ // use the shader
+ myShader.bind();
+````
 
 
 # 6.3.0 to 6.4.0
