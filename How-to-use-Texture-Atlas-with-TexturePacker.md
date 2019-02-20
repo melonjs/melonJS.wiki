@@ -44,6 +44,16 @@ game.resources = [
 ];
 ```
 
+> Note: when using multipack texture, please make sure to follow the filename pattern as defined in TexturePacker, for example is using {n-1} then the above example would become (assuming the texture and atlas is splitter into 2 textures) :
+> ```javascript
+> game.resources = [
+>     { name : "cityscene-0", type : "json",  src : "data/img/cityscene.json-0" },
+>     { name : "cityscene-1", type : "json",  src : "data/img/cityscene.json-1" },
+>     { name : "cityscene-0", type : "image", src : "data/img/cityscene.png-0" },
+>     { name : "cityscene-1", type : "image", src : "data/img/cityscene.png-1" }
+> ];
+> ```
+
 (Note that resources.js is automatically managed by our [boilerplate](https://github.com/melonjs/boilerplate), as it builds the resources list and exposes it to your app as game.resources (build/js/resources.js) when using the grunt serve task)
 
 Then let's create a global reference of our [Texture](http://melonjs.github.io/docs/me.CanvasRenderer.Texture.html) under the `game` namespace, so that we can reuse it later :
