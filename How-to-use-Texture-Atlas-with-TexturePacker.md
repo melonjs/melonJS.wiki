@@ -65,6 +65,14 @@ game.texture = new me.video.renderer.Texture(
     me.loader.getImage("texture")
 );
 ```
+> Note: when using multipack texture, the [constructor](http://melonjs.github.io/melonJS/docs/me.Renderer.Texture.html) would then take an array of Atlas and an array of source image file (do note that the second argument is optional, and if not present source image name will be extracted from the atlas itself) :
+> ```javascript
+> // load the texture atlas file
+> game.texture = new me.video.renderer.Texture([
+>     me.loader.getJSON("texture-0"),
+>     me.loader.getJSON("texture-1")
+> ]);
+> ```
 
 Make sure of you course to do this after all resources have been preloaded (in our example we inserted this code into the `loaded` callback).
 
