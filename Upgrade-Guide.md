@@ -27,6 +27,9 @@ var myShader = new me.GLShader(
  myShader.bind();
 ````
 
+* video : `me.video.getPos()` is deprecated and replaced by `me.video.renderer.getBounds()` that will now properly return the parent container position and size. Additionally a. `me.video.renderer.updateBounds()` method has been added that allows end-user to rebuild the internal coordinates cache in case the page or parent layout is programmatically modified without triggering a [resize](https://developer.mozilla.org/en-US/docs/Web/Events/resize) or [orientationchange](https://developer.mozilla.org/en-US/docs/Web/Events/orientationchange) event.
+
+* error : `me.Error` is deprecated and replaced by the standard [Error](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error) object
 
 # 6.3.0 to 6.4.0
 
