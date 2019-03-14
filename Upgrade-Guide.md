@@ -1,4 +1,6 @@
-This page list the APIs change between melonJS release, and will provide you guideline to easily upgrade :
+This page list the APIs change between melonJS release, and will provide you guideline to easily upgrade.
+
+melonJS uses [Semantic Versioning](https://semver.org), which means that only MAJOR version (e.g. 7.x.x) will introduce incompatible API changes; nevertheless we always provide backward compatibility as much as possible by providing method [wrapping](https://github.com/melonjs/melonJS/blob/master/src/lang/deprecated.js) on deprecated API(s).  
 
 # 6.4.0 to 7.0.0 (WIP)
 
@@ -27,9 +29,9 @@ var myShader = new me.GLShader(
  myShader.bind();
 ````
 
-* video : `me.video.getPos()` is deprecated and replaced by `me.video.renderer.getBounds()` that will now properly return the parent container position and size. Additionally a. `me.video.renderer.updateBounds()` method has been added that allows end-user to rebuild the internal coordinates cache in case the page or parent layout is programmatically modified without triggering a [resize](https://developer.mozilla.org/en-US/docs/Web/Events/resize) or [orientationchange](https://developer.mozilla.org/en-US/docs/Web/Events/orientationchange) event.
+* video : although more for internal usage, `me.video.getPos()` has been deprecated and replaced by `me.video.renderer.getBounds()` that will now properly return the parent container position and size. Additionally a `me.video.renderer.updateBounds()` method has been added that allows end-user to rebuild the internal coordinates cache in case the page or parent layout is programmatically modified without triggering a [resize](https://developer.mozilla.org/en-US/docs/Web/Events/resize) or [orientationchange](https://developer.mozilla.org/en-US/docs/Web/Events/orientationchange) event.
 
-* error : `me.Error` is deprecated and replaced by the standard [Error](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error) object
+* error : `me.Error` is deprecated and replaced by the standard [Error](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error) object.
 
 # 6.3.0 to 6.4.0
 
