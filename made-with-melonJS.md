@@ -13,6 +13,9 @@ A simple avoider game, you just need to click anywhere to move and avoid anythin
 
 * **Play it here (Browser only) :** https://bit.ly/2EXKyAM
 
+<br>
+<br>
+
 ***
 ### Urban Survival RPG
 <img src="https://user-images.githubusercontent.com/4033090/47641218-72148d80-dba0-11e8-811e-f4a64995c499.png" width="240" align="right"/>
