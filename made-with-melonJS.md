@@ -1,6 +1,16 @@
 this page contains a non exhaustive list of games and demos that were made using melonJS (Commercial and non-Commercial). If you want to share you work with the library, feel free to modify this page and add your game!
 
 ***
+### Wall to Wall
+<img src="http://www.html5gamedevs.com/uploads/monthly_2018_12/gameplay.gif.1314aeb731329dc18c9a6d2ac1a4833d.gif" width="240" align="right"/>
+
+A simple avoider game, you just need to click anywhere to move and avoid anything red !
+ 
+<br>
+
+* **Play it here (Browser only) :** https://bit.ly/2EXKyAM
+
+***
 ### Urban Survival RPG
 <img src="https://user-images.githubusercontent.com/4033090/47641218-72148d80-dba0-11e8-811e-f4a64995c499.png" width="240" align="right"/>
 
