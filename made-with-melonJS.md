@@ -4,8 +4,11 @@ this page contains a non exhaustive list of games and demos that were made using
 ### Wall to Wall
 <img src="http://www.html5gamedevs.com/uploads/monthly_2018_12/gameplay.gif.1314aeb731329dc18c9a6d2ac1a4833d.gif" width="240" align="right"/>
 
+<br>
+
 A simple avoider game, you just need to click anywhere to move and avoid anything red !
  
+<br>
 <br>
 
 * **Play it here (Browser only) :** https://bit.ly/2EXKyAM
