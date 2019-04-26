@@ -49,6 +49,7 @@ for more details on how to change alignements, size and others, you can refer to
 **Crossplatform**
 - https://libgdx.badlogicgames.com/nightlies/runnables/runnable-hiero.jar (need to have java installed, but it's free)
 - https://github.com/andryblack/fontbuilder
+- https://github.com/vladimirgamalyan/fontbm
 
 ### Font Resources
 - https://www.fontsquirrel.com/ (100% free commercial use, and webfont generation tool)
