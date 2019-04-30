@@ -2,6 +2,10 @@ This page list the APIs change between melonJS release, and will provide you gui
 
 > melonJS uses [Semantic Versioning](https://semver.org), which means that only MAJOR version (e.g. 7.x.x) will introduce breaking API changes; nevertheless we always provide backward compatibility as much as possible by providing method [wrapping](https://github.com/melonjs/melonJS/blob/master/src/lang/deprecated.js) on deprecated API(s). For any other MINOR or PATCH version, melonJS API provides seamless upgrade.
 
+# 7.0.0 to 7.1.0
+
+* video : `me.video.updateDisplaySize()` and `me.Renderer.scaleCanvas()` are deprecated and replaced by [`me.video.scale()`](http://melonjs.github.io/melonJS/docs/me.video.html#.scale) as the two former methods were actually redundant and doing basically the same thing. 
+
 # 6.4.0 to 7.0.0
 
 * CocoonJS : following the service shutdown (https://blog.cocoon.io/shutting-down-cocoon/) the support for CocoonJS has been removed from melonJS
