@@ -4,7 +4,8 @@ This page list the APIs change between melonJS release, and will provide you gui
 
 # 7.0.0 to 7.1.0
 
-* video : `me.video.updateDisplaySize()` and `me.Renderer.scaleCanvas()` are deprecated and replaced by [`me.video.scale()`](http://melonjs.github.io/melonJS/docs/me.video.html#.scale) as the two former methods were actually redundant and doing basically the same thing. 
+* video : `me.video.updateDisplaySize()` and `me.Renderer.scaleCanvas()` are deprecated and replaced by [`me.video.scale()`](http://melonjs.github.io/melonJS/docs/me.video.html#.scale) as the two former methods were actually redundant and doing basically the same thing.
+* Renderable : `distanceToPoint()`, and `angleToPoint()` are now deprecated and has been merged respectively with the `distanceTo()` and `angleTo` method.
 
 # 6.4.0 to 7.0.0
 
