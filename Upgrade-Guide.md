@@ -4,7 +4,7 @@ This page list the APIs change between melonJS release, and will provide you gui
 
 # 7.1.x to 8.0.0
 
-* Physic : me.game.world is now a specific container (as opposed to a generic me.Container object) that will manage all related physic updates.
+* Physic : `me.game.world` is now a specific container (as opposed to a generic `me.Container` object) that will manage all related physic updates.
 * Physic : gravity for physic bodies is now defined globally under `me.game.world.gravity`, and can be scaled individually using `me.Body.gravityScale`. As a consequences `me.sys.gravity` is now deprecated and when set will automatically change the value of `me.game.world.gravity.y`, and similarly the `gravity` property of `me.Body` is replaced by `me.World.gravityScale` that allows specifying to which degree a body is affected by the world gravity.
 
 # 7.0.0 to 7.1.0
