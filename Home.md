@@ -19,6 +19,8 @@ Welcome to the melonJS wiki, here you will find help, tutorial and documentation
 ### Third-Party Tutorial
 * [Dig Dug game](https://medium.freecodecamp.org/lets-build-the-dig-dug-game-using-melonjs-5fc0c9fd7132) Let’s build the Dig Dug game using MelonJS
 * [Building a Typing Game with MelonJS](https://blog.bitsrc.io/writing-a-typing-game-with-melonjs-ef0dd42f37bf) a great tutorial from Fernando Doglio on how to build a JS game using MelonJS and Tiled
+* [Advanced 2D Movement with MelonJS](https://morioh.com/p/3bd2fdb5862a) learn how to implement advanced movement such as climbing and dashing
+* [Moving Between Screens in Your Game Using MelonJS](https://morioh.com/p/8440c7127faf) focusing on game state, by Ellis Herbert
 
 ### Details & Usage
 * [The Core Engine Explained](wiki/MelonJS-Core)
