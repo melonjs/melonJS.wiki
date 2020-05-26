@@ -2,12 +2,12 @@ This page list the APIs change between melonJS release, and will provide you gui
 
 > melonJS uses [Semantic Versioning](https://semver.org), which means that only MAJOR version (e.g. 7.x.x) will introduce breaking API changes; nevertheless we always provide backward compatibility as much as possible by providing method [wrapping](https://github.com/melonjs/melonJS/blob/master/src/lang/deprecated.js) on deprecated API(s). For any other MINOR or PATCH version, melonJS API provides seamless upgrade.
 
-# 7.1.x to 8.0.0
+# 7.1.x to 8.0.0 (Dev)
 
 * Physic : `me.game.world` is now a specific container (as opposed to a generic `me.Container` object) that will manage all related physic updates.
 * Physic : gravity for physic bodies is now defined globally under `me.game.world.gravity`, and can be scaled individually using `me.Body.gravityScale`. As a consequences `me.sys.gravity` is now deprecated and when set will automatically change the value of `me.game.world.gravity.y`, and similarly the `gravity` property of `me.Body` is replaced by `me.World.gravityScale` that allows specifying to which degree a body is affected by the world gravity.
 
-# 7.0.0 to 7.1.0
+# 7.0.0 to 7.1.0 (Stable)
 
 * video : `me.video.updateDisplaySize()` and `me.Renderer.scaleCanvas()` are deprecated and replaced by [`me.video.scale()`](http://melonjs.github.io/melonJS/docs/me.video.html#.scale) as the two former methods were actually redundant and doing basically the same thing.
 * Renderable : `distanceToPoint()`, and `angleToPoint()` are now deprecated and have been merged respectively with the `distanceTo()` and `angleTo` method.
