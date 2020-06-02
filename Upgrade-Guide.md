@@ -6,6 +6,7 @@ This page list the APIs change between melonJS release, and will provide you gui
 
 * Physic : `me.game.world` is now a specific container (as opposed to a generic `me.Container` object) that will manage all related physic updates.
 * Physic : gravity for physic bodies is now defined globally under `me.game.world.gravity`, and can be scaled individually using `me.Body.gravityScale`. As a consequences `me.sys.gravity` is now deprecated and when set will automatically change the value of `me.game.world.gravity.y`, and similarly the `gravity` property of `me.Body` is replaced by `me.World.gravityScale` that allows specifying to which degree a body is affected by the world gravity.
+* Input : melonJS will now automatically release any registered event on a renderable as soon as the object is destroy. This does not break any API nor throw any exception as calling this one twice or combined with `releasePointerEvent` will fail silently if an event is already released, but as events will automatically released and in order for object recycling and event registration to work properly, `registerPointerEvent` should not be called from the object constructor but from the `onResetEvent` method or similar
 
 # 7.0.0 to 7.1.0 (Stable)
 
