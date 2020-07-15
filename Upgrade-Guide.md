@@ -19,6 +19,7 @@ now :
 ````javascript
 // change default gravity value globally
 me.game.world.gravity.set(0, 0.98);
+
 // change gravity value for a specific physic body
 this.body.gravityScale = 0;
 ````
