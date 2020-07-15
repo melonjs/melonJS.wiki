@@ -26,9 +26,9 @@ this.body.gravityScale = 0;
 * Input : melonJS will now automatically release any registered event on a renderable as soon as the object is destroy. This does not break any API nor throw any exception as calling this one twice or combined with `releasePointerEvent` will fail silently if an event is already released, but as events will automatically released and in order for object recycling and event registration to work properly, `registerPointerEvent` should not be called from the object constructor but from the `onResetEvent` method or similar.
 
 * Timer : all fps and related timing properties previously under `me.sys` have been moved to either me.timer or `me.game.world` :
-> * `me.sys.fps` -> [`me.timer.maxfps`](http://melonjs.github.io/melonJS/docs/me.timer.html#.maxfps)
-> * `me.sys.updatesPerSecond` -> [`me.game.world.fps`](http://melonjs.github.io/melonJS/docs/me.World.html#.fps)
-> * `me.sys.interpolation` -> [`me.timer.interpolation`](http://melonjs.github.io/melonJS/docs/me.timer.html#.interpolation)
+> * `me.sys.fps` -> [`me.timer.maxfps`](http://melonjs.github.io/melonJS/docs/me.timer.html#.maxfps), to specify the maximum display refresh rate
+> * `me.sys.updatesPerSecond` -> [`me.game.world.fps`](http://melonjs.github.io/melonJS/docs/me.World.html#.fps), that specify at which rate the game world is updated (can be lower or higher than the display refresh rate)
+> * `me.sys.interpolation` -> [`me.timer.interpolation`](http://melonjs.github.io/melonJS/docs/me.timer.html#.interpolation), to enable/disable frame interpolation
 
 # 7.0.0 to 7.1.0 (Stable)
 
