@@ -30,6 +30,7 @@ This page list the public APIs change between melonJS release, and will provide 
 > * `me.sys.fps` -> [`me.timer.maxfps`](http://melonjs.github.io/melonJS/docs/me.timer.html#.maxfps), to specify the maximum display refresh rate
 > * `me.sys.updatesPerSecond` -> [`me.game.world.fps`](http://melonjs.github.io/melonJS/docs/me.World.html#.fps), that specify at which rate the game world is updated (can be lower or higher than the display refresh rate)
 > * `me.sys.interpolation` -> [`me.timer.interpolation`](http://melonjs.github.io/melonJS/docs/me.timer.html#.interpolation), to enable/disable frame interpolation
+* video : the `options.wrapper` element from the [video init parameters](http://melonjs.github.io/melonJS/docs/me.video.html#.init), that is used to indicate the DOM parent where to hold the canvas, has been renamed to `options.parent`.
 
 # 7.0.0 to 7.1.0 (Stable)
 
