@@ -2,7 +2,9 @@ As you create and work with various [renderable](Renderables) objects, you need 
 
 melonJS provides an [`me.Container`](http://melonjs.github.io/melonJS/docs/me.Container.html) class, as well as an instance of it at `me.game.world`, in which you can add your game objects to it via:
 
+```javascript
     me.game.world.addChild(mySprite);
+```
 
 The Container will handle the sorting for you, but you can also tell melonJS the draw order. By default, melonJS uses the z property on your objects to sort. The lower the number gets updated & painted first, the highest number gets updated & painted last. You can tell MelonJS the draw order one of two ways.
 
