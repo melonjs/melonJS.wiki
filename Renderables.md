@@ -40,20 +40,13 @@ The `me.Sprite` class takes the Renderable steps further. It is an ideal object 
 
 It's worth checking out the docs to see what methods are available for Sprite class: <http://melonjs.github.io/melonJS/docs/me.Sprite.html>
 
-And it requires very little code to get going:
+And it can require very little code to get going:
 
 ```javascript
-    game.MySprite = me.Sprite.extend({
-        init : function() {
-            this._super(me.Sprite, "init", [100, 100, { image: me.loader.getImage('workstation') }]);
-            this.z = 1;
-        }
-    });
+    var mySprite = new me.Sprite(0, 0, {image: "ball"});
 
-    me.game.world.addChild(new game.MySprite());
+    me.game.world.addChild(mySprite);
 ```
-As explained in the [resources](Resources) section, the me.loader.getImage() accepts the name specified of an image in the resources hash.
-
 
 To setup an animation, instead of accepting a width & height of the total image, it accepts the width & height for dimensions of a single frame. Then it parses the source image size, and keeps track of the coordinates for each frame.
 
@@ -61,17 +54,14 @@ Once the animation sheet is setup, you can create animations by telling it which
 
 An animation object can be setup like so: 
 ```javascript
-    game.Runner = me.AnimationSheet.extend({
-        init: function() {
-            this._super(me.AnimationSheet, "init", [0, 0, {
-                image: me.loader.getImage('runner'),
-                spritewidth: 64,
-                spriteheight: 64
-            }]);
-            this.addAnimation('running', [0,1,2,3,4,3,2,1], 1);
-            this.setCurrentAnimation('running');
-            this.z = 1;
-        }
+    var runner = new me.Sprite(0, 0, {
+        image: "ball",
+        spritewidth: 64,
+        spriteheight: 64
     });
-    me.game.world.addChild(new game.Runner());
+
+    runner.addAnimation('running', [0,1,2,3,4,3,2,1], 1);
+    runner.setCurrentAnimation('running');
+
+    me.game.world.addChild(runner, 1);
 ```
