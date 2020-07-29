@@ -1,34 +1,29 @@
-As you create and work with various [renderable](Renderables) objects, you need to tell MelonJS that they need to be executed as part of the game loop.
+As you create and work with various [renderable](Renderables) objects, you need to tell melonJS that they need to be executed as part of the game loop.
 
 melonJS provides an [`me.Container`](http://melonjs.github.io/melonJS/docs/me.Container.html) class, as well as an instance of it at `me.game.world`, in which you can add your game objects to it via:
 
-    me.game.world.addChild(new MySprite());
+    me.game.world.addChild(mySprite);
 
-The Container will handle the sorting for you, but you can also tell MelonJS the draw order. By default, MelonJS uses the z property on your objects to sort. The lower the number gets updated & painted first, the highest number gets updated & painted last. You can tell MelonJS the draw order one of two ways.
+The Container will handle the sorting for you, but you can also tell melonJS the draw order. By default, melonJS uses the z property on your objects to sort. The lower the number gets updated & painted first, the highest number gets updated & painted last. You can tell MelonJS the draw order one of two ways.
 
 First, declare it in your object definitions:
 
-    var MySprite = me.Sprite.extend({
-        init : function() {
-            this._super(me.Sprite, "init", [0, 0, me.loader.getImage('sprite'), 64, 64]);
-            this.z = 2;
-        }
-    });
+    var mySprite = new me.Sprite(0, 0, {image: "boingball"});
 
 The second way is by using `me.game.add` and passing the z-index as the second parameter:
 
-    me.game.world.addChild(new MySprite(), 2);
+    me.game.world.addChild(mySprite, 2);
 
 This effectively accomplishes the same thing, the latter simply sets the z-index property on the object. You can of course alter the z property on your objects at any time in game.
 
 
 ## Object Persistence
 
-When MelonJS changes state and loads another `me.Stage`, the world object container will be reset. Any object that is not set to be persisted, will be removed from the container. If you need to have an object that exists across multiple screens, simply set `isPersistent` to be true on the object, before you switch states.
+When melonJS changes state and loads another `me.Stage`, the world object container will be reset. Any object that is not set to be persisted, will be removed from the container. If you need to have an object that exists across multiple screens, simply set `isPersistent` to be true on the object, before you switch states.
 
 ## The object pool
 
-The object pool is a way of managing your objects without having to create new ones unless you absolutely need them. The [tutorial](http://melonjs.org/tutorial) uses examples on combining tiled with the entity pool. The docs also cover basic usage [here](http://melonjs.github.io/docs/me.pool.html).
+The object pool is a way of managing your objects without having to create new ones unless you absolutely need them. The [tutorial](http://melonjs.org/tutorial) uses examples on combining tiled with the object pool. The docs also cover basic usage [here](http://melonjs.github.io/docs/me.pool.html).
 
 The key is to tell the pool what objects you want. Just be sure to only call it once, such as in your screen setup:
 
