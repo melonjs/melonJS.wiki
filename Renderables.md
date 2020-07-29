@@ -5,9 +5,9 @@
 
 **Overview** - Object for simple drawing on screen. Used as a base class, no built-in image support, but you can write just about any logic on top of it.
 
-This is the base object literal that MelonJS uses. It extends Rect, which is essentially a simple geometric rectangle, that stores various pieces of data to make it easy for working with a rectangle on screen. Basic positioning, drawing sizes, etc. The renderable does not do a whole lot, other then give you a basic object to work with for rendering to the screen.
+This is the base object literal that melonJS uses for any display objects. It extends Rect, which is essentially a simple geometric rectangle, that stores various pieces of data to make it easy for working with a rectangle on screen. Basic positioning, drawing sizes, etc. The renderable does not do a whole lot, other then give you a basic object to work with for rendering to the screen.
 
-The details for the Renderable can be found here: <http://melonjs.github.io/melonJS/docs/me.Renderable.html>.
+The details for the Renderable class can be found here: <http://melonjs.github.io/melonJS/docs/me.Renderable.html>.
 
 A really simple implementation of a renderable can be done as follows:
 
