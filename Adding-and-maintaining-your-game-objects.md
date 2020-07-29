@@ -26,9 +26,9 @@ This effectively accomplishes the same thing, the latter simply sets the z-index
 
 When MelonJS changes state and loads another `me.Stage`, the world object container will be reset. Any object that is not set to be persisted, will be removed from the container. If you need to have an object that exists across multiple screens, simply set `isPersistent` to be true on the object, before you switch states.
 
-## The entity pool
+## The object pool
 
-The entity pool is a way of managing your objects without having to create new ones unless you absolutely need them. The [tutorial](http://melonjs.org/tutorial) uses examples on combining tiled with the entity pool. The docs also cover basic usage [here](http://melonjs.github.io/docs/me.pool.html).
+The object pool is a way of managing your objects without having to create new ones unless you absolutely need them. The [tutorial](http://melonjs.org/tutorial) uses examples on combining tiled with the entity pool. The docs also cover basic usage [here](http://melonjs.github.io/docs/me.pool.html).
 
 The key is to tell the pool what objects you want. Just be sure to only call it once, such as in your screen setup:
 
@@ -38,7 +38,7 @@ The key is to tell the pool what objects you want. Just be sure to only call it 
       me.pool.register('renderable', game.RenderableEntity, true);
     },
 
-That tells the entity pool to create pools for each of those types. When you need to either create a new object, or grab an unallocated object from the pool, simply invoke:
+That tells the object pool to create pools for each of those types. When you need to either create a new object, or grab an unallocated object from the pool, simply invoke:
 
     var mainObject = me.pool.pull('main', 100, 100);
 
