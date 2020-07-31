@@ -24,6 +24,8 @@ This page list the public APIs change between melonJS release, and will provide 
  this.body.gravityScale = 0;
  ````
 
+* Physic : [`me.Body.addShapesFromJSON `](http://melonjs.github.io/melonJS/docs/me.Body.html#.addShapesFromJSON) has been renamed to [`me.Body.fromJSON `](http://melonjs.github.io/melonJS/docs/me.Body.html#.fromJSON)
+
 * Input : melonJS will now automatically release any registered event on a renderable as soon as the object is destroy. This does not break any API nor throw any exception as calling this one twice or combined with `releasePointerEvent` will fail silently if an event is already released, but as events will automatically released and in order for object recycling and event registration to work properly, `registerPointerEvent` should not be called from the object constructor but from the `onResetEvent` method or similar.
 
 * Timer : all fps and related timing properties previously under `me.sys` have been moved to either me.timer or `me.game.world` :
