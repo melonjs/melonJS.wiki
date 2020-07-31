@@ -4,7 +4,7 @@ This page list the public APIs change between melonJS release, and will provide 
 
 # 7.1.x to 8.0.0 (Dev)
 
-* Physic : [`me.game.world`](http://melonjs.github.io/melonJS/docs/me.game.html#.world)  is now a specific container (as opposed to a generic `me.Container` object) that will manage all related physic updates.
+* Physic : [`me.game.world`](http://melonjs.github.io/melonJS/docs/me.game.html#.world) is now a specific container (as opposed to a generic `me.Container` object) that will manage all related physic updates, and that contains properties and instances used by the physic simulation such as the global gravity setting or the quadtree used for broadphase.
 * Physic : gravity for physic bodies is now defined globally under [`me.game.world.gravity`](http://melonjs.github.io/melonJS/docs/me.World.html#.gravity), and can be scaled individually using [`me.Body.gravityScale`](http://melonjs.github.io/melonJS/docs/me.Body.html#.gravityScale). As a consequences `me.sys.gravity` is now deprecated and when set will automatically change the value of `me.game.world.gravity.y`. Similarly the `gravity` property of [`me.Body`](http://melonjs.github.io/melonJS/docs/me.Body.html) is replaced by [`me.Body.gravityScale`](http://melonjs.github.io/melonJS/docs/me.Body.html#.gravityScale) that allows specifying individually to which degree a specific body is affected by the world gravity.
 
  before (now deprecated) :
