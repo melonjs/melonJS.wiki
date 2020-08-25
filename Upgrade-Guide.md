@@ -2,7 +2,10 @@ This page list the public APIs change between melonJS release, and will provide 
 
 > melonJS uses [Semantic Versioning](https://semver.org), which means that only MAJOR version (e.g. 7.x.x) will introduce breaking API changes; nevertheless we always provide backward compatibility as much as possible by providing method [wrapping](https://github.com/melonjs/melonJS/blob/master/src/lang/deprecated.js) on public deprecated API(s). For any other MINOR or PATCH version, melonJS API provides seamless upgrade.
 
-# 7.1.x to 8.0.0 (Dev)
+# 8.0.x to 9.0.0 (DEV)
+* Tilemap: `me.levelDirector` has been renamed to `me.level`, together with the functions `loadLevel()`, `reloadLevel()`, `nextLevel()` and `previousLevel`, respectively renamed to `load()`, `reload()`, `next()` and `previous()`
+
+# 7.1.x to 8.0.0 (Stable)
 
 * Physic : [`me.game.world`](http://melonjs.github.io/melonJS/docs/me.game.html#.world) is now a specific container (as opposed to a generic `me.Container` object) that will manage all related physic updates, and that contains properties and instances used by the physic simulation such as the global gravity setting or the quadtree used for broadphase.
 * Physic : gravity for physic bodies is now defined globally under [`me.game.world.gravity`](http://melonjs.github.io/melonJS/docs/me.World.html#.gravity), and can be scaled individually using [`me.Body.gravityScale`](http://melonjs.github.io/melonJS/docs/me.Body.html#.gravityScale). As a consequences `me.sys.gravity` is now deprecated and when set will automatically change the value of `me.game.world.gravity.y`. Similarly the `gravity` property of [`me.Body`](http://melonjs.github.io/melonJS/docs/me.Body.html) is replaced by [`me.Body.gravityScale`](http://melonjs.github.io/melonJS/docs/me.Body.html#.gravityScale) that allows specifying individually to which degree a specific body is affected by the world gravity.
