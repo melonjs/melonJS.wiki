@@ -6,6 +6,7 @@ This page list the public APIs change between melonJS release, and will provide 
 * Tilemap: `me.levelDirector` has been renamed to `me.level`, together with the functions `loadLevel()`, `reloadLevel()`, `nextLevel()` and `previousLevel`, respectively renamed to `load()`, `reload()`, `next()` and `previous()`
 * Shape: `translateV()` is now deprecated and available through a single `translate()` method accepting both numerals or vector as parameter(s)
 * Shape: `containsPoint()` and `containsPointV()` are now deprecated and available through a single `contains()` method accepting numerals, vector, or other similar shape object as parameter(s)
+* Container: following the rewrite of bound management in the 9.0 version, `childBounds` is now deprecated. If you need to access the Container bounds object, use the `getBounds()` methods as for any other renderable object.
 
 # 7.1.x to 8.0.0 (Stable)
 
