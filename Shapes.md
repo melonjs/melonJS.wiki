@@ -17,9 +17,7 @@ Usage example
 Let's take the example where for any reason we need to know the size of the object collision shape :
 
 ```javascript
-var size = entity.body.getBounds().width;
+var size = myRenderable.body.getBounds().width;
 ```
 
 This gives you the width of the body's bounding box (the smallest rectangular set which contains all of its shapes).
-
-At the end yes it's a bit more complex than before, but we do however have now a very flexible API that can transparently manage any kind of shape, and the advantages can only fully be realized since v2.0.x, where each Body may contain multiple shapes, and all collisions are performed by the same code globally; Shapes colliding with other shapes.
