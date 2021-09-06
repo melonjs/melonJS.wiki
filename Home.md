@@ -25,10 +25,11 @@ Welcome to the melonJS wiki, here you will find help, tutorial and documentation
 ### Details & Usage
 * [The Core Engine Explained](wiki/MelonJS-Core)
 * [Renderables](wiki/Renderables)
+* [Adding a Physic Body to a Renderable](wiki/Adding-a-Physic-Body-to-a-Renderable)
 * [Collision Shapes](wiki/Shapes)
 * [Adding and Maintaining Your Game Objects](wiki/Adding-and-Maintaining-Your-Game-Objects)
 * [Resources](wiki/Resources)
-* [Building for production using the boilerplate](https://github.com/melonjs/boilerplate/wiki/Building)
+* [Building for production using the boilerplate](wiki/Building)
 
 ### Third-Party Tools Usage
 * [Tiled Wiki](https://github.com/bjorn/tiled/wiki) : Link to Tiled wiki and related documentation/help
