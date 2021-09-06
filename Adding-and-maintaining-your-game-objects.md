@@ -50,7 +50,7 @@ var mainObject = me.pool.pull('main', 100, 100);
 The first parameter is the name you used in the add method, and the following params are what you wish to pass to the `init` of your object. From there, you simply work with the object as you normal. Add it via:
 
 ```javascript
-me.game.world.add(mainObject);
+me.game.world.addChild(mainObject);
 ```
 
 Then when you're done with it:
