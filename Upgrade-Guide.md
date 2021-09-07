@@ -7,6 +7,7 @@ This page list the public APIs change between melonJS release, and will provide 
 * Shape: `translateV()` is now deprecated and available through a single `translate()` method accepting both numerals or vector as parameter(s)
 * Shape: `containsPoint()` and `containsPointV()` are now deprecated and available through a single `contains()` method accepting numerals, vector, or other similar shape object as parameter(s)
 * Container: following the rewrite of bound management in the 9.0 version, `childBounds` is now deprecated. If you need to access the Container bounds object, use the `getBounds()` methods as for any other renderable object.
+* Renderer : WebGL2 is now the default mode when using the WebGL renderer (use `preferWebGL1 = true` calling me.video.init if you need to force WebGL1)
 
 # 7.1.x to 8.0.0 (Stable)
 
