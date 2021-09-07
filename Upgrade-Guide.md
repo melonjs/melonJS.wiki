@@ -9,7 +9,7 @@ This page list the public APIs change between melonJS release, and will provide 
 * Container: following the rewrite of bound management in the 9.0 version, `childBounds` is now deprecated. If you need to access the Container bounds object, use the `getBounds()` methods as for any other renderable object.
 * Renderer : WebGL2 is now the default mode when using the WebGL renderer (use `preferWebGL1 = true` calling me.video.init if you need to force WebGL1)
 
-# 7.1.x to 8.0.0 (Stable)
+# 7.1.x to 8.0.x (Stable)
 
 * Physic : [`me.game.world`](http://melonjs.github.io/melonJS/docs/me.game.html#.world) is now a specific container (as opposed to a generic `me.Container` object) that will manage all related physic updates, and that contains properties and instances used by the physic simulation such as the global gravity setting or the quadtree used for broadphase.
 * Physic : gravity for physic bodies is now defined globally under [`me.game.world.gravity`](http://melonjs.github.io/melonJS/docs/me.World.html#.gravity), and can be scaled individually using [`me.Body.gravityScale`](http://melonjs.github.io/melonJS/docs/me.Body.html#.gravityScale). As a consequences `me.sys.gravity` is now deprecated and when set will automatically change the value of `me.game.world.gravity.y`. Similarly the `gravity` property of [`me.Body`](http://melonjs.github.io/melonJS/docs/me.Body.html) is replaced by [`me.Body.gravityScale`](http://melonjs.github.io/melonJS/docs/me.Body.html#.gravityScale) that allows specifying individually to which degree a specific body is affected by the world gravity.
