@@ -1,6 +1,6 @@
 As you create and work with various [renderable](Renderables) objects, you need to tell melonJS that they need to be executed as part of the game loop.
 
-melonJS provides an [`me.Container`](http://melonjs.github.io/melonJS/docs/me.Container.html) class, as well as an instance of it at `me.game.world`, in which you can add your game objects to it via:
+melonJS provides an [`Container`](http://melonjs.github.io/melonJS/docs/me.Container.html) class, as well as an instance of it at `me.game.world`, in which you can add your game objects to it via:
 
 ```javascript
 me.game.world.addChild(mySprite);
@@ -36,8 +36,8 @@ The key is to tell the pool what objects you want. Just be sure to only call it 
 ```javascript
 onResetEvent: function() {
    // tell the entity pool what classes it needs to work with
-   me.pool.register('main', game.MainEntity, true);
-   me.pool.register('renderable', game.RenderableEntity, true);
+   me.pool.register('main', myMainEntity, true);
+   me.pool.register('renderable', myRenderableEntity, true);
 },
 ```
 
@@ -61,4 +61,13 @@ me.game.world.removeChild(mainObject);
 
 Removing the child will remove it from the Container, but it will keep it as an available object in the entity pool. Invoking pull, will simply reset it. 
 
-**Be sure that you properly initialize any data and variables in the init method of your objects.**
+Last but not least for your object to be "poolable" it must implement a `onResetEvent()` function that will allow to reset the object properly when pulled back from the object pool :
+
+```javascript
+class main extends somethingElse {
+    onResetEvent() {
+        // reset object specific properties
+        this.lifeBar = 100;
+    }
+}
+```
