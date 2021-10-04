@@ -2,7 +2,7 @@ This page list the public APIs change between melonJS release, and will provide 
 
 > melonJS uses [Semantic Versioning](https://semver.org), which means that only MAJOR version (e.g. 7.x.x) will introduce breaking API changes; nevertheless we always provide backward compatibility as much as possible by providing method [wrapping](https://github.com/melonjs/melonJS/blob/master/src/lang/deprecated.js) on public deprecated API(s). For any other MINOR or PATCH version, melonJS API provides seamless upgrade.
 
-# 8.0.x to 9.1.x (DEV Stable
+# 8.0.x to 9.1.x (Stable)
 * Tilemap: `me.levelDirector` has been renamed to `me.level`, together with the functions `loadLevel()`, `reloadLevel()`, `nextLevel()` and `previousLevel`, respectively renamed to `load()`, `reload()`, `next()` and `previous()`
 * Shape: `translateV()` is now deprecated and available through a single `translate()` method accepting both numerals or vector as parameter(s)
 * Shape: `containsPoint()` and `containsPointV()` are now deprecated and available through a single `contains()` method accepting numerals, vector, or other similar shape object as parameter(s)
