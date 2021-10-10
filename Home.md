@@ -9,6 +9,7 @@ Welcome to the melonJS wiki, here you will find help, tutorial and documentation
 * [Boilerplate](https://github.com/melonjs/boilerplate) : When starting your own projects
 * [Code Snippets](https://github.com/melonjs/melonJS/wiki/Code-Snippets) : a collection of useful code snippets
 * [Upgrade Guide](https://github.com/melonjs/melonJS/wiki/Upgrade-Guide) : APIs change guideline when upgrading from a previous version
+* [Upgrade to melonJS 2](https://github.com/melonjs/melonJS/wiki/Upgrading-to-melonJS-2) : quick step by step how-to on upgrading to melonJS 2
 * [made with melonJS](https://github.com/melonjs/melonJS/wiki/made-with-melonJS) : a non exhaustive list of games and demos made with melonJS
 * [Forum Archive](https://groups.google.com/forum/#!forum/melonjs) : old melonJS forum archive
 
