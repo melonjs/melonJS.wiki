@@ -13,7 +13,7 @@ melonJS 2 is a modern version of the melonJS game engine and has been rebuilt al
 [Log] melonJS: me.levelDirector.loadLevel() is deprecated since version 9.0.0, please use me.level.load() (melonjs.js, line 1339)
 ````
 
-3. update to the ESM bundle `melonjs.module.js` of the legacy version of melonJS (9.x). To ease the change, we recommend to import 
+3. update to the ESM bundle `melonjs.module.js` of the legacy version of melonJS (9.x). To ease the change, we recommend to import everything (you can later refine import based on your class usage/needs)
 ````javascript
 import * as me from "https://cdn.jsdelivr.net/npm/melonjs@9/dist/melonjs-module.js";
 ````
