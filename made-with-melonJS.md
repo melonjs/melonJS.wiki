@@ -2,7 +2,7 @@ this page contains a non exhaustive list of games and demos that were made using
 
 ***
 ### SlayZ
-<img src="https://play-lh.googleusercontent.com/qXdqZ09U-Lw33gOCUXr91SHk13fzxmkdD1IPSj_PCY473Zbz_92c3SOecgnPKQaZGaxI=w1440-h620" width="240" align="right"/>
+<img src="https://play-lh.googleusercontent.com/qXdqZ09U-Lw33gOCUXr91SHk13fzxmkdD1IPSj_PCY473Zbz_92c3SOecgnPKQaZGaxI=w1440-h620" width="320" align="right"/>
 
 <br>
 
