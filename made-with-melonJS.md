@@ -16,6 +16,8 @@ Melon Jump is available on Messenger, mobile devices and web browser, for more i
 
 * Play it [here](https://melongaming.com/games/melonjump/)
 
+<br>
+
 ***
 ### Sushi Sekai
 <img src="https://play-lh.googleusercontent.com/3G_WD4qIUCvoDqATFuygIGNSg-14pNO7bhhILH-NmzyVU4FH6flIAScIRc63KnlMuYkY=w1440-h620" width="320" align="right"/>
