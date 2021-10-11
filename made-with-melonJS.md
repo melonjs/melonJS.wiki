@@ -17,7 +17,7 @@ Sushi Sekai is available on Messenger, mobile devices and web browser, for more 
 
 ***
 ### Slip Master
-<img src="https://user-images.githubusercontent.com/4033090/136773700-2aba0849-4841-473e-926b-ccea137bc998.png" width="160" align="right"/>
+<img src="https://play-lh.googleusercontent.com/hTNq6MEgr1K9rUHh6a_Tsnd4BTDhRR9CIj5JfyFIkoFi5Ljk1hxIjF_D5fD9Swzacg=w1440-h620" width="160" align="right"/>
 
 <br>
 
@@ -46,7 +46,7 @@ Garden invasion is available on Messenger, mobile devices and web browser, for m
 <br>
 <br>
 
-* ** Play it [here](https://www.melongaming.com/games/gardeninvasion/) ** 
+* Play it [here](https://www.melongaming.com/games/gardeninvasion/)
 
 <br>
 <br>
