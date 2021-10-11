@@ -1,6 +1,26 @@
 this page contains a non exhaustive list of games and demos that were made using melonJS (Commercial and non-Commercial). If you want to share you work with the library, feel free to modify this page and add your game!
 
 ***
+### Sushi Sekai
+<img src="https://play-lh.googleusercontent.com/3G_WD4qIUCvoDqATFuygIGNSg-14pNO7bhhILH-NmzyVU4FH6flIAScIRc63KnlMuYkY=w1440-h620" width="160" align="right"/>
+
+<br>
+
+this is a place u became waiters for serving sushi. Yota is a temperamental sushi shop owner, he likes to get drunk and always complains, so let's not mess with him and quickly give him what he wanted.
+
+Sushi Sekai is available on Messenger, mobile devices and web browser, for more information click [here](https://www.melongaming.com/en/Games)
+
+<br>
+<br>
+
+* Play it [here](https://www.melongaming.com/games/slipmaster/)
+
+<br>
+<br>
+<br>
+<br>
+
+***
 ### Slip Master
 <img src="https://user-images.githubusercontent.com/4033090/136773700-2aba0849-4841-473e-926b-ccea137bc998.png" width="160" align="right"/>
 
