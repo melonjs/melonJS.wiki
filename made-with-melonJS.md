@@ -15,13 +15,8 @@ Nerd Fight is Tap RPG Game where player build an army of nerds to fight against 
 
 Nerd Fight is available on Messenger, mobile devices and web browser, for more information click [here](https://www.melongaming.com/en/Games)
 
-<br>
-<br>
-<br>
 
 * Play it [here](https://www.melongaming.com/games/ne-fi/)
-
-<br>
 
 ***
 ### SlayZ
