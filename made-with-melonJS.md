@@ -1,6 +1,42 @@
 this page contains a non exhaustive list of games and demos that were made using melonJS (Commercial and non-Commercial). If you want to share you work with the library, feel free to modify this page and add your game!
 
 ***
+### SlayZ
+<img src="https://play-lh.googleusercontent.com/qXdqZ09U-Lw33gOCUXr91SHk13fzxmkdD1IPSj_PCY473Zbz_92c3SOecgnPKQaZGaxI=w1440-h620" width="240" align="right"/>
+
+<br>
+
+A newly found deadly virus has spread the globe, turn almost entirely human kind into walking undead; zombies. We must protect humanity at all cost. There’s no cure for the zombies, we must eliminate them. Slay the zombies before they kill us all. So buckle up, roll up your sleeve, reload the gun and shoot.
+
+Slayz is available on Messenger, mobile devices and web browser, for more information click [here](https://www.melongaming.com/en/Games)
+
+<br>
+<br>
+<br>
+
+* Play it [here](https://www.melongaming.com/games/slayz/)
+
+<br>
+
+***
+### 1000 Startups
+<img src="https://www.melongaming.com/Content/Images/game_1000startups.jpg" width="240" align="right"/>
+
+<br>
+
+A remake of the 1000 Startups Android games, using melonJS. 
+
+1000 Startups is available on Messenger, mobile devices and web browser, for more information click [here](https://www.melongaming.com/en/Games)
+
+<br>
+<br>
+<br>
+
+* Play it [here](https://www.melongaming.com/games/1k-startups/)
+
+<br>
+
+***
 ### Melon Jump
 <img src="https://play-lh.googleusercontent.com/nzGIlQnUAJP_PySd7lRI9tCw24uMJr5MWt6JPjbidp7hEZeD_LSAr6euOmMgRdOaigQ=w1440-h620" width="180" align="right"/><img src="https://play-lh.googleusercontent.com/JgvO38vBBhtHz45rFpzLwlrKQlIOG2yCWnvSNNR0-NfcQtrbiNCi2BrsE-UjVv8OEA=w1440-h620" width="180" align="right"/>
 
