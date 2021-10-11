@@ -16,6 +16,8 @@ Slayz is available on Messenger, mobile devices and web browser, for more inform
 
 * Play it [here](https://www.melongaming.com/games/slayz/)
 
+<br>
+
 ***
 ### 1000 Startups
 <img src="https://www.melongaming.com/Content/Images/game_1000startups.jpg" width="240" align="right"/>
