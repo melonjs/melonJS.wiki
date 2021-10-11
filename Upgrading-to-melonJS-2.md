@@ -79,7 +79,7 @@ class Smilie extends me.Sprite {
 };
 ````
 
-5. update to the latest version of melonJS (remove the `@9` version from the previous url) and you should be good to go with your game fully working !
+5. Once you updated all your class, update to the latest version of melonJS (remove the `@9` version from the previous url) and you should be good to go with your game fully working !
 ````javascript
 import * as me from "https://cdn.jsdelivr.net/npm/melonjs/dist/melonjs-module.js";
 ````
