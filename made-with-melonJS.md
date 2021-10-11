@@ -11,7 +11,7 @@ Defend your garden in this thrilling revisited whack-a-mole game  !
 <br>
 <br>
 
-* **Play it here :** https://www.melongaming.com/en/Games
+* **Play it [here](https://www.melongaming.com/games/gardeninvasion/) :** 
 
 <br>
 <br>
