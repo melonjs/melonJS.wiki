@@ -7,6 +7,7 @@ this page contains a non exhaustive list of games and demos that were made using
 <br>
 
 Be the hero and collect all the underwear you can !
+Slip Master is available on Messenger, mobile devices and web browser, for more information click [here](https://www.melongaming.com/en/Games)
 
 <br>
 <br>
@@ -23,7 +24,8 @@ Be the hero and collect all the underwear you can !
 
 <br>
 
-Defend your garden in this thrilling revisited whack-a-mole game  !
+Defend your garden in this thrilling revisited whack-a-mole game !
+Garden invasion is available on Messenger, mobile devices and web browser, for more information click [here](https://www.melongaming.com/en/Games)
  
 <br>
 <br>
