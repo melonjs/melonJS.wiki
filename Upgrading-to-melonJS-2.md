@@ -10,7 +10,7 @@ melonJS 2 is a modern version of the melonJS game engine and has been rebuilt al
 
 1. Upgrade to the latest version of the legacy version of melonJS by following the upgrade guide : https://github.com/melonjs/melonJS/wiki/Upgrade-Guide#80x-to-91x-stable
 
-2. track down the console.log for warning message about deprecated APIs, for example, here below there is a warning about the `levelLoad` method (again refer to the the upgrade Guide on how to remove the deprecation warnings)
+2. track down the console.log for warning message about deprecated APIs, for example, here below there is a warning about the `levelLoad` method (the console warning is supposed to be self-explanatory but you can also refer to the the upgrade Guide on how to remove the deprecation warnings)
 ````javascript
 [Log] melonJS v9.1.2 | http://melonjs.org (melonjs.js, line 31686)
 [Log] CANVAS renderer | Web Audio | pixel ratio 2 | desktop | landscape | en-SG (melonjs.js, line 31812)
