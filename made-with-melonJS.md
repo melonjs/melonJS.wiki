@@ -1,6 +1,23 @@
 this page contains a non exhaustive list of games and demos that were made using melonJS (Commercial and non-Commercial). If you want to share you work with the library, feel free to modify this page and add your game!
 
 ***
+### Slip Master
+<img src="https://www.melongaming.com/Content/Images/game_sm.png" width="240" align="right"/>
+
+<br>
+
+Be the hero and collect all the underwear you can !
+
+<br>
+<br>
+
+* **Play it [here](https://www.melongaming.com/games/slipmaster/) ** 
+
+<br>
+<br>
+<br>
+
+***
 ### Garden Invasion
 <img src="https://www.melongaming.com/Content/Images/games2.jpg" width="240" align="right"/>
 
