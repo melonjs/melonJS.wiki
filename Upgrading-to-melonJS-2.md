@@ -18,10 +18,12 @@ melonJS 2 is a modern version of the melonJS game engine and has been rebuilt al
 [Log] melonJS: me.levelDirector.loadLevel() is deprecated since version 9.0.0, please use me.level.load() (melonjs.js, line 1339)
 ````
 
-3. update to the ESM bundle `melonjs.module.js` of the legacy version of melonJS (9.x). To ease the change, we recommend to import everything (you can later refine import based on your class usage/needs)
+3. update to the ESM bundle `melonjs.module.js` of the legacy version of melonJS (9.x), this bundle still use Jay Inheritance mechanism but is bundled as a standard ES6 module. To ease the change from the previous ES5 UMD Bundle, we recommend to import everything (you can later refine import based on your class usage/needs).
 ````javascript
 import * as me from "https://cdn.jsdelivr.net/npm/melonjs@9/dist/melonjs-module.js";
 ````
+> Note: there is no default export for melonJS, the proper way to export it here is using `me` as export name (this is just for the migration guide, later feel free to use whatever is suitable for you).
+
 be aware as well that your index.html has to be changed, where before you had something like below :
 ````html
 <div id="screen"></div>
