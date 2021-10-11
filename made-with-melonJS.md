@@ -1,6 +1,21 @@
 this page contains a non exhaustive list of games and demos that were made using melonJS (Commercial and non-Commercial). If you want to share you work with the library, feel free to modify this page and add your game!
 
 ***
+### Melon Jump
+<img src="https://play-lh.googleusercontent.com/JgvO38vBBhtHz45rFpzLwlrKQlIOG2yCWnvSNNR0-NfcQtrbiNCi2BrsE-UjVv8OEA=w1440-h620" width="320" align="right"/><img src="https://play-lh.googleusercontent.com/nzGIlQnUAJP_PySd7lRI9tCw24uMJr5MWt6JPjbidp7hEZeD_LSAr6euOmMgRdOaigQ=w1440-h620" width="320" align="right"/>
+
+<br>
+
+Jump, jump, jump ! jump the highest and beat the high score !
+
+Melon Jump is available on Messenger, mobile devices and web browser, for more information click [here](https://www.melongaming.com/en/Games)
+
+<br>
+<br>
+
+* Play it [here](https://melongaming.com/games/melonjump/)
+
+***
 ### Sushi Sekai
 <img src="https://play-lh.googleusercontent.com/3G_WD4qIUCvoDqATFuygIGNSg-14pNO7bhhILH-NmzyVU4FH6flIAScIRc63KnlMuYkY=w1440-h620" width="320" align="right"/>
 
