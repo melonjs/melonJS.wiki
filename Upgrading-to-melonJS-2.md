@@ -1,7 +1,13 @@
 [Work in Progress]
+# Introduction
 
 melonJS 2 is a modern version of the melonJS game engine and has been rebuilt almost entirely using ES6 class, inheritance and semantic. Moving straight away from the legacy version (using ES5 and Jay Inheritance) will definitely break your game and the below guide provide step by step instruction on how to experience a smooth transition to melonJS 2.
 
+>Note: For the sake of clarity, here below is the corresponding version(s) for both the legacy version of melonJS and melonJS 2 : 
+>- melonJS "legacy" : version 9.x and below 
+>- melonJS 2 : version 10.0 and higher
+
+# Step By Step guide :
 
 1. Upgrade to the latest version of the legacy version of melonJS by following the upgrade guide : https://github.com/melonjs/melonJS/wiki/Upgrade-Guide#80x-to-91x-stable
 
@@ -51,6 +57,7 @@ class Smilie extends me.Sprite {
 import * as me from "https://cdn.jsdelivr.net/npm/melonjs/dist/melonjs-module.js";
 ````
 
+# Final note
 Additionally you might want to check on the new boilerplate that is now based on webpack and offers built-in feature such as tree-shaking and transpiring to allow deployment (compatibility) with es5 only browsers : https://github.com/melonjs/es6-boilerplate
 
 
