@@ -76,7 +76,7 @@ class Smilie extends me.Sprite {
     }
     update(dt) {
         ....
-        super.update();
+        super.update(dt);
     }
 };
 
