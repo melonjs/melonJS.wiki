@@ -20,9 +20,6 @@ Slip Master is available on Messenger, mobile devices and web browser, for more 
 <br>
 <br>
 <br>
-<br>
-<br>
-<br>
 
 ***
 ### Garden Invasion
