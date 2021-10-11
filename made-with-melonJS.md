@@ -2,7 +2,7 @@ this page contains a non exhaustive list of games and demos that were made using
 
 ***
 ### Slip Master
-<img src="https://user-images.githubusercontent.com/4033090/136773700-2aba0849-4841-473e-926b-ccea137bc998.png" width="120" align="right"/>
+<img src="https://user-images.githubusercontent.com/4033090/136773700-2aba0849-4841-473e-926b-ccea137bc998.png" width="160" align="right"/>
 
 <br>
 
