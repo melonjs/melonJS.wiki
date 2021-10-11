@@ -92,5 +92,4 @@ and opening the console again, you should now have this being displayed :
 # Final note
 Additionally you might want to check on the new boilerplate that is now based on webpack and offers built-in feature such as tree-shaking and transpiring to allow deployment (compatibility) with es5 only browsers : https://github.com/melonjs/es6-boilerplate
 
-
-
+if you have questions, or comments on this small guide, the easiest these days is to contact us on [Discord](https://discord.gg/aur7JMk). 
