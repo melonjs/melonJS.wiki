@@ -2,7 +2,7 @@ this page contains a non exhaustive list of games and demos that were made using
 
 ***
 ### Slip Master
-<img src="https://www.melongaming.com/Content/Images/game_sm.png" width="240" align="right"/>
+<img src="https://user-images.githubusercontent.com/4033090/136773700-2aba0849-4841-473e-926b-ccea137bc998.png" width="240" align="right"/>
 
 <br>
 
@@ -12,7 +12,7 @@ Slip Master is available on Messenger, mobile devices and web browser, for more 
 <br>
 <br>
 
-* **Play it [here](https://www.melongaming.com/games/slipmaster/) ** 
+* ** Play it [here](https://www.melongaming.com/games/slipmaster/) ** 
 
 <br>
 <br>
@@ -30,7 +30,7 @@ Garden invasion is available on Messenger, mobile devices and web browser, for m
 <br>
 <br>
 
-* **Play it [here](https://www.melongaming.com/games/gardeninvasion/) ** 
+* ** Play it [here](https://www.melongaming.com/games/gardeninvasion/) ** 
 
 <br>
 <br>
