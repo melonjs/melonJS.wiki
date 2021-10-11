@@ -1,7 +1,7 @@
 [Work in Progress]
 # Introduction
 
-melonJS 2 is a modern version of the melonJS game engine and has been rebuilt almost entirely using ES6 class, inheritance and semantic. Moving straight away from the legacy version (using ES5 and Jay Inheritance) will definitely break your game and the below guide provide step by step instruction on how to experience a smooth transition to melonJS 2.
+melonJS 2 is a modern version of the melonJS game engine and has been rebuilt almost entirely using ES6 class, inheritance and semantic. Moving straight away from the legacy version (using ES5 and Jay Inheritance) will definitely break your game and the below guide aims to provide step by step instructions on how to experience a smooth transition to melonJS 2.
 
 >Note: For the sake of clarity, here below is the corresponding version(s) for both the legacy version of melonJS and melonJS 2 : 
 >- melonJS "legacy" : version 9.x and below 
@@ -55,6 +55,12 @@ class Smilie extends me.Sprite {
 5. update to the latest version of melonJS and you should be good to go with your game fully working !
 ````javascript
 import * as me from "https://cdn.jsdelivr.net/npm/melonjs/dist/melonjs-module.js";
+````
+and opening the console again, you should now have this being displayed :
+````javascript
+[Log] melonJS 2 (v10.0.0) | http://melonjs.org (melonjs.module.js, line 30359)
+[Log] WebGL2 renderer (Apple GPU) | Web Audio | pixel ratio 2 | desktop | landscape | en-SG (melonjs.module.js, line 30478)
+[Log] resolution: requested 800x600, got 1119x600 (melonjs.module.js, line 30486)
 ````
 
 # Final note
