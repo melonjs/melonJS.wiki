@@ -13,12 +13,7 @@ Sushi Sekai is available on Messenger, mobile devices and web browser, for more 
 <br>
 <br>
 
-* Play it [here](https://www.melongaming.com/games/slipmaster/)
-
-<br>
-<br>
-<br>
-<br>
+* Play it [here](https://www.melongaming.com/games/sushisekai/)
 
 ***
 ### Slip Master
