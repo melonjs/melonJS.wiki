@@ -2,7 +2,7 @@ this page contains a non exhaustive list of games and demos that were made using
 
 ***
 ### Melon Jump
-<img src="https://play-lh.googleusercontent.com/JgvO38vBBhtHz45rFpzLwlrKQlIOG2yCWnvSNNR0-NfcQtrbiNCi2BrsE-UjVv8OEA=w1440-h620" width="180" align="right"/><img src="https://play-lh.googleusercontent.com/nzGIlQnUAJP_PySd7lRI9tCw24uMJr5MWt6JPjbidp7hEZeD_LSAr6euOmMgRdOaigQ=w1440-h620" width="180" align="right"/>
+<img src="https://play-lh.googleusercontent.com/nzGIlQnUAJP_PySd7lRI9tCw24uMJr5MWt6JPjbidp7hEZeD_LSAr6euOmMgRdOaigQ=w1440-h620" width="180" align="right"/><img src="https://play-lh.googleusercontent.com/JgvO38vBBhtHz45rFpzLwlrKQlIOG2yCWnvSNNR0-NfcQtrbiNCi2BrsE-UjVv8OEA=w1440-h620" width="180" align="right"/>
 
 <br>
 
@@ -10,6 +10,7 @@ Jump, jump, jump ! jump the highest and beat the high score !
 
 Melon Jump is available on Messenger, mobile devices and web browser, for more information click [here](https://www.melongaming.com/en/Games)
 
+<br>
 <br>
 <br>
 
