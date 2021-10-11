@@ -2,7 +2,7 @@ this page contains a non exhaustive list of games and demos that were made using
 
 ***
 ### SlayZ
-<img src="https://play-lh.googleusercontent.com/qXdqZ09U-Lw33gOCUXr91SHk13fzxmkdD1IPSj_PCY473Zbz_92c3SOecgnPKQaZGaxI=w1440-h620" width="320" align="right"/>
+<img src="https://play-lh.googleusercontent.com/qXdqZ09U-Lw33gOCUXr91SHk13fzxmkdD1IPSj_PCY473Zbz_92c3SOecgnPKQaZGaxI=w1440-h620" width="480" align="right"/>
 
 <br>
 
@@ -15,8 +15,6 @@ Slayz is available on Messenger, mobile devices and web browser, for more inform
 <br>
 
 * Play it [here](https://www.melongaming.com/games/slayz/)
-
-<br>
 
 ***
 ### 1000 Startups
