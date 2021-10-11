@@ -2,7 +2,7 @@ this page contains a non exhaustive list of games and demos that were made using
 
 ***
 ### Sushi Sekai
-<img src="https://play-lh.googleusercontent.com/3G_WD4qIUCvoDqATFuygIGNSg-14pNO7bhhILH-NmzyVU4FH6flIAScIRc63KnlMuYkY=w1440-h620" width="160" align="right"/>
+<img src="https://play-lh.googleusercontent.com/3G_WD4qIUCvoDqATFuygIGNSg-14pNO7bhhILH-NmzyVU4FH6flIAScIRc63KnlMuYkY=w1440-h620" width="320" align="right"/>
 
 <br>
 
