@@ -23,7 +23,33 @@ melonJS 2 is a modern version of the melonJS game engine and has been rebuilt al
 ````javascript
 import * as me from "https://cdn.jsdelivr.net/npm/melonjs@9/dist/melonjs-module.js";
 ````
+be aware as well that your index.html has to be changed, where before you had something like below :
+````html
+<div id="screen"></div>
+<!-- melonJS Library -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/melonjs@9/dist/melonjs.js"></script>
+<!-- Game Scripts -->
+<script type="text/javascript" src="js/game.js"></script>
+<!-- Bootstrap -->
+<script type="text/javascript">
+    me.device.onReady(function onReady() {
+        game.onload();
+    });
+</script>
 
+````
+you should now only import melonJS directly from your script together with your own class definition (notice as well the script type that need to be changed to "module").
+````html
+<div id="screen"></div>
+<script type="module">
+    import { device } from 'https://cdn.jsdelivr.net/npm/melonjs@9/dist/melonjs-module.js';
+    import game from './js/game.js';
+
+    device.onReady(function onReady() {
+        game.onload();
+    });
+</script>
+````
 4. replace Jay inheritance by standard [ES6 Class definition/inheritance](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes)
 ````javascript
 var Smilie = me.Sprite.extend({
@@ -52,7 +78,7 @@ class Smilie extends me.Sprite {
 };
 ````
 
-5. update to the latest version of melonJS and you should be good to go with your game fully working !
+5. update to the latest version of melonJS (remove the `@9` version from the previous url) and you should be good to go with your game fully working !
 ````javascript
 import * as me from "https://cdn.jsdelivr.net/npm/melonjs/dist/melonjs-module.js";
 ````
