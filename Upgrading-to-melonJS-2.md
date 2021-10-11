@@ -64,6 +64,8 @@ var Smilie = me.Sprite.extend({
     }
 });
 
+game.Smilie = Smilie;
+
 ````
 now should become :
 ````javascript
@@ -77,6 +79,8 @@ class Smilie extends me.Sprite {
         super.update();
     }
 };
+
+export default Smilie;
 ````
 
 5. Once you updated all your class, update to the latest version of melonJS (remove the `@9` version from the previous url) and you should be good to go with your game fully working !
@@ -91,6 +95,6 @@ and opening the console again, you should now have this being displayed :
 ````
 
 # Final note
-Additionally you might want to check on the new boilerplate that is now based on webpack and offers built-in feature such as tree-shaking and transpiring to allow deployment (compatibility) with es5 only browsers : https://github.com/melonjs/es6-boilerplate
+Additionally you might want to check on the new boilerplate that is now based on webpack and offers built-in feature such as tree-shaking and transpiling to allow deployment (compatibility) with es5 only browsers : https://github.com/melonjs/es6-boilerplate
 
 if you have questions, or comments on this small guide, the easiest these days is to contact us on [Discord](https://discord.gg/aur7JMk). 
