@@ -1,6 +1,29 @@
 this page contains a non exhaustive list of games and demos that were made using melonJS (Commercial and non-Commercial). If you want to share you work with the library, feel free to modify this page and add your game!
 
 ***
+### Nerd Fight
+<img src="https://play-lh.googleusercontent.com/diXWPhIE_lLeMs7uk5gAFFzSqCQjEv4LrCGmFKRt60d7E7pJ6sZIkxm1Ii4dttY90w=w1440-h620" width="480" align="right"/>
+
+<br>
+
+Nerd Fight is Tap RPG Game where player build an army of nerds to fight against bullies. 
+
+-Reach the highest stage possible in Campaign Mode
+-Fight bullies and race against the time in Time Attack Mode
+-8 nerds and 32 skins to collect
+
+
+Nerd Fight is available on Messenger, mobile devices and web browser, for more information click [here](https://www.melongaming.com/en/Games)
+
+<br>
+<br>
+<br>
+
+* Play it [here](https://www.melongaming.com/games/ne-fi/)
+
+<br>
+
+***
 ### SlayZ
 <img src="https://play-lh.googleusercontent.com/qXdqZ09U-Lw33gOCUXr91SHk13fzxmkdD1IPSj_PCY473Zbz_92c3SOecgnPKQaZGaxI=w1440-h620" width="480" align="right"/>
 
