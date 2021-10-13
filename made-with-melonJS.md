@@ -2,7 +2,8 @@ this page contains a non exhaustive list of games and demos that were made using
 
 ***
 ### The Covid-19 Game
-<img src="https://lh3.googleusercontent.com/5TrcjPysMV_DUyMR2FlEwDIOe1Ay4NbN4WTclf1Lvb9N71Twuk4gHqWMlq-D7gZ4Mg=h150" width="480" align="right"/>
+<img src="https://play-lh.googleusercontent.com/N3NjAAsMlazVP_AkDIFukZRIKvXwccDPspK_D5sgkueX7z1KJ_JdXlTVPzgXm2zWlg=w1440-h620" width="160" align="right"/><img src="https://play-lh.googleusercontent.com/0HXofCzl9-K6w69k2NEnrm5IjEU5iiEfY8PA88TOPW7MN8Ej4iolZqKbm8pPTqsT2Q=w1440-h620" width="160" align="right"/>
+
 
 <br>
 
