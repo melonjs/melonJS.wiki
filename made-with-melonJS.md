@@ -15,7 +15,7 @@ The COVID-19 Game is known as The Viral Game on Android due to Google Play's cur
 
 
 
-* More information, download it or play it [here](https://customautosys.com/products/games/the%20covid-19%20game)
+* For More information, or to download or play it click [here](https://customautosys.com/products/games/the%20covid-19%20game)
 
 <br>
 
