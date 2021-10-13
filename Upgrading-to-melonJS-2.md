@@ -83,11 +83,49 @@ class Smilie extends me.Sprite {
 export default Smilie;
 ````
 
-5. Once you updated all your class, update to the latest version of melonJS (remove the `@9` version from the previous url) and you should be good to go with your game fully working !
+5. Once you updated all your class, it's time to actually update to the latest "melonJS 2" version (remove the `@9` version from the previous url). 
 ````javascript
 import * as me from "https://cdn.jsdelivr.net/npm/melonjs/dist/melonjs-module.js";
 ````
-and opening the console again, you should now have this being displayed :
+
+6. Update your physic implementation ! melonJS 2 will now update your physic body and check for collision automatically, which means that were previously you had this logic in your update method :
+````javascript
+class Smilie extends me.Sprite {
+    constructor(x, y, image) {
+        super(x, y, image);
+        ....
+    }
+    update(dt) {
+        // check for key press and adjust body force accordingly
+        ....
+        
+        // apply physics to the body (this moves the entity)
+        this.body.update(dt);
+        
+        // check for collision against other object
+        me.collision.check(this);
+        
+        return super.update(dt);
+    }
+};
+````
+you should now remove the call to both `this.body.update(dt);` and `me.collision.check(this);` :
+````javascript
+class Smilie extends me.Sprite {
+    constructor(x, y, image) {
+        super(x, y, image);
+        ....
+    }
+    update(dt) {
+        // check for key press and adjust body force accordingly
+        ....
+        return super.update(dt);
+    }
+};
+````
+> Note: with collision being check for all active dynamic bodies, [collision masks](http://melonjs.github.io/melonJS/docs/me.Body.html#.setCollisionMask) should really be used to optimise collision in your games, and prevent unnecessary check between objects (e.g. you do not want your NPC or Enemy to check for collision with each others)
+
+7. and now you should be done, double check it's all working by opening the console again, you should now have this being displayed, with no warning or error messages :
 ````javascript
 [Log] melonJS 2 (v10.0.0) | http://melonjs.org (melonjs.module.js, line 30359)
 [Log] WebGL2 renderer (Apple GPU) | Web Audio | pixel ratio 2 | desktop | landscape | en-SG (melonjs.module.js, line 30478)
