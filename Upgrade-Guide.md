@@ -4,8 +4,9 @@ This page list the public APIs change between melonJS release, and will provide 
 
 # 9.1.x to 10.0.0 (Dev)
 https://github.com/melonjs/melonJS/wiki/Upgrading-to-melonJS-2
-* as 10.0 marks the release of melonJS2, that is now fully ES6 compliant, all deprecated from previous versions have been removed
-* `me.timer.lastUpdate` has been moved to `me.game.lastUpdate`
+* as 10.0 marks the release of melonJS2, that is now fully ES6 compliant, all deprecated API and method from previous "legacy" versions have been removed
+* Core : `me.timer.lastUpdate` has been moved to `me.game.lastUpdate`
+* Physic : physic body update and collision check is now automatically done through the world simulation update loop (see the specific wiki entry on upgrading to melonJS 2)
 
 # 8.0.x to 9.1.x (Stable)
 * Tilemap: `me.levelDirector` has been renamed to `me.level`, together with the functions `loadLevel()`, `reloadLevel()`, `nextLevel()` and `previousLevel`, respectively renamed to `load()`, `reload()`, `next()` and `previous()`
