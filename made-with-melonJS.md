@@ -1,6 +1,24 @@
 this page contains a non exhaustive list of games and demos that were made using melonJS (Commercial and non-Commercial). If you want to share you work with the library, feel free to modify this page and add your game!
 
 ***
+### The Covid-19 Game
+<img src="https://lh3.googleusercontent.com/5TrcjPysMV_DUyMR2FlEwDIOe1Ay4NbN4WTclf1Lvb9N71Twuk4gHqWMlq-D7gZ4Mg=h150" width="480" align="right"/>
+
+<br>
+
+Humanity is facing an unprecedented threat. The world is plagued by invisible enemies, namely, the unholy trinity of SARS, MERS & COVID-19. The people of the world are uniting like never before to battle the evil forces of the Viruses.
+
+You are the leader of the red & white blood cells in the body. You must command the blood cells well to defeat the viruses of SARS, MERS & COVID-19. Your life depends on it! You will be given some time to prepare before the Viruses invade the body. Once they start invading the body, destroy all Viruses to win.
+
+The COVID-19 Game is known as The Viral Game on Android due to Google Play's current policy of not allowing apps containing the keyword "COVID-19" to be published unless they are developed by government organisations.
+
+
+
+* More information, download it or play it [here](https://customautosys.com/products/games/the%20covid-19%20game)
+
+<br>
+
+***
 ### Nerd Fight
 <img src="https://play-lh.googleusercontent.com/diXWPhIE_lLeMs7uk5gAFFzSqCQjEv4LrCGmFKRt60d7E7pJ6sZIkxm1Ii4dttY90w=w1440-h620" width="480" align="right"/>
 
