@@ -88,7 +88,7 @@ export default Smilie;
 import * as me from "https://cdn.jsdelivr.net/npm/melonjs/dist/melonjs-module.js";
 ````
 
-6. Update your physic implementation ! melonJS 2 will now update your physic body and check for collision automatically, which means that were previously you had this logic in your update method :
+6. Update your physic implementation ! melonJS 2 will now update your physic body and check for collision automatically, which means that where previously you had this logic in your update method :
 ````javascript
 class Smilie extends me.Sprite {
     constructor(x, y, image) {
