@@ -7,7 +7,7 @@ https://github.com/melonjs/melonJS/wiki/Upgrading-to-melonJS-2
 * as 10.0 marks the release of melonJS2, that is now fully ES6 compliant, all deprecated API and method from previous "legacy" versions have been removed
 * Core : `me.timer.lastUpdate` has been moved to `me.game.lastUpdate`
 * Physic : physic body update and collision check is now automatically done through the world simulation update loop (see the specific wiki entry on upgrading to melonJS 2)
-* Event : minPubSub event based implementation has been replaced by a nodeJS event emitter implementation, with `me.event.publish`, `me.event.subscribe` and `me.event.unsubscribe` being replaced respectively by `me.event.emit`, `me.event.on` (or `me.event.once`) and `me.event.off`. 
+* Event : minPubSub event based implementation has been replaced by a nodeJS event emitter implementation, with `me.event.publish()`, `me.event.subscribe()` and `me.event.unsubscribe()` being replaced respectively by `me.event.emit()`, `me.event.on()` (or `me.event.once()`) and `me.event.off()`. 
 
 # 8.0.x to 9.1.x (Stable)
 * Tilemap: `me.levelDirector` has been renamed to `me.level`, together with the functions `loadLevel()`, `reloadLevel()`, `nextLevel()` and `previousLevel`, respectively renamed to `load()`, `reload()`, `next()` and `previous()`
