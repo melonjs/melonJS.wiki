@@ -2,7 +2,7 @@ This page list the public APIs change between melonJS release, and will provide 
 
 > melonJS uses [Semantic Versioning](https://semver.org), which means that only MAJOR version (e.g. 7.x.x) will introduce breaking API changes; nevertheless we always provide backward compatibility as much as possible by providing method [wrapping](https://github.com/melonjs/melonJS/blob/master/src/lang/deprecated.js) on public deprecated API(s). For any other MINOR or PATCH version, melonJS API provides seamless upgrade.
 
-# 9.1.x to 10.0.0 (Dev)
+# 9.1.x to 10.0.0 (Stable)
 https://github.com/melonjs/melonJS/wiki/Upgrading-to-melonJS-2
 * as 10.0 marks the release of melonJS2, that is now fully ES6 compliant, all deprecated API and method from previous "legacy" versions have been removed
 * Core : `me.timer.lastUpdate` has been moved to `me.game.lastUpdate`
