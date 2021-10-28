@@ -12,22 +12,27 @@ The details for the Renderable class can be found here: <http://melonjs.github.i
 A really simple implementation of a renderable can be done as follows:
 
 ```javascript
-    var myRenderable = me.Renderable.extend({
-        init : function() {
-            // position, width, height
-            this._super(me.Renderable, "init", [100, 100, 50, 50]);
+    import * as me from 'melonjs/dist/melonjs.module.js';
+
+    class MyRenderable extends me.Renderable {
+        constructor() {
+            // x, y, width, height
+            super(100, 100, 50, 50);
+
+            // set the depth of the renderable
             this.z = 100;
-        },
+        }
 
-        update : function() {
+        update(dt) {
+            // don't redraw this item
             return false;
-        },
+        }
 
-        draw : function(renderer) {
+        draw(renderer) {
             renderer.setColor('#000');
             renderer.fillRect(this.pos.x, this.pos.y, this.width, this.height);
         }
-    });
+    };
     me.game.world.addChild(new myRenderable());
 ```
 To explain the details, the extend is called. The init function is used as a constructor. The `_super` init is implemented by `me.Rect`, which accepts a `me.Vector2d` for the position, and integers for the width & height. The draw method simply uses the passed canvas context to draw a simple rectangle. The update returns false, as nothing needs to be processed for that object, since in this case it is not colliding with anything, nor moving.
