@@ -31,10 +31,11 @@ MelonJS handles resources such as images, and map data by storing it in a single
 
 To make it easy for you on handling your resources, melonJS allows you to load them all at once. This is done by first setting your callback function:
 
+````javascript
     me.loader.onload = function() {
       // code
     }
-
+````
 Then telling melon to load the resources:
 
     me.loader.preload(game.resources);
