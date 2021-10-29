@@ -59,7 +59,7 @@ The types currently supported are:
 **xml** Similar to the JSON type, this can be used to load an XML data file.
 
 
-### Load Resources Later
+### Load Resources Later or Lazy Loading
 
 If you need to load a single resource after the fact, or load asset individually for lazy loading, you can do so by using the same hash that you would in the resources asset list, For example:
 
