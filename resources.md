@@ -1,4 +1,4 @@
-MelonJS handles resources such as images, and map data by storing it in a single hash. You can see an example from our [boilerplate](http://github.com/melonjs/boilerplate):
+MelonJS handles resources such as images, and map data by storing it in a single hash. You can see an example from our [boilerplate](https://github.com/melonjs/es6-boilerplate):
 
     game.resources = [
 
