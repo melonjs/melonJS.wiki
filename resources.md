@@ -1,6 +1,6 @@
 MelonJS handles resources such as images, and map data by storing it in a single hash. You can see an example from our [boilerplate](https://github.com/melonjs/es6-boilerplate):
 ````javascript
-game.resources = [
+const resources = [
 
   /* Graphics.
    * @example
@@ -38,7 +38,7 @@ me.loader.onload = function() {
 ````
 Then telling melon to load the resources:
 ````javascript
-me.loader.preload(game.resources);
+me.loader.preload(resources);
 // display the loading screen
 me.state.change(me.state.LOADING);
 ````
