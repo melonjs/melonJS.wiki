@@ -35,7 +35,7 @@ A really simple implementation of a renderable can be done as follows:
     };
     me.game.world.addChild(new myRenderable());
 ```
-To explain the details, the extend is called. The init function is used as a constructor. The `_super` init is implemented by `me.Rect`, which accepts a `me.Vector2d` for the position, and integers for the width & height. The draw method simply uses the passed canvas context to draw a simple rectangle. The update returns false, as nothing needs to be processed for that object, since in this case it is not colliding with anything, nor moving.
+To explain the details, the constructor is calling the parent one passing the default position, and dimension. The draw method simply uses the passed canvas context to draw a simple rectangle. The update returns false, as nothing needs to be processed for that object, since in this case it is not colliding with anything, nor moving.
 
 ### Sprite
 
