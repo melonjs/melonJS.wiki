@@ -29,16 +29,9 @@ const resources = [
    */
 ];
 ````
-To make it easy for you on handling your resources, melonJS allows you to load them all at once. This is done by first setting your callback function:
-
+To make it easy for you on handling your resources, melonJS allows you to load them all at once. This is done by calling the `me.loader.preload` method, specifying the list of assets to be preloaded and a callback for when everything is ready :
 ````javascript
-me.loader.onload = function() {
-  // code
-}
-````
-Then telling melon to load the resources:
-````javascript
-me.loader.preload(resources);
+me.loader.preload(resources, this.loaded.bind(this));
 // display the loading screen
 me.state.change(me.state.LOADING);
 ````
@@ -68,8 +61,9 @@ The types currently supported are:
 
 ### Load Resources Later
 
-If you need to load a resource after the fact, you can do so by using the same hash that you would in the resources.js file. For example:
+If you need to load a single resource after the fact, or load asset individually for lazy loading, you can do so by using the same hash that you would in the resources asset list, For example:
 
-    me.loader.load({name: 'workstation', type: 'image', src: 'data/img/workstation.jpg'}, callback, errorcallback);
-
+````javascript
+me.loader.load({name: 'workstation', type: 'image', src: 'data/img/workstation.jpg'}, callback, errorcallback);
+````
 Much like the example there, you simply use the same options. Pass a callback to execute when the loading is done, and optionally provide a callback if the resource fails to load.
