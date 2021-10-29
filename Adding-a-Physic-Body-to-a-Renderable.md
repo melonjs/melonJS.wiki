@@ -10,4 +10,6 @@ myRenderable.body.addShape(new me.Rect(0, 0, myRenderable.width, myRenderable.he
 // configure max speed and friction
 myRenderable.body.setMaxVelocity(3, 15);
 myRenderable.body.setFriction(0.4, 0);
+// add a horizontal positive force (e.g. move it right)
+this.body.force.x = 3;
 ````
