@@ -14,4 +14,4 @@ myRenderable.body.setFriction(0.4, 0);
 this.body.force.x = 3;
 ````
 
-:Note>When using melonJS 10 and higher, melonJS will automatically update the body physic and check for collision with other object in the scene graph
+>Note:When using melonJS 10 and higher, melonJS will automatically update the body physic and check for collision with other object in the scene graph
