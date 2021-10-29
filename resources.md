@@ -1,47 +1,47 @@
 MelonJS handles resources such as images, and map data by storing it in a single hash. You can see an example from our [boilerplate](https://github.com/melonjs/es6-boilerplate):
+````javascript
+game.resources = [
 
-    game.resources = [
+  /* Graphics.
+   * @example
+   * {name: "example", type:"image", src: "data/img/example.png"},
+   */
 
-      /* Graphics.
-       * @example
-       * {name: "example", type:"image", src: "data/img/example.png"},
-       */
+  /* Atlases
+   * @example
+   * {name: "example_tps", type: "tps", src: "data/img/example_tps.json"},
+   */
 
-      /* Atlases
-       * @example
-       * {name: "example_tps", type: "tps", src: "data/img/example_tps.json"},
-       */
+  /* Maps.
+   * @example
+   * {name: "example01", type: "tmx", src: "data/map/example01.tmx"},
+   * {name: "example01", type: "tmx", src: "data/map/example01.json"},
+   */
 
-      /* Maps.
-       * @example
-       * {name: "example01", type: "tmx", src: "data/map/example01.tmx"},
-       * {name: "example01", type: "tmx", src: "data/map/example01.json"},
-        */
+  /* Background music.
+   * @example
+   * {name: "example_bgm", type: "audio", src: "data/bgm/", channel : 1},
+   */
 
-      /* Background music.
-       * @example
-       * {name: "example_bgm", type: "audio", src: "data/bgm/", channel : 1},
-       */
-
-      /* Sound effects.
-       * @example
-       * {name: "example_sfx", type: "audio", src: "data/sfx/", channel : 2}
-       */
-    ];
-
+  /* Sound effects.
+   * @example
+   * {name: "example_sfx", type: "audio", src: "data/sfx/", channel : 2}
+   */
+];
+````
 To make it easy for you on handling your resources, melonJS allows you to load them all at once. This is done by first setting your callback function:
 
 ````javascript
-    me.loader.onload = function() {
-      // code
-    }
+me.loader.onload = function() {
+  // code
+}
 ````
 Then telling melon to load the resources:
-
-    me.loader.preload(game.resources);
-    // display the loading screen
-    me.state.change(me.state.LOADING);
-
+````javascript
+me.loader.preload(game.resources);
+// display the loading screen
+me.state.change(me.state.LOADING);
+````
 Once the loading screen finishes, all your resources will be loaded. MelonJS uses AJAX requests to grab the file data, and will then parse the data. MelonJS will parse and load the data differently depending on the type specified.
 
 ### Resource Types
