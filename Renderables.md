@@ -35,7 +35,7 @@ A really simple implementation of a renderable can be done as follows:
     };
     me.game.world.addChild(new myRenderable());
 ```
-To explain the details, the constructor is calling the parent one passing the default position, and dimension. The draw method simply uses the passed canvas context to draw a simple rectangle. The update returns false, as nothing needs to be processed for that object, since in this case it is not colliding with anything, nor moving.
+To explain the details, the constructor is calling the parent one passing the default position, and dimension. The draw method simply uses the given reference to the active [renderer](https://melonjs.github.io/melonJS/docs/me.Renderer.html) to draw a simple rectangle. The update returns false, as nothing needs to be processed for that object, since in this case it is not colliding with anything, nor moving.
 
 ### Sprite
 
