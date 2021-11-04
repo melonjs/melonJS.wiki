@@ -24,7 +24,7 @@ Then drag & drop the directory containing your sprite images to the Sprites area
 After that use the file selection button to enter a Data file, name it `cityscene.json` and place it in the [img] folder (to follow the melonJS boilerplate structure), and do the same for the texture file by choosing `cityscene.png` in Texture file's file selector (also place it in the same folder).
 
 Recommended settings :
-- use "Power of Two" size for the texture, especially if you do plan to use the webGL renderer, to optimize the use of GPU memory
+- use "Power of Two" size for the texture (unless all devices you target are supporting WebGL2), to optimize the use of GPU memory
 - we recommend not to use texture rotation when possible (although this usually increases the final texture size), as it forces melonJS to apply a default rotation angle when drawing sprites and, based on how many sprites are to be displayed, can impact performance.
 
 Finally press the `Publish sprite sheet` button to create the sprite sheet, and we are done in TexturePacker !
@@ -94,7 +94,7 @@ me.game.world.addChild(background);
 
 Note that as the default settings in TexturePacker is to use `center` as the anchorPoint, we also set the default position for the background to the center of the screen, but you can of course change it to top-left or whatever you need, and change the default position accordingly (that would be `[0, 0]` if top-left coordinates are used for the anchor point).
 
-Also, note that melonJS 3.x provides an alternate and easier way of creating directly a [`me.Sprite`](http://melonjs.github.io/docs/me.Sprite.html) using a texture atlas, as shown below :
+Alternatively you can also create a [`me.Sprite`](http://melonjs.github.io/docs/me.Sprite.html) directly using a texture atlas, as shown below :
 
 ```javascript
 // add the Background with default position to the middle of the viewport
@@ -146,7 +146,7 @@ update : function (dt) {
     }
 
     // call the parent function
-    this._super(me.Entity, "update", [dt]);
+    super.update(dt);
 
     return true;
 }
