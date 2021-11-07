@@ -32,18 +32,18 @@ Now it's time to add the resulting JSON file to your resources list, I will call
 and finally it's time to use it to define the collision shape of your entity, which is easily done by calling the [`me.body.addShapesFromJSON()`](http://melonjs.github.io/docs/me.Body.html#addShapesFromJSON) function from your constructor :
 
 ````javascript
-myEntity = me.Entity.extend({
+myEntity extends me.Entity {
     /**
      * constructor
      */
-    init: function (x, y, settings) {
+    constructor(x, y, settings) {
         
         // ensure we do not create a default shape
         // (as we manually add it later)
         settings.shapes = [];
 
         // call the super constructor
-        this._super(me.Entity, 'init', [x, y, settings]);
+        super(me.Entity, 'init', [x, y, settings]);
 
         // add the "hotdog" shape(s) to the entity body
         this.body.addShapesFromJSON(me.loader.getJSON("shapesdef"), "hotdog");
@@ -51,7 +51,7 @@ myEntity = me.Entity.extend({
         // add the hotdog sprite
         this.renderable = new me.Sprite(0, 0, {image: me.loader.getImage("hotdog")});
     }
-});
+};
 ````
 and that's it !
 
