@@ -159,4 +159,4 @@ And voila !
 # Source code
 
 Full source code of this example is available in our repository at :
-https://github.com/melonjs/melonJS/tree/master/examples/texturepacker
+https://github.com/melonjs/examples/tree/master/examples/texturepacker/
