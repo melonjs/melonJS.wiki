@@ -171,7 +171,7 @@ class TextInput extends me.Renderable {
         $(me.video.getParent()).append(this.$input);
     }
 
-    destroy : function () {
+    onDestroyEvent : function () {
         this.$input.remove();
     }
 };
