@@ -149,6 +149,9 @@ Here's a class that implements a text input, using jQuery to simplify the code:
 ```javascript
 class TextInput extends me.Renderable {
     constructor(x, y, type, length) {
+ 
+        super(x, y, length, 16);
+
         this.$input = $('<input type="' + type + '" required>').css({
             "left" : x,
             "top" : y
