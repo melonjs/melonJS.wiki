@@ -147,8 +147,8 @@ The HTML form elements also provide pretty simple APIs to get and manipulate the
 Here's a class that implements a text input, using jQuery to simplify the code:
 
 ```javascript
-game.TextInput = me.Renderable.extend({
-    init : function (x, y, type, length) {
+class TextInput extends me.Renderable {
+    constructor(x, y, type, length) {
         this.$input = $('<input type="' + type + '" required>').css({
             "left" : x,
             "top" : y
@@ -165,13 +165,13 @@ game.TextInput = me.Renderable.extend({
             break;
         }
 
-        $(me.video.getWrapper()).append(this.$input);
-    },
+        $(me.video.getParent()).append(this.$input);
+    }
 
     destroy : function () {
         this.$input.remove();
     }
-});
+};
 ```
 
 The real magic comes from using CSS to position the elements as expected within the viewport:
