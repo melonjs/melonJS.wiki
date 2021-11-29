@@ -11,7 +11,6 @@
 
 
 ### <a name="optimization"></a> **1. How to optimize your game for performance :**
-  * Try a lower fps rate. Does your game really require 60fps?
   * For tile maps, make sure to use a [rendering method](http://melonjs.github.io/melonJS/docs/me.sys.html#preRender) adapted to your game, enabling it per layer (layers with sparse tiles should not have the pre rendering enabled). Layers with very few tiles draw faster dynamically, because only a few small draw operations occur, instead of one giant draw operation using mostly invisible pixels (context.drawImage() is not optimized for invisible pixels).
   * Enabling [double buffering](http://melonjs.github.io/melonJS/docs/me.video.html#init) could help as well to decrease the amount of draw operations (works entirely with an off-DOM canvas and it is copied to the visible canvas at the end of the rendering cycle).
   * Using [Object Pooling](http://melonjs.github.io/melonJS/docs/me.pool.html) will help reducing memory usage by reusing object and lowering the use of garbage collector.
@@ -25,7 +24,9 @@
   * Avoid using the me.Text class more than necessary during in-game ; and rather use [`BitmapText`](http://melonjs.github.io/melonJS/docs/me.BitmapText.html), especially when using WebGL.
   * There are a ton of good programming practices you can follow that will avoid unnecessary calculations. For example, it is faster to check an object property directly: `if (this.last_animation === "walk")` than it is to call a function that provides the same information: `if (this.isCurrentAnimation("walk"))`
   * Avoid `Number.prototype.degToRad()` and friends - use radians directly to express rotation angles. For example, a full turn is always `Math.PI * 2`, a half turn is `Math.PI`, a quarter turn is `Math.PI * 0.5`, etc.
+  * Try a lower fps rate. Does your game really require 60fps?
   * Use the Chrome JavaScript profiler or similar to locate problem areas.
+
 
 ***
 
