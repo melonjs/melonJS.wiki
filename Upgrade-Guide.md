@@ -21,7 +21,7 @@ Legacy Version
 * Shape: `containsPoint()` and `containsPointV()` are now deprecated and available through a single `contains()` method accepting numerals, vector, or other similar shape object as parameter(s)
 * Container: following the rewrite of bound management in the 9.0 version, `childBounds` is now deprecated. If you need to access the Container bounds object, use the `getBounds()` methods as for any other renderable object.
 * Renderer : WebGL2 is now the default mode when using the WebGL renderer (use `preferWebGL1 = true` when calling [me.video.init](http://melonjs.github.io/melonJS/docs/me.video.html#.init) if you need to force WebGL1)
-* Entity: me.CollectableEntity and me.LevelEntity are now deprecated and replaced respectively by more generic [`me.Collectable`](https://melonjs.github.io/melonJS/docs/me.Collectable.html) and [`me.Trigger`](https://melonjs.github.io/melonJS/docs/me.Trigger.html) objects that do not extend me.Entity anymore
+* Entity: `me.CollectableEntity` and `me.LevelEntity` are now deprecated and replaced respectively by more generic [`me.Collectable`](https://melonjs.github.io/melonJS/docs/me.Collectable.html) and [`me.Trigger`](https://melonjs.github.io/melonJS/docs/me.Trigger.html) objects that do not extend me.Entity anymore
 * `me.video.getWrapper()` has been renamed to [`me.video.getParent()`](http://melonjs.github.io/melonJS/docs/me.video.html#.getParent)
 
 # 7.1.x to 8.0.x (Stable)
