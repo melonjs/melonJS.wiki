@@ -8,7 +8,7 @@ melonJS 2 (ES6) Version
 >Note: As the initial 10.0 version marks the release of melonJS2, that is now fully ES6 compliant, all deprecated API and method from previous "legacy" versions (9.x and lower) have been removed. see as well [here](https://github.com/melonjs/melonJS/wiki/Upgrading-to-melonJS-2) for a dedicated upgrading guide from Legacy version of melonJS to melonJS 2
 
 # 9.1.x to 10.0.x (Stable)
-* Core : `me.timer.lastUpdate` has been moved to `me.game.lastUpdate`
+* Core : `me.timer.lastUpdate` has been moved to [`me.game.lastUpdate`](http://melonjs.github.io/melonJS/docs/me.game.html#.lastUpdate)
 * Physic : physic body update and collision check is now automatically done through the world simulation update loop (see the specific wiki entry on upgrading to melonJS 2)
 * Event : minPubSub event based implementation has been replaced by a nodeJS event emitter based implementation, with `me.event.publish()`, `me.event.subscribe()` and `me.event.unsubscribe()` being replaced respectively by [`me.event.emit()`](https://melonjs.github.io/melonJS/docs/me.event.html#.emit), [`me.event.on()`](https://melonjs.github.io/melonJS/docs/me.event.html#.on) (or [`me.event.once()`](https://melonjs.github.io/melonJS/docs/me.event.html#.once)) and [`me.event.off()`](https://melonjs.github.io/melonJS/docs/me.event.html#.off). 
 
