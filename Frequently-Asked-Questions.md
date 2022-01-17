@@ -145,7 +145,7 @@ The HTML form elements also provide pretty simple APIs to get and manipulate the
 Here's a class that implements a text input, using jQuery to simplify the code:
 
 ```javascript
-class TextInput extends me.Renderable {
+class TextInput extends Renderable {
     constructor(x, y, type, length) {
  
         super(x, y, length, 16);
