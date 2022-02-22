@@ -24,7 +24,7 @@ There is a near complete [Tiled Map](https://www.mapeditor.org) integration with
 
 ## Framework Workflow
 
-When you initialize melonjs via `me.video.init`, it sets up the camera, the world object (an instance of `me.Container`), and the game loop.
+When you initialize melonjs via `me.video.init`, it sets up the camera, the world object (an instance of [`me.World`](http://melonjs.github.io/melonJS/docs/me.World.html)), and the game loop.
 
 Since melonJS is an HTML5 game engine, it depends on the `requestAnimationFrame` function that modern browsers provide. [Mozilla Developer Network](https://developer.mozilla.org/en-US/docs/Web/API/window.requestAnimationFrame?redirectlocale=en-US&redirectslug=DOM%2Fwindow.requestAnimationFrame) covers the details on the function pretty well, but the short of it is that the requestAnimationFrame tries to run at 60 frames per second. It accepts a function to execute each time a frame runs. So with melon, we tell it to update the game objects as we have defined and to execute all the draw calls.
 
