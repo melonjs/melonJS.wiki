@@ -1,6 +1,6 @@
 MelonJS handles resources such as images, and map data by storing it in a single hash. You can see an example from our [boilerplate](https://github.com/melonjs/es6-boilerplate/blob/main/src/manifest.js):
 ````javascript
-const resources = [
+const DataManifest = [
 
   /* Graphics.
    * @example
@@ -28,6 +28,7 @@ const resources = [
    * {name: "example_sfx", type: "audio", src: "data/sfx/", channel : 2}
    */
 ];
+export default DataManifest;
 ````
 To make it easy for you on handling your resources, melonJS allows you to load them all at once. This is done by calling the `me.loader.preload` method, specifying the list of assets to be preloaded and a callback for when everything is ready :
 ````javascript
