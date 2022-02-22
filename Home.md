@@ -38,7 +38,7 @@ Welcome to the melonJS wiki, here you will find help, tutorial and documentation
 * [melonJS Particle Studio Editor](https://melonjs.github.io/examples/particles/) : Visual Particle Editor for melonJS
 * [How to configure Shoebox for melonJS](wiki/shoebox)
 * [How to use TexturePacker with melonJS](wiki/How-to-use-Texture-Atlas-with-TexturePacker)
-* [Using sprite sheets in melonJS](https://www.codeandweb.com/blog/2015/11/08/using-sprite-sheets-with-melonjs-tutorial) (by [codeandweb](https://www.codeandweb.com))
+* [Using sprite sheets in melonJS](https://www.codeandweb.com/texturepacker/tutorials/melonjs) (by [codeandweb](https://www.codeandweb.com))
 * [How to load PhysicEditor shapes into your melonjs project](wiki/How-to-load-PhysicEditor-Shapes-into-your-project)
 * [How to generate and use Bitmap Font in melonJS](wiki/How-to-generate-and-use-Bitmap-Font-in-melonJS)
 
