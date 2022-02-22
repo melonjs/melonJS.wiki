@@ -37,7 +37,7 @@ The container update function goes through a couple checks before updating the c
 1. Will skip the update if the game state is set to paused, and the object is not set to update when paused.
 2. The object must be either in viewport, floating or set to alwaysUpdate.
 
-Delta time since the last frame (or last update) is passed to the update call. The update method is expected to return a boolean or a falsey value. The update return value tells the engine if the particular object should be re-drawn. It is a good practice to only return true from your update methods when you absolutely need to, such as having your entity fall (`this.body.vel.x !== 0`) due to gravity. The tutorial mentions this with the HUD: https://github.com/melonjs/tutorial/blob/gh-pages/tutorial_step2/js/entities/HUD.js#L58.
+Delta time since the last frame (or last update) is passed to the update call. The update method is expected to return a boolean or a falsey value. The update return value tells the engine if the particular object should be re-drawn. It is a good practice to only return true from your update methods when you absolutely need to, such as having your entity fall (`this.body.vel.x !== 0`) due to gravity. The tutorial mentions this with the HUD: https://github.com/melonjs/tutorial-platformer/blob/fc6e1d63dffb049e12a4f7cea80a7bbf00876140/tutorial_step2/js/entities/HUD.js#L55.
 
 Once all updates are complete, the draw cycle begins if any of the update functions have returned `true`. If all update functions return some falsey value, all draws are skipped for this frame. This is an optimization for screens that have no activity.
 
