@@ -30,11 +30,9 @@ const DataManifest = [
 ];
 export default DataManifest;
 ````
-To make it easy for you on handling your resources, melonJS allows you to load them all at once. This is done by calling the `me.loader.preload` method, specifying the list of assets to be preloaded and a callback for when everything is ready :
+To make it easy for you on handling your resources, melonJS allows you to load them all at once. This is done by calling the [`me.loader.preload`](http://melonjs.github.io/melonJS/docs/me.loader.html#.preload) method, specifying the list of assets to be preloaded and a callback for when everything is ready :
 ````javascript
 me.loader.preload(resources, this.loaded.bind(this));
-// display the loading screen
-me.state.change(me.state.LOADING);
 ````
 Once the loading screen finishes, all your resources will be loaded. MelonJS uses AJAX requests to grab the file data, and will then parse the data. MelonJS will parse and load the data differently depending on the type specified.
 
