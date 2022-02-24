@@ -7,6 +7,12 @@ melonJS 2 (ES6) Version
 
 >Note: As the initial 10.0 version marks the release of melonJS2, that is now fully ES6 compliant, all deprecated API and method from previous "legacy" versions (9.x and lower) have been removed. see as well [here](https://github.com/melonjs/melonJS/wiki/Upgrading-to-melonJS-2) for a dedicated upgrading guide from Legacy version of melonJS to melonJS 2
 
+# 10.3.x to 10.4.x (Stable)
+* Renderer: the `video.renderer.Texture` class is now directly available as `TextureAtlas` 
+
+# 10.0.x to 10.3.x (Stable)
+* Input: `device.turnOnPointerLock()` and `device.turnOffPointerLock()` have been replaced respectively by `input.requestPointerLock()` and `input.exitPointerLock()`, and updated to the latest 2.0 specs
+
 # 9.1.x to 10.0.x (Stable)
 * Core : `me.timer.lastUpdate` has been moved to [`me.game.lastUpdate`](http://melonjs.github.io/melonJS/docs/me.game.html#.lastUpdate)
 * Physic : physic body update and collision check is now automatically done through the world simulation update loop (see the specific wiki entry on upgrading to melonJS 2)
