@@ -20,7 +20,7 @@ You can define if your own states as well.
 
 melonJS provides [resource management](Resources) to make it easy to load various images, sounds, etc.
 
-There is a near complete [Tiled Map](https://www.mapeditor.org) integration with melonJS, the details on how to use are in the [tutorial](http://melonjs.org/tutorial).
+There is a near complete [Tiled Map](https://www.mapeditor.org) integration with melonJS, the details on how to use are in the [tutorial](https://github.com/melonjs/melonJS/wiki#tutorial).
 
 ## Framework Workflow
 
