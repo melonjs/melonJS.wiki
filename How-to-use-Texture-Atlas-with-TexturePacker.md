@@ -13,7 +13,7 @@ In this tutorial we are going to see how to :
 
 # Create a Texture atlas
 
-To create a new texture atlas, star by opening TexturePacker, and choose the JSON Array data format (earlier version of TexturePacker had a melonJS data format, but this is not required anymore). You should see a screen similar to the one below after you've installed TexturePacker:
+To create a new texture atlas, star by opening TexturePacker, and choose the _JSON Array data_ format (earlier version of TexturePacker had a melonJS data format, but this is not required anymore). You should see a screen similar to the one below after you've installed TexturePacker:
 
 ![create new project](https://cloud.githubusercontent.com/assets/4033090/11137431/921f57de-89f2-11e5-84d2-2ed1d0bbfc25.png)
 
@@ -63,7 +63,7 @@ game.texture = new me.TextureAtlas(
     me.loader.getImage("texture")
 );
 ```
-> Note: when using multipack texture, the [constructor](http://melonjs.github.io/melonJS/docs/me.Renderer.Texture.html) would then _take an array of Atlas and an array of source image file_ (do note that the second argument is optional, and if not present source image name will be extracted from the atlas itself) :
+> Note: when using multipack texture, the [constructor](http://melonjs.github.io/melonJS/docs/TextureAtlas.html) would then _take an array of Atlas and an array of source image file_ (do note that the second argument is optional, and if not present source image name will be extracted from the atlas itself) :
 > ```javascript
 > // load the texture atlas file
 > game.texture = new me.TextureAtlas([
