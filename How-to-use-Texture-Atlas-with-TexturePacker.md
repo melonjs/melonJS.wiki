@@ -13,7 +13,7 @@ In this tutorial we are going to see how to :
 
 # Create a Texture atlas
 
-To create a new texture atlas, star by opening TexturePacker, and choose the _JSON Array data_ format (earlier version of TexturePacker had a melonJS data format, but this is not required anymore). You should see a screen similar to the one below after you've installed TexturePacker:
+To create a new texture atlas, star by opening TexturePacker, and choose the _**JSON Array data**_ format (earlier version of TexturePacker had a melonJS data format, but this is not required anymore). You should see a screen similar to the one below after you've installed TexturePacker:
 
 ![create new project](https://cloud.githubusercontent.com/assets/4033090/11137431/921f57de-89f2-11e5-84d2-2ed1d0bbfc25.png)
 
