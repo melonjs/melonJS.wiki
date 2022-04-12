@@ -21,7 +21,7 @@ Then drag & drop the directory containing your sprite images to the Sprites area
 
 ![imported files](https://cloud.githubusercontent.com/assets/4033090/10100023/7a659c04-63c1-11e5-8f83-8693de9d7ee5.png)
 
-After that use the file selection button to enter a Data file, name it `cityscene.json` and place it in the [img] folder (to follow the melonJS boilerplate structure), and do the same for the texture file by choosing `cityscene.png` in Texture file's file selector (also place it in the same folder).
+After that use the file selection button to enter a Data file, name it `cityscene.json` and place it in the [data/img] folder (to follow the melonJS [boilerplate](https://github.com/melonjs/es6-boilerplate) structure), and do the same for the texture file by choosing `cityscene.png` in Texture file's file selector.
 
 Recommended settings :
 - use "Power of Two" size for the texture (unless all devices you target are supporting WebGL2), to optimize the use of GPU memory
@@ -38,7 +38,7 @@ As this tutorial is focusing on using TexturePacker, we will assume that you are
 The first step is of course to add our two files to the list of assets to be loaded (as a rule of thumb, be sure to always name atlas and source image the same, and be sure to respect name as defined in your project, so that they match with the JSON meta data) :
 
 ```javascript
-game.resources = [
+var resources = [
     { name : "cityscene", type : "json",  src : "data/img/cityscene.json" },
     { name : "cityscene", type : "image", src : "data/img/cityscene.png" }
 ];
@@ -46,7 +46,7 @@ game.resources = [
 
 > Note: when using multipack texture, please make sure to follow the filename pattern as defined in TexturePacker, for example if using {n-1} then the above example would need to be changed as follow (assuming the texture and atlas is split into 2 textures) :
 > ```javascript
-> game.resources = [
+> var resources = [
 >     { name : "cityscene-0", type : "json",  src : "data/img/cityscene-0.json" },
 >     { name : "cityscene-1", type : "json",  src : "data/img/cityscene-1.json" },
 >     { name : "cityscene-0", type : "image", src : "data/img/cityscene-0.png" },
@@ -54,13 +54,11 @@ game.resources = [
 > ];
 > ```
 
-(Note that resources.js is automatically managed by our [boilerplate](https://github.com/melonjs/boilerplate), as it builds the resources list and exposes it to your app as game.resources (build/js/resources.js) when using the grunt serve task)
-
-Then let's create a global reference of our [Texture](http://melonjs.github.io/docs/me.CanvasRenderer.Texture.html) under the `game` namespace, so that we can reuse it later :
+Then let's create a global reference of our [Texture Atlas](http://melonjs.github.io/melonJS/docs/TextureAtlas.html) under the `game` namespace, so that we can reuse it later :
  
 ```javascript
 // load the texture atlas file
-game.texture = new me.video.renderer.Texture(
+game.texture = new me.TextureAtlas(
     me.loader.getJSON("texture"),
     me.loader.getImage("texture")
 );
@@ -78,7 +76,7 @@ Make sure of you course to do this after all resources have been preloaded (in o
 
 # Add the static background
 
-Adding a static background is pretty easy, and for that we will use the sprite from our texture called background. In your play screen `onResetEvent` callback :
+Adding a static background is pretty easy, and for that we will use the sprite from our texture called background :
 
 ```javascript
 // create the background object
@@ -135,7 +133,7 @@ If you start the demo now you'll see CapGuy walking... but he's not yet moving. 
 /**
  * manage the enemy movement
  */
-update : function (dt) {
+update(dt) {
 
     // just manually change the guy position
     this.pos.x += 0.3*dt;
