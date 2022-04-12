@@ -1,3 +1,5 @@
+[![Stand With Ukraine](https://raw.githubusercontent.com/vshymanskyy/StandWithUkraine/main/banner2-direct.svg)](https://standwithukraine.pp.ua)
+
 Welcome to the melonJS wiki, here you will find help, tutorial and documentation to melonJS :
 
 ### Official Links
