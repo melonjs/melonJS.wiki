@@ -7,6 +7,9 @@ melonJS 2 (ES6) Version
 
 >Note: As the initial 10.0 version marks the release of melonJS2, that is now fully ES6 compliant, all deprecated API and method from previous "legacy" versions (9.x and lower) have been removed. see as well [here](https://github.com/melonjs/melonJS/wiki/Upgrading-to-melonJS-2) for a dedicated upgrading guide from Legacy version of melonJS to melonJS 2
 
+# 10.4.x to 10.5.x (Stable)
+* Renderable: `DraggableEntity` and `DroptargetEntity` have been renamed to `Draggable` and `DropTarget` 
+
 # 10.3.x to 10.4.x (Stable)
 * Renderer: the `video.renderer.Texture` class is now directly available as `TextureAtlas` 
 
