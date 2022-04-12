@@ -21,7 +21,7 @@ Then drag & drop the directory containing your sprite images to the Sprites area
 
 ![imported files](https://cloud.githubusercontent.com/assets/4033090/10100023/7a659c04-63c1-11e5-8f83-8693de9d7ee5.png)
 
-After that use the file selection button to enter a Data file, name it `cityscene.json` and place it in the [data/img] folder (to follow the melonJS [boilerplate](https://github.com/melonjs/es6-boilerplate) structure), and do the same for the texture file by choosing `cityscene.png` in Texture file's file selector.
+After that use the file selection button to enter a Data file, name it `cityscene.json` and place it in the [data/img] folder (to follow the melonJS [boilerplate structure](https://github.com/melonjs/es6-boilerplate#folder-structure)), and do the same for the texture file by choosing `cityscene.png` in Texture file's file selector.
 
 Recommended settings :
 - use "Power of Two" size for the texture (unless all devices you target are supporting WebGL2), to optimize the use of GPU memory
