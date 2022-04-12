@@ -17,7 +17,7 @@ To create a new texture atlas, star by opening TexturePacker, and choose the JSO
 
 ![create new project](https://cloud.githubusercontent.com/assets/4033090/11137431/921f57de-89f2-11e5-84d2-2ed1d0bbfc25.png)
 
-Then drag & drop the directory containing your sprite images to the Sprites area of TexturePacker. TexturePacker will automatically load and lay out all image files. For this example we use the assets from the texture packer example [here](https://github.com/melonjs/melonJS/tree/master/examples/texturepacker/data/img/assets) (see the cityscene folder).
+Then drag & drop the directory containing your sprite images to the Sprites area of TexturePacker. TexturePacker will automatically load and lay out all image files. For this example we use the assets from the texture packer example [here](https://github.com/melonjs/examples/tree/master/texturepacker/data/img/assets) (see under the cityscene folder).
 
 ![imported files](https://cloud.githubusercontent.com/assets/4033090/10100023/7a659c04-63c1-11e5-8f83-8693de9d7ee5.png)
 
@@ -157,4 +157,4 @@ And voila !
 # Source code
 
 Full source code of this example is available in our repository at :
-https://github.com/melonjs/examples/tree/master/examples/texturepacker/
+https://github.com/melonjs/examples/tree/master/texturepacker/
