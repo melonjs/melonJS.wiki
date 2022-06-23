@@ -7,7 +7,7 @@ melonJS 2 (ES6) Version
 
 >Note: As the initial 10.0 version marks the release of melonJS2, that is now fully ES6 compliant, all deprecated API and method from previous "legacy" versions (9.x and lower) have been removed. see as well [here](https://github.com/melonjs/melonJS/wiki/Upgrading-to-melonJS-2) for a dedicated upgrading guide from Legacy version of melonJS to melonJS 2
 
-# 10.12.x to 11.0.x (Stable)
+# 10.12.x to 11.0.x (Development)
 * Renderable: the Light2d constructor now takes an additional parameter (radiusY) allowing to create elliptical shaped lights
 
 # 10.5.x to 10.12.x (Stable)
