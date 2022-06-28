@@ -17,7 +17,7 @@ melonJS 2 (ES6) Version
 no breaking API changes
 
 # 10.4.x to 10.5.x (Stable)
-* Renderable: `DraggableEntity` and `DroptargetEntity` have been renamed to `Draggable` and `DropTarget` 
+* Renderable: `DraggableEntity` and `DroptargetEntity` have been renamed to [`Draggable`](http://melonjs.github.io/melonJS/docs/melonjs/Draggable.html) and [`DropTarget`](http://melonjs.github.io/melonJS/docs/melonjs/DropTarget.html)
 
 # 10.3.x to 10.4.x (Stable)
 * Renderer: the `video.renderer.Texture` class is now directly available as `TextureAtlas` 
