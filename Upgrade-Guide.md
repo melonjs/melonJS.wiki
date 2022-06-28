@@ -11,7 +11,7 @@ melonJS 2 (ES6) Version
 * Core: `utils.string` helper trim functions have been removed in favour to their native es10 equivalent (`String.trimLeft` and `String.trimRight`)
 
 # 10.12.x to 11.0.x (Stable)
-* Renderable: the Light2d constructor now takes an additional parameter (radiusY) allowing to create elliptical shaped lights
+* Renderable: the Light2d constructor now takes an additional parameter (`radiusY`) allowing to create elliptical shaped lights
 
 # 10.5.x to 10.12.x (Stable)
 no breaking API changes
