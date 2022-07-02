@@ -7,6 +7,9 @@ melonJS 2 (ES6) Version
 
 >Note: As the initial 10.0 version marks the release of melonJS2, that is now fully ES6 compliant, all deprecated API and method from previous "legacy" versions (9.x and lower) have been removed. see as well [here](https://github.com/melonjs/melonJS/wiki/Upgrading-to-melonJS-2) for a dedicated upgrading guide from Legacy version of melonJS to melonJS 2
 
+# 12.0.x to 13.0.x (Development)
+* device: the previous `isFullScreen` property has been changed into a `isFullScreen()` function
+
 # 11.0.x to 12.0.x (Stable)
 * Core: `utils.string` helper trim functions have been removed in favour to their native es10 equivalent (`String.trimLeft` and `String.trimRight`)
 
