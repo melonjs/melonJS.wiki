@@ -1,6 +1,6 @@
 This page list the public APIs change between melonJS release, and will provide you guideline to easily upgrade.
 
-> melonJS uses [Semantic Versioning](https://semver.org), which means that only MAJOR version (e.g. moving from 9.x.x to 10.x.x) will introduce breaking API changes; nevertheless we always provide backward compatibility as much as possible by providing method [wrapping](https://github.com/melonjs/melonJS/blob/master/src/lang/deprecated.js) on public deprecated API(s). For any other MINOR or PATCH version, melonJS API provides seamless upgrade.
+> melonJS uses [Semantic Versioning](https://semver.org), which means that only MAJOR version (e.g. moving from 9.x.x to 10.x.x) will introduce breaking API changes; nevertheless _**we always provide backward compatibility**_ as much as possible by providing method [wrapping](https://github.com/melonjs/melonJS/blob/master/src/lang/deprecated.js) on public deprecated API(s). For any other MINOR or PATCH version, melonJS API provides seamless upgrade.
 
 melonJS 2 (ES6) Version
 -----------------------
