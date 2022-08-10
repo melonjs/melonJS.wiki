@@ -10,6 +10,7 @@ melonJS 2 (ES6) Version
 # 12.0.x to 13.0.x (Stable)
 * device: as part of `device` refactoring to a proper ES6 syntax, the previous `device.isFullScreen` property has been changed into a `device.isFullScreen()` function
 * device: deprecated function `device.turnOnPointerLock` and `device.turnOffPointerLock` since version 10.3 have been removed; please use `input.requestPointerLock()` or `input.exitPointerLock()` 
+* Physic: when applying a [force](http://melonjs.github.io/melonJS/docs/melonjs/Body.html#force), melonJS will now automatically reset the remaining force to 0 at the end of the update loop.
 
 # 11.0.x to 12.0.x (Stable)
 * Core: `utils.string` helper trim functions have been removed in favour to their native es10 equivalent (`String.trimLeft` and `String.trimRight`)
