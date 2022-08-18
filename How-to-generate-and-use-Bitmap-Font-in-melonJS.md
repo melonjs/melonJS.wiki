@@ -21,15 +21,19 @@ pretty straightforward here, assuming that the font name is PressStart2P, you ju
 be careful here, as the `.FNT` file type need to be set to `binary`.
 
 ## using your bitmap font
-quite easy as well, as all we need is to instantiante a `me.BitmapFont object`, and specify the two files we previously loaaded :
+quite easy as well, as all we need is to create a `BitmapText` instance, using the two files we previously loaded :
 ````javascript
-this.font = new me.BitmapFont(me.loader.getBinary('PressStart2P'), me.loader.getImage('PressStart2P'));
+var myFont = new me.BitmapText(me.loader.getBinary(x, y, {font:"PressStart2P", text:"Hello"});
 ````
-and then we can just use as follow :
+and then we can either just add it to the game world
 ````javascript
-this.font.draw (context, "myText", this.pos.x, this.pos.y);
+me.game.world.addChild(myFont);
 ````
-for more details on how to change alignements, size and others, you can refer to the documentation [here](https://melonjs.github.io/melonJS/docs/me.BitmapFont.html)
+or just use directly as follow :
+````javascript
+myFont.draw(renderer, "Hello!, 0, 0);
+````
+for more details on how to change alignements, size and others, you can refer to the documentation [here](http://melonjs.github.io/melonJS/docs/melonjs/BitmapText.html)
 
 
 ## Available Tools and ressources
