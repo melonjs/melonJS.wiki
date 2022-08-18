@@ -38,6 +38,7 @@ for more details on how to change alignements, size and others, you can refer to
 
 **Online**
 - http://kvazars.com/littera/ (web based, free)
+- https://snowb.org/(web based, free)
 
 **OSX**
 - https://71squared.com/glyphdesigner (ongoing paid license)
