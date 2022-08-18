@@ -21,7 +21,7 @@ pretty straightforward here, assuming that the font name is PressStart2P, you ju
 be careful here, as the `.FNT` file type need to be set to `binary`.
 
 ## using your bitmap font
-quite easy as well, as all we need is to create a `BitmapText` instance, using the two files we previously loaded :
+quite easy as well, as all we need is to create a [`BitmapText`](http://melonjs.github.io/melonJS/docs/melonjs/BitmapText.html) instance, using the two files we previously loaded :
 ````javascript
 var myFont = new me.BitmapText(me.loader.getBinary(x, y, {font:"PressStart2P", text:"Hello"});
 ````
