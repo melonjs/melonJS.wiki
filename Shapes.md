@@ -1,5 +1,5 @@
 
-A collision shape is either a `me.Rect`, `me.Ellipse`, `me.Line` or `me.Polygon` object attached to the object physic [body](http://melonjs.github.io/melonJS/docs/me.Body.html), and (when using Tiled), a collision Shape is automatically added to your renderable based on the object size and shape defined in Tiled within the `collision` layer.
+A collision shape is either a `me.Rect`, `me.Ellipse`, `me.Line` or `me.Polygon` object attached to the object physic [body](http://melonjs.github.io/melonJS/docs/me.Body.html), and (when using Tiled), a collision Shape is automatically added to your renderable based on the object size and shape defined in Tiled.
 
 Collision shape can also be manually managed through the following functions :
 - `addShape()` to add a new shape to your objects
