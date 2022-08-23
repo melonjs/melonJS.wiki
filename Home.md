@@ -28,6 +28,7 @@ Welcome to the melonJS wiki, here you will find help, tutorial and documentation
 * [Renderables](wiki/Renderables)
 * [Adding a Physic Body to a Renderable](wiki/Adding-a-Physic-Body-to-a-Renderable)
 * [Collision Shapes](wiki/Shapes)
+* [How to define world collision shapes in Tiled](wiki/How-to-define-world-collision-shapes-in-Tiled)
 * [Adding and Maintaining Your Game Objects](wiki/Adding-and-Maintaining-Your-Game-Objects)
 * [Resources](wiki/Resources)
 * [Building for production using the boilerplate](wiki/Building)
