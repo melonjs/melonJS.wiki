@@ -16,4 +16,4 @@ Please note that melonJS implements collision detection using the Separating Axi
 
 A polygon's "winding" is clockwise if its vertices (points) are declared turning to the right.
 
-Also if you need complex shapes to specify the parimeter of the environment, then it is recommended to use separate line segments. Lines can also be used for example when defining platform or wall elements, where you only need a specific side of the object to be collidable.
+Also if you need complex shapes to specify the perimeter of the environment, then it is recommended to use separate line segments. Lines can also be used for example when defining platform or wall elements, where you only need a specific side of the object to be collidable.
