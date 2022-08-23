@@ -1,6 +1,6 @@
 melonJS currently operates quite similar to that of most game frameworks. It manages the game loop for you, giving you update & draw/paint calls to work with.
 
-melonJS provides various named states to work with, in conjunction with [me.Stage](http://melonjs.github.io/melonJS/docs/me.Stage.html) to better manage different views and controls for the game.
+melonJS provides various named states to work with, in conjunction with [Stage](https://melonjs.github.io/melonJS/docs/melonjs/Stage.html) to better manage different views and controls for the game.
 
 The default states are:
 
@@ -24,13 +24,13 @@ There is a near complete [Tiled Map](https://www.mapeditor.org) integration with
 
 ## Framework Workflow
 
-When you initialize melonjs via `me.video.init`, it sets up the camera, the world object (an instance of [`me.World`](http://melonjs.github.io/melonJS/docs/me.World.html)), and the game loop.
+When you initialize melonjs via (me.video.init)[https://melonjs.github.io/melonJS/docs/melonjs/video/init.html], it sets up the camera, the world object (an instance of [`World`](https://melonjs.github.io/melonJS/docs/melonjs/World.htmll)), and the game loop.
 
 Since melonJS is an HTML5 game engine, it depends on the `requestAnimationFrame` function that modern browsers provide. [Mozilla Developer Network](https://developer.mozilla.org/en-US/docs/Web/API/window.requestAnimationFrame?redirectlocale=en-US&redirectslug=DOM%2Fwindow.requestAnimationFrame) covers the details on the function pretty well, but the short of it is that the requestAnimationFrame tries to run at 60 frames per second. It accepts a function to execute each time a frame runs. So with melon, we tell it to update the game objects as we have defined and to execute all the draw calls.
 
 The requestAnimationFrame is utilized to call two main operations: update & draw.
 
-The update function invokes the update on the `me.game.world` object, which is a `me.Container`. The update function of the container loops through each of its child objects. If the child object is another container, then that container will invoke all its children's update functions, etc.
+The update function invokes the update on the `me.game.world` object, which is a [`Container`](https://melonjs.github.io/melonJS/docs/melonjs/Container.html). The update function of the container loops through each of its child objects. If the child object is another container, then that container will invoke all its children's update functions, etc.
 
 The container update function goes through a couple checks before updating the child object:
 
@@ -43,7 +43,8 @@ Once all updates are complete, the draw cycle begins if any of the update functi
 
 The container draw function checks all of its child objects in the same way. Ensures the game is not paused, and that the object is either in view or set to always update. It also checks if the object is considered a renderable (`isRenderable` set to true). There may be some objects you want to have update in the game loop, but not draw anything.
 
-Each child object's draw function calls the appropriate methods on the current renderer. By default melonJS will use a canvas renderer, but this can be overwritten through the (me.video.init)[http://melonjs.github.io/melonJS/docs/me.video.html] call.
+Last but not least when the world container draws all child objects, it will first call each renderable [preDraw()](https://melonjs.github.io/melonJS/docs/melonjs/Renderable.html#preDraw) method to prepare the context for drawing this renderable, then [draw()](https://melonjs.github.io/melonJS/docs/melonjs/Renderable.html#draw) to draw the renderable, and finally [postDraw()](https://melonjs.github.io/melonJS/docs/melonjs/Renderable.html#postDraw) to clear the context. This means that all draw operations for a specific renderable are made respectively to the position or transforms set or applied by the preDraw method. If you override this method, be mindful about the drawing logic; as for example if you draw a shape from the draw method, you should make sure that your draw it at the 0, 0 coordinates.
+
 
 ### Details
 
