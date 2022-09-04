@@ -3,14 +3,12 @@ Welcome to the melonJS wiki, here you will find help, tutorial and documentation
 ### Official Links
 * [FAQ](https://github.com/melonjs/melonJS/wiki/Frequently-Asked-Questions) : a useful list of melonJS Frequently Asked Questions.
 * [Documentation](http://melonjs.github.io/docs/index.html) : official melonJS online documentation (html).
-* [Discourse](https://melonjs.discourse.group) : official melonJS forum
-* [Forum](http://www.html5gamedevs.com/forum/32-melonjs/) : official melonJS forum
+* [Discourse](https://melonjs.discourse.group) : official melonJS forum (_google and html5gamedevs forum archives [here](https://groups.google.com/forum/#!forum/melonjs) and [here](http://www.html5gamedevs.com/forum/32-melonjs/))_
 * [Boilerplate](https://github.com/melonjs/es6-boilerplate) : When starting your own projects (_deprecated boilerplate for the legacy version [here](https://github.com/melonjs/boilerplate))_
 * [Code Snippets](https://github.com/melonjs/melonJS/wiki/Code-Snippets) : a collection of useful code snippets
 * [Upgrade Guide](https://github.com/melonjs/melonJS/wiki/Upgrade-Guide) : APIs change guideline when upgrading from a previous version
 * [Upgrade to melonJS 2](https://github.com/melonjs/melonJS/wiki/Upgrading-to-melonJS-2) : quick step by step how-to on upgrading to melonJS 2
 * [made with melonJS](https://github.com/melonjs/melonJS/wiki/made-with-melonJS) : a non exhaustive list of games and demos made with melonJS
-* [Forum Archive](https://groups.google.com/forum/#!forum/melonjs) : old melonJS forum archive
 
 
 ### Tutorial
