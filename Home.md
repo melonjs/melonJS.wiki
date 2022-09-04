@@ -2,10 +2,9 @@ Welcome to the melonJS wiki, here you will find help, tutorial and documentation
 
 ### Official Links
 * [FAQ](https://github.com/melonjs/melonJS/wiki/Frequently-Asked-Questions) : a useful list of melonJS Frequently Asked Questions.
-* [Roadmap](https://github.com/melonjs/melonJS/projects) : A glimpse at the future of melonJS.
 * [Documentation](http://melonjs.github.io/docs/index.html) : official melonJS online documentation (html).
+* [Discourse](https://melonjs.discourse.group) : official melonJS forum
 * [Forum](http://www.html5gamedevs.com/forum/32-melonjs/) : official melonJS forum
-* [Blog](http://blog.melonjs.org) : official melonJS blog
 * [Boilerplate](https://github.com/melonjs/es6-boilerplate) : When starting your own projects (_deprecated boilerplate for the legacy version [here](https://github.com/melonjs/boilerplate))_
 * [Code Snippets](https://github.com/melonjs/melonJS/wiki/Code-Snippets) : a collection of useful code snippets
 * [Upgrade Guide](https://github.com/melonjs/melonJS/wiki/Upgrade-Guide) : APIs change guideline when upgrading from a previous version
