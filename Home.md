@@ -13,11 +13,10 @@ Welcome to the melonJS wiki, here you will find help, tutorial and documentation
 * [made with melonJS](https://github.com/melonjs/melonJS/wiki/made-with-melonJS) : a non exhaustive list of games and demos made with melonJS
 * [Forum Archive](https://groups.google.com/forum/#!forum/melonjs) : old melonJS forum archive
 
-### Tutorial
-* [Platformer](http://melonjs.github.io/tutorial-platformer) step by step Tutorial
-* [Space Invaders](http://melonjs.github.io/tutorial-space-invaders/) step by step Tutorial
 
-### Third-Party Tutorial
+### Tutorial
+* [Beginner Tutorial: Hacking a Platformer Game](https://melonjs.org/tutorial/)
+* [Space Invaders Meet ConfigCat and MelonJS](https://hackernoon.com/space-invaders-meet-configcat-and-melonjs)
 * [Dig Dug game](https://medium.freecodecamp.org/lets-build-the-dig-dug-game-using-melonjs-5fc0c9fd7132) Let’s build the Dig Dug game using MelonJS
 * [Building a Typing Game with MelonJS](https://blog.bitsrc.io/writing-a-typing-game-with-melonjs-ef0dd42f37bf) a great tutorial from Fernando Doglio on how to build a JS game using MelonJS and Tiled
 * [Advanced 2D Movement with MelonJS](https://morioh.com/p/3bd2fdb5862a) learn how to implement advanced movement such as climbing and dashing
