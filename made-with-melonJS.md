@@ -215,16 +215,17 @@ A quick chess game built with melonJS !
 
 ***
 ### Fight of Dwarves
-<img src="https://mbarde.de/img/fod-screen.jpg" width="240" align="right"/>
+<img src="https://user-images.githubusercontent.com/4033090/212583112-bd1af561-d20a-42cc-b6c8-347166ebf552.png" width="240" align="right"/>
 
 An arena fighting game for 2 to 4 players with dwarves and (currently) 8 different maps.
 Supports customizing controls and even gamepad input.
 
 Dwarves can: Move, jump, attack and block
 
-* **Play it here:** https://fod.mbarde.de/
+* **Play it here:** http://mbarde.bplaced.de/fod/
 * **Source code:** https://github.com/mbarde/fightOfDwarves
 
+<br> 
 ***
 
 ### NewBark
