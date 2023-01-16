@@ -228,6 +228,7 @@ Dwarves can: Move, jump, attack and block
 
 
 
+
 ***
 
 ### Contra 2000
@@ -238,6 +239,16 @@ Here I was playing around with an Online Multiplayer game. The idea was multipla
 * **Source code:** https://github.com/chrisDaniel/contra-2000
 * **Multiplayer video:** https://youtu.be/60zqe3LxqGM
 * **Single player video:** https://youtu.be/2Bsm8jT5KpY
+
+***
+
+### Mana-Match Quest
+<img src="https://willchantry.com/static/media/manamatch-play.55de5da0.png" width="240" align="right"/>
+
+A real time turn based competitive puzzle game written using Melonjs, Nodejs and the koajs framework. A competitive two-player, match-three adventure with some retro 16-bit Final Fantasy flavour.
+
+* **Source code:** https://github.com/yoSteve/laughing-octo-adventure
+
 
 ***
 
