@@ -26,6 +26,16 @@ Player Killers is an io game with elements of RPG. You'll be going though danger
 
 <br>
 
+***
+### Space Invaders
+<img src="https://configcat.com/blog/assets/images/spaceInvadersBanner-dd1cabe12aae7a671a533768de0e95b2.png" width="320" align="right"/>
+
+In this classic remake, "Space Invaders" meets melonJS and ConfigCats to take advantage of ConfigCat's [feature flag management service](https://configcat.com/?ref=hackernoon.com) to toggle your player's ship from the default one to another, more custom version.
+
+* Source code [here](https://github.com/configcat-labs/feature-flags-in-melonJS-sample)
+* For More information, you can also read the related blog posts [here](https://hackernoon.com/space-invaders-meet-configcat-and-melonjs)  on hachernoon, and [here](https://configcat.com/blog/2022/02/19/feature-flags-in-melonjs/?ref=hackernoon.com) on the configcat website.
+
+
 
 ***
 ### Roly-Polo
