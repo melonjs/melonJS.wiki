@@ -13,6 +13,7 @@ Shot For Hire is available on the android playStore [here](https://play.google.c
 Play it online [here](https://www.melongaming.com/games/shotforhire)
 
 <br>
+
 ***
 ### Quarkus Grumpy Cat
 <img src="https://www.opensourcerers.org/wp-content/uploads/2022/10/game-title-1.png" width="320" align="right"/>
