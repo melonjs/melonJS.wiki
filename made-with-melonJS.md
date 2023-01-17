@@ -1,5 +1,18 @@
 this page contains a **non exhaustive** list of games and demos that were made using melonJS (Commercial and non-Commercial). If you want to share you work with the library, feel free to modify this page and add your game!
 
+### Shot For Hire
+<img src="https://play-lh.googleusercontent.com/N13FGeLq5ntI4Zbx13fVIYKHGEOqW6AuIdT328dwnjQzYmYhqn0JoKcH9LEwyGlO2Sg=w526-h296" width="480" align="right"/>
+
+<br>
+
+Ravenburgh is a city ruined by attacking rogues and stealing from travelers. Choose your mercenaries to help you along the road. Unlock cities to connect and make contracts with various mercenaries from the guild.
+Engage in an accuracy shooting action gameplay. Clear all the various missions over the city
+
+Shot For Hire is available on the android playStore [here](https://play.google.com/store/apps/details?id=com.melongaming.shotForHire&pli=1)
+
+Play it online [here](https://www.melongaming.com/games/shotforhire)
+
+<br>
 ***
 ### Quarkus Grumpy Cat
 <img src="https://www.opensourcerers.org/wp-content/uploads/2022/10/game-title-1.png" width="320" align="right"/>
