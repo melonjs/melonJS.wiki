@@ -13,6 +13,8 @@ Engage in an accuracy shooting action gameplay. Clear all the various missions o
 
 * Play it in your browser [here](https://www.melongaming.com/games/shotforhire)
 
+<br> 
+
 ***
 
 ### Melonman
