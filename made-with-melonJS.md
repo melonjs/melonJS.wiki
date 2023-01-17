@@ -12,7 +12,7 @@ Engage in an accuracy shooting action gameplay. Clear all the various missions o
 
 * Shot For Hire is available on [Google Play](https://play.google.com/store/apps/details?id=com.melongaming.shotForHire&pli=1)
 
-* Play it online [here](https://www.melongaming.com/games/shotforhire)
+* Play it in your browser [here](https://www.melongaming.com/games/shotforhire)
 
 ***
 ### Quarkus Grumpy Cat
