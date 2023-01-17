@@ -35,6 +35,22 @@ In this classic remake, "Space Invaders" meets melonJS and [ConfigCat](https://c
 * Source code [here](https://github.com/configcat-labs/feature-flags-in-melonJS-sample)
 * For More information, you can also read the related blog posts [here](https://hackernoon.com/space-invaders-meet-configcat-and-melonjs)  on hachernoon, and [here](https://configcat.com/blog/2022/02/19/feature-flags-in-melonjs/?ref=hackernoon.com) on the configcat website.
 
+***
+### Juiced Enough
+<img src="https://img.itch.zone/aW1hZ2UvMTYxNjYyMy85NTYwMzE5LnBuZw==/original/B4ZUAz.png" width="320" align="right"/>
+
+
+<br>
+
+a [GMTK Game Jam 2022](https://itch.io/jam/gmtk-jam-2022) entry, where you need to draw sigil using your health "juice" to cast attacks again enemies while clearing each level. Tutorial is a must-do to understand the game logic.
+
+
+* Play it [here](https://cosmic-griffon.itch.io/juiced-enough)
+
+<br>
+
+
+***
 
 
 ***
