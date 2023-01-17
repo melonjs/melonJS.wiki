@@ -10,9 +10,9 @@ this page contains a **non exhaustive** list of games and demos that were made u
 Ravenburgh is a city ruined by attacking rogues and stealing from travelers. Choose your mercenaries to help you along the road. Unlock cities to connect and make contracts with various mercenaries from the guild.
 Engage in an accuracy shooting action gameplay. Clear all the various missions over the city
 
-Shot For Hire is available on the android playStore [here](https://play.google.com/store/apps/details?id=com.melongaming.shotForHire&pli=1)
+* Shot For Hire is available on [Google Play](https://play.google.com/store/apps/details?id=com.melongaming.shotForHire&pli=1)
 
-Play it online [here](https://www.melongaming.com/games/shotforhire)
+* Play it online [here](https://www.melongaming.com/games/shotforhire)
 
 ***
 ### Quarkus Grumpy Cat
