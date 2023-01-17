@@ -1,6 +1,6 @@
 this page contains a **non exhaustive** list of games and demos that were made using melonJS (Commercial and non-Commercial). If you want to share you work with the library, feel free to modify this page and add your game!
 
-<br>
+***
 
 ### Shot For Hire
 <img src="https://play-lh.googleusercontent.com/N13FGeLq5ntI4Zbx13fVIYKHGEOqW6AuIdT328dwnjQzYmYhqn0JoKcH9LEwyGlO2Sg=w526-h296" width="480" align="right"/>
