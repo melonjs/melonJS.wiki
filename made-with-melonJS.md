@@ -1,7 +1,6 @@
 this page contains a **non exhaustive** list of games and demos that were made using melonJS (Commercial and non-Commercial). If you want to share you work with the library, feel free to modify this page and add your game!
 
 ***
-
 ### Shot For Hire
 <img src="https://play-lh.googleusercontent.com/N13FGeLq5ntI4Zbx13fVIYKHGEOqW6AuIdT328dwnjQzYmYhqn0JoKcH9LEwyGlO2Sg=w526-h296" width="480" align="right"/>
 
@@ -13,6 +12,21 @@ Engage in an accuracy shooting action gameplay. Clear all the various missions o
 * Shot For Hire is available on [Google Play](https://play.google.com/store/apps/details?id=com.melongaming.shotForHire&pli=1)
 
 * Play it in your browser [here](https://www.melongaming.com/games/shotforhire)
+
+***
+
+### Melonman
+<img src="https://play-lh.googleusercontent.com/FGLZpUZKj4Lcp8BEfDxAwND96LDFKCx5PxIshHbfme4cCKUrOhyyM0EsyVscyE4YsnI=w526-h296" width="480" align="right"/>
+
+<br>
+
+When you are so desperate trying to be fit but all your effort doesn't come into fruition.
+One brilliant idea strikes you, run for your life.
+Running for many many kilometers will surely turn your body into steel.
+
+* Available on [Google Play](https://play.google.com/store/apps/details?id=com.melongaming.melonman)
+
+* Play it in your browser [here](https://www.melongaming.com/games/melonman)
 
 ***
 ### Quarkus Grumpy Cat
