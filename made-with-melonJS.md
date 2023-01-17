@@ -1,6 +1,23 @@
 this page contains a **non exhaustive** list of games and demos that were made using melonJS (Commercial and non-Commercial). If you want to share you work with the library, feel free to modify this page and add your game!
 
 ***
+### Quarkus Grumpy Cat
+<img src="https://www.opensourcerers.org/wp-content/uploads/2022/10/game-title-1.png" width="320" align="right"/>
+
+
+<br>
+
+Inspired by the old Fat-Cat game and by PacMan. You're controlling a dog in a maze which needs to eat all food without being caught by a grumpy cat or other enemies. It also supports multi player gaming. A host can invite up to 3 other players who can join a multi player session. The winner of such a session is "last dog standing" or the player who has collected most points.
+
+This Game uses Quarkus, the Supersonic Subatomic Java Framework and HTML 5 / JavaScript, and lll client game logic is currently coded with JavaScript and [MelonJS](https://github.com/melonjs/melonjs).
+
+* Play it [here](http://cat-client-grumpycat.apps.ruby.rhepds.com/)
+* Source code [here](https://github.com/wpernath/quarkus-grumpycat)
+* For More information, you can also read the developer blog [part 1](https://www.opensourcerers.org/2022/10/24/using-quarkus-to-develop-a-multiplayer-game-chapter-1-initial-setup/) and [part 2]()
+
+<br>
+
+***
 ### Player Killers' Exchange
 <img src="https://cdn.titotu.io/images/games/player-killers-356x200.jpg" width="320" align="right"/>
 
