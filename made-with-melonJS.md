@@ -8,6 +8,8 @@ this page contains a **non exhaustive** list of games and demos that were made u
 
 Battle the crypto winter with Gearbox V2 by becoming a leverage Ninja. A simple React & MelonJs based app to interact with the Gearbox V2 launch, built with melonJS 2, React JS, Styled Components, Redux and Wepback 5
 
+<br>
+
 * Source code [here](https://github.com/l3wi/gearbox-ninja)
 
 * Play it in your browser [here](https://game.gearbox.fi/)
