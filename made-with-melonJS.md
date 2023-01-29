@@ -1,6 +1,18 @@
 this page contains a **non exhaustive** list of games and demos that were made using melonJS (Commercial and non-Commercial). If you want to share you work with the library, feel free to modify this page and add your game!
 
 ***
+### Leverage Ninja Game - Gearbox V2
+<img src="https://camo.githubusercontent.com/808b32f81563e65d991c977cb17a65c25f8f3db12a18675ee27d79047513f8d6/68747470733a2f2f67616d652e67656172626f782e66692f646174612f6d6574612e706e67" width="480" align="right"/>
+
+<br>
+
+Battle the crypto winter with Gearbox V2 by becoming a leverage Ninja. A simple React & MelonJs based app to interact with the Gearbox V2 launch, built with melonJS 2, React JS, Styled Components, Redux and Wepback 5
+
+* Source code [here](https://github.com/l3wi/gearbox-ninja)
+
+* Play it in your browser [here](https://game.gearbox.fi/)
+
+***
 ### Shot For Hire
 <img src="https://play-lh.googleusercontent.com/N13FGeLq5ntI4Zbx13fVIYKHGEOqW6AuIdT328dwnjQzYmYhqn0JoKcH9LEwyGlO2Sg=w526-h296" width="480" align="right"/>
 
