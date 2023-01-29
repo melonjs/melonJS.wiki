@@ -6,7 +6,7 @@ this page contains a **non exhaustive** list of games and demos that were made u
 
 <br>
 
-Battle the crypto winter with Gearbox V2 by becoming a leverage Ninja. A simple React & MelonJs based app to interact with the Gearbox V2 launch, built with melonJS 2, React JS, Styled Components, Redux and Wepback 5
+Battle the crypto winter with Gearbox V2 by becoming a leverage Ninja. A simple React & melonJS based app to interact with the Gearbox V2 launch, built with melonJS 2, React JS, Styled Components, Redux and Wepback 5
 
 <br>
 
