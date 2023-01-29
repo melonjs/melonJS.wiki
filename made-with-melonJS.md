@@ -12,6 +12,7 @@ Battle the crypto winter with Gearbox V2 by becoming a leverage Ninja. A simple 
 
 * Play it in your browser [here](https://game.gearbox.fi/)
 
+<br>
 ***
 ### Shot For Hire
 <img src="https://play-lh.googleusercontent.com/N13FGeLq5ntI4Zbx13fVIYKHGEOqW6AuIdT328dwnjQzYmYhqn0JoKcH9LEwyGlO2Sg=w526-h296" width="480" align="right"/>
