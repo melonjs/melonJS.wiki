@@ -7,6 +7,12 @@ melonJS 2 (ES6) Version
 
 >Note: As the initial 10.0 version marks the release of melonJS2, that is now fully ES6 compliant, all deprecated API and method from previous "legacy" versions (9.x and lower) have been removed. see as well [here](https://github.com/melonjs/melonJS/wiki/Upgrading-to-melonJS-2) for a dedicated upgrading guide from Legacy version of melonJS to melonJS 2
 
+# 14.5.x to 15.0.0 (Stable)
+* Text : `drawStroke()` is now deprecated in favour of the `lineWidth` property, that is set to a value greater than 0 will automatically stroke the text
+
+# 13.0.x to 14.5.x (Stable)
+no breaking API changes
+
 # 12.0.x to 13.0.x (Stable)
 * device: as part of `device` refactoring to a proper ES6 syntax, the previous `device.isFullScreen` property has been changed into a `device.isFullScreen()` function
 * device: deprecated function `device.turnOnPointerLock` and `device.turnOffPointerLock` since version 10.3 have been removed; please use `input.requestPointerLock()` or `input.exitPointerLock()` 
