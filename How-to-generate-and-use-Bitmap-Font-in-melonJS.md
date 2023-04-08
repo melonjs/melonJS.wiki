@@ -1,13 +1,13 @@
 (melonJS 4.0.0 and higher)
 
 ## convert your truetype font
-The first step is to convert your `.TTF` fine into a `.PNG` (the actual texture) and a `.FNT` (the font definition file) that can be later used in melonJS.  As you can see below (in the tools section), there are several converters available, but for its ease of use (and also because it's free) we have been using [Littera](http://kvazars.com/littera/) sucessfully on our side and therefore currently recommend that one. 
+The first step is to convert your `.TTF` or `.WOFF` font into a `.PNG` (the actual texture) and a `.FNT` (the font definition file) that can be later used in melonJS.  As you can see below (in the tools section), there are several converters available, but for its ease of use (and also because it's a free online tool) we have been using [SnowBamboo](https://snowb.org/) successfully on our side and therefore currently recommend that one. 
 
-![image](https://cloud.githubusercontent.com/assets/4033090/19712364/a8d3dfce-9b6f-11e6-9ee1-55fa04d42070.png)
+<img width="1915" alt="SnowB Screenshot" src="https://user-images.githubusercontent.com/4033090/230695927-9e259bd5-3c67-4f61-9100-fdebf3201b29.png">
 
 We won't go here into exhaustive details on how to use any of these tools, but make sure you respect the following points when configuring it :
 * name your font using the original TTF font name
-* use the TXT (.fnt) format for the output, as this is the only format that can be directly used by our loader.
+* use the BMX TEXT (.FNT) format for the output, as this is format used by our loader.
 * make sure to use the right character set when exporting your font (like "basic" for example if you need a basic set with both characters and numbers).
 * make sure to use a "power of 2" image size
 * melonJS only supports 1 page (so one .PNG per .FNT file), so if your characters do not fit into the current PNG, do rather increase the size instead of forcing the tool to generate a second one.  
@@ -33,6 +33,8 @@ or just use directly as follow :
 ````javascript
 myFont.draw(renderer, "Hello!, 0, 0);
 ````
+>Note: when calling directly the draw function, you will need to also call the myFont.preDraw(renderer) before the call to draw, and myFont.postDraw(renderer) to properly apply any tint or effect applied to you BitmapText object.
+
 for more details on how to change alignements, size and others, you can refer to the documentation [here](http://melonjs.github.io/melonJS/docs/melonjs/BitmapText.html)
 
 
@@ -41,7 +43,6 @@ for more details on how to change alignements, size and others, you can refer to
 ### Tools
 
 **Online**
-- http://kvazars.com/littera/ (web based, free)
 - https://snowb.org/ (web based, free)
 
 **OSX**
