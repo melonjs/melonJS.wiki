@@ -14,6 +14,7 @@ Welcome to the melonJS wiki, here you will find help, tutorial and documentation
 
 ### Tutorial
 * [Beginner Tutorial: Hacking a Platformer Game](https://melonjs.org/tutorial/)
+* [Getting Started with melonJS](https://www.codemonkey.club/getting-started-with-melonjs/) by Code Monkey Club
 * [Space Invaders Meet ConfigCat and MelonJS](https://hackernoon.com/space-invaders-meet-configcat-and-melonjs)
 * [Dig Dug game](https://medium.freecodecamp.org/lets-build-the-dig-dug-game-using-melonjs-5fc0c9fd7132) Let’s build the Dig Dug game using MelonJS
 * [Building a Typing Game with MelonJS](https://blog.bitsrc.io/writing-a-typing-game-with-melonjs-ef0dd42f37bf) a great tutorial from Fernando Doglio on how to build a JS game using MelonJS and Tiled
