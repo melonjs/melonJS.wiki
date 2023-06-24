@@ -1,6 +1,27 @@
 this page contains a **non exhaustive** list of games and demos that were made using melonJS (Commercial and non-Commercial). If you want to share you work with the library, feel free to modify this page and add your game!
 
 ***
+### SKALE Platformer
+<img src="https://github.com/melonjs/melonJS/assets/4033090/33725d2e-2b47-44c2-94c8-8373974928d4" width="480" align="right"/>
+
+<br>
+
+Developed on the cutting-edge Nebula Gaming Hub on the SKALE Network, this open-source single-player game offers a captivating experience like no other.
+In SKALE Platformer, you step into the shoes of a cartoony alien on a mission to collect coins and squash flies and slimes. Equipped with a only a space helmet, you must navigate a traditional platformer with one goal: HAVE THE MOST IN-GAME GOLD and IN-GAME SQUASHES!
+With its user-friendly controls, SKALE Platformer offers a seamless gameplay experience, allowing players to effortlessly maneuver their character through not-so-challening levels. 
+SKALE Platformer harnesses the power of the SKALE Network and the versatility of the Nebula Gaming Hub to provide a seamless, lag-free, and fully on-chain gaming experience. 
+As an open-source project, it encourages collaboration and innovation, enabling aspiring developers to contribute their ideas and enhance the game's scope, size, and playability.
+
+<br>
+
+* Source code [here](hhttps://github.com/TheGreatAxios/skale-platformer)
+
+* Play it in your browser [here](https://platformer.dirtroad.dev)
+
+<br>
+
+
+***
 ### Leverage Ninja Game - Gearbox V2
 <img src="https://camo.githubusercontent.com/808b32f81563e65d991c977cb17a65c25f8f3db12a18675ee27d79047513f8d6/68747470733a2f2f67616d652e67656172626f782e66692f646174612f6d6574612e706e67" width="480" align="right"/>
 
