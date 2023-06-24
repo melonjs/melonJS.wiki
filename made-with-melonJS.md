@@ -4,8 +4,6 @@ this page contains a **non exhaustive** list of games and demos that were made u
 ### SKALE Platformer
 <img src="https://github.com/melonjs/melonJS/assets/4033090/33725d2e-2b47-44c2-94c8-8373974928d4" width="480" align="right"/>
 
-<br>
-
 Developed on the cutting-edge Nebula Gaming Hub on the SKALE Network, this open-source single-player game offers a captivating experience like no other.
 In SKALE Platformer, you step into the shoes of a cartoony alien on a mission to collect coins and squash flies and slimes. Equipped with a only a space helmet, you must navigate a traditional platformer with one goal: HAVE THE MOST IN-GAME GOLD and IN-GAME SQUASHES!
 With its user-friendly controls, SKALE Platformer offers a seamless gameplay experience, allowing players to effortlessly maneuver their character through not-so-challening levels. 
