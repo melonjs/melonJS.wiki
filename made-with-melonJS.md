@@ -5,14 +5,15 @@ this page contains a **non exhaustive** list of games and demos that were made u
 <img src="https://github.com/melonjs/melonJS/assets/4033090/33725d2e-2b47-44c2-94c8-8373974928d4" width="480" align="right"/>
 
 Developed on the cutting-edge Nebula Gaming Hub on the SKALE Network, this open-source single-player game offers a captivating experience like no other.
+
 In SKALE Platformer, you step into the shoes of a cartoony alien on a mission to collect coins and squash flies and slimes. Equipped with a only a space helmet, you must navigate a traditional platformer with one goal: HAVE THE MOST IN-GAME GOLD and IN-GAME SQUASHES!
 With its user-friendly controls, SKALE Platformer offers a seamless gameplay experience, allowing players to effortlessly maneuver their character through not-so-challening levels. 
+
 SKALE Platformer harnesses the power of the SKALE Network and the versatility of the Nebula Gaming Hub to provide a seamless, lag-free, and fully on-chain gaming experience. 
-As an open-source project, it encourages collaboration and innovation, enabling aspiring developers to contribute their ideas and enhance the game's scope, size, and playability.
 
 <br>
 
-* Source code [here](hhttps://github.com/TheGreatAxios/skale-platformer)
+* Source code [here](https://github.com/TheGreatAxios/skale-platformer)
 
 * Play it in your browser [here](https://platformer.dirtroad.dev)
 
