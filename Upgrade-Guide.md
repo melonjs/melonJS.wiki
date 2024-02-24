@@ -7,6 +7,9 @@ melonJS 2 (ES6) Version
 
 >Note: As the initial 10.0 version marks the release of melonJS2, that is now fully ES6 compliant, all deprecated API and method from previous "legacy" versions (9.x and lower) have been removed. If you are looking for the changelog for the legacy version see [here](https://github.com/melonjs/melonJS/wiki/Upgrade-Guide-Legacy-Version), see as well [here](https://github.com/melonjs/melonJS/wiki/Upgrading-to-melonJS-2) for a dedicated upgrading guide from Legacy version of melonJS to melonJS 2
 
+# 15.x.x to 17.0.0 (Stable)
+* loader : the `nocache`, `crossOrigin` and `withCredentials` loader options, now have have to be set using the `setOptions()` method, for example : ` me.loader.setOptions({ crossOrigin : "anonymous" });`
+
 # 14.5.x to 15.0.0 (Stable)
 * Text : `drawStroke()` is now deprecated in favour of the `lineWidth` property, which when set to a value greater than 0 will automatically stroke the text
 
