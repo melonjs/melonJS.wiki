@@ -7,7 +7,7 @@ melonJS 2 (ES6) Version
 
 >Note: As the initial 10.0 version marks the release of melonJS2, that is now fully ES6 compliant, all deprecated API and method from previous "legacy" versions (9.x and lower) have been removed. If you are looking for the changelog for the legacy version see [here](https://github.com/melonjs/melonJS/wiki/Upgrade-Guide-Legacy-Version), see as well [here](https://github.com/melonjs/melonJS/wiki/Upgrading-to-melonJS-2) for a dedicated upgrading guide from Legacy version of melonJS to melonJS 2
 
->Note: To keep our code base as clean as possible, deprecated API are being kept until the next N+2 version, for example when publishing a major 17.x version of melonJS, all deprecated API in version 14.x and before will be removed.
+>Note: To keep our code base as clean as possible, deprecated API are being kept until the next N+2 version, for example when publishing a new major 17.x version of melonJS, all deprecated API in version 14.x and before will be removed.
 
 # 16.x.x to 17.0.0 (Stable)
 * loader : the `nocache`, `crossOrigin` and `withCredentials` loader options, now have to be set using the `setOptions()` method, for example : ` me.loader.setOptions({ crossOrigin : "anonymous" });`
