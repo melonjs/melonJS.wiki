@@ -19,9 +19,10 @@ melonJS 2 (ES6) Version
 no breaking API changes
 
 # 14.5.x to 15.0.0 (Stable)
+* UI: `GUI_Object` is now deprecated and replaced by two new classes,  `UISpriteElement` and `UITextButton`
 * Text : `drawStroke()` is now deprecated in favour of the `lineWidth` property, which when set to a value greater than 0 will automatically stroke the text
 
-# 13.0.x to 14.5.x (Stable)
+# 13.0.x to 14.0.0 (Stable)
 no breaking API changes
 
 # 12.0.x to 13.0.x (Stable)
