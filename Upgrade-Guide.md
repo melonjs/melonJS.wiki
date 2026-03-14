@@ -10,7 +10,7 @@ melonJS 2 (ES6) Version
 >Note: To keep our code base as clean as possible, deprecated API are being kept until the next N+2 version, for example when publishing a new major 17.x version of melonJS, all deprecated API in version 14.x and before will be removed.
 
 # 18.0.0 to 18.1.x (Stable)
-* Renderer : `Compositor` is now deprecated and replaced by a `Batcher` class
+* Renderer : `Compositor`, `QuadCompositor`, and `PrimitiveCompositor` are now deprecated in favor of `Batcher`, `QuadBatcher`, and `PrimitiveBatcher`
 
 # 17.x.x to 18.0.0 (Stable)
 * chore : deprecated classes and methods from version 15 and lower have been removed (`Texture`, `DraggableEntity`, `DroptargetEntity`, `getScreenCanvas`, `getScreenContext`, `GUI_Object`, `getWidth`, `getHeight`)
