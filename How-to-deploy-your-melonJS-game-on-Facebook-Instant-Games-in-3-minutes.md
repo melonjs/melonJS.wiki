@@ -1,154 +1,96 @@
-# Introduction 
+# Introduction
 
-This guide will take you through the basic steps required to deploy your existing melonJS game(s) onto the Facebook Instant Games platform, and thus allowing to play it directly through Facebook and Messenger.
+This guide will take you through the basic steps required to deploy your existing melonJS game onto the Facebook Instant Games platform, allowing players to play it directly through Facebook and Messenger.
 
 ![20215865_401372756927198_9018771683342811136_n](https://user-images.githubusercontent.com/4033090/37810298-370f9d7a-2e8e-11e8-9e9b-1af3ab3f3783.png)
- 
-> Note: to ensure the highest compatibility when integrating melonJS with the Facebook API and deploying games on the “Instant-Game” platform, minimum requirements for melonJS is version 5.1.0
 
-The whole process relies on 3 simple steps that will only take a few minutes to complete:
-1. Create a new App through your [Facebook Developer account](https://developers.facebook.com/) and configure it as an “Instant-game” product
-2. Integrate the Facebook [Instant Games API](https://developers.facebook.com/docs/games/instant-games/sdk) with your game
-3. Upload your game on Facebook infrastructure 
+> Note: this guide assumes melonJS 18.x or higher. For older versions, refer to the [Upgrade Guide](Upgrade-Guide).
 
-Once step 3 is done, you are ready to play your game through Messenger!
+The whole process relies on 3 simple steps:
+1. Create a new App through your [Meta Developer account](https://developers.facebook.com/) and configure it as an "Instant Game"
+2. Integrate the [Instant Games SDK](https://developers.facebook.com/docs/games/instant-games/sdk) with your game
+3. Upload your game to Facebook infrastructure
 
-# 1. Setting up a new Instant-Game 
+# 1. Setting up a new Instant Game
 
-At this stage, it is assumed that you already have a Facebook developer account, if not, you can simply go to the following URL and sign up for a new account: [Facebook Developer account](https://developers.facebook.com/)
+At this stage, it is assumed that you already have a Meta developer account. If not, sign up at: [Meta Developer account](https://developers.facebook.com/)
 
-Once logged in your developer account, let’s first **Create a new app ID**, name it, and click on the [Create App ID] button:
+Once logged in, create a new app, select the "Games" type, and configure it as an Instant Game product. Follow the on-screen instructions to complete the setup.
 
-![picture1](https://user-images.githubusercontent.com/4033090/37807866-97bcd3e2-2e82-11e8-9b88-8b51f3d3c71f.png)
+> IMPORTANT: Make sure you choose "Yes" for "use Instant Games", and select the appropriate orientation for your game.
 
-Once done, click on settings in the dashboard on the left, and on the right panel choose the “game” category:
+# 2. Instant Games SDK Integration
 
-![picture1](https://user-images.githubusercontent.com/4033090/37807888-bd75a014-2e82-11e8-9fb6-f0a92fbb558e.png) 
+The following is based on the [getting started](https://developers.facebook.com/docs/games/instant-games/getting-started) page of the Instant Games documentation.
 
-Then choose a Sub-Category fitting with the style of your game (Puzzle here), and finally do not forget to click on [Save Changes]
+> Note: the Instant Game platform expects a root `index.html` file and a `fbapp-config.json` configuration file at the root of your game bundle.
 
-![picture1](https://user-images.githubusercontent.com/4033090/37807900-cd017206-2e82-11e8-94fa-9840e5fa4d50.png)
+## Importing the SDK
 
+Add the Instant Games SDK to your `index.html` before your game scripts:
 
+```html
+<div id="screen"></div>
 
-Then back on the dashboard (on the left), click on +add Product, and choose “Instant-Game” from the available choices on the right:
+<!-- FB Instant Games SDK -->
+<script src="https://connect.facebook.net/en_US/fbinstant.6.3.js"></script>
 
-![picture1](https://user-images.githubusercontent.com/4033090/37807913-e19e2bd2-2e82-11e8-8ff1-b71a46370e56.png)
-
-
-Finally, the last step is to fill the form that will appear when clicking on “Set Up”:
-
-
-![picture1](https://user-images.githubusercontent.com/4033090/37807928-f6ed4284-2e82-11e8-8a9f-7e4397586bb4.png)
-
-
-> IMPORTANT NOTE: Make sure you choose “Yes” for “use Instant Games”, and also make sure to choose the appropriate Orientation for your game.
-
-Once done, scroll down to the bottom of the page and click on save changes, if all done properly you should then see the following message appearing.
-
-
-We are not done yet though, as before uploading our game, we then need to integrate the Facebook API into our melonJS game. 
-
-# 2. Instant-Game Facebook API Integration
-
-The following instructions is based on the [getting-started](https://developers.facebook.com/docs/games/instant-games/getting-started) page of the Instant Games online documentation (where you can find further information and also links to the [SDK](https://developers.facebook.com/docs/games/instant-games/sdk) documentation)
-
-> Note : when loading an Instant Game, it will search for a main root file `index.html`, so you need to make sure to use the same naming, but as well for the
- configuration file `fbapp-config.json`; an example of the latter can be found in the tic-tac-toe example available in the Quickstart section [here](https://developers.facebook.com/docs/games/instant-games/getting-started/quickstart), and should therefore be placed in the root level of your game beside the index.html file.
-
-## Importing 
-
-Now that our app is setup, we can start modifying our existing melonJS game. First step being to import the Instant Games SDK.
-
-Simply modify your root index.html, and add the following script in the melonJS index.html file, for example before the melonJS script, as shown below.
-
-```javascript
-  <!-- Canvas placeholder -->
-  <div id="screen"></div>
-
-  <!-- ES5-Shim -->
-  <script type="text/javascript" src="lib/es5-shim.min.js"></script>
-
-  <!-- FB instant Gaming -->
-  <script src="https://connect.facebook.net/en_US/fbinstant.6.1.js"></script>
-
-  <!-- melonJS Library -->
-  <script type="text/javascript" src="lib/melonjs.js"></script>
-
-  <!-- Game Scripts -->
+<!-- Your game bundle -->
+<script type="module" src="index.js"></script>
 ```
-
 
 ## Initializing
 
-First thing to do is Initializing the SDK library, through the `FBInstant.initializeAsync()` function. This should be called before any other SDK functions. In the example below we call the function and then retrieve the player information
+Initialize the SDK before starting your game. The `FBInstant.initializeAsync()` function must be called before any other SDK functions:
 
 ```javascript
-FBInstant.initializeAsync()
-  .then(function() {
-    playerInfo.name = FBInstant.player.getName();
-    playerInfo.photo = FBInstant.player.getPhoto();
-    playerInfo.id = FBInstant.player.getID();
-    playerInfo.locale = FBInstant.getLocale();
-  });
-```
+import { Application, event, state } from 'melonjs';
+import { PlayScreen } from './screens/play.js';
 
-Back In our melonJS example, this should be inserted, still in `index.html` file, but this time in the bootstrap [`me.device.onReady`](http://melonjs.github.io/melonJS/docs/me.device.html#onReady) function, and in our case we call `game.onload()` once the promised is solved, as shown below :
+// wait for the FB SDK to be ready
+FBInstant.initializeAsync().then(() => {
+    // retrieve player info if needed
+    const playerName = FBInstant.player.getName();
+    const playerPhoto = FBInstant.player.getPhoto();
 
-```javascript
-  <!-- Bootstrap -->
-  <script type="text/javascript">
-      me.device.onReady(function onReady() {
-          FBInstant.initializeAsync()
-            .then(function() {
-              game.onload();
-          });
-      });
-  </script>
-```
+    // create the application
+    const app = new Application(800, 600, {
+        parent: "screen",
+        scale: "auto",
+    });
 
-Next and final step is to make sure we inform the SDK of the loading progress, and once all assets are loaded, tells the SDK to end loading view and start the game.
+    // notify Facebook of loading progress
+    event.on(event.LOADER_PROGRESS, (progress) => {
+        FBInstant.setLoadingProgress(Math.round(progress * 100));
+    });
 
-Informing the SDK about the loading process is done through the `FBInstant.setLoadingProgress(progress)` function.
+    // set up game screens
+    state.set(state.PLAY, new PlayScreen());
 
-As melonJS already has a [built-in mechanism for such a progess event](http://melonjs.github.io/melonJS/docs/me.event.html#LOADER_PROGRESS), it is as simple as connecting both together by simply adding the following code before calling the melonJS `preload()` function :
-
-```javascript
-// notify the facebook API of the loading progress
-me.event.subscribe(me.event.LOADER_PROGRESS, function (progress) {
-    FBInstant.setLoadingProgress(Math.round(progress * 100));
+    // tell the SDK loading is done and start the game
+    FBInstant.startGameAsync().then(() => {
+        state.change(state.PLAY, true);
+    });
 });
 ```
 
-Finally to tells the SDK to end the loading view and start a game, all we need is to insert a call for the `startGameAsync()` function, from within the onload callback, and right before changing (for example) to your title screen :
+> Note: it can be useful to force a resize event after `startGameAsync()` resolves, as Messenger sometimes doesn't return the correct canvas size initially:
+> ```javascript
+> FBInstant.startGameAsync().then(() => {
+>     app.resize();
+>     state.change(state.PLAY, true);
+> });
+> ```
 
-```javascript
-// tells the SDK to end loading view and start the game
-FBInstant.startGameAsync().then(function() {
-    // trigger a window resize event to adapt to the given CANVAS
-    // since messenger does not give us the correct fullsize CANVAS size
-    // unless the startGameAsync promise is
-    me.event.publish(me.event.WINDOW_ONRESIZE);
-    // The player is now guaranteed to have already tapped "play".
-    me.state.change(me.state.PLAY);
-});
-````
+# 3. Game Upload and Testing
 
-> Note : two things to be noted (1) it's sometime useful to force a resize event by adding a call to `me.event.publish(me.event.WINDOW_ONRESIZE)` within the promise, as messenger sometimes "fails" as returning the correct full canvas size. (2) a better place where to call the `startGameAsync()` function is probably after the state were changed, as sometimes, the melonJS loading screen (normally hidden by the Facebook loading screen) might still briefly be visible.
+Instant Games content is hosted on Facebook infrastructure — you don't need your own hosting.
 
-And we are done, now the only remaining task is to upload your game and play it in messenger!
- 
+1. Package all game files into a single `.zip` file (make sure `index.html` is at the root, not in a sub-folder)
+2. In the App Dashboard, go to the "Instant Games" > "Web Hosting" tab
+3. Click "+ Upload Version" and upload the `.zip` file
+4. Once the build status changes to "Standby", click the "★" button to push it to production
 
-# 3. Game upload and Testing
+The game should then appear in the Games tab of Messenger under "In Development".
 
-Instant Games content is hosted on Facebook infrastructure, so you don't need to host the game content on your own or use third-party services. Once the game is ready for testing, package all game files into a single .zip file. Please note that the index.html file should be in the root of this archive and not in any sub-folders.
-
-To upload the .zip file, click the Canvas Hosting tab in the App Dashboard. From there select "Instant Game" from the dropdown menu and click +Upload Version which will allow you to upload the .zip file to Facebook's hosting service.
-
-After that, the build will process the file, which should only take a few seconds. When the state changes to "Standby", click the "★" button to push the build to production.
-
-![picture1](https://user-images.githubusercontent.com/4033090/37808621-4894c1c2-2e86-11e8-8a70-68b57de2baa9.png)
-
-Once uploaded and in production, the game should appear in the Games Tab of Messenger under the “In Development section”.
-
-More information about testing, publishing, and sharing your Instant Games are available [here] (https://developers.facebook.com/docs/games/instant-games/test-publish-share).
+More information about testing, publishing, and sharing your Instant Games: [Test, Publish and Share](https://developers.facebook.com/docs/games/instant-games/test-publish-share)
