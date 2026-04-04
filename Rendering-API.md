@@ -165,16 +165,16 @@ While the API mirrors Canvas 2D closely, there are a few design differences:
 ## Choosing a Renderer
 
 ```javascript
-import { Application } from "melonjs";
+import { Application, video } from "melonjs";
 
 // Auto-detect (WebGL with Canvas fallback)
-const app = new Application(800, 600, { renderer: 2 });
+const app = new Application(800, 600, { renderer: video.AUTO });
 
 // Force Canvas
-const app = new Application(800, 600, { renderer: 0 });
+const app = new Application(800, 600, { renderer: video.CANVAS });
 
 // Force WebGL
-const app = new Application(800, 600, { renderer: 1 });
+const app = new Application(800, 600, { renderer: video.WEBGL });
 ```
 
 The renderer is accessed via `app.renderer` and provides the full API listed above regardless of which backend is active.
