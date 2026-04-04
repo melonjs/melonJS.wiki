@@ -3,6 +3,7 @@ Welcome to the melonJS wiki — here you will find help, tutorials and documenta
 ### Official Links
 * [FAQ](Frequently-Asked-Questions) — a useful list of melonJS Frequently Asked Questions
 * [Documentation](https://melonjs.github.io/melonJS/) — official melonJS API documentation
+* [Rendering API](Rendering-API) — Canvas2D-inspired rendering API reference and comparison
 * [Boilerplate](https://github.com/melonjs/typescript-boilerplate) — getting started template using Vite
 * [Upgrade Guide](Upgrade-Guide) — API change guidelines when upgrading from a previous version
 * [Upgrading to melonJS 2](Upgrading-to-melonJS-2) — migrating from ES5/Jay to ES6 classes
