@@ -3,7 +3,7 @@ Welcome to the melonJS wiki — here you will find help, tutorials and documenta
 ### Official Links
 * [FAQ](Frequently-Asked-Questions) — a useful list of melonJS Frequently Asked Questions
 * [Documentation](https://melonjs.github.io/melonJS/) — official melonJS API documentation
-* [Boilerplate](https://github.com/nicholasalx/melonjs-vite-boilerplate) — getting started template using Vite
+* [Boilerplate](https://github.com/melonjs/typescript-boilerplate) — getting started template using Vite
 * [Upgrade Guide](Upgrade-Guide) — API change guidelines when upgrading from a previous version
 * [Upgrading to melonJS 2](Upgrading-to-melonJS-2) — migrating from ES5/Jay to ES6 classes
 * [Contribute](https://github.com/melonjs/melonJS/blob/master/CONTRIBUTING.md) — how to contribute to melonJS
