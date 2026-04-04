@@ -136,17 +136,17 @@ The table below maps every melonJS renderer method to its Canvas 2D equivalent.
 | `toDataURL(type, quality)` | `canvas.toDataURL()` | Export the current frame as a data URL |
 | `toImageBitmap(type, quality)` | `createImageBitmap(canvas)` | Export the current frame as an ImageBitmap |
 
-### WebGL-Only
+### WebGL-Specific
 
-These methods are specific to the WebGL renderer and have no Canvas 2D equivalent:
+These methods are available on both renderers but only return meaningful results on WebGL. On Canvas they are safe to call but have no effect or return empty/default values:
 
 | melonJS | Description |
 |---------|-------------|
-| `addBatcher(batcher, name)` | Add a custom batcher for specialized rendering |
-| `setBatcher(name, shader)` | Switch the active rendering batcher |
-| `setViewport(x, y, w, h)` | Set the WebGL viewport rectangle |
-| `WebGLVersion` | Returns the WebGL version in use (1 or 2) |
-| `getSupportedCompressedTextureFormats()` | List supported GPU compressed texture formats |
+| `addBatcher(batcher, name)` | Add a custom batcher for specialized rendering (WebGL only) |
+| `setBatcher(name, shader)` | Switch the active rendering batcher (WebGL only) |
+| `setViewport(x, y, w, h)` | Set the WebGL viewport rectangle (WebGL only) |
+| `WebGLVersion` | Returns the WebGL version in use (1 or 2), undefined on Canvas |
+| `getSupportedCompressedTextureFormats()` | List supported GPU compressed texture formats (returns empty on Canvas) |
 
 ## Key Differences from Canvas 2D
 
