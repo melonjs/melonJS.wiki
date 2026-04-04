@@ -40,12 +40,15 @@ The table below maps every melonJS renderer method to its Canvas 2D equivalent.
 | `resetTransform()` | `ctx.setTransform(1,0,0,1,0,0)` | Reset the transformation matrix to identity |
 | `setProjection(matrix)` | — | Set the projection matrix (orthographic) |
 
-### Color & Alpha
+### Color, Gradients & Alpha
 
 | melonJS | Canvas 2D Equivalent | Description |
 |---------|---------------------|-------------|
-| `setColor(color)` | `ctx.fillStyle` / `ctx.strokeStyle` | Set the current fill and stroke color |
+| `setColor(color)` | `ctx.fillStyle` / `ctx.strokeStyle` | Set the current fill and stroke color (accepts Color, string, or Gradient) |
 | `getColor()` | — | Get the current fill and stroke color |
+| `createLinearGradient(x0, y0, x1, y1)` | `ctx.createLinearGradient(x0, y0, x1, y1)` | Create a linear gradient fill |
+| `createRadialGradient(x0, y0, r0, x1, y1, r1)` | `ctx.createRadialGradient(x0, y0, r0, x1, y1, r1)` | Create a radial gradient fill |
+| `gradient.addColorStop(offset, color)` | `gradient.addColorStop(offset, color)` | Add a color stop to a gradient |
 | `setGlobalAlpha(alpha)` | `ctx.globalAlpha = alpha` | Set the global alpha (opacity) |
 | `getGlobalAlpha()` | `ctx.globalAlpha` | Get the current global alpha |
 | `setTint(tint, alpha)` | — | Set a coloring tint for sprite rendering |
