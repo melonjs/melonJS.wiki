@@ -111,6 +111,13 @@ The table below maps every melonJS renderer method to its Canvas 2D equivalent.
 | `setMask(mask, invert)` | `ctx.clip()` / `gl.stencilFunc()` | Apply an arbitrary shape as a rendering mask |
 | `clearMask()` | — | Remove the current rendering mask |
 
+### Line Dash
+
+| melonJS | Canvas 2D Equivalent | Description |
+|---------|---------------------|-------------|
+| `setLineDash(segments)` | `ctx.setLineDash(segments)` | Set the dash pattern for stroke operations |
+| `getLineDash()` | `ctx.getLineDash()` | Get the current dash pattern |
+
 ### Pixel Smoothing
 
 | melonJS | Canvas 2D Equivalent | Description |
