@@ -13,7 +13,6 @@ melonJS 2 (ES6) Version
 * Application : `new Application(width, height, options)` is now the recommended entry point. `video.init()`, `video.renderer`, `video.getParent()`, and `device.onReady()` are deprecated — use `Application` directly and access the renderer via `app.renderer`
 * Stage : `onResetEvent(app, ...args)` and `onDestroyEvent(app)` now receive the Application instance as first parameter
 * Container : default dimensions are now `Infinity` (no intrinsic size) — the `game.viewport` dependency has been removed
-* Renderer : `createLinearGradient()`, `createRadialGradient()`, `setLineDash()`, `getLineDash()`, `bezierCurveTo()`, `quadraticCurveTo()`, and `arcTo()` path methods have been added, matching the Canvas 2D API
 
 # 18.1.x to 18.2.x (Stable)
 no breaking API changes
