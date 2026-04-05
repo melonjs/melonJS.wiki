@@ -14,6 +14,14 @@ renderer.restore();
 
 If you've used `ctx.save()`, `ctx.translate()`, `ctx.fillRect()` on a Canvas 2D context, you already know the melonJS rendering API.
 
+## Live Examples
+
+See these features in action:
+
+* [**Graphics**](https://melonjs.github.io/melonJS/examples/#/graphics) — shapes, paths, bezier curves, dashed lines, masks, transforms
+* [**Gradients**](https://melonjs.github.io/melonJS/examples/#/gradients) — linear/radial gradients on rects, ellipses, polygons, rounded rects
+* [**Blend Modes**](https://melonjs.github.io/melonJS/examples/#/blend-modes) — all supported composite operations
+
 ## API Reference Table
 
 The table below maps every melonJS renderer method to its Canvas 2D equivalent.
@@ -56,6 +64,17 @@ The table below maps every melonJS renderer method to its Canvas 2D equivalent.
 | `setBlendMode(mode)` | `ctx.globalCompositeOperation` | Set the blend/composite mode |
 | `getBlendMode()` | `ctx.globalCompositeOperation` | Get the current blend mode |
 
+**Gradient example:**
+
+```javascript
+const gradient = renderer.createLinearGradient(0, 0, 200, 0);
+gradient.addColorStop(0, "#00FF00");
+gradient.addColorStop(0.5, "#FFFF00");
+gradient.addColorStop(1, "#FF0000");
+renderer.setColor(gradient);
+renderer.fillRect(10, 10, 200, 24);
+```
+
 ### Drawing — Rectangles
 
 | melonJS | Canvas 2D Equivalent | Description |
@@ -82,6 +101,16 @@ The table below maps every melonJS renderer method to its Canvas 2D equivalent.
 | `roundRect(x, y, w, h, radii)` | `ctx.roundRect(x, y, w, h, radii)` | Add a rounded rectangle to the current path |
 | `stroke(shape)` | `ctx.stroke()` | Stroke the current path or a given shape |
 | `fill(shape)` | `ctx.fill()` | Fill the current path or a given shape |
+
+**Bezier curve example:**
+
+```javascript
+renderer.beginPath();
+renderer.setColor("#10b981");
+renderer.moveTo(0, 100);
+renderer.bezierCurveTo(100, 0, 200, 200, 300, 100);
+renderer.stroke();
+```
 
 ### Drawing — Shapes
 
@@ -114,12 +143,21 @@ The table below maps every melonJS renderer method to its Canvas 2D equivalent.
 | `setMask(mask, invert)` | `ctx.clip()` / `gl.stencilFunc()` | Apply an arbitrary shape as a rendering mask |
 | `clearMask()` | — | Remove the current rendering mask |
 
-### Line Dash
+### Line Style
 
 | melonJS | Canvas 2D Equivalent | Description |
 |---------|---------------------|-------------|
 | `setLineDash(segments)` | `ctx.setLineDash(segments)` | Set the dash pattern for stroke operations |
 | `getLineDash()` | `ctx.getLineDash()` | Get the current dash pattern |
+| `lineWidth` | `ctx.lineWidth` | Line thickness (property, not a method) |
+
+**Dashed line example:**
+
+```javascript
+renderer.setLineDash([10, 5]);
+renderer.strokeLine(0, 50, 300, 50);
+renderer.setLineDash([]); // back to solid
+```
 
 ### Pixel Smoothing
 
@@ -191,8 +229,49 @@ melonJS uses an internal `Path2D` class to build and tessellate 2D paths for the
 ```javascript
 import Path2D from "melonjs";
 
-// parse an SVG path string
-const heart = new Path2D("M 10 30 A 20 20 0 0 1 50 30 A 20 20 0 0 1 90 30 Q 90 60 50 90 Q 10 60 10 30 Z");
+// a heart shape using arcs and quadratic curves
+const heart = new Path2D(
+    "M 10 30 A 20 20 0 0 1 50 30 A 20 20 0 0 1 90 30 Q 90 60 50 90 Q 10 60 10 30 Z"
+);
 ```
 
 Supported SVG commands: `M` (moveTo), `L` (lineTo), `H` (horizontal line), `V` (vertical line), `Q` (quadratic Bezier), `C` (cubic Bezier), `A` (arc), `Z` (close path).
+
+## Custom Drawing in a Renderable
+
+To draw custom graphics, override the `draw` method of a `Renderable`:
+
+```javascript
+import { Renderable } from "melonjs";
+
+class MyGraphics extends Renderable {
+    constructor() {
+        super(0, 0, 200, 200);
+        this.anchorPoint.set(0, 0);
+    }
+
+    draw(renderer) {
+        // sky gradient
+        const sky = renderer.createLinearGradient(0, 0, 0, 100);
+        sky.addColorStop(0, "#1a1a6e");
+        sky.addColorStop(1, "#FF6B35");
+        renderer.setColor(sky);
+        renderer.fillRect(0, 0, 200, 100);
+
+        // dashed horizon line
+        renderer.setLineDash([8, 4]);
+        renderer.setColor("#FFFFFF");
+        renderer.strokeLine(0, 100, 200, 100);
+        renderer.setLineDash([]);
+
+        // bezier curve hill
+        renderer.beginPath();
+        renderer.setColor("#2d5016");
+        renderer.moveTo(0, 150);
+        renderer.bezierCurveTo(50, 80, 150, 80, 200, 150);
+        renderer.lineTo(200, 200);
+        renderer.lineTo(0, 200);
+        renderer.fill();
+    }
+}
+```
