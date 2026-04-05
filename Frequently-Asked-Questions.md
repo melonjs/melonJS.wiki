@@ -1,19 +1,58 @@
 ## Table of Contents
-1. [How to optimize your game for performance](#optimization)
-2. [How to package your game for desktop platforms](#packaging)
-3. [How to access object properties from another object](#property_access)
-4. [How to use the object pooling feature](#object_pooling)
-5. [Handling pointer events on overlapping objects](#overlapping_touches)
-6. [Using form inputs in your game](#form_inputs)
-7. [Resolving collisions properly](#collisions)
+1. [How to get started with melonJS](#getting_started)
+2. [How to optimize your game for performance](#optimization)
+3. [How to package your game for desktop or mobile](#packaging)
+4. [How to access object properties from another object](#property_access)
+5. [How to use the object pooling feature](#object_pooling)
+6. [Handling pointer events on overlapping objects](#overlapping_touches)
+7. [Using form inputs in your game](#form_inputs)
+8. [Resolving collisions properly](#collisions)
+9. [What is the difference between video.init() and new Application()?](#application)
+10. [How to use WebGL vs Canvas renderer](#renderer_choice)
+11. [How to handle screen resize and scaling](#scaling)
+12. [How to debug my game](#debugging)
+13. [How to load and switch between levels](#levels)
 
 ***
 
-### <a name="optimization"></a> **1. How to optimize your game for performance:**
+### <a name="getting_started"></a> **1. How to get started with melonJS:**
+
+The fastest way to create a new game:
+
+```bash
+npm create melonjs my-game
+cd my-game
+npm install
+npm run dev
+```
+
+This scaffolds a ready-to-run project with TypeScript, Vite, and the debug plugin. You can also start from the [boilerplate](https://github.com/melonjs/typescript-boilerplate) or follow the [Platformer Tutorial](https://melonjs.org/tutorial/).
+
+For a minimal setup without scaffolding:
+
+```javascript
+import { Application, Text } from "melonjs";
+
+const app = new Application(800, 600, {
+    parent: "screen",
+    scale: "auto",
+});
+
+app.world.addChild(new Text(400, 300, {
+    font: "Arial",
+    size: 48,
+    textAlign: "center",
+    text: "Hello World!",
+}));
+```
+
+***
+
+### <a name="optimization"></a> **2. How to optimize your game for performance:**
   * Use [Object Pooling](https://melonjs.github.io/melonJS/docs/pool.html) to reduce memory usage by reusing objects and lowering garbage collection pressure.
   * Use a [Texture Atlas](How-to-use-Texture-Atlas-with-TexturePacker) to batch draw calls. Unless you target WebGL1 only, texture sizes don't need to be power-of-two, but keeping them reasonable helps GPU memory.
   * Avoid using `Text` extensively during gameplay — prefer `BitmapText`, especially when using WebGL.
-  * The game resolution directly impacts performance. Try lowering the resolution in your Application constructor or `video.init()` call.
+  * The game resolution directly impacts performance. Try lowering the resolution in your Application constructor.
   * If you use TexturePacker, [disable](http://www.codeandweb.com/texturepacker/documentation#layout) texture rotation, as it forces extra rotation calculations when drawing sprites.
   * Use PNG images with alpha channel instead of the "transparent color" setting in Tiled tilesets.
   * For tile layers with very few tiles, avoid pre-rendering — sparse layers draw faster dynamically.
@@ -24,19 +63,30 @@
 
 ***
 
-### <a name="packaging"></a> **2. How to package your game for desktop platforms:**
+### <a name="packaging"></a> **3. How to package your game for desktop or mobile:**
+
+**Desktop:**
   * [Electron](https://www.electronjs.org/) — a popular Chromium-based wrapper for packaging web apps as native desktop applications (Windows, Mac, Linux).
-  * [NW.js](https://nwjs.io) — a similar alternative, originally known as Node-Webkit.
   * [Tauri](https://tauri.app/) — a modern, lightweight alternative to Electron using the system's native webview.
+  * [NW.js](https://nwjs.io) — a similar alternative, originally known as Node-Webkit.
+
+**Mobile:**
+  * [Cordova](https://cordova.apache.org/) — wraps your game in a native mobile app shell for iOS and Android.
+  * [Capacitor](https://capacitorjs.com/) — a modern alternative to Cordova by the Ionic team.
+  * [Progressive Web App (PWA)](https://web.dev/progressive-web-apps/) — add a manifest and service worker to make your game installable from the browser.
+
+**Web:**
+  * [Facebook Instant Games](How-to-deploy-your-melonJS-game-on-Facebook-Instant-Games-in-3-minutes) — deploy directly to the Facebook gaming platform.
+  * [WeChat Mini Games](How-to-deploy-WeChat-Mini-Games-with-melonJS) — deploy to WeChat's mini game platform.
 
 ***
 
-### <a name="property_access"></a> **3. How to access object properties from another object:**
-  * Get a reference to the target object using `game.world.getChildByName()`:
+### <a name="property_access"></a> **4. How to access object properties from another object:**
+  * Get a reference to the target object using `app.world.getChildByName()`:
 
 ```javascript
-// Call once (e.g. in your Stage's onResetEvent), save the reference
-const player = game.world.getChildByName("player")[0];
+// In your Stage's onResetEvent(app)
+const player = app.world.getChildByName("player")[0];
 
 // Then use it anywhere
 const playerPos = player.pos;
@@ -48,7 +98,7 @@ player.doSomething();
 
 ***
 
-### <a name="object_pooling"></a> **4. How to use the object pooling feature:**
+### <a name="object_pooling"></a> **5. How to use the object pooling feature:**
 
 Object Pooling reduces the overhead of frequently creating and destroying objects (like bullets or particles). Instead of creating new instances each time, objects are recycled from a pool.
 
@@ -67,7 +117,7 @@ Then create instances using `pool.pull()` instead of `new`:
 ```javascript
 // Pull from pool instead of new LaserEntity(...)
 const myLaser = pool.pull("laser", this.pos.x, this.pos.y);
-game.world.addChild(myLaser, 3);
+app.world.addChild(myLaser, 3);
 ```
 
 When the object is removed from the world, it's automatically returned to the pool for reuse.
@@ -76,17 +126,17 @@ When the object is removed from the world, it's automatically returned to the po
 
 ***
 
-### <a name="overlapping_touches"></a> **5. Handling pointer events on overlapping objects:**
+### <a name="overlapping_touches"></a> **6. Handling pointer events on overlapping objects:**
 
 When multiple objects overlap on screen, pointer events can conflict. A common example is registering events on the viewport rect from multiple objects.
 
 The recommended approach is to register the event in a single top-level object and delegate using the event system:
 
 ```javascript
-import { input, event, game } from 'melonjs';
+import { input, event } from 'melonjs';
 
-// Register once in a top-level object
-input.registerPointerEvent("pointerdown", game.viewport, (e) => {
+// Register once in a top-level object (e.g. in onResetEvent(app))
+input.registerPointerEvent("pointerdown", app.viewport, (e) => {
     event.emit("pointerdown", e);
 });
 
@@ -99,7 +149,7 @@ event.off("pointerdown", this.onPointerDown, this);
 
 ***
 
-### <a name="form_inputs"></a> **6. Using form inputs in your game:**
+### <a name="form_inputs"></a> **7. Using form inputs in your game:**
 
 You can overlay native HTML form elements on top of the melonJS canvas. This gives you built-in keyboard handling, focus management, copy/paste, and mobile virtual keyboard support.
 
@@ -119,7 +169,7 @@ class TextInput extends Renderable {
             this.input.maxLength = maxLength;
         }
 
-        game.getParentElement().appendChild(this.input);
+        this.parentApp.getParentElement().appendChild(this.input);
     }
 
     getValue() {
@@ -143,7 +193,7 @@ Position the parent element with `position: relative` so the inputs align with t
 
 ***
 
-### <a name="collisions"></a> **7. Resolving collisions properly:**
+### <a name="collisions"></a> **8. Resolving collisions properly:**
 
 melonJS uses a combination of QuadTree spatial indexing, AABB tests, and SAT (Separating Axis Theorem) for collision detection — giving both accuracy and performance.
 
@@ -172,3 +222,128 @@ onCollision(response, other) {
 * **Corner collisions** can cause unexpected "bumping" perpendicular to momentum. This happens because SAT uses the shortest overlap depth as the response vector, which may not align with the direction of movement.
 
 * **Internal edges** between adjacent collision shapes can cause objects to get stuck. Use larger, merged collision shapes when possible instead of many small adjacent ones.
+
+***
+
+### <a name="application"></a> **9. What is the difference between video.init() and new Application()?**
+
+`new Application(width, height, options)` is the recommended way to start a melonJS game since version 18.3. It creates the renderer, game world, viewport, and starts the game loop in a single call.
+
+```javascript
+import { Application } from "melonjs";
+
+const app = new Application(800, 600, {
+    parent: "screen",
+    scale: "auto",
+});
+```
+
+`video.init()` is the legacy entry point — it still works but is deprecated. It internally calls `Application.init()` on the default game instance.
+
+Key benefits of `Application`:
+* **Explicit ownership** — `app.renderer`, `app.world`, `app.viewport` are all on the instance
+* **Clean lifecycle** — `app.destroy()` properly cleans up for SPA/React environments
+* **Stage integration** — `onResetEvent(app)` and `onDestroyEvent(app)` receive the app instance
+* **No globals needed** — access the app from any renderable via `this.parentApp`
+
+***
+
+### <a name="renderer_choice"></a> **10. How to use WebGL vs Canvas renderer:**
+
+```javascript
+import { Application, video } from "melonjs";
+
+// Auto-detect: tries WebGL first, falls back to Canvas
+const app = new Application(800, 600, { renderer: video.AUTO });
+
+// Force Canvas 2D
+const app = new Application(800, 600, { renderer: video.CANVAS });
+
+// Force WebGL
+const app = new Application(800, 600, { renderer: video.WEBGL });
+```
+
+The rendering API is identical on both backends — your game code doesn't change. WebGL offers better performance for most games (GPU-accelerated batching), while Canvas is a reliable fallback. See the [Rendering API](Rendering-API) page for the full API reference.
+
+***
+
+### <a name="scaling"></a> **11. How to handle screen resize and scaling:**
+
+melonJS handles scaling automatically. Set the `scale` and `scaleMethod` options:
+
+```javascript
+const app = new Application(800, 600, {
+    parent: "screen",
+    scale: "auto",           // auto-scale to fit the parent element
+    scaleMethod: "flex-width" // stretch width, keep height
+});
+```
+
+Available `scaleMethod` values:
+* `"fit"` — scale to fit inside the parent, maintaining aspect ratio (letterboxed)
+* `"fill-min"` / `"fill-max"` — scale to fill the parent, cropping excess
+* `"flex"` / `"flex-width"` / `"flex-height"` — stretch one or both axes to fill
+* `"stretch"` — stretch to fill without maintaining aspect ratio
+
+***
+
+### <a name="debugging"></a> **12. How to debug my game:**
+
+Install the official [debug plugin](https://www.npmjs.com/package/@melonjs/debug-plugin):
+
+```bash
+npm install @melonjs/debug-plugin
+```
+
+```javascript
+import { DebugPanelPlugin } from "@melonjs/debug-plugin";
+import { plugin } from "melonjs";
+
+plugin.register(DebugPanelPlugin, "debugPanel");
+```
+
+Press **S** to toggle the debug panel, which shows:
+* FPS and frame timing
+* Object count and draw calls
+* Collision shapes and bounding boxes
+* Velocity vectors
+* QuadTree visualization
+
+You can also use Chrome DevTools Performance profiler, and `console.log` within `update()` or `draw()` methods.
+
+***
+
+### <a name="levels"></a> **13. How to load and switch between levels:**
+
+Use [Tiled](https://www.mapeditor.org/) to create your levels, then load them in your Stage:
+
+```javascript
+import { level, Stage } from "melonjs";
+
+class PlayScreen extends Stage {
+    onResetEvent(app) {
+        level.load("map1");
+    }
+}
+```
+
+To switch levels:
+
+```javascript
+// Switch to a different state (which loads a different level)
+state.change(state.PLAY, { level: "map2" });
+
+// Or reload the current level
+level.reload();
+```
+
+Assets (images, TMX maps, audio) must be preloaded before use:
+
+```javascript
+import { loader } from "melonjs";
+
+loader.preload(resources, () => {
+    // assets are ready, start the game
+    state.change(state.PLAY);
+});
+```
