@@ -75,6 +75,8 @@ The table below maps every melonJS renderer method to its Canvas 2D equivalent.
 | `closePath()` | `ctx.closePath()` | Close the current sub-path |
 | `moveTo(x, y)` | `ctx.moveTo(x, y)` | Move to a point without drawing |
 | `lineTo(x, y)` | `ctx.lineTo(x, y)` | Draw a straight line to a point |
+| `quadraticCurveTo(cpx, cpy, x, y)` | `ctx.quadraticCurveTo(cpx, cpy, x, y)` | Add a quadratic Bezier curve to the path |
+| `bezierCurveTo(cp1x, cp1y, cp2x, cp2y, x, y)` | `ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, x, y)` | Add a cubic Bezier curve to the path |
 | `rect(x, y, w, h)` | `ctx.rect(x, y, w, h)` | Add a rectangle to the current path |
 | `roundRect(x, y, w, h, radii)` | `ctx.roundRect(x, y, w, h, radii)` | Add a rounded rectangle to the current path |
 | `stroke(shape)` | `ctx.stroke()` | Stroke the current path or a given shape |
