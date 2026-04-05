@@ -1,8 +1,8 @@
-melonJS currently operates quite similar to that of most game frameworks. It manages the game loop for you, giving you update & draw/paint calls to work with.
+melonJS manages the game loop for you, giving you update and draw calls to work with. The entry point is the [Application](https://melonjs.github.io/melonJS/docs/melonjs/Application.html) class, which initializes the renderer, creates the game world and viewport, and starts the game loop.
 
-melonJS provides various named states to work with, in conjunction with [Stage](https://melonjs.github.io/melonJS/docs/melonjs/Stage.html) to better manage different views and controls for the game.
+## States
 
-The default states are:
+melonJS provides named states to manage different views (menu, gameplay, game over, etc.), used in conjunction with [Stage](https://melonjs.github.io/melonJS/docs/melonjs/Stage.html):
 
 | name | index |
 |------|-------|
@@ -16,39 +16,74 @@ The default states are:
 | CREDITS | 7 |
 | SETTINGS | 8 |
 
-You can define if your own states as well.
+You can define custom states as well. Each state is associated with a `Stage` instance:
 
-melonJS provides [resource management](Resources) to make it easy to load various images, sounds, etc.
+```javascript
+import { state, Stage } from "melonjs";
 
-There is a near complete [Tiled Map](https://www.mapeditor.org) integration with melonJS, the details on how to use are in the [tutorial](https://github.com/melonjs/melonJS/wiki#tutorial).
+class PlayScreen extends Stage {
+    onResetEvent(app) {
+        // called when this state becomes active
+        // app is the Application instance
+    }
 
-## Framework Workflow
+    onDestroyEvent(app) {
+        // called when leaving this state
+    }
+}
 
-When you initialize melonjs via (me.video.init)[https://melonjs.github.io/melonJS/docs/melonjs/video/init.html], it sets up the camera, the world object (an instance of [`World`](https://melonjs.github.io/melonJS/docs/melonjs/World.htmll)), and the game loop.
+state.set(state.PLAY, new PlayScreen());
+state.change(state.PLAY);
+```
 
-Since melonJS is an HTML5 game engine, it depends on the `requestAnimationFrame` function that modern browsers provide. [Mozilla Developer Network](https://developer.mozilla.org/en-US/docs/Web/API/window.requestAnimationFrame?redirectlocale=en-US&redirectslug=DOM%2Fwindow.requestAnimationFrame) covers the details on the function pretty well, but the short of it is that the requestAnimationFrame tries to run at 60 frames per second. It accepts a function to execute each time a frame runs. So with melon, we tell it to update the game objects as we have defined and to execute all the draw calls.
+## Resources
 
-The requestAnimationFrame is utilized to call two main operations: update & draw.
+melonJS provides [resource management](resources) to load images, sounds, maps, and other assets. See the [Resources](resources) page for details.
 
-The update function invokes the update on the `me.game.world` object, which is a [`Container`](https://melonjs.github.io/melonJS/docs/melonjs/Container.html). The update function of the container loops through each of its child objects. If the child object is another container, then that container will invoke all its children's update functions, etc.
+## Tiled Integration
 
-The container update function goes through a couple checks before updating the child object:
+There is near-complete [Tiled Map Editor](https://www.mapeditor.org) integration built into melonJS. See the [tutorial](https://melonjs.org/tutorial/) and the [Tiled collision shapes](How-to-define-world-collision-shapes-in-Tiled) guide.
 
-1. Will skip the update if the game state is set to paused, and the object is not set to update when paused.
-2. The object must be either in viewport, floating or set to alwaysUpdate.
+## The Game Loop
 
-Delta time since the last frame (or last update) is passed to the update call. The update method is expected to return a boolean or a falsey value. The update return value tells the engine if the particular object should be re-drawn. It is a good practice to only return true from your update methods when you absolutely need to, such as having your entity fall (`this.body.vel.x !== 0`) due to gravity. The tutorial mentions this with the HUD: https://github.com/melonjs/tutorial-platformer/blob/fc6e1d63dffb049e12a4f7cea80a7bbf00876140/tutorial_step2/js/entities/HUD.js#L55.
+When you create an `Application`, it sets up the viewport, the world container (an instance of [`World`](https://melonjs.github.io/melonJS/docs/melonjs/World.html)), and the game loop.
 
-Once all updates are complete, the draw cycle begins if any of the update functions have returned `true`. If all update functions return some falsey value, all draws are skipped for this frame. This is an optimization for screens that have no activity.
+```javascript
+import { Application } from "melonjs";
 
-The container draw function checks all of its child objects in the same way. Ensures the game is not paused, and that the object is either in view or set to always update. It also checks if the object is considered a renderable (`isRenderable` set to true). There may be some objects you want to have update in the game loop, but not draw anything.
+const app = new Application(800, 600, {
+    parent: "screen",
+    scale: "auto",
+});
+```
 
-Last but not least when the world container draws all child objects, it will first call each renderable [preDraw()](https://melonjs.github.io/melonJS/docs/melonjs/Renderable.html#preDraw) method to prepare the context for drawing this renderable, then [draw()](https://melonjs.github.io/melonJS/docs/melonjs/Renderable.html#draw) to draw the renderable, and finally [postDraw()](https://melonjs.github.io/melonJS/docs/melonjs/Renderable.html#postDraw) to clear the context. This means that all draw operations for a specific renderable are made respectively to the position or transforms set or applied by the preDraw method. If you override this method, be mindful about the drawing logic; as for example if you draw a shape from the draw method, you should make sure that your draw it at the 0, 0 coordinates.
+The game loop uses `requestAnimationFrame` to run at up to 60fps. Each frame executes two phases: **update** and **draw**.
 
+### Update Phase
+
+The update function is called on `app.world`, which is a [`Container`](https://melonjs.github.io/melonJS/docs/melonjs/Container.html). The container loops through each child, calling their `update(dt)` method. If a child is another container, it recursively updates its children.
+
+Before updating a child, the container checks:
+
+1. If the game is paused and the object is not set to update when paused, the update is skipped.
+2. The object must be in the viewport, floating, or set to `alwaysUpdate`.
+
+The `dt` parameter is the delta time (milliseconds) since the last frame. The `update` method should return `true` if the object needs to be redrawn, or `false` to skip drawing. Only return `true` when necessary (e.g., when the object is moving or animating) — this is a key performance optimization.
+
+### Draw Phase
+
+Once all updates are complete, the draw cycle begins **only if** at least one update returned `true`. If all updates return `false`, drawing is skipped entirely for that frame.
+
+For each child that needs drawing, the container calls:
+
+1. `preDraw(renderer)` — prepares the rendering context (save state, apply transforms, tint, blend mode)
+2. `draw(renderer)` — draws the renderable
+3. `postDraw(renderer)` — restores the context
+
+All draw operations in `draw()` are relative to the position and transforms applied by `preDraw()`. If you override `draw()`, draw at `(0, 0)` — the transforms handle positioning.
 
 ### Details
 
-To learn more about the object types explained here, check out:
-
 * [Container](Container)
 * [Renderables](Renderables)
+* [Rendering API](Rendering-API)

@@ -1,72 +1,120 @@
-* [Renderable](Renderables#renderable)
-* [Sprite](Renderables#sprite)
+* [Renderable](#renderable)
+* [Sprite](#sprite)
+* [Text & BitmapText](#text)
 
 ### Renderable
 
-**Overview** - Object for simple drawing on screen. Used as a base class, no built-in image support, but you can write just about any logic on top of it.
+**Overview** — The base class for all visual objects in melonJS. It provides positioning, transforms, anchor point, opacity, and a `draw()` method you can override for custom rendering.
 
-This is the base object literal that melonJS uses for any display objects. It extends Rect, which is essentially a simple geometric rectangle, that stores various pieces of data to make it easy for working with a rectangle on screen. Basic positioning, drawing sizes, etc. The renderable does not do a whole lot, other then give you a basic object to work with for rendering to the screen.
-
-The details for the Renderable class can be found here: <http://melonjs.github.io/melonJS/docs/me.Renderable.html>.
-
-A really simple implementation of a renderable can be done as follows:
+The [Renderable](https://melonjs.github.io/melonJS/docs/melonjs/Renderable.html) class extends `Rect` and is the foundation for all display objects. It doesn't draw anything by default — you override `draw(renderer)` with your own rendering logic using the [Rendering API](Rendering-API).
 
 ```javascript
-    import * as me from 'melonjs/dist/melonjs.module.js';
+import { Renderable } from "melonjs";
 
-    class MyRenderable extends me.Renderable {
-        constructor() {
-            // x, y, width, height
-            super(100, 100, 50, 50);
+class MyRenderable extends Renderable {
+    constructor(x, y) {
+        super(x, y, 50, 50);
+        this.anchorPoint.set(0, 0);
+    }
 
-            // set the depth of the renderable
-            this.z = 100;
-        }
+    update(dt) {
+        // return true to trigger a redraw
+        return false;
+    }
 
-        update(dt) {
-            // don't redraw this item
-            return false;
-        }
+    draw(renderer) {
+        renderer.setColor("#FF0000");
+        renderer.fillRect(0, 0, this.width, this.height);
+    }
+}
 
-        draw(renderer) {
-            renderer.setColor('#000');
-            renderer.fillRect(this.pos.x, this.pos.y, this.width, this.height);
-        }
-    };
-    me.game.world.addChild(new myRenderable());
+// add to the game world
+app.world.addChild(new MyRenderable(100, 100));
 ```
-To explain the details, the constructor is calling the parent one passing the default position, and dimension. The draw method simply uses the given reference to the active [renderer](https://melonjs.github.io/melonJS/docs/me.Renderer.html) to draw a simple rectangle. The update returns false, as nothing needs to be processed for that object, since in this case it is not colliding with anything, nor moving.
+
+Key properties:
+- `pos` — position (`ObservableVector3d` with x, y, z)
+- `anchorPoint` — origin point for transforms (default `0.5, 0.5` = center)
+- `alpha` — opacity (0.0 to 1.0)
+- `floating` — if `true`, rendered in screen coordinates (not affected by camera)
+- `alwaysUpdate` — if `true`, `update()` is called even when off-screen
+- `parentApp` — access the `Application` instance from the container tree
 
 ### Sprite
 
-**Overview** Useful to draw sprite image, from single static sprite, to complex spritesheet and packed sprite texture.
+**Overview** — Draws sprite images from single frames, spritesheets, or packed texture atlases. Supports animations, flipping, scaling, and rotation.
 
-The `me.Sprite` class takes the Renderable steps further. It is an ideal object of choice when you want to work with a static image. It gives you features such as flipping the image, scaling, easier rotation, a flicker effect, and just makes it easier to draw a simple image over implementing it yourself with the `me.Renderable`.
-
-It's worth checking out the docs to see what methods are available for Sprite class: <http://melonjs.github.io/melonJS/docs/me.Sprite.html>
-
-And it can require very little code to get going:
+[Sprite](https://melonjs.github.io/melonJS/docs/melonjs/Sprite.html) extends `Renderable` and handles image rendering with animation support:
 
 ```javascript
-    var mySprite = new me.Sprite(0, 0, {image: "ball"});
+import { Sprite } from "melonjs";
 
-    me.game.world.addChild(mySprite);
+// simple static sprite
+const ball = new Sprite(0, 0, { image: "ball" });
+app.world.addChild(ball);
 ```
 
-To setup an animation, instead of accepting a width & height of the total image, it accepts the width & height for dimensions of a single frame. Then it parses the source image size, and keeps track of the coordinates for each frame.
+For animated sprites using a spritesheet:
 
-Once the animation sheet is setup, you can create animations by telling it which index to use. The docs explain this fairly well, under the `addAnimation` method: <http://melonjs.github.io/melonJS/docs/me.Sprite.html#addAnimation>
-
-An animation object can be setup like so: 
 ```javascript
-    var runner = new me.Sprite(0, 0, {
-        image: "ball",
-        spritewidth: 64,
-        spriteheight: 64
-    });
+const runner = new Sprite(0, 0, {
+    image: "character",
+    framewidth: 64,
+    frameheight: 64,
+});
 
-    runner.addAnimation('running', [0,1,2,3,4,3,2,1], 1);
-    runner.setCurrentAnimation('running');
+runner.addAnimation("run", [0, 1, 2, 3, 4, 3, 2, 1]);
+runner.addAnimation("idle", [0]);
+runner.setCurrentAnimation("run");
 
-    me.game.world.addChild(runner, 1);
+app.world.addChild(runner);
+```
+
+For sprites using a [texture atlas](How-to-use-Texture-Atlas-with-TexturePacker):
+
+```javascript
+import { TextureAtlas, loader } from "melonjs";
+
+const atlas = new TextureAtlas(
+    loader.getJSON("sprites"),
+    loader.getImage("sprites"),
+);
+
+const player = new Sprite(0, 0, {
+    image: atlas,
+    region: "player_idle",
+});
+```
+
+### Text
+
+**Overview** — Render text using system fonts (`Text`) or bitmap fonts (`BitmapText`).
+
+[Text](https://melonjs.github.io/melonJS/docs/melonjs/Text.html) uses the browser's font rendering:
+
+```javascript
+import { Text } from "melonjs";
+
+const label = new Text(100, 50, {
+    font: "Arial",
+    size: 24,
+    fillStyle: "#FFFFFF",
+    textAlign: "center",
+    text: "Score: 0",
+});
+
+app.world.addChild(label);
+```
+
+[BitmapText](https://melonjs.github.io/melonJS/docs/melonjs/BitmapText.html) uses a pre-rendered bitmap font for consistent rendering across platforms (recommended for WebGL):
+
+```javascript
+import { BitmapText } from "melonjs";
+
+const score = new BitmapText(10, 10, {
+    font: "PressStart2P",
+    text: "00000",
+});
+
+app.world.addChild(score);
 ```

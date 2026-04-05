@@ -1,68 +1,106 @@
-MelonJS handles resources such as images, and map data by storing it in a single hash. You can see an example from our [boilerplate](https://github.com/melonjs/es6-boilerplate/blob/main/src/manifest.js):
-````javascript
-const DataManifest = [
+## Resources & Asset Loading
 
-  /* Graphics.
-   * @example
-   * {name: "example", type:"image", src: "data/img/example.png"},
-   */
+melonJS provides a resource loader to preload images, audio, maps, fonts, and other assets before your game starts.
 
-  /* Atlases
-   * @example
-   * {name: "example_tps", type: "tps", src: "data/img/example_tps.json"},
-   */
+### Defining Resources
 
-  /* Maps.
-   * @example
-   * {name: "example01", type: "tmx", src: "data/map/example01.tmx"},
-   * {name: "example01", type: "tmx", src: "data/map/example01.json"},
-   */
+Resources are defined as an array of objects with `name`, `type`, and `src` properties:
 
-  /* Background music.
-   * @example
-   * {name: "example_bgm", type: "audio", src: "data/bgm/", channel : 1},
-   */
+```javascript
+const resources = [
+    // images
+    { name: "player",   type: "image", src: "data/img/player.png" },
+    { name: "tileset",  type: "image", src: "data/img/tileset.png" },
 
-  /* Sound effects.
-   * @example
-   * {name: "example_sfx", type: "audio", src: "data/sfx/", channel : 2}
-   */
+    // texture atlas (JSON + image)
+    { name: "sprites",  type: "json",  src: "data/img/sprites.json" },
+    { name: "sprites",  type: "image", src: "data/img/sprites.png" },
+
+    // Tiled maps
+    { name: "level1",   type: "tmx",   src: "data/map/level1.tmx" },
+    { name: "level1",   type: "tmx",   src: "data/map/level1.json" },
+
+    // audio (provide path without extension — melonJS picks the best format)
+    { name: "bgm",      type: "audio", src: "data/bgm/" },
+    { name: "jump",     type: "audio", src: "data/sfx/" },
+
+    // bitmap font
+    { name: "PressStart2P", type: "binary", src: "data/font/PressStart2P.fnt" },
+    { name: "PressStart2P", type: "image",  src: "data/font/PressStart2P.png" },
+
+    // web font
+    { name: "MyFont",   type: "fontface", src: "data/font/myfont.woff2" },
 ];
-export default DataManifest;
-````
-To make it easy for you on handling your resources, melonJS allows you to load them all at once. This is done by calling the [`me.loader.preload`](http://melonjs.github.io/melonJS/docs/me.loader.html#.preload) method, specifying the list of assets to be preloaded and a callback for when everything is ready :
-````javascript
-me.loader.preload(resources, this.loaded.bind(this));
-````
-Once the loading screen finishes, all your resources will be loaded. MelonJS uses AJAX requests to grab the file data, and will then parse the data. MelonJS will parse and load the data differently depending on the type specified.
+```
+
+### Preloading
+
+Load all resources at once using `loader.preload()`, with a callback for when everything is ready:
+
+```javascript
+import { loader, state } from "melonjs";
+
+loader.preload(resources, () => {
+    // all assets loaded — start the game
+    state.change(state.PLAY);
+});
+```
 
 ### Resource Types
 
-The types currently supported are:
+| Type | Description |
+|------|-------------|
+| `image` | PNG, JPG, or other image files for sprites and tilesets |
+| `json` | JSON data files (texture atlas, custom data) |
+| `tmx` / `tsx` | Tiled map and tileset files (XML or JSON format) |
+| `audio` | Sound effects and music (MP3, OGG — provide directory path) |
+| `binary` | Raw binary/text data (bitmap font .fnt files, custom formats) |
+| `fontface` | Web font files (WOFF2, TTF) loaded as CSS font-face |
+| `xml` | XML data files |
+| `video` | Video files for video sprites |
 
-* binary
-* image
-* json
-* tmx
-* tsx
-* xml
+### Accessing Loaded Resources
 
-**binary** This can be used to load all other sorts of data. If you need to even just load a text file, it's a option to go.
+After preloading, access resources through the loader:
 
-**image** This loads all different image types that you will use for your sprites. Note that image type should be used even when it's a packed texture. Ensure that the file you reference here is of a proper image mime type.
+```javascript
+import { loader } from "melonjs";
 
-**json** Simple loads and parses a json file. This format should be used for loading the Texture Packer atlas file, or any other supported sprite sheet atlas.
+const image = loader.getImage("player");
+const json = loader.getJSON("sprites");
+const tmx = loader.getTMX("level1");
+```
 
-**tmx** & **tsx** This is to load the [Tiled](http://mapeditor.org) map file. You can also save the TMX file as JSON instead, however be sure to still use this file type.
+### Lazy Loading
 
-**xml** Similar to the JSON type, this can be used to load an XML data file.
+To load a single resource after the initial preload:
 
+```javascript
+loader.load(
+    { name: "bonus", type: "image", src: "data/img/bonus.png" },
+    () => { console.log("bonus loaded"); },
+    () => { console.error("failed to load bonus"); }
+);
+```
 
-### Load Resources Later or Lazy Loading
+### Loader Options
 
-If you need to load a single resource after the fact, or load asset individually for lazy loading, you can do so by using the same hash that you would in the resources asset list, For example:
+Configure cross-origin and caching settings:
 
-````javascript
-me.loader.load({name: 'workstation', type: 'image', src: 'data/img/workstation.jpg'}, callback, errorcallback);
-````
-Much like the example there, you simply use the same options. Pass a callback to execute when the loading is done, and optionally provide a callback if the resource fails to load.
+```javascript
+loader.setOptions({
+    crossOrigin: "anonymous",
+});
+```
+
+### Audio Setup
+
+Initialize the audio engine before preloading:
+
+```javascript
+import { audio } from "melonjs";
+
+audio.init("mp3,ogg");
+```
+
+This tells melonJS which audio formats to try, in order of preference.
