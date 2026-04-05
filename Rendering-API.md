@@ -77,6 +77,7 @@ The table below maps every melonJS renderer method to its Canvas 2D equivalent.
 | `lineTo(x, y)` | `ctx.lineTo(x, y)` | Draw a straight line to a point |
 | `quadraticCurveTo(cpx, cpy, x, y)` | `ctx.quadraticCurveTo(cpx, cpy, x, y)` | Add a quadratic Bezier curve to the path |
 | `bezierCurveTo(cp1x, cp1y, cp2x, cp2y, x, y)` | `ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, x, y)` | Add a cubic Bezier curve to the path |
+| `arcTo(x1, y1, x2, y2, radius)` | `ctx.arcTo(x1, y1, x2, y2, radius)` | Add a circular arc using control points and radius |
 | `rect(x, y, w, h)` | `ctx.rect(x, y, w, h)` | Add a rectangle to the current path |
 | `roundRect(x, y, w, h, radii)` | `ctx.roundRect(x, y, w, h, radii)` | Add a rounded rectangle to the current path |
 | `stroke(shape)` | `ctx.stroke()` | Stroke the current path or a given shape |
@@ -180,3 +181,18 @@ const app = new Application(800, 600, { renderer: video.WEBGL });
 ```
 
 The renderer is accessed via `app.renderer` and provides the full API listed above regardless of which backend is active.
+
+## Path2D
+
+melonJS uses an internal `Path2D` class to build and tessellate 2D paths for the WebGL renderer. On Canvas, path methods (`moveTo`, `lineTo`, `bezierCurveTo`, etc.) are direct pass-throughs to the native context. On WebGL, they are routed through `Path2D` which tessellates curves into line segments for the primitive batcher.
+
+`Path2D` also supports SVG path strings for defining shapes:
+
+```javascript
+import Path2D from "melonjs";
+
+// parse an SVG path string
+const heart = new Path2D("M 10 30 A 20 20 0 0 1 50 30 A 20 20 0 0 1 90 30 Q 90 60 50 90 Q 10 60 10 30 Z");
+```
+
+Supported SVG commands: `M` (moveTo), `L` (lineTo), `H` (horizontal line), `V` (vertical line), `Q` (quadratic Bezier), `C` (cubic Bezier), `A` (arc), `Z` (close path).
