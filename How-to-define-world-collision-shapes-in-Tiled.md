@@ -1,19 +1,46 @@
-Adding collision shape layer to your world in Tiled is pretty simple, for this you simply need to create a new object layer named "collision" and add some basic shapes to it. That's all it takes !
+Adding a collision shape layer to your world in Tiled is straightforward — create a new object layer named "collision" and add shapes to it.
 
->Note that the object layer used for collision name MUST contain the keyword "collision" for the engine to recognize it as a collision object layer.
+> Note: The object layer name **must** contain the keyword "collision" for the engine to recognize it as a collision layer.
 
-Once the layer has been created, select it, and just "draw" your level collision map by adding any shape using the object toolbar :
+Once the layer is created, select it and draw your collision shapes using the object toolbar:
 
 ![image](https://user-images.githubusercontent.com/4033090/186040676-8b04925c-28c9-46ab-afce-10aed91c2d42.png)
 
-In the below example, note the Rectangular shape (in dotted line) we added below the player position to define the floor area:
+In the example below, the rectangular shape (dotted line) below the player defines the floor area:
+
 ![Untitled](https://user-images.githubusercontent.com/4033090/186042404-47ba7cc5-ff89-4054-96fd-f4c99799d448.png)
 
+## Supported Shapes
 
-Please note that melonJS implements collision detection using the Separating Axis Theorem algorithm. All polygons used for collision are required to be convex with all vertices defined with clockwise winding. A polygon is convex when all line segments connecting two points in the interior do not cross any edge of the polygon (which means that all angles are less than 180 degrees), as shown here below :
+You can use any of Tiled's shape tools:
+
+- **Rectangle** — the most common, ideal for floors, walls, and platforms
+- **Ellipse** — for curved collision areas
+- **Polygon** — for custom shapes (convex or concave)
+- **Polyline** — for one-sided surfaces like platforms or slopes
+
+## Convex and Concave Polygons
+
+melonJS uses the Separating Axis Theorem (SAT) for collision detection. While SAT requires convex polygons, **melonJS automatically decomposes concave polygons into convex triangles** — so you can freely draw any polygon shape in Tiled without worrying about convexity.
 
 ![image](https://user-images.githubusercontent.com/4033090/186041211-f23dba42-ce5d-41da-9a75-c171c7592452.png)
 
-A polygon's "winding" is clockwise if its vertices (points) are declared turning to the right.
+> **Tip:** For best results, keep polygons as simple as possible. Complex concave shapes with many vertices will be decomposed into more triangles, which can increase collision checks.
 
-Also if you need complex shapes to specify the perimeter of the environment, then it is recommended to use separate line segments. Lines can also be used for example when defining platform or wall elements, where you only need a specific side of the object to be collidable.
+## Lines and Platforms
+
+Line segments (polylines) are useful for:
+- **Platforms** — one-sided collision where the player can jump through from below
+- **Slopes** — angled surfaces for smooth terrain
+- **Walls** — edges where only one side should be collidable
+
+Use separate line segments in Tiled to define these elements rather than closed polygons.
+
+## Collision Properties
+
+You can set custom properties on collision objects in Tiled that melonJS will pick up:
+
+- **type** — set to `"platform"` for pass-through platforms, or `"slope"` for slopes
+- **class** — assign a class name to match registered object factories
+
+See the [platformer tutorial](https://melonjs.org/tutorial/) for examples of how platforms and slopes are handled in the player's `onCollision` callback.
