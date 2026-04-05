@@ -1,40 +1,92 @@
-Welcome to the melonJS wiki — here you will find help, tutorials and documentation for melonJS.
+Welcome to the **melonJS wiki** — your guide to building 2D games with melonJS.
 
-### Official Links
-* [FAQ](Frequently-Asked-Questions) — a useful list of melonJS Frequently Asked Questions
-* [Documentation](https://melonjs.github.io/melonJS/) — official melonJS API documentation
-* [Rendering API](Rendering-API) — Canvas2D-inspired rendering API reference and comparison
-* [Boilerplate](https://github.com/melonjs/typescript-boilerplate) — getting started template using Vite
-* [Upgrade Guide](Upgrade-Guide) — API change guidelines when upgrading from a previous version
-* [Upgrading to melonJS 2](Upgrading-to-melonJS-2) — migrating from ES5/Jay to ES6 classes
-* [Contribute](https://github.com/melonjs/melonJS/blob/master/CONTRIBUTING.md) — how to contribute to melonJS
-* [Made with melonJS](made-with-melonJS) — games and demos made with melonJS
+---
 
-### Tutorials
-* [Beginner Tutorial: Hacking a Platformer Game](https://melonjs.org/tutorial/)
-* [Space Invaders Meet ConfigCat and MelonJS](https://hackernoon.com/space-invaders-meet-configcat-and-melonjs)
-* [Building a Typing Game with MelonJS](https://blog.bitsrc.io/writing-a-typing-game-with-melonjs-ef0dd42f37bf)
+### Getting Started
 
-### Details & Usage
-* [The Core Engine Explained](MelonJS-Core)
-* [Renderables](Renderables)
-* [Container](Container)
-* [Adding a Physic Body to a Renderable](Adding-a-Physic-Body-to-a-Renderable)
-* [Collision Shapes](Shapes)
-* [How to define world collision shapes in Tiled](How-to-define-world-collision-shapes-in-Tiled)
-* [Adding and Maintaining Your Game Objects](Adding-and-maintaining-your-game-objects)
-* [Resources](resources)
+New to melonJS? Start here:
+
+```bash
+npm create melonjs my-game
+cd my-game
+npm install
+npm run dev
+```
+
+* [FAQ](Frequently-Asked-Questions) — common questions and answers
+* [Beginner Tutorial: Platformer Game](https://melonjs.org/tutorial/) — step-by-step guide to building your first game
+* [Boilerplate](https://github.com/melonjs/typescript-boilerplate) — ready-to-go project template with TypeScript and Vite
+* [Live Examples](https://melonjs.github.io/melonJS/examples/) — interactive demos showcasing engine features
+
+---
+
+### Core Concepts
+
+* [The Core Engine](MelonJS-Core) — game loop, states, and the Application class
+* [Renderables](Renderables) — Renderable, Sprite, Text, and BitmapText
+* [Container](Container) — scene graph, child management, and nesting
+* [Adding and Managing Game Objects](Adding-and-maintaining-your-game-objects) — world container, z-ordering, object pool, persistence
+* [Resources & Asset Loading](resources) — preloading images, audio, maps, and fonts
+
+---
+
+### Rendering
+
+* [Rendering API](Rendering-API) — full API reference with Canvas 2D comparison, gradients, dashed lines, bezier curves, and more
+* [API Documentation](https://melonjs.github.io/melonJS/) — auto-generated API docs
+
+---
+
+### Physics & Collision
+
+* [Adding a Physics Body](Adding-a-Physic-Body-to-a-Renderable) — body, shapes, velocity, friction, and collision types
+* [Collision Shapes](Shapes) — Rect, Ellipse, Polygon, Line, and RoundRect
+* [Defining Collision Shapes in Tiled](How-to-define-world-collision-shapes-in-Tiled) — drawing collision layers in the Tiled map editor
+
+---
+
+### Tiled Map Editor
+
+* [Tiled Map Editor](https://www.mapeditor.org/) — the map editor used by melonJS
+* [Defining Collision Shapes in Tiled](How-to-define-world-collision-shapes-in-Tiled) — collision layers and shape types
+* [melonJS Particle Studio](https://melonjs.github.io/examples/particles/) — visual particle editor
+
+---
 
 ### Third-Party Tools
-* [Tiled Map Editor](https://www.mapeditor.org/) — the map editor used by melonJS
-* [How to use TexturePacker with melonJS](How-to-use-Texture-Atlas-with-TexturePacker)
-* [How to load PhysicEditor shapes into your project](How-to-load-PhysicEditor-Shapes-into-your-project)
-* [How to generate and use Bitmap Font in melonJS](How-to-generate-and-use-Bitmap-Font-in-melonJS)
+
+* [Using TexturePacker](How-to-use-Texture-Atlas-with-TexturePacker) — create and use texture atlases
+* [Using PhysicsEditor](How-to-load-PhysicEditor-Shapes-into-your-project) — import complex collision shapes
+* [Using Bitmap Fonts](How-to-generate-and-use-Bitmap-Font-in-melonJS) — generate and render bitmap fonts
+
+---
 
 ### Platform Deployment
-* [How to deploy your melonJS game on Facebook Instant Games](How-to-deploy-your-melonJS-game-on-Facebook-Instant-Games-in-3-minutes)
-* [How to deploy WeChat Mini Games with melonJS](How-to-deploy-WeChat-Mini-Games-with-melonJS)
+
+* [Facebook Instant Games](How-to-deploy-your-melonJS-game-on-Facebook-Instant-Games-in-3-minutes)
+* [WeChat Mini Games](How-to-deploy-WeChat-Mini-Games-with-melonJS)
+
+---
+
+### Community & Resources
+
+* [Discord](https://discord.gg/aur7JMk) — chat with the melonJS community
+* [Made with melonJS](made-with-melonJS) — games and demos built with melonJS
+* [Upgrade Guide](Upgrade-Guide) — API changes between versions
+* [Upgrading to melonJS 2](Upgrading-to-melonJS-2) — migrating from ES5/Legacy to ES6 classes
+* [Contributing](https://github.com/melonjs/melonJS/blob/master/CONTRIBUTING.md) — how to contribute to melonJS
+
+---
+
+### Tutorials
+
+* [Beginner Tutorial: Platformer Game](https://melonjs.org/tutorial/)
+* [Space Invaders with ConfigCat](https://hackernoon.com/space-invaders-meet-configcat-and-melonjs)
+* [Building a Typing Game](https://blog.bitsrc.io/writing-a-typing-game-with-melonjs-ef0dd42f37bf)
+
+---
 
 ### Learning JavaScript
+
 * [MDN JavaScript Guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide) — comprehensive reference by Mozilla
-* [Eloquent JavaScript](https://eloquentjavascript.net/) — free online book, a modern introduction to programming
+* [Eloquent JavaScript](https://eloquentjavascript.net/) — free online book
