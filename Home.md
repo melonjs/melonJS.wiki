@@ -27,7 +27,6 @@ Welcome to the melonJS wiki — here you will find help, tutorials and documenta
 
 ### Third-Party Tools
 * [Tiled Map Editor](https://www.mapeditor.org/) — the map editor used by melonJS
-* [melonJS Particle Studio Editor](https://melonjs.github.io/examples/particles/) — visual particle editor
 * [How to use TexturePacker with melonJS](How-to-use-Texture-Atlas-with-TexturePacker)
 * [How to load PhysicEditor shapes into your project](How-to-load-PhysicEditor-Shapes-into-your-project)
 * [How to generate and use Bitmap Font in melonJS](How-to-generate-and-use-Bitmap-Font-in-melonJS)
