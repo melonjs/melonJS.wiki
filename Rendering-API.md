@@ -1,4 +1,4 @@
-The melonJS rendering API is designed to feel familiar to anyone who has used the HTML5 Canvas 2D API (`CanvasRenderingContext2D`). Whether you choose the **Canvas** or **WebGL** renderer, the API remains the same — write your game once, and it runs on both backends with zero code changes.
+The melonJS rendering API is designed to feel familiar to anyone who has used the HTML5 Canvas 2D API ([`CanvasRenderingContext2D`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D)). Whether you choose the **Canvas** or **WebGL** renderer, the API remains the same — write your game once, and it runs on both backends with zero code changes.
 
 ## Quick Example
 
