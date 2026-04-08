@@ -389,4 +389,45 @@ The OBJ parser supports:
 - Quad and n-gon triangulation (fan from first vertex)
 - Automatic CW → CCW winding correction via signed volume test
 
-Normals (`vn`) are parsed but not currently used. Material files (`.mtl`) are not yet supported.
+Normals (`vn`) are parsed but not currently used. The `mtllib` reference is extracted and stored with the parsed data.
+
+### MTL Material Support
+
+melonJS supports Wavefront MTL material files for automatic texture and color assignment:
+
+```javascript
+// preload OBJ + MTL + texture
+loader.preload([
+    { name: "fox", type: "obj", src: "models/fox.obj" },
+    { name: "fox", type: "mtl", src: "models/fox.mtl" },
+    { name: "colormap", type: "image", src: "models/colormap.png" },
+], () => {
+    // texture, tint, and opacity auto-resolved from the MTL file
+    const mesh = new me.Mesh(400, 300, {
+        model: "fox",
+        material: "fox",
+        texture: "colormap",
+        width: 200,
+        height: 200,
+    });
+});
+```
+
+**Supported MTL properties:**
+- `newmtl` — material name
+- `Kd` — diffuse color (applied as tint)
+- `d` / `Tr` — opacity / transparency
+- `map_Kd` — diffuse texture path (auto-resolved relative to MTL file)
+
+**Limitations:**
+- Only one texture per material (`map_Kd`) is supported
+- Multiple materials per mesh (`usemtl` groups) are not supported — only the first material is used
+- Specular maps (`map_Ks`), normal maps (`map_bump`), and other texture maps are not supported
+- `Ka` (ambient), `Ns` (specular exponent), and `illum` (illumination model) are parsed but ignored
+
+Unsupported properties produce console warnings when encountered.
+
+### Live Examples
+
+* [**3D Mesh**](https://melonjs.github.io/melonJS/examples/#/mesh-3d) — rotating textured 3D objects (cube, sphere, teapot) loaded from OBJ files
+* [**3D Material**](https://melonjs.github.io/melonJS/examples/#/mesh-3d-material) — Kenney cube pet models with MTL material support

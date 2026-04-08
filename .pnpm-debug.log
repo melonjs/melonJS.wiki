@@ -2,13 +2,34 @@
   "0 debug pnpm:scope": {
     "selected": 1
   },
-  "1 error pnpm": {
-    "code": "ERR_PNPM_NO_IMPORTER_MANIFEST_FOUND",
+  "1 info pnpm": {
     "err": {
       "name": "Error",
-      "message": "No package.json (or package.yaml, or package.json5) was found in \"/private/tmp/melonjs-wiki\".",
-      "code": "ERR_PNPM_NO_IMPORTER_MANIFEST_FOUND",
-      "stack": "Error: No package.json (or package.yaml, or package.json5) was found in \"/private/tmp/melonjs-wiki\".\n    at readProjectManifest (/Users/obiot/.node/corepack/pnpm/6.11.0/dist/pnpm.cjs:40283:13)\n    at async Object.readProjectManifestOnly (/Users/obiot/.node/corepack/pnpm/6.11.0/dist/pnpm.cjs:40287:28)\n    at async Object.readProjectManifestOnly (/Users/obiot/.node/corepack/pnpm/6.11.0/dist/pnpm.cjs:40506:24)\n    at async Object.handler (/Users/obiot/.node/corepack/pnpm/6.11.0/dist/pnpm.cjs:121554:24)\n    at async /Users/obiot/.node/corepack/pnpm/6.11.0/dist/pnpm.cjs:125614:20\n    at async run (/Users/obiot/.node/corepack/pnpm/6.11.0/dist/pnpm.cjs:125589:34)\n    at async runPnpm (/Users/obiot/.node/corepack/pnpm/6.11.0/dist/pnpm.cjs:125799:5)\n    at async /Users/obiot/.node/corepack/pnpm/6.11.0/dist/pnpm.cjs:125791:7"
+      "message": "Command failed with ENOENT: build\nspawn build ENOENT",
+      "code": "ENOENT",
+      "stack": "Error: Command failed with ENOENT: build\nspawn build ENOENT\n    at ChildProcess._handle.onexit (node:internal/child_process:285:19)\n    at onErrorNT (node:internal/child_process:483:16)\n    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)"
+    }
+  },
+  "2 error pnpm": {
+    "errno": -2,
+    "code": "ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL",
+    "syscall": "spawn build",
+    "path": "build",
+    "spawnargs": [],
+    "originalMessage": "spawn build ENOENT",
+    "shortMessage": "Command failed with ENOENT: build\nspawn build ENOENT",
+    "command": "build",
+    "escapedCommand": "build",
+    "failed": true,
+    "timedOut": false,
+    "isCanceled": false,
+    "killed": false,
+    "prefix": "/private/tmp",
+    "err": {
+      "name": "Error",
+      "message": "Command failed with ENOENT: build\nspawn build ENOENT",
+      "code": "ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL",
+      "stack": "Error: Command failed with ENOENT: build\nspawn build ENOENT\n    at ChildProcess._handle.onexit (node:internal/child_process:285:19)\n    at onErrorNT (node:internal/child_process:483:16)\n    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)"
     }
   }
 }
