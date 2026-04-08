@@ -275,3 +275,118 @@ class MyGraphics extends Renderable {
     }
 }
 ```
+
+## 3D Mesh Rendering
+
+melonJS supports rendering textured 3D triangle meshes on both WebGL and Canvas renderers. Meshes can be loaded from Wavefront OBJ files or created from raw geometry data.
+
+### Live Example
+
+* [**3D Mesh**](https://melonjs.github.io/melonJS/examples/#/mesh-3d) — rotating 3D objects (cube, sphere, teapot) with perspective projection over a 2D background
+
+### Loading an OBJ Model
+
+```javascript
+import { loader, Mesh } from "melonjs";
+
+// preload the OBJ model and its texture
+loader.preload([
+    { name: "myModel", type: "obj", src: "models/cube.obj" },
+    { name: "myModel", type: "image", src: "models/texture.png" },
+], () => {
+    const mesh = new Mesh(400, 300, {
+        model: "myModel",
+        texture: "myModel",
+        width: 200,
+        height: 200,
+    });
+    app.world.addChild(mesh);
+});
+```
+
+### Creating from Raw Geometry
+
+```javascript
+const mesh = new Mesh(400, 300, {
+    vertices: new Float32Array([...]),  // x, y, z triplets
+    uvs: new Float32Array([...]),       // u, v pairs
+    indices: new Uint16Array([...]),    // triangle indices
+    texture: myTextureAtlas,
+    width: 200,
+    height: 200,
+});
+```
+
+### 3D Transforms
+
+The `Mesh` class extends `Renderable` and supports all standard transform methods, plus 3D rotation and translation:
+
+```javascript
+import { Vector3d } from "melonjs";
+
+// 2D rotation (Z axis, same as Sprite)
+mesh.rotate(Math.PI / 4);
+
+// 3D rotation around any axis
+mesh.rotate(Math.PI / 4, new Vector3d(0, 1, 0)); // Y axis
+mesh.rotate(0.5, new Vector3d(1, 0, 0));          // X axis
+
+// scale (z defaults to 1, preserving depth)
+mesh.scale(2, 2);
+
+// translate in 3D
+mesh.translate(10, 20, 5);
+
+// all Renderable properties work
+mesh.setOpacity(0.8);
+mesh.tint.setColor(128, 196, 255);
+mesh.flipX(true);
+```
+
+### Perspective Projection
+
+Each Mesh has a built-in `projectionMatrix` that defaults to a perspective projection. Objects farther from the camera appear smaller:
+
+```javascript
+// customize the projection (optional — default works for most cases)
+mesh.projectionMatrix.identity();
+mesh.projectionMatrix.perspective(
+    Math.PI / 4,  // 45° field of view
+    1,             // aspect ratio
+    0.1,           // near plane
+    10,            // far plane
+);
+mesh.projectionMatrix.translate(0, 0, -3); // camera distance
+```
+
+### Backface Culling
+
+Enabled by default. Triangles facing away from the camera are not rendered:
+
+```javascript
+mesh.cullBackFaces = true;  // default
+mesh.cullBackFaces = false; // render both sides
+```
+
+### Renderer drawMesh API
+
+The low-level `drawMesh(mesh)` method is available on both renderers:
+
+| melonJS | Description |
+|---------|-------------|
+| `drawMesh(mesh)` | Draw a textured triangle mesh with optional backface culling and depth testing |
+
+**WebGL**: Uses hardware depth buffer for correct Z-ordering, GPU backface culling, and batched indexed drawing. Large meshes are automatically chunked to fit buffer limits.
+
+**Canvas**: Uses painter's algorithm (back-to-front triangle sorting), per-triangle affine texture mapping with clip paths, and winding-order backface culling. Best suited for convex shapes; concave/self-overlapping geometry may have depth artifacts.
+
+### OBJ Format Support
+
+The OBJ parser supports:
+- `v` — vertex positions (x, y, z)
+- `vt` — texture coordinates (u, v)
+- `f` — faces in `v`, `v/vt`, or `v/vt/vn` format
+- Quad and n-gon triangulation (fan from first vertex)
+- Automatic CW → CCW winding correction via signed volume test
+
+Normals (`vn`) are parsed but not currently used. Material files (`.mtl`) are not yet supported.
