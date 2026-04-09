@@ -9,6 +9,20 @@ melonJS 2 (ES6) Version
 
 >Note: To keep our code base as clean as possible, deprecated API are being kept until the next N+2 version, for example when publishing a new major 17.x version of melonJS, all deprecated API in version 14.x and before will be removed.
 
+# 18.x.x to 19.0.0 (Stable)
+* Renderable : `currentTransform` is now a `Matrix3d` (was `Matrix2d`) — code accessing `val[6]`/`val[7]` for tx/ty must use `val[12]`/`val[13]`
+* Renderable : `rotate(angle, axis)` now accepts an optional `axis` parameter (defaults to Z axis)
+* Renderable : `scale(x, y, z)` now accepts an optional `z` parameter (defaults to 1)
+* Matrix3d : `scale(x, y, z)` default `z` changed from `0` to `1`
+* Matrix3d : `rotate(angle, axis)` axis parameter now optional, defaults to Z axis
+* Matrix3d : `multiply(m)` now accepts both `Matrix3d` and `Matrix2d`
+* Matrix3d : `rotate()` returns `this` instead of `null` on zero-length axis
+* Matrix2d : `fromMat3d()` now extracts translation from indices `[12],[13]` (was `[8],[9]`)
+* Text : `draw()` no longer accepts `text`, `x`, `y` parameters — standalone draw removed (deprecated since 10.6.0)
+* BitmapText : `draw()` no longer accepts `text`, `x`, `y` parameters — standalone draw removed (deprecated since 10.6.0)
+* Text : `measureText()` no longer takes a `renderer` parameter (was unused)
+* UITextButton : settings `backgroundColor` and `hoverColor` removed — use `hoverOffColor` and `hoverOnColor`
+
 # 18.2.x to 18.3.x (Stable)
 * Application : `new Application(width, height, options)` is now the recommended entry point. `video.init()`, `video.renderer`, `video.getParent()`, and `device.onReady()` are deprecated — use `Application` directly and access the renderer via `app.renderer`
 * Stage : `onResetEvent(app, ...args)` and `onDestroyEvent(app)` now receive the Application instance as first parameter
