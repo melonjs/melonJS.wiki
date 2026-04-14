@@ -22,6 +22,8 @@ melonJS 2 (ES6) Version
 * BitmapText : `draw()` no longer accepts `text`, `x`, `y` parameters — standalone draw removed (deprecated since 10.6.0)
 * Text : `measureText()` no longer takes a `renderer` parameter (was unused)
 * UITextButton : settings `backgroundColor` and `hoverColor` removed — use `hoverOffColor` and `hoverOnColor`
+* Tween : no longer adds itself to `game.world` — uses event-based lifecycle (`TICK`, `GAME_AFTER_UPDATE`, `STATE_PAUSE`, `STATE_RESUME`, `GAME_RESET`). Public API (`to()`, `start()`, `stop()`, `chain()`, etc.) is unchanged. `isPersistent` and `updateWhenPaused` still supported.
+* Application : `depthTest` setting removed — GPU depth sorting is incompatible with 2D alpha blending. Depth testing remains available internally for 3D mesh rendering only (`drawMesh`).
 
 # 18.2.x to 18.3.x (Stable)
 * Application : `new Application(width, height, options)` is now the recommended entry point. `video.init()`, `video.renderer`, `video.getParent()`, and `device.onReady()` are deprecated — use `Application` directly and access the renderer via `app.renderer`
