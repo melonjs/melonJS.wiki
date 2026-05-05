@@ -56,6 +56,7 @@ npm run dev
 ### Third-Party Tools
 
 * [Using TexturePacker](How-to-use-Texture-Atlas-with-TexturePacker) — create and use texture atlases
+* [Using SpriteIlluminator](Using-SpriteIlluminator-for-Per-pixel-Lighting) — per-pixel sprite lighting with normal maps
 * [Using PhysicsEditor](How-to-load-PhysicEditor-Shapes-into-your-project) — import complex collision shapes
 * [Using Bitmap Fonts](How-to-generate-and-use-Bitmap-Font-in-melonJS) — generate and render bitmap fonts
 
