@@ -1,6 +1,6 @@
-# Quick How-To
+# WeChat Mini Games
 
-The following How-To provides basic information on how to use an existing melonJS game on an already setup WeChat dev environment. For more complete tutorial on WeChat, please do refer below to the Link section.
+This guide covers running a melonJS game inside the WeChat Mini Games runtime. It assumes an already-configured WeChat dev environment — for the broader WeChat workflow see the Links section at the bottom.
 
 ![](https://user-images.githubusercontent.com/4033090/42258316-b0032d1e-7f8d-11e8-8bce-20e693777827.png)
 
@@ -8,7 +8,7 @@ The following How-To provides basic information on how to use an existing melonJ
 * melonJS 18.x or higher
 * [WeChat app-adapter](https://github.com/nicholasalx/aspect-fit-adapter) or equivalent
 
-## **Introduction**
+## Introduction
 
 The WeChat Mini Game environment is based on JavaScriptCore on iOS, and V8 on Android. These are runtime environments without BOM or DOM — there is no global `document` or `window` object. If you try to use DOM APIs to create elements like Canvas or Image, it will throw an error.
 

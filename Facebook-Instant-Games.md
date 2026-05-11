@@ -1,6 +1,6 @@
-# Introduction
+# Facebook Instant Games
 
-This guide will take you through the basic steps required to deploy your existing melonJS game onto the Facebook Instant Games platform, allowing players to play it directly through Facebook and Messenger.
+This guide walks through deploying a melonJS game to the [Facebook Instant Games](https://developers.facebook.com/docs/games/build/instant-games/) platform, so players can run it directly inside Facebook and Messenger.
 
 ![20215865_401372756927198_9018771683342811136_n](https://user-images.githubusercontent.com/4033090/37810298-370f9d7a-2e8e-11e8-9e9b-1af3ab3f3783.png)
 

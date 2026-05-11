@@ -65,8 +65,8 @@ npm run dev
 ### Platform Deployment
 
 * [Capacitor (iOS & Android)](Capacitor)
-* [Facebook Instant Games](How-to-deploy-your-melonJS-game-on-Facebook-Instant-Games-in-3-minutes)
-* [WeChat Mini Games](How-to-deploy-WeChat-Mini-Games-with-melonJS)
+* [Facebook Instant Games](Facebook-Instant-Games)
+* [WeChat Mini Games](WeChat-Mini-Games)
 
 ---
 
