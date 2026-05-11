@@ -65,6 +65,7 @@ npm run dev
 ### Platform Deployment
 
 * [Capacitor (iOS & Android)](Capacitor)
+* [Cordova (iOS & Android)](Cordova)
 * [Facebook Instant Games](Facebook-Instant-Games)
 * [WeChat Mini Games](WeChat-Mini-Games)
 

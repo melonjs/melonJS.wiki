@@ -71,8 +71,8 @@ app.world.addChild(new Text(400, 300, {
   * [NW.js](https://nwjs.io) — a similar alternative, originally known as Node-Webkit.
 
 **Mobile:**
-  * [Capacitor](Capacitor) — modern native runtime by the Ionic team; see the dedicated guide for the wiring with `@melonjs/capacitor-plugin`.
-  * [Cordova](https://cordova.apache.org/) — wraps your game in a native mobile app shell for iOS and Android.
+  * [Capacitor](Capacitor) — modern native runtime by the Ionic team; recommended for new projects, with melonJS-specific glue via `@melonjs/capacitor-plugin`.
+  * [Cordova](Cordova) — Apache's original WebView-wrapper; still maintained but in low-maintenance mode (use Capacitor for new projects).
   * [Progressive Web App (PWA)](https://web.dev/progressive-web-apps/) — add a manifest and service worker to make your game installable from the browser.
 
 **Web:**
