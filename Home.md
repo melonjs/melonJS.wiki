@@ -59,12 +59,12 @@ npm run dev
 * [Using SpriteIlluminator](Using-SpriteIlluminator-for-Per-pixel-Lighting) — per-pixel sprite lighting with normal maps
 * [Using PhysicsEditor](How-to-load-PhysicEditor-Shapes-into-your-project) — import complex collision shapes
 * [Using Bitmap Fonts](How-to-generate-and-use-Bitmap-Font-in-melonJS) — generate and render bitmap fonts
-* [Using Capacitor](Capacitor) — wrap your melonJS game as a native iOS / Android app
 
 ---
 
 ### Platform Deployment
 
+* [Capacitor (iOS & Android)](Capacitor)
 * [Facebook Instant Games](How-to-deploy-your-melonJS-game-on-Facebook-Instant-Games-in-3-minutes)
 * [WeChat Mini Games](How-to-deploy-WeChat-Mini-Games-with-melonJS)
 
