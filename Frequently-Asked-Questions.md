@@ -71,13 +71,13 @@ app.world.addChild(new Text(400, 300, {
   * [NW.js](https://nwjs.io) — a similar alternative, originally known as Node-Webkit.
 
 **Mobile:**
+  * [Capacitor](Capacitor) — modern native runtime by the Ionic team; see the dedicated guide for the wiring with `@melonjs/capacitor-plugin`.
   * [Cordova](https://cordova.apache.org/) — wraps your game in a native mobile app shell for iOS and Android.
-  * [Capacitor](https://capacitorjs.com/) — a modern alternative to Cordova by the Ionic team.
   * [Progressive Web App (PWA)](https://web.dev/progressive-web-apps/) — add a manifest and service worker to make your game installable from the browser.
 
 **Web:**
-  * [Facebook Instant Games](How-to-deploy-your-melonJS-game-on-Facebook-Instant-Games-in-3-minutes) — deploy directly to the Facebook gaming platform.
-  * [WeChat Mini Games](How-to-deploy-WeChat-Mini-Games-with-melonJS) — deploy to WeChat's mini game platform.
+  * [Facebook Instant Games](Facebook-Instant-Games) — deploy directly to the Facebook gaming platform.
+  * [WeChat Mini Games](WeChat-Mini-Games) — deploy to WeChat's mini game platform.
 
 ***
 
