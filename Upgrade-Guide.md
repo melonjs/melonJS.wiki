@@ -9,6 +9,9 @@ melonJS 2 (ES6) Version
 
 >Note: To keep our code base as clean as possible, deprecated API are being kept until the next N+2 version, for example when publishing a new major 17.x version of melonJS, all deprecated API in version 14.x and before will be removed.
 
+# 19.2.x to 19.3.x (Stable)
+* Light2d : now centered on its `pos` (`anchorPoint = (0.5, 0.5)`) to match `Sprite` and `Ellipse(x, y, w, h)` conventions — constructor `x`/`y` and `light.pos` denote the light's **center**, not the bounding-box top-left. Existing call sites that passed top-left coordinates need to shift by the radii: `new Light2d(x, y, r)` → `new Light2d(x + r, y + r, r)`. Code using `light.centerOn(x, y)` is unaffected. Transforms (`scale`, `rotate`) now pivot around the visual center.
+
 # 18.x.x to 19.0.0 (Stable)
 * Renderable : `currentTransform` is now a `Matrix3d` (was `Matrix2d`) — code accessing `val[6]`/`val[7]` for tx/ty must use `val[12]`/`val[13]`
 * Renderable : `rotate(angle, axis)` now accepts an optional `axis` parameter (defaults to Z axis)
