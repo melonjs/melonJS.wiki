@@ -36,6 +36,8 @@ camera-wide effect.
 | `VignetteEffect` | Darkened corners | Cinematic framing, focus |
 | `WaveEffect` | Sinusoidal distortion | Heat haze, water |
 
+<img width="1197" height="588" alt="Screenshot 2026-05-14 at 10 38 18" src="https://github.com/user-attachments/assets/4b400f60-9621-490b-943a-5b44a62103f5" />
+
 ### Applying an effect
 
 ```ts
