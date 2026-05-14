@@ -106,6 +106,179 @@ body.collisionFilter.mask = collision.types.ENEMY_OBJECT;
 
 In `@melonjs/matter-adapter`, these are live getters/setters over the same underlying state — they can't drift.
 
+## A simple porting example
+
+A minimal player entity. The same class on the built-in adapter, then ported to `@melonjs/matter-adapter`. Numbered comments call out what changed and why.
+
+### Before — built-in (SAT) adapter
+
+```ts
+import { Application, collision, input, Rect, Sprite, video } from "melonjs";
+
+new Application(800, 600, {
+    parent: "screen",
+    renderer: video.AUTO,
+    // physic: defaults to BuiltinAdapter
+});
+
+const MAX_VEL_X = 3;
+const MAX_VEL_Y = 15;
+
+class Player extends Sprite {
+    constructor(x: number, y: number) {
+        super(x, y, { image: "player", framewidth: 64, frameheight: 96 });
+
+        // declarative body — works on every adapter
+        this.bodyDef = {
+            type: "dynamic",
+            shapes: [new Rect(0, 0, 64, 96)],
+            collisionType: collision.types.PLAYER_OBJECT,
+            maxVelocity: { x: MAX_VEL_X, y: MAX_VEL_Y },
+            frictionAir: { x: 0.4, y: 0 },
+        };
+
+        input.bindKey(input.KEY.LEFT,  "left");
+        input.bindKey(input.KEY.RIGHT, "right");
+        input.bindKey(input.KEY.UP,    "jump", true);
+    }
+
+    update(dt: number) {
+        const adapter = this.parentApp.world.adapter;
+        const vel = adapter.getVelocity(this);
+
+        // Horizontal: SAT integrates force.x directly into vel.x per frame.
+        // A magnitude of MAX_VEL_X (=3) hits the velocity cap in one frame.
+        if (input.isKeyPressed("left")) {
+            adapter.applyForce(this, { x: -MAX_VEL_X, y: 0 });
+        } else if (input.isKeyPressed("right")) {
+            adapter.applyForce(this, { x:  MAX_VEL_X, y: 0 });
+        }
+
+        // Jump: edge-triggered. Set velocity directly upward.
+        if (input.isKeyPressed("jump")) {
+            adapter.setVelocity(this, { x: vel.x, y: -MAX_VEL_Y });
+        }
+
+        return super.update(dt);
+    }
+
+    onCollision(response, other) {
+        if (other.body.collisionType !== collision.types.ENEMY_OBJECT) return true;
+        // SAT idiom: "I came in from above" via overlapV.y > 0
+        const adapter = this.parentApp.world.adapter;
+        if (response.overlapV.y > 0 && !adapter.isGrounded(this)) {
+            // stomp — bounce upward
+            const vel = adapter.getVelocity(this);
+            adapter.setVelocity(this, { x: vel.x, y: -MAX_VEL_Y * 0.75 });
+            return false;
+        }
+        this.hurt();
+        return false;
+    }
+}
+```
+
+### After — `@melonjs/matter-adapter`
+
+```ts
+import { Application, collision, input, Rect, Sprite, video } from "melonjs";
+import { MatterAdapter } from "@melonjs/matter-adapter";
+
+new Application(800, 600, {
+    parent: "screen",
+    renderer: video.AUTO,
+    // (1) Swap the adapter. Pick a gravity that feels right for your sprite scale —
+    //     matter's native (0, 1) is moon-like at 32px-arcade scale; ~5 is closer to
+    //     legacy SAT feel.
+    physic: new MatterAdapter({ gravity: { x: 0, y: 5 } }),
+});
+
+const MAX_VEL_X = 3;
+const MAX_VEL_Y = 15;
+
+// (2) Matter forces are Newtonian (force/mass*dt²). Magnitudes scale ~100× smaller
+//     than the SAT version — start here and tune.
+const WALK_FORCE = 0.012;
+
+class Player extends Sprite {
+    constructor(x: number, y: number) {
+        super(x, y, { image: "player", framewidth: 64, frameheight: 96 });
+
+        // bodyDef is portable; same shape, same collision type, same maxVelocity cap.
+        // (3) frictionAir is scalar in matter — averaging per-axis values would have
+        //     surprised the Y axis with friction it didn't expect.
+        this.bodyDef = {
+            type: "dynamic",
+            shapes: [new Rect(0, 0, 64, 96)],
+            collisionType: collision.types.PLAYER_OBJECT,
+            maxVelocity: { x: MAX_VEL_X, y: MAX_VEL_Y },
+            frictionAir: 0.02,
+        };
+
+        input.bindKey(input.KEY.LEFT,  "left");
+        input.bindKey(input.KEY.RIGHT, "right");
+        input.bindKey(input.KEY.UP,    "jump", true);
+    }
+
+    update(dt: number) {
+        const adapter = this.parentApp.world.adapter;
+        const vel = adapter.getVelocity(this);
+
+        // (4) Same applyForce calls — only the magnitude changed.
+        if (input.isKeyPressed("left")) {
+            adapter.applyForce(this, { x: -WALK_FORCE, y: 0 });
+        } else if (input.isKeyPressed("right")) {
+            adapter.applyForce(this, { x:  WALK_FORCE, y: 0 });
+        }
+
+        // (5) Jump: setVelocity is portable — instant velocity change works the same
+        //     way on both adapters. No change needed.
+        if (input.isKeyPressed("jump")) {
+            adapter.setVelocity(this, { x: vel.x, y: -MAX_VEL_Y });
+        }
+
+        return super.update(dt);
+    }
+
+    // (6) Use onCollisionStart — fires exactly once per contact entry. The legacy
+    //     `onCollision` alias still works on both adapters and fires every frame
+    //     during contact; pick whichever cadence fits your handler logic.
+    onCollisionStart(response, other) {
+        if (other.body.collisionType !== collision.types.ENEMY_OBJECT) return;
+
+        // (7) "Did I come in from above?" — replace `!isGrounded` (which flips to true
+        //     the instant we land on the enemy) with the body's pre-contact velocity:
+        //     vel.y > 0 means I was falling at the moment of impact. Position check
+        //     guards against a falling side-swipe being counted as a stomp.
+        const adapter = this.parentApp.world.adapter;
+        const vel = adapter.getVelocity(this);
+        if (vel.y > 0 && this.centerY < other.centerY) {
+            adapter.setVelocity(this, { x: vel.x, y: -MAX_VEL_Y * 0.75 });
+            return;
+        }
+        this.hurt();
+        // (8) `return false` from `onCollision` to opt out of solid response is a SAT
+        //     idiom — matter has already resolved the contact. Use
+        //     adapter.setSensor(other, true) if you need non-solid behaviour.
+    }
+}
+```
+
+### What changed, summarized
+
+| # | Change | Reason |
+|---|---|---|
+| 1 | Pass `MatterAdapter` to `physic` | switching engines |
+| 2 | `WALK_FORCE = 0.012` (down from `3`) | matter forces are Newtonian — much smaller magnitudes |
+| 3 | `frictionAir: 0.02` (scalar, not `{x, y}`) | matter has no per-axis air friction |
+| 4 | `applyForce` call sites unchanged | portable API |
+| 5 | `setVelocity` for jump unchanged | portable API; correct pattern for instant velocity change |
+| 6 | `onCollision` → `onCollisionStart` | one-shot semantics fit a stomp/hurt event better than every-frame |
+| 7 | Replace `!isGrounded` with `vel.y > 0` + `centerY < other.centerY` | `isGrounded` flips to true the instant we land |
+| 8 | Drop `return false` from collision handler | matter ignores the return value (solver has already run) |
+
+`bodyDef` shape, collision masks, max-velocity cap, key bindings, sprite setup — all unchanged.
+
 ## Recommended porting checklist
 
 1. **Boot banner** — verify your adapter's `physic: <name>` line appears in the console.
