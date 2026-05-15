@@ -2,6 +2,8 @@
 
 melonJS 19.5+ has a swappable physics layer. The built-in SAT physics is the default; alternative engines (`@melonjs/matter-adapter`, future Box2D adapter, custom adapters) plug in via the same `PhysicsAdapter` interface.
 
+**Per-renderable collision dispatch is normalized across every adapter.** Every `Renderable` receives `onCollisionStart` / `onCollisionActive` / `onCollisionEnd` callbacks with a `(response, other)` signature — you write the same handlers no matter which engine is running underneath, and the adapter routes pair-level events to the right renderables for you.
+
 This page covers what stays the same, what changes by design, and the porting pitfalls to watch for.
 
 ## Picking an adapter
@@ -33,7 +35,7 @@ The `PhysicsAdapter` interface is the portable surface. Code written against the
 - `setSensor` — solid ⇄ pass-through toggle
 - `isGrounded` — currently in contact with a body below me
 - The four collision hooks on `Renderable`: `onCollision`, `onCollisionStart`, `onCollisionActive`, `onCollisionEnd`
-- The `CollisionResponse` object passed to those hooks (`overlapV.y > 0` = A above B, regardless of underlying engine)
+- The `(response, other)` signature of those hooks. The contents of `response` are adapter-specific (see [Response shape differs by adapter](#response-shape-differs-by-adapter) below); the **portable** read for "did I land on this?" is the body's pre-contact velocity (`vel.y > 0`), which works identically on every adapter.
 
 If your gameplay code only touches the list above, it's portable across adapters.
 
@@ -89,9 +91,14 @@ If your code reads `body.position` directly to put a UI marker over the body, th
 
 matter can't build a body from collinear vertices. The TMX object factory still creates a `Line` shape for `<polyline>` objects, but the matter adapter falls back to an axis-aligned bounding box (also zero-area, so effectively unusable). Replace polyline bodies with thin rectangles when using matter — or post-process at load time and call `adapter.updateShape(child, [new Rect(0, 0, w, thickness)])`.
 
-### `response.overlapV` has a sign convention you might not expect
+### Response shape differs by adapter
 
-Matches legacy melonJS SAT: `overlapV.y > 0` means body `a` is **above** body `b` in canvas coordinates. matter's native `pair.collision.normal` is the opposite sign — the adapter negates it for you when synthesizing `response`, so portable handlers never see the sign flip.
+The collision response object is engine-shaped, not normalized:
+
+- **Builtin (SAT)** — `{ a, b, overlap, overlapN, overlapV, aInB, bInA, indexShapeA, indexShapeB }`. Same response object is reused per pair and passed to both sides; `overlapV.y > 0` means body `a` is above body `b` in canvas coordinates.
+- **Matter** — `{ a, b, normal, depth, pair }`. Each side receives its own response with `normal` pointing in the direction the receiver must move to escape (`normal.y < -0.7` means "push me up" ⇒ I'm on top). `pair` is the raw `Matter.Pair` for advanced use.
+
+For portable handler code that needs "did I land on this?", read the body's **pre-contact velocity** (`adapter.getVelocity(this).y > 0` = I was falling at impact). That signal is identical on every adapter and survives mid-tick mutations that contact normals can't.
 
 ### Collision filter / mask: both names work in both adapters
 
