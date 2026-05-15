@@ -54,6 +54,8 @@ These are typed as optional on the `PhysicsAdapter` interface. Check `adapter.ca
 
 These differences are **expected** and stem from each engine's design — they're documented here so you can plan around them, not because either one is wrong.
 
+> **Also:** see [BuiltinAdapter Quirks](./BuiltinAdapter-Quirks) for the list of SAT-only behaviors that work today but won't carry to other engines — patterns to avoid baking into code that might switch adapters later.
+
 | Behaviour | Builtin (SAT) | Matter |
 |---|---|---|
 | `applyForce` units | `force.x` is added directly to `vel.x` each frame (units = px/frame²) | `force / mass * dt²` per step (Newtonian; small forces) |
