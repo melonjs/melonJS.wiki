@@ -37,7 +37,7 @@ The `PhysicsAdapter` interface is the portable surface. Code written against the
 - `setSensor` — solid ⇄ pass-through toggle
 - `isGrounded` — currently in contact with a body below me
 - The four collision hooks on `Renderable`: `onCollision`, `onCollisionStart`, `onCollisionActive`, `onCollisionEnd`
-- The `(response, other)` signature of those hooks. The contents of `response` are adapter-specific (see [Response shape differs by adapter](#response-shape-differs-by-adapter) below); the **portable** read for "did I land on this?" is the body's pre-contact velocity (`vel.y > 0`), which works identically on every adapter.
+- The `(response, other)` signature of those hooks. The modern handlers (`onCollisionStart` / `onCollisionActive` / `onCollisionEnd`) share an identical core shape across every adapter (`{ a, b, normal, depth, pair? }`) — see [Response shape](#response-shape) below. The legacy `onCollision` handler is built-in-only and uses the SAT-shaped response.
 
 If your gameplay code only touches the list above, it's portable across adapters.
 
@@ -95,14 +95,56 @@ If your code reads `body.position` directly to put a UI marker over the body, th
 
 matter can't build a body from collinear vertices. The TMX object factory still creates a `Line` shape for `<polyline>` objects, but the matter adapter falls back to an axis-aligned bounding box (also zero-area, so effectively unusable). Replace polyline bodies with thin rectangles when using matter — or post-process at load time and call `adapter.updateShape(child, [new Rect(0, 0, w, thickness)])`.
 
-### Response shape differs by adapter
+### Response shape
 
-The collision response object is engine-shaped, not normalized:
+The collision response shape depends on which handler family receives it:
 
-- **Builtin (SAT)** — `{ a, b, overlap, overlapN, overlapV, aInB, bInA, indexShapeA, indexShapeB }`. Same response object is reused per pair and passed to both sides; `overlapV.y > 0` means body `a` is above body `b` in canvas coordinates.
-- **Matter** — `{ a, b, normal, depth, pair }`. Each side receives its own response with `normal` pointing in the direction the receiver must move to escape (`normal.y < -0.7` means "push me up" ⇒ I'm on top). `pair` is the raw `Matter.Pair` for advanced use.
+**Modern handlers (`onCollisionStart` / `onCollisionActive` / `onCollisionEnd`) — same contract on every adapter:**
 
-For portable handler code that needs "did I land on this?", read the body's **pre-contact velocity** (`adapter.getVelocity(this).y > 0` = I was falling at impact). That signal is identical on every adapter and survives mid-tick mutations that contact normals can't.
+```ts
+{
+    a:      Renderable,             // always === this (the receiver)
+    b:      Renderable,             // always === other (the partner)
+    normal: { x: number, y: number }, // unit MTV for the receiver
+    depth:  number,                 // penetration depth (always positive)
+    pair?:  unknown,                // engine-native pair (matter only — Matter.Pair)
+    // builtin-only @deprecated SAT extras, flipped per receiver:
+    overlap?:  number,
+    overlapN?: { x, y },
+    overlapV?: { x, y },
+}
+```
+
+The portable stomp idiom is **`response.normal.y < -0.7`** ("push me up to escape" ⇒ I'm on top of `b`). Same expression on every adapter. `response.pair` shape is adapter-specific (`Matter.Pair` under `@melonjs/matter-adapter`; future Rapier / Box2D adapters would expose their own `ContactPair` / `b2Contact`).
+
+**Legacy `onCollision` handler — built-in SAT contract, unchanged from 19.4:**
+
+```ts
+{
+    a, b,                            // fixed per pair (NOT receiver-symmetric)
+    overlap, overlapN, overlapV,     // SAT legacy fields, "from b → a" sign
+    aInB, bInA,
+    indexShapeA, indexShapeB,
+}
+```
+
+The legacy stomp idiom is `response.overlapV.y > 0 && response.a === this` (the `response.a === this` check is necessary because `a`/`b` are fixed per pair and the same handler fires once for each iteration order — see the [BuiltinAdapter Quirks](./BuiltinAdapter-Quirks) page).
+
+`onCollision` is only meaningful under the built-in adapter; `@melonjs/matter-adapter` does not synthesize SAT-shape fields, so legacy `onCollision` is best treated as builtin-only.
+
+### A truly portable read
+
+For "did I land on this?" / "was I falling at the moment of impact?" — both work, but if you want a single idiom that runs unchanged on every adapter and survives mid-tick velocity mutations:
+
+```ts
+onCollisionStart(_response, _other) {
+    if (this.body.getVelocity().y > 0) {
+        // I was falling at impact — same signal on every adapter
+    }
+}
+```
+
+Use the contact normal for direction-of-contact reads; use velocity for "what was I doing right before this contact" reads.
 
 ### Collision filter / mask: both names work in both adapters
 

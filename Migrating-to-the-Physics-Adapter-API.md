@@ -6,7 +6,7 @@ melonJS 19.5 introduces the `PhysicsAdapter` interface — a portable physics la
 
 - You plan to switch to `@melonjs/matter-adapter` (or a future Box2D / Rapier adapter)
 - You want your game code to be portable across adapters
-- You want to use the new collision lifecycle hooks (`onCollisionStart` / `onCollisionEnd`) — though the legacy `onCollision` is still dispatched and remains the right choice when "every frame the bodies overlap" semantics fit
+- You want to use the new collision lifecycle hooks (`onCollisionStart` / `onCollisionActive` / `onCollisionEnd`) — note these are **not drop-in replacements** for the legacy `onCollision`; they have an intentionally different contract (see [the section below](#oncollision-and-oncollisionactive-are-not-drop-in-equivalents))
 
 If none of those apply, your existing code keeps working unchanged.
 
@@ -140,12 +140,34 @@ onCollisionStart(response, other) {
 }
 ```
 
-Two changes worth calling out:
+### `onCollision` and `onCollisionActive` are NOT drop-in equivalents
 
-- **`onCollision` → `onCollisionStart` / `onCollisionActive` / `onCollisionEnd`** is now the recommended lifecycle. `onCollision` is the legacy alias for `onCollisionActive` (every-frame) and continues to work on every adapter — keep it if its semantics fit; switch when one-shot semantics fit better.
-- **Velocity check (`vel.y > 0`) replaces `response.overlapV.y > 0`.** The pre-contact velocity signal is identical on every adapter; the response object's shape is engine-specific (SAT exposes `overlapV`/`overlapN`, matter exposes `normal`/`depth`/`pair` — see [Switching Physics Adapters](./Switching-Physics-Adapters#response-shape-differs-by-adapter)).
+This is the most important migration nuance on the page. The legacy `onCollision` handler is kept unchanged for backward compatibility — it still works exactly like it did in 19.4 — and the new `onCollisionStart` / `onCollisionActive` / `onCollisionEnd` lifecycle handlers introduced in 19.5 have an **intentionally different contract**. They live side by side; you can use either.
 
-If you used `return false` from `onCollision` to skip the SAT push-out for one-way platforms or triggers, the portable equivalent is `bodyDef.isSensor: true` (or `body.setSensor(true)` at runtime). `Trigger` and `Collectable` already declare themselves as sensors in 19.5+.
+| | `onCollision` (legacy, unchanged) | `onCollisionStart` / `onCollisionActive` / `onCollisionEnd` (new) |
+|---|---|---|
+| Cadence for dynamic-dynamic pairs | 2× per frame per side | 1× per frame per side (deduplicated) |
+| `response.a` semantics | Fixed per pair (first body in detector call) | Always the receiver (`response.a === this`) |
+| `response.b` semantics | Fixed per pair | Always the partner (`response.b === other`) |
+| `response.overlapN` / `response.overlapV` | "from a → b" (SAT legacy convention) | Flipped per receiver so the convention is "from me → other" |
+| `response.normal` | ✗ | ✓ — MTV of receiver. `normal.y < -0.7` means "push me up" ⇒ I'm on top of `other` |
+| `response.depth` | ✗ | ✓ — penetration depth (matter-native name; aliases `overlap` semantically) |
+| `return false` to skip the SAT push-out | ✓ (legacy idiom honored) | ✗ — use `bodyDef.isSensor: true` or `setSensor(true)` instead |
+| Engine portability | Builtin only (matter ignores the return value) | Identical contract on every adapter |
+
+**Migration guidance:**
+
+- Staying on `onCollision` is fine if you don't want any behavior change — that's the entire point of keeping it. New code in 19.5 can absolutely use `onCollision`.
+- Move to `onCollisionStart` / `onCollisionActive` when you want the cleaner contract: simpler stomp idiom (`response.normal.y < -0.7`), no dispatch ordering surprises, and code that runs identically on every adapter.
+
+**Supersedes rule (per renderable):** if a renderable defines `onCollisionActive`, the legacy `onCollision` is **not dispatched on that renderable** — they are the same every-frame handler in two API styles, and dispatching both for the same overlap with different response shapes would be a footgun. Per-side, so renderable A can be on the modern handler while renderable B is on the legacy one in the same pair; each gets the contract it asked for.
+
+**Push-out default (matter-aligned):** with no `onCollision` defined, push-out happens by default for dynamic non-sensor bodies on both adapters. Migrating from `onCollision` to `onCollisionActive` does **not** silently make your bodies pass through each other — solid stays solid. To opt out of push-out, mark the body as a sensor (`bodyDef.isSensor: true` or `body.setSensor(true)`). The pre-19.5 "no `onCollision` defined ⇒ implicit sensor" quirk is gone; the explicit flag replaces it.
+
+### Other changes in the example above
+
+- **Velocity check (`vel.y > 0`) replaces `response.overlapV.y > 0`.** The pre-contact velocity signal is identical on every adapter; the response object's shape under `onCollision` is engine-specific (SAT exposes `overlapV` / `overlapN`, matter exposes `normal` / `depth` / `pair` — see [Switching Physics Adapters](./Switching-Physics-Adapters#response-shape)).
+- **`return false`** from `onCollision` to skip the SAT push-out for one-way platforms or triggers: the portable equivalent is `bodyDef.isSensor: true` (or `body.setSensor(true)` at runtime). `Trigger` and `Collectable` already declare themselves as sensors in 19.5+.
 
 ## API equivalence reference
 
@@ -164,8 +186,8 @@ If you used `return false` from `onCollision` to skip the SAT push-out for one-w
 | `body.vel.set(x, y)` | `body.setVelocity(x, y)` | Direct `body.vel.x = …` still works on built-in |
 | `body.force.x = X; body.force.y = Y` | `body.applyForce(x, y)` | Accumulates per step; matches matter's semantics. `body.force.set(...)` still works on built-in |
 | `body.isSensor = true` | `body.setSensor(true)` or `bodyDef.isSensor: true` | |
-| `onCollision(response, other)` | `onCollisionStart` (one-shot) or `onCollisionActive` (every frame) | Legacy `onCollision` still dispatched |
-| `return false` from `onCollision` | `bodyDef.isSensor: true` | Or `adapter.setSensor(other, true)` at runtime |
+| `onCollision(response, other)` | (still `onCollision`) **or** `onCollisionStart` / `onCollisionActive` — see [callback section](#oncollision-and-oncollisionactive-are-not-drop-in-equivalents); these are NOT drop-in equivalents | Legacy `onCollision` kept unchanged; new handlers have a different contract |
+| `return false` from `onCollision` | `bodyDef.isSensor: true` | Only needed when migrating away from `onCollision`. The legacy handler still honors `return false` on Builtin. |
 
 ## Why bother?
 
