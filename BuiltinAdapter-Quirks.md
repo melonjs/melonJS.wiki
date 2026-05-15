@@ -120,6 +120,42 @@ container.addChild(renderable);                    // auto-registers
 
 The legacy bridge path (`new Body(r, shape)` first, then `adapter.addBody`) is allowed exactly once for backward compatibility, but new code should use `bodyDef` + `addChild`.
 
+## 9. Legacy `onCollision` fires **2× per frame** for dynamic-dynamic pairs
+
+The SAT detector iterates every non-static body in its outer loop. For a pair where both bodies are dynamic, the loop visits the pair twice — once with A as the outer body, once with B — and each visit dispatches `onCollision` to *both* sides. Net: each body's `onCollision` fires twice per frame for that pair, with `response.a` taking different values across the two calls.
+
+```ts
+class Player extends Renderable {
+    onCollision(response, other) {
+        // Will fire TWICE per frame when overlapping another dynamic body:
+        //   call 1: response.a === player, response.b === enemy
+        //   call 2: response.a === enemy,  response.b === player
+        // The legacy idiom to dedupe is:
+        if (this !== response.a) return;  // "I'm only the `b` side this call"
+        // ...handle the contact once...
+    }
+}
+```
+
+This is the 19.4 behavior and we kept it bit-for-bit on `onCollision` for backward compatibility. **The modern `onCollisionActive` is dedup'd to 1× per pair per side per frame on both adapters** (and via the supersedes rule, defining it suppresses legacy `onCollision` on the same renderable). Migrate to `onCollisionActive` to drop the `response.a === this` check.
+
+Matter has no equivalent — its engine emits each pair once per step.
+
+## 10. Symmetric dynamic-dynamic push-out cancels out
+
+A direct consequence of quirk #9: when two **dynamic** bodies collide under default SAT push-out, the two outer-loop iterations apply the push response in opposite directions, and the net displacement is **zero**. The bodies sit overlapped forever (or until something else separates them).
+
+```ts
+// Setup: two dynamic bodies overlapping. No `onCollision` defined ⇒ push-out
+// runs (matter-aligned default). Step the world once. Expectation: they
+// separate. Reality: they don't move at all — the two outer-loop iterations
+// cancel.
+```
+
+Real games avoid this by making **at least one body in every collision pair static** (typically the world geometry: floors, walls, platforms). Player vs floor is dynamic-static → only one outer iteration runs → push-out works correctly.
+
+Matter doesn't have this quirk — its solver runs constraint resolution once per pair per step before events fire, and two dynamic bodies actually separate.
+
 ---
 
 ## See also
