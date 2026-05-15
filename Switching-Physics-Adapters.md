@@ -113,6 +113,131 @@ body.collisionFilter.mask = collision.types.ENEMY_OBJECT;
 
 In `@melonjs/matter-adapter`, these are live getters/setters over the same underlying state — they can't drift.
 
+## Recipes
+
+Concrete patterns for common gameplay needs. Each recipe is labelled **Portable** (same renderable code under any adapter), **Portable via velocity** (same code, just route through the body's velocity rather than the contact response), or **Matter-only** (uses a feature gated by `adapter.capabilities`).
+
+### Jump — instant upward impulse (Portable)
+
+`setVelocity` is the canonical "impulse" pattern on every adapter. Direct mutation of `vel.y` works under the builtin adapter but not under matter (matter's Verlet integrator needs both `velocity` and `positionPrev` reset together); the body method handles that for you.
+
+```ts
+const vel = this.body.getVelocity();
+this.body.setVelocity(vel.x, -JUMP_VEL);  // preserves horizontal motion
+```
+
+### Trigger zone / coin pickup (Portable)
+
+Mark the body as a sensor — collisions still fire `onCollisionStart` but the solver doesn't physically push the player away.
+
+```ts
+class Coin extends Sprite {
+    constructor(x, y) {
+        super(x, y, { image: "coin" });
+        this.bodyDef = {
+            type: "static",
+            shapes: [new Ellipse(16, 16, 32, 32)],
+            isSensor: true,
+            collisionType: collision.types.COLLECTABLE_OBJECT,
+            collisionMask: collision.types.PLAYER_OBJECT,
+        };
+    }
+    onCollisionStart(_response, _other) {
+        gameState.score += 100;
+        this.ancestor.removeChild(this);
+    }
+}
+```
+
+### One-way platform (Portable)
+
+A sensor body + manual snap-to-top from the player. Falling players land; jumping players pass through; pressing _down_ drops through.
+
+```ts
+// Platform definition
+this.bodyDef = {
+    type: "static",
+    shapes: [new Rect(0, 0, width, height)],
+    isSensor: true,        // <-- key: matter doesn't try to resolve the contact
+    collisionType: collision.types.WORLD_SHAPE,
+    collisionMask: collision.types.PLAYER_OBJECT,
+};
+
+// Player handler — same on both adapters
+onCollisionActive(_response, other) {
+    if (other.type !== "platform") return;
+    if (input.keyStatus("down")) return;              // drop-through
+    const vel = this.body.getVelocity();
+    if (vel.y < 0) return;                            // jumping up — pass through
+    const playerBottom = this.pos.y + this.height;
+    const platformTop = other.pos.y;
+    if (playerBottom - platformTop > this.height * 0.5) return; // came from below
+    const adapter = this.parentApp.world.adapter;
+    adapter.setPosition(this, scratchPos.set(this.pos.x, platformTop - this.height));
+    this.body.setVelocity(vel.x, 0);
+}
+```
+
+### Stomp detection (Portable via velocity)
+
+Read the body's **pre-contact velocity** in `onCollisionStart`. The signal is identical on every adapter and survives mid-tick mutations that contact normals can't.
+
+```ts
+onCollisionStart(_response, other) {
+    if (other.body.collisionType !== collision.types.ENEMY_OBJECT) return;
+    const vel = this.body.getVelocity();
+    if (vel.y > 0) {
+        // I was falling at the moment of impact — stomp
+        other.die();
+        this.body.setVelocity(vel.x, -STOMP_BOUNCE);
+    } else {
+        this.hurt();
+    }
+}
+```
+
+If you do want adapter-native contact info (slope normals, penetration depth) you can branch on `adapter.name === "@melonjs/matter-adapter"` and reach `response.normal` / `response.depth` / `response.pair` — but that handler is no longer portable.
+
+### Spring / hinge between two bodies (Matter-only)
+
+Matter constraints are reached via the adapter's `matter` escape hatch — no need to add `matter-js` as a direct dependency.
+
+```ts
+const adapter = app.world.adapter as MatterAdapter;
+if (adapter.capabilities.constraints) {
+    const spring = adapter.matter.Constraint.create({
+        bodyA: anchor.body,
+        bodyB: player.body,
+        stiffness: 0.04,    // 0 = floppy rope, 1 = rigid rod
+        length: 80,
+    });
+    adapter.matter.Composite.add(adapter.engine.world, spring);
+}
+```
+
+Use `stiffness: 1` for a rigid hinge, low `stiffness` (~0.01–0.05) for spring-like behaviour. Set `pointA` / `pointB` to attach the constraint at a point offset from each body's centre.
+
+### Sleeping bodies (Matter-only)
+
+Matter can mark idle bodies as "sleeping" and skip integrating them entirely until disturbed — a meaningful CPU win when you have dozens of static-after-settling props (debris, fallen blocks, settled stacks). Enable at the engine level via the constructor, then leave matter to manage sleep state.
+
+```ts
+new MatterAdapter({
+    gravity: { x: 0, y: 5 },
+    matterEngineOptions: {
+        enableSleeping: true,
+    },
+});
+
+// Wake a specific body programmatically if needed (e.g. on a trigger event):
+const adapter = app.world.adapter as MatterAdapter;
+if (adapter.capabilities.sleepingBodies) {
+    adapter.matter.Sleeping.set(this.body, false);
+}
+```
+
+The builtin adapter has no equivalent — there's no integration cost to skip, since SAT only runs collisions, not Verlet integration.
+
 ## A simple porting example
 
 A minimal player entity. The same class on the built-in adapter, then ported to `@melonjs/matter-adapter`. Numbered comments call out what changed and why.
