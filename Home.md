@@ -43,7 +43,9 @@ npm run dev
 * [Adding a Physics Body](Adding-a-Physic-Body-to-a-Renderable) — body, shapes, velocity, friction, and collision types
 * [Collision Shapes](Shapes) — Rect, Ellipse, Polygon, Line, and RoundRect
 * [Defining Collision Shapes in Tiled](How-to-define-world-collision-shapes-in-Tiled) — drawing collision layers in the Tiled map editor
-* [Switching Physics Adapters](Switching-Physics-Adapters) — using `@melonjs/matter-adapter`, expected differences, porting checklist
+* [Migrating to the Physics Adapter API](Migrating-to-the-Physics-Adapter-API) — moving from the legacy `new me.Body(this, shape)` pattern to the 19.5 declarative `bodyDef` + body method API (all on the built-in adapter)
+* [Switching Physics Adapters](Switching-Physics-Adapters) — using `@melonjs/matter-adapter`, expected differences, porting checklist, recipes
+* [BuiltinAdapter Quirks](BuiltinAdapter-Quirks) — SAT-specific behaviors that don't carry to other engines — patterns to avoid baking into code that might switch adapters later
 
 ---
 
