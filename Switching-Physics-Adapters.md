@@ -6,6 +6,8 @@ melonJS 19.5+ has a swappable physics layer. The built-in SAT physics is the def
 
 This page covers what stays the same, what changes by design, and the porting pitfalls to watch for.
 
+> **Prerequisite:** this page assumes you're already on the 19.5 adapter API (declarative `bodyDef`, body method calls like `body.setVelocity(x, y)`). If your code still uses the legacy `new me.Body(this, shape)` pattern with direct `body.vel` / `body.force` mutation, migrate to `bodyDef` first — see [Migrating to the Physics Adapter API](./Migrating-to-the-Physics-Adapter-API). That migration is a one-time code-style refactor that stays on the built-in adapter; this page picks up from there to cover engine selection.
+
 ## Picking an adapter
 
 ```ts
