@@ -141,20 +141,40 @@ This is the 19.4 behavior and we kept it bit-for-bit on `onCollision` for backwa
 
 Matter has no equivalent — its engine emits each pair once per step.
 
-## 10. Symmetric dynamic-dynamic push-out cancels out
+## 10. Dynamic-dynamic collision is position-based, **not Newtonian**
 
-A direct consequence of quirk #9: when two **dynamic** bodies collide under default SAT push-out, the two outer-loop iterations apply the push response in opposite directions, and the net displacement is **zero**. The bodies sit overlapped forever (or until something else separates them).
+When two **dynamic** bodies collide under default SAT push-out, separation *does* happen — `Body.respondToCollision` is called on each side with a mass-proportional ratio (`other.mass / total_mass`) — but the velocity response is **per-body cancellation only**. The outer-loop iterates each non-static body once, so push-out runs twice per pair, and the resulting end-state is non-Newtonian:
 
 ```ts
-// Setup: two dynamic bodies overlapping. No `onCollision` defined ⇒ push-out
-// runs (matter-aligned default). Step the world once. Expectation: they
-// separate. Reality: they don't move at all — the two outer-loop iterations
-// cancel.
+// Two equal-mass dynamic bodies (mass = 1 each). A moves into B with vel.x = 5.
+// Frame:                A.x    A.vel.x   B.x   B.vel.x
+//  initial:             100      5       124      0
+//  after step 1:        105      2.5     124      0     ← B never moves; A's vel halved
+//  after step 2:        107.5    1.25    124      0
+//  after step 3:        108.75   0.625   124      0
+//  ...                                                  (asymptotic approach, B stays put)
 ```
 
-Real games avoid this by making **at least one body in every collision pair static** (typically the world geometry: floors, walls, platforms). Player vs floor is dynamic-static → only one outer iteration runs → push-out works correctly.
+```ts
+// Heavy (mass=10) hits light (mass=1):
+// Position-wise, light is shoved aside by ~10× more than heavy — mass ratio honored.
+// But light's velocity stays at 0 — momentum is NOT transferred. Light gets nudged
+// spatially; it won't fly off after the contact ends.
+```
 
-Matter doesn't have this quirk — its solver runs constraint resolution once per pair per step before events fire, and two dynamic bodies actually separate.
+What does work:
+- **Mass-proportional positional push-out** — light bodies move more, heavy bodies move less in the asymmetric case.
+- **Per-body velocity cancellation along the contact normal** — `Body.respondToCollision` zeroes the normal-component of the receiver's velocity (and reflects it via `bounce` if `body.bounce > 0`).
+- **`bodyDef.isSensor: true`** — sensor bodies skip push-out entirely, only fire events.
+
+What doesn't work (i.e. is NOT modeled):
+- **Momentum / velocity transfer between dynamic bodies.** A moving body hitting a stationary one will stop, but the stationary body won't gain velocity. No elastic collisions, no billiard-ball cue strike, no chain reactions.
+- **Bouncy elastic response between two dynamic bodies.** Setting `restitution > 0` on both does affect the cancellation magnitude on each side, but doesn't reverse the moving body's velocity in a Newtonian way — `vel` drifts toward 0 quickly rather than bouncing back.
+- **Equal-mass clean separation.** The asymptotic decay (see table above) is geometrically correct push-out, but for game feel it looks like the moving body is stuck on a soft wall.
+
+Real games target Builtin by keeping the collision graph dynamic-vs-static: **player + enemies = dynamic; world geometry (floors, walls, platforms) = static.** Any pair with at least one static body separates cleanly because there's only one outer iteration that matters. Dyn-dyn pairs (e.g. enemy bumping into enemy) work in the spatial sense — they don't tunnel — but won't produce realistic post-collision motion.
+
+For Newtonian dyn-dyn (billiards, dominoes, projectile knockback, ragdoll-style chains), use `@melonjs/matter-adapter` — matter's solver runs proper constraint resolution and produces correct momentum transfer.
 
 ---
 
