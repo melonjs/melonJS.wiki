@@ -2,7 +2,7 @@
 
 The default `BuiltinAdapter` wraps the legacy SAT physics that has shipped with melonJS for years. Existing game code that uses `me.Body`, the `body.vel` / `body.force` Vector2d fields, the SAT response object, and the world-level `addBody` helper continues to work unchanged — that's the whole point of "Builtin is the default."
 
-But some of those behaviors are SAT-specific and **will not carry across** to a third-party adapter (`@melonjs/matter-adapter`, a future Box2D / Rapier adapter, or your own). This page lists the leaks so you can avoid baking them into code you might later port.
+But some of those behaviors are SAT-specific and **will not carry across** to a third-party adapter (`@melonjs/matter-adapter`, `@melonjs/planck-adapter`, a future Rapier adapter, or your own). This page lists the leaks so you can avoid baking them into code you might later port.
 
 If your game is going to live and die on Builtin, ignore everything here. If you might switch engines, prefer the patterns on the right.
 
@@ -78,9 +78,9 @@ Builtin's `Body.setFriction(x, y)` sets per-axis friction, but only one number p
 
 ## 6. Collision callbacks fire **inline** during `step()` on Builtin
 
-On Builtin, `adapter.step(dt)` runs the SAT detector inline, and `onCollision` / `onCollisionStart` / `onCollisionActive` / `onCollisionEnd` fire while the step is still in progress. Matter dispatches collision events *after* its world step completes.
+On Builtin, `adapter.step(dt)` runs the SAT detector inline, and `onCollision` / `onCollisionStart` / `onCollisionActive` / `onCollisionEnd` fire while the step is still in progress. Matter and planck both dispatch collision events *after* their world step completes (matter via `Matter.Events.on("collisionStart" / "collisionActive" / "collisionEnd")`, planck via the begin-contact / end-contact listeners that run on the solver's post-step pass).
 
-If your callback re-enters the adapter (e.g. removing a body, applying an impulse to a third party, spawning a new body), the order of those side-effects relative to the rest of the step differs between adapters.
+If your callback re-enters the adapter (e.g. removing a body, applying an impulse to a third party, spawning a new body), the order of those side-effects relative to the rest of the step differs between adapters — and between matter and planck the timing is similar (both deferred to post-step) but not identical.
 
 **Portable:** keep collision handlers side-effect-light when you can. For destructive operations (remove the body, fire a particle emitter, play a sound), defer to the next step via a queue or `event.once(GAME_AFTER_UPDATE, ...)`.
 
@@ -178,7 +178,56 @@ For Newtonian dyn-dyn (billiards, dominoes, projectile knockback, ragdoll-style 
 
 ---
 
+## 10. `isGrounded` is flag-based, not contact-based
+
+`BuiltinAdapter.isGrounded(r)` returns `!body.falling && !body.jumping`. Those two flags are not driven by a contact list — they're set during `body.update(dt)` from the integrator:
+
+```js
+this.falling = this.vel.y * Math.sign(this.force.y) > 0;
+```
+
+Under continuous gravity, `force.y > 0` on every step, so `falling` flips to `true` the moment `vel.y > 0` — even for a body in steady-state rest on a floor (gravity pulls down, SAT pushes back, but the flag was already set before push-out clears `vel.y`). The collision response *may* then flip `falling` back to `false` (`body.js:862` — `this.falling = overlap.y >= dir`), but only when SAT reports a non-zero `overlap.y` greater than `dir`. A clean exact-fit landing with `overlap.y === 0` leaves the flag stuck.
+
+Net effect: `isGrounded` on builtin can read TRUE for a free-falling body (after the first integration tick before any contact) and FALSE for a body resting cleanly on a floor. Code that uses `isGrounded` as a true contact predicate works on matter / planck (both run contact-based checks) and silently disagrees on builtin.
+
+**Portable:** if you need "am I touching a body below me", read the body's pre-contact velocity inside `onCollisionStart` (`vel.y > 0` = I was falling at the moment of impact) and remember the result. Or, if you only need "I just landed", use the modern `onCollisionStart` / `onCollisionEnd` hooks — both adapters fire those on contact transitions.
+
+## 11. `BuiltinAdapter.raycast` and `queryAABB` require a prior `world.update`
+
+`raycast` / `queryAABB` walk the same quadtree that the SAT detector uses. That quadtree is populated inside `World.update(dt)` (`world.js:285` — `broadphase.clear(); broadphase.insertContainer(this);`) **before** `adapter.step(dt)` runs. Calling `adapter.raycast(...)` immediately after `world.addChild(r)` returns no hits because the body hasn't been inserted into the broadphase yet.
+
+```ts
+// Builtin: this misses
+world.addChild(r);
+adapter.raycast(from, to);   // null — broadphase still empty
+
+// Builtin: this hits
+world.addChild(r);
+world.update(16);            // flush the broadphase
+adapter.raycast(from, to);   // <- now finds r
+```
+
+Matter / planck don't have this gap — they index on `addBody` directly, so queries work the moment a body is registered. (Planned for parity in a 19.6 follow-up: lazy populate-on-query in `BuiltinAdapter`.)
+
+## 12. `BuiltinAdapter.step` gates integration on `inViewport || alwaysUpdate`
+
+Inside `step()`, builtin checks `ancestor.inViewport || ancestor.alwaysUpdate` before integrating a body. Bodies whose renderable is outside the camera (or in a test environment with no camera) are skipped — no gravity, no force integration, no contact tests. Matter and planck simulate every body in their world unconditionally.
+
+```ts
+// Builtin: this body never moves
+const r = new Renderable(1000, 1000, 32, 32);
+r.bodyDef = { type: "dynamic", shapes: [new Rect(0, 0, 32, 32)] };
+world.addChild(r);
+// (camera at 0,0..800x600 — r is off-screen)
+
+// Fix: opt the body in to always-simulate
+r.alwaysUpdate = true;
+```
+
+In production this is rarely an issue (off-screen bodies don't need to integrate). It's most visible in unit tests and headless setups where there's no camera defined.
+
 ## See also
 
 - [Switching Physics Adapters](./Switching-Physics-Adapters) — the portable `PhysicsAdapter` interface and the recipes that work on every adapter.
 - [`@melonjs/matter-adapter` README](https://github.com/melonjs/melonJS/tree/master/packages/matter-adapter) — matter-specific features and porting notes.
+- [`@melonjs/planck-adapter` README](https://github.com/melonjs/melonJS/tree/master/packages/planck-adapter) — planck (Box2D 2.3.0) specific features and porting notes.

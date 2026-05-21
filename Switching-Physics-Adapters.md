@@ -1,6 +1,6 @@
 # Switching Physics Adapters
 
-melonJS 19.5+ has a swappable physics layer. The built-in SAT physics is the default; alternative engines (`@melonjs/matter-adapter`, future Box2D adapter, custom adapters) plug in via the same `PhysicsAdapter` interface.
+melonJS 19.5+ has a swappable physics layer. The built-in SAT physics is the default; alternative engines (`@melonjs/matter-adapter`, `@melonjs/planck-adapter` — faithful Box2D 2.3.0 port, custom adapters) plug in via the same `PhysicsAdapter` interface.
 
 **Per-renderable collision dispatch is normalized across every adapter.** Every `Renderable` receives `onCollisionStart` / `onCollisionActive` / `onCollisionEnd` callbacks with a `(response, other)` signature — you write the same handlers no matter which engine is running underneath, and the adapter routes pair-level events to the right renderables for you.
 
@@ -13,16 +13,18 @@ This page covers what stays the same, what changes by design, and the porting pi
 ```ts
 import { Application, BuiltinAdapter, video } from "melonjs";
 import { MatterAdapter } from "@melonjs/matter-adapter";
+import { PlanckAdapter } from "@melonjs/planck-adapter";
 
 new Application(800, 600, {
     parent: "screen",
     renderer: video.AUTO,
     physic: new BuiltinAdapter(),          // default; same as omitting `physic`
     // physic: new MatterAdapter({ gravity: { x: 0, y: 5 } }),
+    // physic: new PlanckAdapter({ gravity: new Vector2d(0, 320) }), // px/s²
 });
 ```
 
-`Application` accepts either an adapter instance or one of the built-in `physic: "builtin"` / `"matter"` shortcuts.
+`Application` accepts either an adapter instance or one of the built-in `physic: "builtin"` / `"matter"` / `"planck"` shortcuts.
 
 ## What stays the same
 
@@ -43,14 +45,25 @@ If your gameplay code only touches the list above, it's portable across adapters
 
 ## Optional / capability-gated APIs
 
-These are typed as optional on the `PhysicsAdapter` interface. Check `adapter.capabilities.<feature>` or `typeof adapter.<method> === "function"` before calling:
+`raycast(from, to)` and `queryAABB(rect)` are **portable across every adapter** as of 19.5 — `raycast` is capability-gated via `adapter.capabilities.raycasts` (all three official adapters return `true`), and `queryAABB` is **mandatory** on the `PhysicsAdapter` interface. Both return the same shapes regardless of engine (`RaycastHit = { renderable, point, normal, fraction }`, `queryAABB → Renderable[]`).
 
-| Method | Available on |
-|---|---|
-| `setAngle(r, angle)` | matter (built-in is a no-op stub; SAT bodies don't rotate) |
-| `raycast(from, to)` | matter (built-in exposes equivalent via `collision.rayCast` top-level util) |
-| `queryAABB(rect)` | matter |
-| `getMaxVelocity(r)` | both |
+The remaining capability-gated methods:
+
+| Method | Available on | Notes |
+|---|---|---|
+| `setAngle(r, angle)` | matter, planck | builtin is a no-op stub — SAT bodies don't rotate |
+| `getMaxVelocity(r)` | every adapter | `capabilities.velocityLimit` is `true` everywhere |
+
+For optional features without a dedicated method, check the matching `capabilities.<feature>` flag:
+
+| Capability | builtin | matter | planck |
+|---|---|---|---|
+| `constraints` | ✗ | ✓ (Matter.Constraint) | ✓ (planck joints) |
+| `continuousCollisionDetection` | ✗ | ✓ | ✓ (per-body `bullet` flag) |
+| `sleepingBodies` | ✗ | ✓ | ✓ |
+| `raycasts` | ✓ | ✓ | ✓ |
+| `velocityLimit` | ✓ | ✓ | ✓ |
+| `isGrounded` | ✓ (flag-based, see [Quirks](./BuiltinAdapter-Quirks#10-isgrounded-is-flag-based-not-contact-based)) | ✓ (contact-based) | ✓ (contact-based) |
 
 ## Behavioural differences (by design)
 
@@ -58,18 +71,19 @@ These differences are **expected** and stem from each engine's design — they'r
 
 > **Also:** see [BuiltinAdapter Quirks](./BuiltinAdapter-Quirks) for the list of SAT-only behaviors that work today but won't carry to other engines — patterns to avoid baking into code that might switch adapters later.
 
-| Behaviour | Builtin (SAT) | Matter |
-|---|---|---|
-| `applyForce` units | `force.x` is added directly to `vel.x` each frame (units = px/frame²) | `force / mass * dt²` per step (Newtonian; small forces) |
-| `setVelocity` for an impulse | Immediate `vel` assignment | `Matter.Body.setVelocity` — also resets `positionPrev` to keep Verlet coherent |
-| Walking up a 45° slope | Force-per-frame; even small `WALK_FORCE` climbs | Newtonian; needs `walk_force > mass * g * sin θ` to overcome gravity-along-slope |
-| `onCollision` returning `false` to opt out of solid response | ✅ honored | ❌ ignored — matter's solver has already resolved separation by the time the hook fires; use `setSensor` instead |
-| Body rotation under torque | ❌ ignored (SAT bodies don't rotate) | ✅ unless `fixedRotation: true` (the matter-adapter default to match SAT) |
-| One-way platforms | `return false` from `onCollision` (SAT skips the response) | `setSensor(platform, true)` + manual landing snap in `onCollisionActive` |
-| Slope handling | Custom slope-hack pattern (`response.overlapV.y = abs(overlap)` to force upward push) | Geometric — slopes must be authored as proper ramps with no approach wall; alternatively snap-to-surface in `onCollisionActive` |
-| Continuous collision detection | ❌ — fast objects can tunnel | ✅ matter has it |
-| Sleeping bodies | ❌ | ✅ |
-| Constraints (springs, joints) | ❌ | ✅ via raw `Matter.Constraint` (reach the engine via `adapter.engine`) |
+| Behaviour | Builtin (SAT) | Matter | Planck (Box2D) |
+|---|---|---|---|
+| `setVelocity` units | px/step (added directly to pos each frame; dt-ignored) | px/step (matter's Verlet; dt-ignored) | **px/s** (integrated by `dt`; converted to m/s internally) |
+| `applyForce` units | `force.x` is added directly to `vel.x` each frame (units = px/frame²) | `force / mass * dt²` per step (Newtonian; small forces) | Newtonian; `force` is in (px·kg)/s², converted to m/s² via `pixelsPerMeter` |
+| Walking up a 45° slope | Force-per-frame; even small `WALK_FORCE` climbs | Newtonian; needs `walk_force > mass * g * sin θ` to overcome gravity-along-slope | Same as matter |
+| `onCollision` returning `false` to opt out of solid response | ✅ honored | ❌ ignored — matter's solver has already resolved separation by the time the hook fires; use `setSensor` instead | ❌ ignored — same reason |
+| Body rotation under torque | ❌ ignored (SAT bodies don't rotate) | ✅ unless `fixedRotation: true` (matter-adapter default to match SAT) | ✅ unless `fixedRotation: true` (planck-adapter default to match SAT) |
+| One-way platforms | `return false` from `onCollision` (SAT skips the response) | `setSensor(platform, true)` + manual landing snap in `onCollisionActive` | Same as matter |
+| Slope handling | Custom slope-hack pattern (`response.overlapV.y = abs(overlap)` to force upward push) | Geometric — slopes must be authored as proper ramps; alternatively snap-to-surface in `onCollisionActive` | Same as matter |
+| Continuous collision detection | ❌ — fast objects can tunnel | ✅ matter has it | ✅ per-body `bullet` flag (Box2D's native CCD) |
+| Sleeping bodies | ❌ | ✅ | ✅ |
+| Constraints / joints | ❌ | ✅ via `Matter.Constraint` (reach via `adapter.engine`) | ✅ via planck's joint API (reach via `adapter.world.createJoint(...)`) |
+| `isGrounded` | Flag-based — gravity flips `body.falling` each frame, may read TRUE in free fall and FALSE at rest. See [Quirks](./BuiltinAdapter-Quirks#10-isgrounded-is-flag-based-not-contact-based). | Contact-based — TRUE iff there's a contact pair below | Contact-based — TRUE iff there's a contact below |
 
 ## Porting pitfalls
 
@@ -78,6 +92,15 @@ These differences are **expected** and stem from each engine's design — they'r
 It returns `true` whenever there's at least one active contact with a body whose center is below this one's. Inside an `onCollisionStart` handler for a stomp, the enemy you just landed on already counts as "ground" — so `!isGrounded` is **not** a reliable proxy for "I was airborne before this contact started."
 
 Use the body's pre-contact **velocity** instead (`vel.y > 0` = I was falling at the moment of contact).
+
+### Velocity units shift when switching to planck — same call, different magnitude
+
+`setVelocity` reads in **px/step** on builtin and matter (the value is added directly to position each frame; `dt` is ignored). On planck it's **px/second** — the value is integrated over `dt`, so the same call moves the body ~60× more slowly at 60fps. A `setVelocity(0, 60)` jump:
+
+- Builtin / matter: body moves 60 px in **one step**.
+- Planck: body moves 60 px in **one second** (≈ 1 px / step at 60fps).
+
+When porting a builtin or matter game to planck, multiply impulse velocities by your frame rate (typically 60). Force-driven motion auto-scales because planck's `applyForce` is also dt-integrated; only the impulse-style `setVelocity` / `applyImpulse` calls need adjustment.
 
 ### Matter forces are *much* smaller than builtin forces
 
@@ -244,9 +267,11 @@ onCollisionStart(_response, other) {
 
 If you do want adapter-native contact info (slope normals, penetration depth) you can branch on `adapter.name === "@melonjs/matter-adapter"` and reach `response.normal` / `response.depth` / `response.pair` — but that handler is no longer portable.
 
-### Spring / hinge between two bodies (Matter-only)
+### Spring / hinge between two bodies (Matter or Planck)
 
-Matter constraints are reached via the adapter's `matter` escape hatch — no need to add `matter-js` as a direct dependency.
+Both matter and planck expose `capabilities.constraints: true`. Reach the engine through the adapter's escape hatch — no need to add the underlying physics library as a direct dependency.
+
+**Matter** — `Matter.Constraint`:
 
 ```ts
 const adapter = app.world.adapter as MatterAdapter;
@@ -261,11 +286,36 @@ if (adapter.capabilities.constraints) {
 }
 ```
 
-Use `stiffness: 1` for a rigid hinge, low `stiffness` (~0.01–0.05) for spring-like behaviour. Set `pointA` / `pointB` to attach the constraint at a point offset from each body's centre.
+Use `stiffness: 1` for a rigid hinge, low `stiffness` (~0.01–0.05) for spring-like behaviour.
 
-### Sleeping bodies (Matter-only)
+**Planck** — Box2D joints (faithful 2.3.0 surface):
 
-Matter can mark idle bodies as "sleeping" and skip integrating them entirely until disturbed — a meaningful CPU win when you have dozens of static-after-settling props (debris, fallen blocks, settled stacks). Enable at the engine level via the constructor, then leave matter to manage sleep state.
+```ts
+import { DistanceJoint, RevoluteJoint } from "planck";
+
+const adapter = app.world.adapter as PlanckAdapter;
+if (adapter.capabilities.constraints) {
+    // Distance joint = spring; tune frequencyHz + dampingRatio.
+    const spring = adapter.world.createJoint(new DistanceJoint({
+        bodyA: anchor.body,
+        bodyB: player.body,
+        length: adapter.px2m(80),
+        frequencyHz: 4,
+        dampingRatio: 0.5,
+    }));
+
+    // Revolute joint = hinge / pivot:
+    // const hinge = adapter.world.createJoint(new RevoluteJoint({ ... }));
+}
+```
+
+Both adapters' constraint solvers run inside their own `step()` — no extra integration code is needed in your update loop.
+
+### Sleeping bodies (Matter or Planck)
+
+Both adapters can mark idle bodies as "sleeping" and skip integrating them entirely until disturbed — a meaningful CPU win when you have dozens of static-after-settling props (debris, fallen blocks, settled stacks).
+
+**Matter** — enable at engine construction:
 
 ```ts
 new MatterAdapter({
@@ -275,11 +325,21 @@ new MatterAdapter({
     },
 });
 
-// Wake a specific body programmatically if needed (e.g. on a trigger event):
+// Wake a specific body programmatically (e.g. on a trigger event):
 const adapter = app.world.adapter as MatterAdapter;
 if (adapter.capabilities.sleepingBodies) {
     adapter.matter.Sleeping.set(this.body, false);
 }
+```
+
+**Planck** — sleeping is on per-body by default; just toggle the world flag if needed:
+
+```ts
+const adapter = app.world.adapter as PlanckAdapter;
+adapter.world.setAllowSleeping(true);   // default — bodies sleep when idle
+
+// Wake a specific body:
+(this.body as planck.Body).setAwake(true);
 ```
 
 The builtin adapter has no equivalent — there's no integration cost to skip, since SAT only runs collisions, not Verlet integration.

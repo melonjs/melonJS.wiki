@@ -1,10 +1,10 @@
 # Migrating to the Physics Adapter API
 
-melonJS 19.5 introduces the `PhysicsAdapter` interface — a portable physics layer that lets game code work on either the built-in SAT physics (default) or `@melonjs/matter-adapter`. This page covers migrating from the legacy `new me.Body(this, shape)` pattern to the new declarative `bodyDef` API, **all on the built-in adapter**. No engine swap, no behavioural change — just a code-style migration that prepares your game to switch engines later if you want to.
+melonJS 19.5 introduces the `PhysicsAdapter` interface — a portable physics layer that lets game code work on the built-in SAT physics (default), `@melonjs/matter-adapter`, or `@melonjs/planck-adapter` (faithful Box2D 2.3.0 port). This page covers migrating from the legacy `new me.Body(this, shape)` pattern to the new declarative `bodyDef` API, **all on the built-in adapter**. No engine swap, no behavioural change — just a code-style migration that prepares your game to switch engines later if you want to.
 
 **The legacy API still works on the built-in adapter and is not slated for removal.** You only need to migrate if:
 
-- You plan to switch to `@melonjs/matter-adapter` (or a future Box2D / Rapier adapter)
+- You plan to switch to `@melonjs/matter-adapter` or `@melonjs/planck-adapter` (or a future Rapier adapter)
 - You want your game code to be portable across adapters
 - You want to use the new collision lifecycle hooks (`onCollisionStart` / `onCollisionActive` / `onCollisionEnd`) — note these are **not drop-in replacements** for the legacy `onCollision`; they have an intentionally different contract (see [the section below](#oncollision-and-oncollisionactive-are-not-drop-in-equivalents))
 
@@ -193,7 +193,7 @@ This is the most important migration nuance on the page. The legacy `onCollision
 
 If you're staying on the built-in adapter, the only practical benefit of migrating is access to the new collision lifecycle hooks (`onCollisionStart`, `onCollisionEnd`) and the body method API (`body.setVelocity`, `body.applyForce`, etc.). The legacy patterns continue to work indefinitely.
 
-The real motivation is **forward portability**. The adapter-API form is the same on every physics engine. If you ever want to try `@melonjs/matter-adapter` for a specific feature — constraints, sleeping bodies, continuous collision detection, raycasts — the migration is a single line in `new Application(…)` rather than a full code rewrite.
+The real motivation is **forward portability**. The adapter-API form is the same on every physics engine. If you ever want to try `@melonjs/matter-adapter` or `@melonjs/planck-adapter` for a specific feature — constraints / joints, sleeping bodies, continuous collision detection, native rotational dynamics — the migration is a single line in `new Application(…)` rather than a full code rewrite.
 
 ## See also
 
