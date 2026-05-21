@@ -178,7 +178,7 @@ For Newtonian dyn-dyn (billiards, dominoes, projectile knockback, ragdoll-style 
 
 ---
 
-## 10. `isGrounded` is flag-based, not contact-based
+## 11. `isGrounded` is flag-based, not contact-based
 
 `BuiltinAdapter.isGrounded(r)` returns `!body.falling && !body.jumping`. Those two flags are not driven by a contact list — they're set during `body.update(dt)` from the integrator:
 
@@ -192,7 +192,7 @@ Net effect: `isGrounded` on builtin can read TRUE for a free-falling body (after
 
 **Portable:** if you need "am I touching a body below me", read the body's pre-contact velocity inside `onCollisionStart` (`vel.y > 0` = I was falling at the moment of impact) and remember the result. Or, if you only need "I just landed", use the modern `onCollisionStart` / `onCollisionEnd` hooks — both adapters fire those on contact transitions.
 
-## 11. `BuiltinAdapter.raycast` and `queryAABB` require a prior `world.update`
+## 12. `BuiltinAdapter.raycast` and `queryAABB` require a prior `world.update`
 
 `raycast` / `queryAABB` walk the same quadtree that the SAT detector uses. That quadtree is populated inside `World.update(dt)` (`world.js:285` — `broadphase.clear(); broadphase.insertContainer(this);`) **before** `adapter.step(dt)` runs. Calling `adapter.raycast(...)` immediately after `world.addChild(r)` returns no hits because the body hasn't been inserted into the broadphase yet.
 
@@ -209,7 +209,7 @@ adapter.raycast(from, to);   // <- now finds r
 
 Matter / planck don't have this gap — they index on `addBody` directly, so queries work the moment a body is registered. (Planned for parity in a 19.6 follow-up: lazy populate-on-query in `BuiltinAdapter`.)
 
-## 12. `BuiltinAdapter.step` gates integration on `inViewport || alwaysUpdate`
+## 13. `BuiltinAdapter.step` gates integration on `inViewport || alwaysUpdate`
 
 Inside `step()`, builtin checks `ancestor.inViewport || ancestor.alwaysUpdate` before integrating a body. Bodies whose renderable is outside the camera (or in a test environment with no camera) are skipped — no gravity, no force integration, no contact tests. Matter and planck simulate every body in their world unconditionally.
 

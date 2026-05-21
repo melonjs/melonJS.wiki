@@ -63,7 +63,7 @@ For optional features without a dedicated method, check the matching `capabiliti
 | `sleepingBodies` | ✗ | ✓ | ✓ |
 | `raycasts` | ✓ | ✓ | ✓ |
 | `velocityLimit` | ✓ | ✓ | ✓ |
-| `isGrounded` | ✓ (flag-based, see [Quirks](./BuiltinAdapter-Quirks#10-isgrounded-is-flag-based-not-contact-based)) | ✓ (contact-based) | ✓ (contact-based) |
+| `isGrounded` | ✓ (flag-based, see [Quirks](./BuiltinAdapter-Quirks#11-isgrounded-is-flag-based-not-contact-based)) | ✓ (contact-based) | ✓ (contact-based) |
 
 ## Behavioural differences (by design)
 
@@ -83,7 +83,7 @@ These differences are **expected** and stem from each engine's design — they'r
 | Continuous collision detection | ❌ — fast objects can tunnel | ✅ matter has it | ✅ per-body `bullet` flag (Box2D's native CCD) |
 | Sleeping bodies | ❌ | ✅ | ✅ |
 | Constraints / joints | ❌ | ✅ via `Matter.Constraint` (reach via `adapter.engine`) | ✅ via planck's joint API (reach via `adapter.world.createJoint(...)`) |
-| `isGrounded` | Flag-based — gravity flips `body.falling` each frame, may read TRUE in free fall and FALSE at rest. See [Quirks](./BuiltinAdapter-Quirks#10-isgrounded-is-flag-based-not-contact-based). | Contact-based — TRUE iff there's a contact pair below | Contact-based — TRUE iff there's a contact below |
+| `isGrounded` | Flag-based — gravity flips `body.falling` each frame, may read TRUE in free fall and FALSE at rest. See [Quirks](./BuiltinAdapter-Quirks#11-isgrounded-is-flag-based-not-contact-based). | Contact-based — TRUE iff there's a contact pair below | Contact-based — TRUE iff there's a contact below |
 
 ## Porting pitfalls
 
