@@ -9,6 +9,9 @@ melonJS 2 (ES6) Version
 
 >Note: To keep our code base as clean as possible, deprecated API are being kept until the next N+2 version, for example when publishing a new major 17.x version of melonJS, all deprecated API in version 14.x and before will be removed.
 
+# 19.6.x to 19.7.x (Stable)
+* video : `video.createCanvas(width, height, returnOffscreenCanvas)` is now deprecated — use the new `Renderer.createCanvas(width, height, returnOffscreenCanvas)` static method instead. The old call still works (with a console deprecation warning) but forwards to the renderer-side API. Centralizing canvas allocation on `Renderer` makes it reachable without an active renderer instance (e.g. from a Mesh constructor) and decouples it from the deprecating `video` namespace.
+
 # 19.2.x to 19.3.x (Stable)
 * Light2d : now centered on its `pos` (`anchorPoint = (0.5, 0.5)`) to match `Sprite` and `Ellipse(x, y, w, h)` conventions — constructor `x`/`y` and `light.pos` denote the light's **center**, not the bounding-box top-left. Existing call sites that passed top-left coordinates need to shift by the radii: `new Light2d(x, y, r)` → `new Light2d(x + r, y + r, r)`. Code using `light.centerOn(x, y)` is unaffected. Transforms (`scale`, `rotate`) now pivot around the visual center.
 
