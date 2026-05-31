@@ -201,15 +201,11 @@ The Camera3d + Octree + SAT stack handles this cleanly. The recipe:
 
 **Why it works:**
 
-The Octree broadphase lifts each entity's 2D bounds to an `AABB3d` slab at the entity's `pos.z`. Two entities sharing the same Z have perfectly overlapping Z bands, so the broadphase query reduces to a quadtree-style XY filter. Candidate pairs surface exactly as they would under QuadTree, and SAT resolves them with the same code path.
-
-**The free win:**
-
-Because parallax layers sit at different Z, the Octree's Z bands no longer overlap with gameplay. Background sprites can't accidentally enter your enemy-vs-bullet candidate list — broadphase filters them out for free. Under QuadTree (2D-only) every parallax sprite would still surface as a broadphase candidate and you'd need per-pair filtering. The Octree does the Z isolation as a side effect of the data structure.
+Each entity's 2D bounds is treated as a point in Z at the entity's `pos.z`. Two entities sharing the same Z classify into the same Z octant, so the broadphase walk surfaces them as candidates and SAT runs the XY check exactly as it would in a 2D world.
 
 **Cost:**
 
-Octree carries ~1.3-2× the per-insert overhead of QuadTree and roughly 2× the tree memory. Negligible unless you have thousands of bodies. If you genuinely have hundreds of entities AND a Camera3d AND every entity is on the same Z plane, you can opt back to QuadTree by setting `world.sortOn = "z"` after stage init — but the parallax-isolation win usually justifies the Octree cost.
+Octree carries ~1.3-2× the per-insert overhead of QuadTree and roughly 2× the tree memory vs an equivalent QuadTree at the same entity count. Negligible unless you have thousands of bodies. If you genuinely have hundreds of entities AND a Camera3d AND every entity is on the same Z plane, you can opt back to QuadTree by setting `world.sortOn = "z"` after stage init.
 
 **Mini example:**
 
@@ -235,7 +231,9 @@ const app = new Application(canvas, {
 state.set(state.PLAY, new PaperMarioStage());
 ```
 
-Collision still works the way it always has — `world.adapter.queryAABB(playerBox)` returns the enemies in the player's XY neighbourhood, parallax layers stay invisible to the broadphase.
+**Keeping parallax out of collision queries:**
+
+The Octree partitions on Z, so distant-Z parallax will often land in different octants than gameplay and be pruned by the broadphase walk — but this is best-effort, not a guarantee. Items at the Octree's depth midpoint (z=0 in the default ±10000 root box) stay at the root level and surface in every query, and a 2D Rect query has no `z` so it descends into all octants from root anyway. For deterministic isolation between gameplay and parallax, give parallax renderables `isKinematic = true` so the broadphase skips them entirely on insert, or rely on per-pair `collisionType` / `collisionMask` filtering on the narrowphase result. Parallax that you don't want hit-tested should be kinematic — this is the same advice that already applies to 2D parallax under Camera2d + QuadTree.
 
 ## Example
 
