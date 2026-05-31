@@ -188,6 +188,55 @@ camera.pos.damp(target.pos, 5, dt / 1000);
 
 `math.lerp(a, b, t)` is also exposed as the scalar primitive (vectors already had it). Use plain `lerp` only when you want a parametric "X% of the way from A to B" — not for per-frame smooth follow, since the feel changes with frame rate.
 
+## 2.5D Games (Paper Mario-style)
+
+Camera3d isn't only for full 3D arcade games like AfterBurner. A common adjacent use case is **2.5D**: a perspective camera for visual depth, but gameplay that lives entirely on a flat XY slice — Paper Mario, Octopath Traveler, parallax-heavy 2D side-scrollers, anything where "depth" is camera atmosphere, not gameplay state.
+
+The Camera3d + Octree + SAT stack handles this cleanly. The recipe:
+
+1. Use `cameraClass: Camera3d` for the perspective look.
+2. Place all **gameplay** entities (player, enemies, projectiles, pickups) at a shared Z — typically `z = 0`. Use `addChild(child, 0)` to set Z atomically on insertion.
+3. Place **parallax** layers (foreground props, background mountains, distant clouds) at distinct Z values: closer-to-camera at `z < 0`, farther at `z > 0`. The perspective projection scales them automatically — no per-frame work to keep parallax in sync.
+4. Use existing 2D SAT collision (`me.collision.check`, Body shapes, `world.adapter.queryAABB`) as-is. SAT runs on Rect/Polygon/Ellipse in the XY plane; it doesn't care which camera class is rendering.
+
+**Why it works:**
+
+The Octree broadphase lifts each entity's 2D bounds to an `AABB3d` slab at the entity's `pos.z`. Two entities sharing the same Z have perfectly overlapping Z bands, so the broadphase query reduces to a quadtree-style XY filter. Candidate pairs surface exactly as they would under QuadTree, and SAT resolves them with the same code path.
+
+**The free win:**
+
+Because parallax layers sit at different Z, the Octree's Z bands no longer overlap with gameplay. Background sprites can't accidentally enter your enemy-vs-bullet candidate list — broadphase filters them out for free. Under QuadTree (2D-only) every parallax sprite would still surface as a broadphase candidate and you'd need per-pair filtering. The Octree does the Z isolation as a side effect of the data structure.
+
+**Cost:**
+
+Octree carries ~1.3-2× the per-insert overhead of QuadTree and roughly 2× the tree memory. Negligible unless you have thousands of bodies. If you genuinely have hundreds of entities AND a Camera3d AND every entity is on the same Z plane, you can opt back to QuadTree by setting `world.sortOn = "z"` after stage init — but the parallax-isolation win usually justifies the Octree cost.
+
+**Mini example:**
+
+```js
+class PaperMarioStage extends Stage {
+    onResetEvent() {
+        const app = me.game.app;
+        // Distant background — pushed back so perspective shrinks it
+        app.world.addChild(new BackdropMountains(), 200);
+        // Mid parallax — slow-scroll trees
+        app.world.addChild(new ParallaxTrees(), 50);
+        // GAMEPLAY plane — all collidable bodies share z = 0
+        app.world.addChild(player, 0);
+        app.world.addChild(new EnemyManager(), 0);
+        // Foreground props — closer to camera, in front of player
+        app.world.addChild(new ForegroundGrass(), -30);
+    }
+}
+
+const app = new Application(canvas, {
+    cameraClass: Camera3d,    // perspective view
+});
+state.set(state.PLAY, new PaperMarioStage());
+```
+
+Collision still works the way it always has — `world.adapter.queryAABB(playerBox)` returns the enemies in the player's XY neighbourhood, parallax layers stay invisible to the broadphase.
+
 ## Example
 
 The [AfterBurner showcase](https://melonjs.github.io/melonJS/examples/#/after-burner) is the full reference scene exercising every 3D feature: Camera3d behind-the-player chase, multi-material OBJ jets, `Sprite` bullets with depth, broadphase-driven bullet × enemy collision via `world.adapter.querySphere`, frame-rate-independent bank/pitch smoothing via `math.damp`, procedural audio, particles, and `Tween`-driven enemy barrel rolls. Source is under [`packages/examples/src/examples/afterBurner/`](https://github.com/melonjs/melonJS/tree/master/packages/examples/src/examples/afterBurner) in the monorepo.
