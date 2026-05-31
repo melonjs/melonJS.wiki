@@ -1,4 +1,4 @@
-Welcome to the **melonJS wiki** — your guide to building 2D games with melonJS.
+Welcome to the **melonJS wiki** — your guide to building 2D and 3D games with melonJS.
 
 ---
 
@@ -35,6 +35,12 @@ npm run dev
 * [Rendering API](Rendering-API) — full API reference with Canvas 2D comparison, gradients, dashed lines, bezier curves, and more
 * [Shader Effects](Shader-Effects) — built-in WebGL post-processing effects (glow, shine, blur, …) and writing your own
 * [API Documentation](https://melonjs.github.io/melonJS/) — auto-generated API docs
+
+---
+
+### Working in 3D
+
+* [Working in 3D](Working-in-3D) — `Camera3d` opt-in, conventions (Y-down + +Z forward), `Mesh` / OBJ rendering, 3D spatial queries (`Sphere`, `world.adapter.querySphere`, `raycast3d`), bulk frustum culling, and frame-rate-independent smoothing (`math.damp`). Worked example: AfterBurner showcase.
 
 ---
 
