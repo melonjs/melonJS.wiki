@@ -53,6 +53,8 @@ The remaining capability-gated methods:
 |---|---|---|
 | `setAngle(r, angle)` | matter, planck | builtin is a no-op stub — SAT bodies don't rotate |
 | `getMaxVelocity(r)` | every adapter | `capabilities.velocityLimit` is `true` everywhere |
+| `querySphere(center, radius)` / `querySphere(sphere)` | builtin only (since 19.7) | optional 3D sphere region query — the BuiltinAdapter's `Octree` broadphase implements both call shapes; matter / planck omit the method. Narrow-phase is a centre-distance test against each candidate's `getAbsolutePosition()`. Call as `world.adapter.querySphere?.(...) ?? []`. |
+| `raycast3d(from, to)` | builtin only (since 19.7) | optional 3D variant of `raycast`, capability-gated by `capabilities.raycasts3d`. BuiltinAdapter implements it via `Octree.queryRay` + per-candidate ray-vs-bounding-sphere narrow phase. Matter / planck declare `raycasts3d: false` and omit the method. Call as `world.adapter.raycast3d?.(from, to) ?? null`. |
 
 For optional features without a dedicated method, check the matching `capabilities.<feature>` flag:
 
@@ -62,6 +64,7 @@ For optional features without a dedicated method, check the matching `capabiliti
 | `continuousCollisionDetection` | ✗ | ✓ | ✓ (per-body `bullet` flag) |
 | `sleepingBodies` | ✗ | ✓ | ✓ |
 | `raycasts` | ✓ | ✓ | ✓ |
+| `raycasts3d` (since 19.7) | ✓ | ✗ | ✗ |
 | `velocityLimit` | ✓ | ✓ | ✓ |
 | `isGrounded` | ✓ (flag-based, see [Quirks](./BuiltinAdapter-Quirks#11-isgrounded-is-flag-based-not-contact-based)) | ✓ (contact-based) | ✓ (contact-based) |
 

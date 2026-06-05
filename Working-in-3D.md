@@ -166,6 +166,13 @@ for (const r of visible) {
 
 Returns `[]` under a 2D camera — safe to call unconditionally.
 
+### Supporting primitives
+
+Two lower-level types back the queries above; you rarely construct them directly, but they're exported for code that needs to reason about 3D regions:
+
+- **`AABB3d`** — minimal 3D axis-aligned bounding box (`min`, `max`, `contains`, `overlaps`, `overlapsSphere`, `isFinite`, …). The `Octree`'s bounding primitive; pass one to `world.adapter.queryAABB` for a 3D region query.
+- **`Frustum`** — the perspective view volume (`fov` / `aspect` / `near` / `far` + projection matrix) that `Camera3d` builds internally and `queryVisible` tests octants against. Exposed on the camera as `camera.frustum`.
+
 ## Smooth Follow + Damping
 
 `math.damp` is the frame-rate-independent way to smoothly chase a target value. Use it for camera follow, mouse smoothing, value tracking — anywhere you've reached for `lerp(x, target, alpha)` per frame and noticed the feel changes between 60 and 30 fps.
