@@ -218,8 +218,7 @@ Octree carries ~1.3-2× the per-insert overhead of QuadTree and roughly 2× the 
 
 ```js
 class PaperMarioStage extends Stage {
-    onResetEvent() {
-        const app = me.game.app;
+    onResetEvent(app) {
         // Distant background — pushed back so perspective shrinks it
         app.world.addChild(new BackdropMountains(), 200);
         // Mid parallax — slow-scroll trees
