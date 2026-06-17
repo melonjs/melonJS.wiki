@@ -40,7 +40,11 @@ npm run dev
 
 ### Working in 3D
 
-* [Working in 3D](Working-in-3D) — `Camera3d` opt-in, conventions (Y-down + +Z forward), `Mesh` / OBJ rendering, 3D spatial queries (`Sphere`, `world.adapter.querySphere`, `raycast3d`), bulk frustum culling, and frame-rate-independent smoothing (`math.damp`). Worked example: AfterBurner showcase.
+* [Working in 3D](Working-in-3D) — general concepts: `Camera3d` opt-in, conventions (Y-down + +Z forward), `Mesh` / OBJ rendering, sprites + depth, and frame-rate-independent smoothing (`math.damp`). Worked example: AfterBurner showcase.
+* [Loading & supported 3D assets](3D-Loading-and-Supported-Assets) — the asset pipeline (OBJ/MTL), and what's supported vs. not across geometry, materials/textures, animation, and lighting.
+* [Loading glTF / GLB scenes](3D-Loading-glTF-and-GLB-Scenes) — import a whole Blender-authored scene (node graph, meshes, camera) and place each node as a `Mesh`.
+* [3D spatial queries](3D-Spatial-Queries) — `Sphere`, `world.adapter.querySphere`, `raycast3d`, and bulk frustum culling (`Camera3d.queryVisible`).
+* [2.5D games (Paper Mario-style)](2.5D-Games) — perspective camera for depth, gameplay on a flat Z plane.
 
 ---
 
