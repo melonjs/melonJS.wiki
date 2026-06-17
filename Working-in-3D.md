@@ -96,6 +96,111 @@ app.world.addChild(bullet, PLAYER_Z + 40);   // pos.z = 240 atomically
 
 `Light2d` is 2D-only and produces visible artifacts under perspective projection. Avoid combining it with Camera3d for now.
 
+## Loading & preloading 3D assets
+
+3D geometry loads through the standard asset pipeline (`me.loader`), the same as images, audio, or Tiled maps. Two formats are supported:
+
+| Format | Asset `type` | Best for |
+|---|---|---|
+| **Wavefront OBJ/MTL** | `"obj"` + `"mtl"` | a single static model (prop, character billboard) |
+| **glTF 2.0 / GLB** | `"gltf"` / `"glb"` | a whole authored *scene* — node hierarchy, multiple meshes, a camera |
+
+> **WebGL required.** 3D meshes render only under the WebGL renderer (`renderer: video.WEBGL`). The Canvas2D renderer has no mesh path.
+
+### Loading an OBJ model
+
+```javascript
+me.loader.preload([
+  { name: "fox",    type: "obj",   src: "models/fox.obj" },
+  { name: "fox",    type: "mtl",   src: "models/fox.mtl" },
+  { name: "foxtex", type: "image", src: "models/fox.png" },
+], () => {
+  const mesh = new me.Mesh(400, 300, {
+    model: "fox", material: "fox", texture: "foxtex",
+    width: 200, height: 200,
+  });
+  me.game.world.addChild(mesh);
+});
+```
+
+### Loading a glTF / GLB scene
+
+glTF 2.0 is the open, web-native scene format — author in **Blender** (or any DCC tool), export `.glb`, and load it like a TMX map. Each glTF node becomes a `Mesh` placed by its world transform:
+
+```javascript
+me.loader.preload([
+  { name: "level", type: "glb", src: "models/level.glb" },
+], () => {
+  const scene = me.loader.getGLTF("level");   // { nodes, cameras, bounds }
+  for (const node of scene.nodes) {
+    const mesh = new me.Mesh(0, 0, {
+      vertices: node.vertices, uvs: node.uvs, indices: node.indices,
+      texture: node.image,
+      width: SCALE,        // pixels per glTF unit (uniform scene scale)
+      normalize: false,    // preserve real scene scale across nodes
+      rightHanded: true,   // glTF is Y-up right-handed (see below)
+    });
+    mesh.currentTransform.val.set(node.world);  // node world transform
+    me.game.world.addChild(mesh);
+  }
+});
+```
+
+`getGLTF(name)` returns `{ nodes, cameras, bounds }`. Each node carries its world `matrix` (column-major 4×4), geometry (`vertices` / `uvs` / `indices` / `vertexCount`), and a decoded baseColor `image`. View the scene under a `Camera3d` for a coherent perspective; see the **glTF Scene** example for a complete, orbit-controllable reference.
+
+#### Coordinate system (`rightHanded`)
+
+glTF is **Y-up, right-handed**; melonJS is **Y-down**. Pass `rightHanded: true` so the conversion is a **rotation** (negate Y *and* Z, determinant +1), which preserves orientation. Without it, the default Y-only flip is a **reflection** and mirrors the scene left↔right. Triangle winding is handled automatically for both.
+
+### Current support & limitations
+
+**Geometry**
+
+| Supported | Not yet |
+|---|---|
+| Positions, UVs (`TEXCOORD_0`), indexed triangles | Multiple UV sets, tangents |
+| Normals (parsed) | Sparse accessors, Draco compression |
+| Node hierarchy + per-node TRS (glTF) → `Matrix3d` | Vertex colors from the file |
+| Multi-material submeshes (OBJ `usemtl` groups) | |
+
+**Materials & textures**
+
+| Supported | Not yet |
+|---|---|
+| One **diffuse / baseColor texture** per material | Metallic-roughness, normal, emissive, occlusion (AO) maps |
+| **Diffuse color** (`Kd` / `baseColorFactor`) as tint | Full PBR shading |
+| **Opacity** (`d` / `baseColorFactor.a`) | Alpha cutoff / per-material blend modes |
+| Per-vertex tint multiply (WebGL) | Two-color ("dark") tint on Canvas (WebGL-only) |
+
+> **No lighting.** 3D meshes render **unlit** — final color is `texture × tint`, with no surface shading. Normals are parsed but not yet used for lighting, and `Light2d` is 2D-only. Flat-shaded / vertex-baked art (e.g. Kenney kits) looks correct; assets that rely on real-time lighting or normal maps will look flatter than in the authoring tool.
+
+**Animation**
+
+| Supported | Not yet |
+|---|---|
+| Transform animation you drive yourself (`mesh.rotate()` / `translate()`, tweens) | glTF animation channels (keyframed TRS) |
+| | Skeletal animation / skinning — rigged characters import at rest pose (strip the armature before export) |
+| | Morph targets (blend shapes) |
+
+For 2D skeletal animation, use the [Spine plugin](https://www.npmjs.com/package/@melonjs/spine-plugin) instead.
+
+**Lighting & shadows** — none for 3D meshes (no directional/ambient/point lights, no shadows).
+
+**Cameras**
+
+| Supported | Not yet |
+|---|---|
+| glTF **perspective** cameras parsed (`scene.cameras`: world matrix + `yfov` / `aspect` / `near` / `far`) | Orthographic camera handling |
+| Derive a `Camera3d` pose (position / orientation / FOV) from the embedded camera | Auto-instantiation (you wire it to `Camera3d`) |
+
+> Honoring the authored FOV is optional and scene-dependent: a narrow authored FOV framed for a small set may not fit a much wider level within the far plane — use the camera's `yfov` only when it suits the scene, otherwise frame to the scene `bounds`.
+
+**Files & packaging**
+
+| Supported | Not yet |
+|---|---|
+| `.glb` (binary, self-contained); `.gltf` with embedded / data-URI buffers & images | External `.bin` files and separate image files referenced by `.gltf` |
+
 ## 3D Spatial Queries
 
 For "what entities are near me / in front of me / on the camera frustum", melonJS exposes a 3D spatial-query surface through the physics adapter:
