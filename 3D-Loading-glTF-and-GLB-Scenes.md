@@ -2,38 +2,50 @@ _Part of **[Working in 3D](Working-in-3D)**._
 
 glTF 2.0 is the open, web-native scene format — the "JPEG of 3D". Author a scene in **Blender** (or any DCC tool: Maya, 3ds Max, Cinema 4D, …), export `.glb`, and load it like a TMX map. Where an [OBJ model](3D-Loading-and-Supported-Assets#loading-an-obj-model) is a single mesh, a glTF scene carries a **node hierarchy, multiple meshes, materials, and a camera**.
 
-> **WebGL required**, same as all 3D meshes (`renderer: video.WEBGL`).
+> **Requires melonJS 19.8+** (glTF/GLB scene loading via the level director). **WebGL required**, same as all 3D meshes (`renderer: video.WEBGL`).
 
 ## Loading a scene
+
+A glTF/GLB asset **auto-registers with the [level director](MelonJS-Core) on preload**, so it loads into the world in one call — exactly like a Tiled map:
 
 ```javascript
 me.loader.preload([
   { name: "level", type: "glb", src: "models/level.glb" },
 ], () => {
-  const scene = me.loader.getGLTF("level");   // { nodes, cameras, bounds }
-  for (const node of scene.nodes) {
-    const mesh = new me.Mesh(0, 0, {
-      vertices: node.vertices, uvs: node.uvs, indices: node.indices,
-      texture: node.image,
-      width: SCALE,        // pixels per glTF unit (uniform scene scale)
-      normalize: false,    // preserve real scene scale across nodes
-      rightHanded: true,   // glTF is Y-up right-handed (see below)
-    });
-    mesh.currentTransform.val.set(node.world);  // node world transform
-    me.game.world.addChild(mesh);
-  }
+  me.level.load("level", {
+    scale: 32,             // pixels per glTF unit (uniform scene scale)
+    // rightHanded: true   // default for glTF — see "Coordinate system" below
+    onLoaded: () => {
+      // scene is now in game.world — frame the Camera3d, wire controls, …
+    },
+  });
 });
 ```
 
-`getGLTF(name)` returns `{ nodes, cameras, bounds }`:
+`me.level.load(name, options)` instantiates **every mesh node as a [`Mesh`](Working-in-3D#meshes)** in the target container (`game.world` by default), each carrying its own world transform, so the scene's layout and relative scale are preserved.
 
-- **`nodes`** — one entry per mesh node, each carrying its world `matrix` (column-major 4×4), geometry (`vertices` / `uvs` / `indices` / `vertexCount`), and a decoded baseColor `image`.
-- **`cameras`** — parsed camera nodes (world matrix + perspective params).
-- **`bounds`** — `{ min, max }` of the whole scene, handy for framing the camera.
+| `load` option | Default | Effect (glTF/GLB) |
+|---|---|---|
+| `scale` | `1` | Pixels per glTF unit, applied uniformly to the whole scene. |
+| `rightHanded` | `true` | Convert the Y-up right-handed source to the engine's Y-down by a **rotation** (not a mirror) — see [Coordinate system](#coordinate-system-righthanded). |
+| `container` | `game.world` | Where to instantiate the meshes. |
+| `onLoaded` | `game.onLevelLoaded` | Called once the scene is in the container. |
+
+Each node's translation is carried by the mesh's `pos`/`depth` and its rotation/scale by `currentTransform`, so `Camera3d` frustum culling and depth-sorting see each mesh at its true world location. Per-node depth re-assignment is disabled (`container.autoDepth = false`) — the GPU depth test resolves occlusion between meshes. Double-sided glTF materials are honored (their meshes aren't back-face culled), and each mesh keeps its authored `node.name` for lookup.
 
 View the scene under a [`Camera3d`](Working-in-3D#the-camera) for a coherent perspective. See the [glTF Scene example](https://melonjs.github.io/melonJS/examples/#/gltf) for a complete, orbit-controllable reference (Kenney Platformer Kit, CC0).
 
-> The two `Mesh` options that matter for scenes: `normalize: false` keeps every node at its real scale in a shared coordinate space (the default normalizes a single model to fit a box), and `rightHanded: true` fixes the coordinate handedness — see below.
+### Inspecting a scene with `getGLTF`
+
+For camera framing or custom instantiation, `me.loader.getGLTF(name)` returns the parsed descriptor `{ nodes, cameras, bounds }` (or `null` if the asset failed to load) without touching the world:
+
+- **`nodes`** — one entry per mesh node: world transform (`world`, column-major 4×4), geometry (`vertices` / `uvs` / `indices` / `vertexCount`), decoded baseColor `image`, a `name`, and a `doubleSided` flag.
+- **`cameras`** — parsed camera nodes (world matrix + perspective params).
+- **`bounds`** — `{ min, max }` of the whole scene, handy for framing the camera before/after `level.load`.
+
+```javascript
+const { bounds } = me.loader.getGLTF("level");   // frame the Camera3d to the scene
+```
 
 ## Coordinate system (`rightHanded`)
 

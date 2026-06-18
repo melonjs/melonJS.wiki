@@ -95,6 +95,15 @@ app.world.addChild(ship, 200);   // z = 200
 
 Under Camera3d the mesh is projected with the perspective matrix; under Camera2d the mesh renders ortho (no foreshortening) — same code, the camera decides. Multi-material OBJ files are supported: `Kd` colors from the MTL are baked into a per-vertex color buffer at construction so multiple materials don't cost extra draw calls. A single texture per mesh applies on top.
 
+#### Pivot — a mesh transforms about its local origin `(0, 0, 0)`
+
+A `Sprite` has no intrinsic coordinates, so its [`anchorPoint`](Renderables) recenters a `width`×`height` box (`0.5, 0.5` = center). A **`Mesh` has real vertex coordinates**, so it needs no such box: rotation and scale pivot around the **model origin `(0, 0, 0)`** the geometry was authored against — the same rule used by glTF, Three.js (`Object3D`) and pixi3d (`Mesh3D`), none of which give meshes an anchor.
+
+- Put the origin where you want the pivot **at export time** (e.g. a character's feet, a wheel's hub).
+- To pivot somewhere else, **nest the mesh under a parent** and transform the parent.
+
+Because of this, a mesh on the Camera3d (world-space) path **ignores `anchorPoint`** — it sets [`applyAnchorTransform = false`](https://melonjs.github.io/melonJS/classes/Renderable.html#applyAnchorTransform) so the normalized box offset can't leak into placement. The legacy 2D mesh path still honors `anchorPoint`. You normally don't touch any of this; it just means an imported scene's props sit exactly where the authoring tool put them.
+
 See **[Loading & supported 3D assets](3D-Loading-and-Supported-Assets)** for how to preload geometry, and **[Loading glTF / GLB scenes](3D-Loading-glTF-and-GLB-Scenes)** to import a whole authored scene.
 
 ### Sprites + Depth
