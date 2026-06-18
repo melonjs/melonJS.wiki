@@ -62,6 +62,42 @@ The glTF camera node is parsed into `scene.cameras` (world matrix + `yfov` / `as
 
 > Honoring the authored FOV is optional and scene-dependent: a narrow authored FOV framed for a small set may not fit a much wider level within the far plane — use the camera's `yfov` only when it suits the scene, otherwise frame to the scene `bounds`.
 
+## Lighting
+
+If the scene carries **`KHR_lights_punctual` directional lights** (e.g. a Blender *Sun*), `me.level.load(...)` instantiates them into the active lighting environment automatically — so the meshes are lit by the same sun the artist set up, no code required. Lit meshes use half-Lambert diffuse + an ambient floor for a soft, stylized look.
+
+```javascript
+me.level.load("level", { scale: 32 });   // authored Sun lights the scene
+```
+
+Lighting is also fully scriptable via `Light3d` + `LightingEnvironment`:
+
+```javascript
+import { Light3d, LightingEnvironment } from "melonjs";
+
+// add or animate your own sun (direction is the way light travels)
+const sun = new Light3d({ direction: [0.4, 1, 0.3], color: "#fff", intensity: 1 });
+LightingEnvironment.default.addLight(sun);
+LightingEnvironment.default.setAmbient("#404858", 1);
+
+// animate it at runtime — e.g. a day/night cycle
+sun.direction.set(Math.sin(t), 1, Math.cos(t));
+```
+
+How it fits together:
+
+- **`Light3d`** — a manipulable light (mutable `direction`, `color`, `intensity`). A directional light is positionless: only its *direction* matters (rotating the Sun in the authoring tool changes the lighting angle; moving it does nothing).
+- **`LightingEnvironment`** — the container of lights + ambient the mesh shader reads; `LightingEnvironment.default` is the active one the loader populates.
+- **`mesh.lit`** — only meshes flagged `lit` go through the lighting path (a dedicated lit batcher). The loader sets it on scene meshes when the scene has lights; standalone unlit meshes stay on the lean path and pay nothing for lighting. With no lights in the environment, everything renders fullbright.
+
+| Supported | Not yet |
+|---|---|
+| Directional lights (parsed + shaded), auto-loaded from the scene | Point / spot lights (parsed into `scene.lights`, not yet shaded) |
+| Per-vertex normals (read or synthesized), half-Lambert + ambient | Shadows; normal/PBR maps |
+| Runtime light control via `Light3d` / `LightingEnvironment` | — |
+
+> Notes: pass `{ lights: false }` to `me.level.load(...)` to skip auto-lighting and manage it yourself. glTF directional intensity is authored in **lux** (often thousands) — not meaningful for stylized diffuse, so it's normalized to a unit intensity; tune `light.intensity` afterwards. `KHR_lights_punctual` has **no ambient** light type, so the ambient floor is an engine setting (`LightingEnvironment.setAmbient`).
+
 ## Files & packaging
 
 | Supported | Not yet |

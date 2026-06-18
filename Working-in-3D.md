@@ -97,7 +97,7 @@ Under Camera3d the mesh is projected with the perspective matrix; under Camera2d
 
 #### Pivot — a mesh transforms about its local origin `(0, 0, 0)`
 
-A `Sprite` has no intrinsic coordinates, so its [`anchorPoint`](Renderables) recenters a `width`×`height` box (`0.5, 0.5` = center). A **`Mesh` has real vertex coordinates**, so it needs no such box: rotation and scale pivot around the **model origin `(0, 0, 0)`** the geometry was authored against — the same rule used by glTF, Three.js (`Object3D`) and pixi3d (`Mesh3D`), none of which give meshes an anchor.
+A `Sprite` has no intrinsic coordinates, so its [`anchorPoint`](Renderables) recenters a `width`×`height` box (`0.5, 0.5` = center). A **`Mesh` has real vertex coordinates**, so it needs no such box: rotation and scale pivot around the **model origin `(0, 0, 0)`** the geometry was authored against — the standard convention for 3D meshes, which don't have an anchor.
 
 - Put the origin where you want the pivot **at export time** (e.g. a character's feet, a wheel's hub).
 - To pivot somewhere else, **nest the mesh under a parent** and transform the parent.
