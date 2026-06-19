@@ -37,15 +37,26 @@ View the scene under a [`Camera3d`](Working-in-3D#the-camera) for a coherent per
 
 ### Inspecting a scene with `getGLTF`
 
-For camera framing or custom instantiation, `me.loader.getGLTF(name)` returns the parsed descriptor `{ nodes, cameras, bounds }` (or `null` if the asset failed to load) without touching the world:
+For camera framing or custom instantiation, `me.loader.getGLTF(name)` returns the parsed descriptor `{ nodes, cameras, lights, bounds }` (or `null` if the asset failed to load) without touching the world:
 
-- **`nodes`** — one entry per mesh node: world transform (`world`, column-major 4×4), geometry (`vertices` / `uvs` / `indices` / `vertexCount`), decoded baseColor `image`, a `name`, and a `doubleSided` flag.
+- **`nodes`** — one entry per mesh node: world transform (`world`, column-major 4×4), geometry (`vertices` / `normals` / `uvs` / `indices` / `vertexCount`), decoded baseColor `image`, `baseColorFactor`, optional per-vertex `colors`, a `name`, and a `doubleSided` flag.
 - **`cameras`** — parsed camera nodes (world matrix + perspective params).
+- **`lights`** — parsed `KHR_lights_punctual` lights (`type`, `color`, `intensity`, world-space `direction`/`position`).
 - **`bounds`** — `{ min, max }` of the whole scene, handy for framing the camera before/after `level.load`.
 
 ```javascript
 const { bounds } = me.loader.getGLTF("level");   // frame the Camera3d to the scene
 ```
+
+## Materials & colors
+
+A mesh's color comes from up to three sources, which **compose** (`factor × vertexColor × texel`):
+
+- **`baseColorTexture`** — the material's texture (sampled per fragment).
+- **`baseColorFactor`** — a solid color/tint on the material. An **untextured** material with just a factor renders that color (it's applied as the mesh `tint`) instead of falling back to white.
+- **Vertex colors (`COLOR_0`)** — per-vertex colors (float or normalized byte/short, RGB or RGBA). Untextured vertex-colored meshes — MagicaVoxel exports, vertex-painted models — render correctly.
+
+All three work under [lighting](#lighting). Only the **RGB** of `baseColorFactor` is used today; alpha/transparency (`alphaMode`) is not yet supported (meshes render opaque).
 
 ## Coordinate system (`rightHanded`)
 
@@ -104,4 +115,4 @@ How it fits together:
 |---|---|
 | `.glb` (binary, self-contained); `.gltf` with embedded / data-URI buffers & images | External `.bin` files and separate image files referenced by `.gltf` |
 
-For what's supported in terms of geometry, materials, animation, and lighting once loaded, see **[Loading & supported 3D assets](3D-Loading-and-Supported-Assets#current-support--limitations)** (those limits apply to all 3D meshes, glTF included — notably: no PBR maps, no lighting, and no skeletal/morph animation).
+For what's supported in terms of geometry and materials once loaded, see **[Loading & supported 3D assets](3D-Loading-and-Supported-Assets#current-support--limitations)** (those limits apply to all 3D meshes, glTF included). Current glTF limits: directional lights only (point/spot are parsed but not shaded), no PBR maps or shadows, no transparency (`alphaMode`), and no animation (node or skeletal) yet.

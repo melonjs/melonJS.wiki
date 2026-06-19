@@ -63,4 +63,6 @@ For 2D skeletal animation, use the [Spine plugin](https://www.npmjs.com/package/
 
 ### Lighting & shadows
 
-**None for 3D meshes.** Meshes render **unlit** — final color is `texture × tint`, with no surface shading. Normals are parsed but not yet used for lighting, and `Light2d` is 2D-only. Flat-shaded / vertex-baked art (e.g. Kenney kits) looks correct; assets that rely on real-time lighting or normal maps will look flatter than in the authoring tool.
+**Directional lighting** is supported for 3D meshes via `Light3d` / `LightingEnvironment` (half-Lambert diffuse + an ambient floor); a glTF scene's authored `KHR_lights_punctual` directional lights are loaded automatically. See [Lighting](3D-Loading-glTF-and-GLB-Scenes#lighting) and [Working in 3D → Meshes](Working-in-3D#meshes). With no lights in the environment, meshes render unlit (`texture × tint`), so existing scenes are unaffected.
+
+**Not yet:** point/spot light shading (parsed, not shaded), shadows, normal/PBR maps. `Light2d` remains 2D-only.
