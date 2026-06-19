@@ -37,12 +37,14 @@ View the scene under a [`Camera3d`](Working-in-3D#the-camera) for a coherent per
 
 ### Inspecting a scene with `getGLTF`
 
-For camera framing or custom instantiation, `me.loader.getGLTF(name)` returns the parsed descriptor `{ nodes, cameras, lights, bounds }` (or `null` if the asset failed to load) without touching the world:
+For camera framing or custom instantiation, `me.loader.getGLTF(name)` returns the parsed descriptor `{ nodes, cameras, lights, bounds, graph, animations }` (or `null` if the asset failed to load) without touching the world:
 
-- **`nodes`** — one entry per mesh node: world transform (`world`, column-major 4×4), geometry (`vertices` / `normals` / `uvs` / `indices` / `vertexCount`), decoded baseColor `image`, `baseColorFactor`, optional per-vertex `colors`, a `name`, and a `doubleSided` flag.
+- **`nodes`** — one entry per mesh node: world transform (`world`, column-major 4×4), geometry (`vertices` / `normals` / `uvs` / `indices` / `vertexCount`), decoded baseColor `image`, `baseColorFactor`, optional per-vertex `colors`, texture wrap (`textureRepeat`), a `name`, and a `doubleSided` flag.
 - **`cameras`** — parsed camera nodes (world matrix + perspective params).
 - **`lights`** — parsed `KHR_lights_punctual` lights (`type`, `color`, `intensity`, world-space `direction`/`position`).
 - **`bounds`** — `{ min, max }` of the whole scene, handy for framing the camera before/after `level.load`.
+- **`graph`** — the full node hierarchy (`{ roots, nodes }`, keyed by glTF node index) used by the animated path.
+- **`animations`** — parsed node-animation clips (`{ name, duration, channels }`); empty for a static scene.
 
 ```javascript
 const { bounds } = me.loader.getGLTF("level");   // frame the Camera3d to the scene
@@ -109,10 +111,31 @@ How it fits together:
 
 > Notes: pass `{ lights: false }` to `me.level.load(...)` to skip auto-lighting and manage it yourself. glTF directional intensity is authored in **lux** (often thousands) — not meaningful for stylized diffuse, so it's normalized to a unit intensity; tune `light.intensity` afterwards. `KHR_lights_punctual` has **no ambient** light type, so the ambient floor is an engine setting (`LightingEnvironment.setAmbient`).
 
+## Animation
+
+If the asset defines **animation channels**, `me.level.load(...)` loads it as a single **`GLTFModel`** instead of flat meshes — a container that keeps the node hierarchy intact so an animated parent carries its children (rotate a character's `torso` and its `arm`/`head` follow). Retrieve it from the world by the asset name and play clips with the same API as a 2D [`Sprite`](Working-in-2D):
+
+```javascript
+me.level.load("hero", { scale: 200 });
+
+const hero = me.game.world.getChildByName("hero")[0];   // the GLTFModel
+hero.getAnimationNames();           // ["idle", "walk", "sprint", ...]
+hero.play("walk");                  // switch to + play (shorthand for setCurrentAnimation)
+
+hero.setCurrentAnimation("die", { loop: false });   // play once, hold the last pose
+hero.setCurrentAnimation("jump", { next: "idle" }); // jump, then idle
+hero.animationspeed = 1.5;          // playback multiplier
+hero.pause();                       // freeze   ·   hero.play() resumes
+hero.stop();                        // reset to the bind pose
+```
+
+This is **node/TRS animation** (rigid body parts, no vertex skinning): walking modular characters, spinning pickups, doors, lifts. `LERP` / `SLERP` / `STEP` interpolation; `CUBICSPLINE` uses keyframe values. See **[Loading & supported 3D assets → Animation](3D-Loading-and-Supported-Assets#animation)** for the full support matrix. Skeletal/skinned animation is not supported yet.
+
 ## Files & packaging
 
 | Supported | Not yet |
 |---|---|
-| `.glb` (binary, self-contained); `.gltf` with embedded / data-URI buffers & images | External `.bin` files and separate image files referenced by `.gltf` |
+| `.glb` (binary, self-contained); `.gltf` with embedded / data-URI buffers & images | Draco / Meshopt compression |
+| External `.bin` files and separate image files referenced by `uri` (resolved relative to the asset) | |
 
-For what's supported in terms of geometry and materials once loaded, see **[Loading & supported 3D assets](3D-Loading-and-Supported-Assets#current-support--limitations)** (those limits apply to all 3D meshes, glTF included). Current glTF limits: directional lights only (point/spot are parsed but not shaded), no PBR maps or shadows, no transparency (`alphaMode`), and no animation (node or skeletal) yet.
+For what's supported in terms of geometry and materials once loaded, see **[Loading & supported 3D assets](3D-Loading-and-Supported-Assets#current-support--limitations)** (those limits apply to all 3D meshes, glTF included). Current glTF limits: directional lights only (point/spot are parsed but not shaded), no PBR maps or shadows, no transparency (`alphaMode`), and skeletal/skinned animation (node animation **is** supported).

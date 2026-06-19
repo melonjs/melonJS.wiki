@@ -38,8 +38,10 @@ The following applies to all 3D meshes regardless of source format.
 | Supported | Not yet |
 |---|---|
 | Positions, UVs (`TEXCOORD_0`), indexed triangles | Multiple UV sets, tangents |
-| Normals (parsed) | Sparse accessors, Draco compression |
-| Node hierarchy + per-node TRS (glTF) → `Matrix3d` | Vertex colors from the file |
+| Normals (`NORMAL`, or synthesized when absent) | Sparse accessors, Draco compression |
+| Node hierarchy + per-node TRS (glTF) → `Matrix3d` | |
+| Per-vertex colors (`COLOR_0`, float / normalized) | |
+| `Uint32` index buffers (meshes > 65 535 vertices) | |
 | Multi-material submeshes (OBJ `usemtl` groups) | |
 
 ### Materials & textures
@@ -50,16 +52,57 @@ The following applies to all 3D meshes regardless of source format.
 | **Diffuse color** (`Kd` / `baseColorFactor`) as tint | Full PBR shading |
 | **Opacity** (`d` / `baseColorFactor.a`) | Alpha cutoff / per-material blend modes |
 | Per-vertex tint multiply (WebGL) | Two-color ("dark") tint on Canvas (WebGL-only) |
+| **Texture wrap** from the sampler (`wrapS` / `wrapT`, default REPEAT) | Mirrored repeat |
+| **External textures & buffers** (image / `.bin` files referenced by `uri`) | |
 
 ### Animation
 
+glTF **node animation** is supported: keyframed translation / rotation / scale, sampled and re-posed every frame over the node hierarchy (a parent transform carries its children). This drives rigid rigs — walking characters made of separate body parts, spinning pickups, opening doors, moving platforms. It plays through the **same API as a 2D `Sprite`** (see below).
+
 | Supported | Not yet |
 |---|---|
-| Transform animation you drive yourself (`mesh.rotate()` / `translate()`, tweens) | glTF animation channels (keyframed TRS) |
-| | Skeletal animation / skinning — rigged characters import at rest pose (strip the armature before export) |
-| | Morph targets (blend shapes) |
+| **glTF node animation** (keyframed TRS channels, `LERP` / `SLERP` / `STEP`) | Skeletal animation / skinning (vertex-deforming bones) |
+| Hierarchical playback (an animated parent moves its children) | Morph targets (blend shapes) |
+| `CUBICSPLINE` channels (keyframe values; tangents approximated) | |
+| Transform animation you drive yourself (`mesh.rotate()` / `translate()`, tweens) | |
 
-For 2D skeletal animation, use the [Spine plugin](https://www.npmjs.com/package/@melonjs/spine-plugin) instead.
+> Rigid (modular) characters like [Kenney's Blocky Characters](https://www.kenney.nl/assets/blocky-characters) animate this way — each limb is a separate mesh node rotated about its joint, no skinning. Rigged/skinned characters (a single mesh deformed by an armature) import at rest pose for now. For 2D skeletal animation, use the [Spine plugin](https://www.npmjs.com/package/@melonjs/spine-plugin).
+
+#### Playing an animation
+
+When a glTF asset defines animation channels, it loads as a single **`GLTFModel`** — a container that keeps the node hierarchy intact and drives playback. Retrieve it from the world by the asset name, then use the `Sprite`-style API:
+
+```javascript
+me.loader.preload(
+  [{ name: "hero", type: "glb", src: "models/hero.glb" }],
+  () => {
+    me.level.load("hero", { scale: 200 });
+
+    // the animated asset loads as one GLTFModel, named after the asset
+    const hero = me.game.world.getChildByName("hero")[0];
+
+    hero.getAnimationNames();          // ["idle", "walk", "sprint", ...]
+    hero.setCurrentAnimation("walk");  // loop forever
+    hero.play("walk");                 // ...or the shorthand
+  },
+);
+```
+
+The second argument matches `Sprite.setCurrentAnimation` — an options object, a clip name to chain to, or a completion callback:
+
+```javascript
+hero.setCurrentAnimation("die", { loop: false });          // play once, hold the last pose
+hero.setCurrentAnimation("jump", { next: "idle" });        // jump, then return to idle
+hero.setCurrentAnimation("walk", { speed: 2 });            // twice as fast
+hero.setCurrentAnimation("pickup", { onComplete: grab });  // callback each cycle
+
+hero.animationspeed = 0.5;  // playback multiplier (1 = authored speed)
+hero.pause();               // freeze on the current pose
+hero.play();                // resume
+hero.stop();                // stop and reset to the bind pose
+```
+
+The same API works on a 2D `Sprite`, so 2D and 3D animation read identically.
 
 ### Lighting & shadows
 
