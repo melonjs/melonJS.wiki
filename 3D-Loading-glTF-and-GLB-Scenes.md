@@ -77,39 +77,75 @@ The glTF camera node is parsed into `scene.cameras` (world matrix + `yfov` / `as
 
 ## Lighting
 
-If the scene carries **`KHR_lights_punctual` directional lights** (e.g. a Blender *Sun*), `me.level.load(...)` instantiates them into the active lighting environment automatically — so the meshes are lit by the same sun the artist set up, no code required. Lit meshes use half-Lambert diffuse + an ambient floor for a soft, stylized look.
+If the scene carries **`KHR_lights_punctual` directional lights** (e.g. a Blender *Sun*), `me.level.load(...)` adds them to the world automatically — so the meshes are lit by the same sun the artist set up, no code required. Lit meshes use half-Lambert diffuse + a soft ambient fill for a stylized look.
 
 ```javascript
 me.level.load("level", { scale: 32 });   // authored Sun lights the scene
 ```
 
-Lighting is also fully scriptable via `Light3d` + `LightingEnvironment`:
+A `Light3d` is a world [`Renderable`](Working-in-3D), managed exactly like a [`Light2d`](Working-in-2D): add it to the world and it lights the scene; remove it to turn it off. There's no separate "environment" object.
 
 ```javascript
-import { Light3d, LightingEnvironment } from "melonjs";
+import { Light3d } from "melonjs";
 
-// add or animate your own sun (direction is the way light travels)
+// add your own sun + a soft ambient fill (direction is the way light travels)
 const sun = new Light3d({ direction: [0.4, 1, 0.3], color: "#fff", intensity: 1 });
-LightingEnvironment.default.addLight(sun);
-LightingEnvironment.default.setAmbient("#404858", 1);
-
-// animate it at runtime — e.g. a day/night cycle
-sun.direction.set(Math.sin(t), 1, Math.cos(t));
+app.world.addChild(sun);
+app.world.addChild(new Light3d({ type: "ambient", color: "#404858", intensity: 1 }));
 ```
+
+### Manipulating a light in-game
+
+Because a `Light3d`'s fields are mutable and the lit shader re-reads the active lights every frame, animating one is just mutating it — e.g. a **day/night cycle** that swings the sun across the sky and shifts its color. Drive it from any `update(dt)` (here a tiny controller renderable added to the world):
+
+```javascript
+import { Light3d, Renderable, Color, math } from "melonjs";
+
+class DayNight extends Renderable {
+  constructor(sun) {
+    super(0, 0, 0, 0);
+    this.sun = sun;
+    this.t = 0;
+    this.alwaysUpdate = true;            // keep ticking even when off-screen
+    this.noon = new Color(255, 244, 214); // warm midday
+    this.dusk = new Color(255, 120, 60);  // orange low sun
+  }
+  update(dt) {
+    this.t += dt / 1000;
+    const a = this.t * 0.3;              // ~20s per full sweep
+    // swing the sun from horizon to overhead to the far horizon
+    this.sun.direction.set(Math.cos(a), Math.max(0.15, Math.sin(a)), 0.3).normalize();
+    // redden it near the horizon (low sun), warm-white at noon
+    const k = Math.max(0, Math.sin(a));  // 0 at horizon → 1 at noon
+    this.sun.color.setColor(
+      math.lerp(this.dusk.r, this.noon.r, k),
+      math.lerp(this.dusk.g, this.noon.g, k),
+      math.lerp(this.dusk.b, this.noon.b, k),
+    );
+    this.sun.intensity = 0.4 + 0.6 * k;  // dimmer at dawn/dusk
+    return true;
+  }
+}
+
+// after me.level.load(...): grab the auto-loaded sun (or add your own) and animate it
+const sun = app.world.getChildByType(Light3d).find((l) => l.type === "directional");
+app.world.addChild(new DayNight(sun));
+```
+
+The same pattern fades lights in/out (`light.intensity`), recolors them, or moves a (future) point light by mutating `light.pos`.
 
 How it fits together:
 
-- **`Light3d`** — a manipulable light (mutable `direction`, `color`, `intensity`). A directional light is positionless: only its *direction* matters (rotating the Sun in the authoring tool changes the lighting angle; moving it does nothing).
-- **`LightingEnvironment`** — the container of lights + ambient the mesh shader reads; `LightingEnvironment.default` is the active one the loader populates.
-- **`mesh.lit`** — only meshes flagged `lit` go through the lighting path (a dedicated lit batcher). The loader sets it on scene meshes when the scene has lights; standalone unlit meshes stay on the lean path and pay nothing for lighting. With no lights in the environment, everything renders fullbright.
+- **`Light3d`** — a world `Renderable` light. `"directional"` (a sun: only its `direction` matters — rotating it changes the lighting angle) and `"ambient"` (a flat fill, `direction` ignored). Add/remove it from the world to enable/disable it.
+- **`mesh.lit`** — only meshes flagged `lit` go through the lighting path (a dedicated lit batcher). The loader sets it on scene meshes when the scene has lights; standalone unlit meshes stay on the lean path and pay nothing for lighting. With no directional lights active, everything renders fullbright.
 
 | Supported | Not yet |
 |---|---|
 | Directional lights (parsed + shaded), auto-loaded from the scene | Point / spot lights (parsed into `scene.lights`, not yet shaded) |
-| Per-vertex normals (read or synthesized), half-Lambert + ambient | Shadows; normal/PBR maps |
-| Runtime light control via `Light3d` / `LightingEnvironment` | — |
+| Per-vertex normals (read or synthesized), half-Lambert + ambient fill | Shadows; normal/PBR maps |
+| Runtime light control (add/remove/animate `Light3d` in the world) | — |
 
-> Notes: pass `{ lights: false }` to `me.level.load(...)` to skip auto-lighting and manage it yourself. glTF directional intensity is authored in **lux** (often thousands) — not meaningful for stylized diffuse, so it's normalized to a unit intensity; tune `light.intensity` afterwards. `KHR_lights_punctual` has **no ambient** light type, so the ambient floor is an engine setting (`LightingEnvironment.setAmbient`).
+> Notes: pass `{ lights: false }` to `me.level.load(...)` to skip auto-lighting and manage it yourself. glTF directional intensity is authored in **lux** (often thousands) — not meaningful for stylized diffuse, so it's normalized to a unit intensity; tune `light.intensity` afterwards. `KHR_lights_punctual` has **no ambient** light type, so the loader adds a soft ambient `Light3d` itself; add/adjust your own `new Light3d({ type: "ambient", ... })` to taste.
 
 ## Animation
 

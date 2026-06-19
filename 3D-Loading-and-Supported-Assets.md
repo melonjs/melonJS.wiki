@@ -106,6 +106,6 @@ The same API works on a 2D `Sprite`, so 2D and 3D animation read identically.
 
 ### Lighting & shadows
 
-**Directional lighting** is supported for 3D meshes via `Light3d` / `LightingEnvironment` (half-Lambert diffuse + an ambient floor); a glTF scene's authored `KHR_lights_punctual` directional lights are loaded automatically. See [Lighting](3D-Loading-glTF-and-GLB-Scenes#lighting) and [Working in 3D → Meshes](Working-in-3D#meshes). With no lights in the environment, meshes render unlit (`texture × tint`), so existing scenes are unaffected.
+**Directional + ambient lighting** is supported for 3D meshes via `Light3d` — a world `Renderable` managed exactly like `Light2d`: `app.world.addChild(new me.Light3d({ direction, color, intensity }))`. Half-Lambert diffuse + a soft ambient fill (`new me.Light3d({ type: "ambient", ... })`). A glTF scene's authored `KHR_lights_punctual` directional lights (plus an ambient fill) are added automatically. Lights are mutable, so they can be animated in-game (day/night). See [Lighting](3D-Loading-glTF-and-GLB-Scenes#lighting) (with an in-game day/night example) and [Working in 3D → Meshes](Working-in-3D#meshes). With no directional lights active, meshes render fullbright (`texture × tint`), so existing scenes are unaffected.
 
-**Not yet:** point/spot light shading (parsed, not shaded), shadows, normal/PBR maps. `Light2d` remains 2D-only.
+**Not yet:** point/spot light shading (parsed, not shaded), shadows, normal/PBR maps.
