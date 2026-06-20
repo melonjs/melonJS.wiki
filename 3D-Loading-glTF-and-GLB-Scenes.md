@@ -58,7 +58,16 @@ A mesh's color comes from up to three sources, which **compose** (`factor × ver
 - **`baseColorFactor`** — a solid color/tint on the material. An **untextured** material with just a factor renders that color (it's applied as the mesh `tint`) instead of falling back to white.
 - **Vertex colors (`COLOR_0`)** — per-vertex colors (float or normalized byte/short, RGB or RGBA). Untextured vertex-colored meshes — MagicaVoxel exports, vertex-painted models — render correctly.
 
-All three work under [lighting](#lighting). Only the **RGB** of `baseColorFactor` is used today; alpha/transparency (`alphaMode`) is not yet supported (meshes render opaque).
+All three work under [lighting](#lighting). Only the **RGB** of `baseColorFactor` is used today.
+
+The loader also honors these material flags automatically — author them in Blender and they carry over on `level.load(...)`:
+
+- **`KHR_materials_unlit`** — the material bakes its own lighting and renders fullbright (not re-shaded), even in a lit scene. Avoids double-lighting for stylized / baked-lighting workflows.
+- **Alpha cutout** (`alphaMode: "MASK"`) — fragments below the material's `alphaCutoff` (default `0.5`) are discarded, for crisp foliage / fences / chain-link / decals. No blending or sorting. *Alpha **blending*** (`alphaMode: "BLEND"`) is not yet supported — those meshes render opaque.
+- **Emissive** (`emissiveFactor`, scaled by `KHR_materials_emissive_strength`) — a self-illumination color added on top, so neon / lava / screens glow regardless of scene lights.
+- **Texture filter** — the sampler's `magFilter` selects nearest (crisp pixel-art) vs linear (smooth) magnification.
+
+Each is also a plain [`Mesh`](https://melonjs.github.io/melonJS/docs/melonjs/Mesh.html) setting (`alphaCutoff`, `emissive`, `textureFilter`) you can set on a hand-built mesh — see **[Materials & textures](3D-Loading-and-Supported-Assets#materials--textures)** for the full table and a snippet.
 
 ## Coordinate system (`rightHanded`)
 
@@ -182,4 +191,4 @@ This is **node/TRS animation** (rigid body parts, no vertex skinning): walking m
 | External `.bin` + image files referenced by relative `uri` (resolved against the asset) | ✅ |
 | Draco / Meshopt compression | ❌ |
 
-For what's supported in terms of geometry and materials once loaded, see **[Loading & supported 3D assets](3D-Loading-and-Supported-Assets#current-support--limitations)** (those limits apply to all 3D meshes, glTF included). Current glTF limits: directional lights only (point/spot are parsed but not shaded), no PBR maps or shadows, no transparency (`alphaMode`), and skeletal/skinned animation (node animation **is** supported).
+For what's supported in terms of geometry and materials once loaded, see **[Loading & supported 3D assets](3D-Loading-and-Supported-Assets#current-support--limitations)** (those limits apply to all 3D meshes, glTF included). Current glTF limits: directional lights only (point/spot are parsed but not shaded), no PBR maps or shadows, alpha *cutout* (`alphaMode: "MASK"`) is supported but alpha *blending* (`"BLEND"`) is not, and no skeletal/skinned animation (node animation **is** supported).

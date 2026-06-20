@@ -55,13 +55,36 @@ The following applies to all 3D meshes regardless of source format.
 | One diffuse / baseColor texture per material | ✅ |
 | Diffuse color (`Kd` / `baseColorFactor` RGB) as tint | ✅ |
 | Texture wrap from the sampler (`wrapS` / `wrapT`) | ✅ — default REPEAT |
+| Texture magnification filter from the sampler (`magFilter` → nearest / linear) | ✅ — pixel-art renders crisp |
 | External textures & buffers (image / `.bin` files referenced by relative `uri`) | ✅ |
 | Per-vertex tint multiply | ✅ — WebGL (Canvas uses a solid per-triangle fill) |
 | Material opacity (OBJ `d`) | ✅ |
-| Transparency / alpha blending (glTF `alphaMode`, `baseColorFactor.a`) | ❌ — meshes render opaque |
-| Metallic-roughness / normal / emissive / occlusion (AO) maps | ❌ |
+| Unlit materials (`KHR_materials_unlit`) | ✅ — rendered fullbright, not re-shaded |
+| Alpha cutout (glTF `alphaMode: "MASK"` + `alphaCutoff`) | ✅ — hard-edged, no sorting |
+| Emissive color (glTF `emissiveFactor` × `KHR_materials_emissive_strength` / OBJ `Ke`) | ✅ — self-illumination |
+| Alpha blending (glTF `alphaMode: "BLEND"`, `baseColorFactor.a`) | ❌ — meshes render opaque |
+| Metallic-roughness / normal / emissive / occlusion (AO) *textures* | ❌ — emissive/AO etc. as maps |
 | Full PBR shading | ❌ |
 | Mirrored-repeat wrap | ❌ — falls back to repeat |
+
+These material settings are read from the glTF/MTL material automatically when you `level.load(...)` a scene — author them in Blender and they "just work". They're also plain [`Mesh`](https://melonjs.github.io/melonJS/docs/melonjs/Mesh.html) settings, so you can set them yourself on a hand-built mesh:
+
+```javascript
+const sign = new Mesh(0, 0, {
+  vertices, uvs, indices, texture: "neon-sign",
+  width: 64, normalize: false,
+
+  textureFilter: "nearest",   // crisp pixel-art upscaling (vs "linear")
+  alphaCutoff: 0.5,           // discard texels below 0.5 alpha (cutout)
+  emissive: [0.9, 0.2, 0.6],  // glows magenta regardless of scene lights
+});
+```
+
+- **`textureFilter`** — `"nearest"` for pixel-art, `"linear"` for smooth. Omit to keep the renderer's global `antiAlias` default.
+- **`alphaCutoff`** — fragments below this alpha are discarded (hard cutout for foliage / fences / chain-link / decals). `0` (default) disables it. No blending or back-to-front sorting needed.
+- **`emissive`** — an `[r, g, b]` self-illumination color added on top of the lit/unlit result (neon, lava, screens, glowing eyes). May exceed `1` for HDR glow. Omit / all-zero for none.
+
+> All three are WebGL-only and unlit materials skip lighting via the engine's lit/unlit batcher split — standalone unlit meshes pay nothing for lighting.
 
 ### Animation
 
@@ -118,4 +141,4 @@ The same API works on a 2D `Sprite`, so 2D and 3D animation read identically.
 
 **Directional + ambient lighting** is supported for 3D meshes via `Light3d` — a world `Renderable` managed exactly like `Light2d`: `app.world.addChild(new Light3d({ direction, color, intensity }))`. Half-Lambert diffuse + a soft ambient fill (`new Light3d({ type: "ambient", ... })`). A glTF scene's authored `KHR_lights_punctual` directional lights (plus an ambient fill) are added automatically. Lights are mutable, so they can be animated in-game (day/night). See [Lighting](3D-Loading-glTF-and-GLB-Scenes#lighting) (with an in-game day/night example) and [Working in 3D → Meshes](Working-in-3D#meshes). With no directional lights active, meshes render fullbright (`texture × tint`), so existing scenes are unaffected.
 
-**Not yet:** point/spot light shading (parsed, not shaded), shadows, normal/PBR maps.
+**Not yet:** point/spot light shading (parsed, not shaded), shadows, alpha *blending* (only the hard MASK cutout is supported), and texture maps beyond baseColor (normal / emissive / metallic-roughness / AO).
