@@ -68,10 +68,12 @@ glTF is **Y-up, right-handed**; melonJS is **Y-down**. Pass `rightHanded: true` 
 
 The glTF camera node is parsed into `scene.cameras` (world matrix + `yfov` / `aspect` / `near` / `far`). You can derive a `Camera3d` pose — position, orientation, and FOV — from it to reproduce the framing the author set up.
 
-| Supported | Not yet |
+| Feature | Supported |
 |---|---|
-| Perspective cameras parsed (`scene.cameras`) | Orthographic camera handling |
-| Derive a `Camera3d` pose from the embedded camera | Auto-instantiation (you wire it to `Camera3d`) |
+| Perspective camera data parsed (`scene.cameras`: world matrix + `yfov`/`aspect`/`near`/`far`) | ✅ |
+| Derive a `Camera3d` pose from the embedded camera | ✅ — you read `scene.cameras` and apply it |
+| Orthographic cameras | ❌ |
+| Auto-instantiation / auto-wiring to the active `Camera3d` | ❌ — you frame the camera yourself |
 
 > Honoring the authored FOV is optional and scene-dependent: a narrow authored FOV framed for a small set may not fit a much wider level within the far plane — use the camera's `yfov` only when it suits the scene, otherwise frame to the scene `bounds`.
 
@@ -139,11 +141,15 @@ How it fits together:
 - **`Light3d`** — a world `Renderable` light. `"directional"` (a sun: only its `direction` matters — rotating it changes the lighting angle) and `"ambient"` (a flat fill, `direction` ignored). Add/remove it from the world to enable/disable it.
 - **`mesh.lit`** — only meshes flagged `lit` go through the lighting path (a dedicated lit batcher). The loader sets it on scene meshes when the scene has lights; standalone unlit meshes stay on the lean path and pay nothing for lighting. With no directional lights active, everything renders fullbright.
 
-| Supported | Not yet |
+| Feature | Supported |
 |---|---|
-| Directional lights (parsed + shaded), auto-loaded from the scene | Point / spot lights (parsed into `scene.lights`, not yet shaded) |
-| Per-vertex normals (read or synthesized), half-Lambert + ambient fill | Shadows; normal/PBR maps |
-| Runtime light control (add/remove/animate `Light3d` in the world) | — |
+| Directional lights (parsed + shaded), auto-loaded from the scene | ✅ |
+| Ambient fill (`Light3d` `type: "ambient"`) | ✅ |
+| Per-vertex normals (read or synthesized) + half-Lambert | ✅ |
+| Runtime light control (add / remove / animate `Light3d` in the world) | ✅ |
+| Point / spot light shading | ❌ — parsed into `scene.lights`, not shaded |
+| Shadows | ❌ |
+| Normal / PBR maps | ❌ |
 
 > Notes: pass `{ lights: false }` to `me.level.load(...)` to skip auto-lighting and manage it yourself. glTF directional intensity is authored in **lux** (often thousands) — not meaningful for stylized diffuse, so it's normalized to a unit intensity; tune `light.intensity` afterwards. `KHR_lights_punctual` has **no ambient** light type, so the loader adds a soft ambient `Light3d` itself; add/adjust your own `new Light3d({ type: "ambient", ... })` to taste.
 
@@ -169,9 +175,11 @@ This is **node/TRS animation** (rigid body parts, no vertex skinning): walking m
 
 ## Files & packaging
 
-| Supported | Not yet |
+| Feature | Supported |
 |---|---|
-| `.glb` (binary, self-contained); `.gltf` with embedded / data-URI buffers & images | Draco / Meshopt compression |
-| External `.bin` files and separate image files referenced by `uri` (resolved relative to the asset) | |
+| `.glb` (binary, self-contained) | ✅ |
+| `.gltf` with embedded / data-URI buffers & images | ✅ |
+| External `.bin` + image files referenced by relative `uri` (resolved against the asset) | ✅ |
+| Draco / Meshopt compression | ❌ |
 
 For what's supported in terms of geometry and materials once loaded, see **[Loading & supported 3D assets](3D-Loading-and-Supported-Assets#current-support--limitations)** (those limits apply to all 3D meshes, glTF included). Current glTF limits: directional lights only (point/spot are parsed but not shaded), no PBR maps or shadows, no transparency (`alphaMode`), and skeletal/skinned animation (node animation **is** supported).

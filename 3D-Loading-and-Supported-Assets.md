@@ -35,36 +35,46 @@ The following applies to all 3D meshes regardless of source format.
 
 ### Geometry
 
-| Supported | Not yet |
+| Feature | Supported |
 |---|---|
-| Positions, UVs (`TEXCOORD_0`), indexed triangles | Multiple UV sets, tangents |
-| Normals (`NORMAL`, or synthesized when absent) | Sparse accessors, Draco compression |
-| Node hierarchy + per-node TRS (glTF) → `Matrix3d` | |
-| Per-vertex colors (`COLOR_0`, float / normalized) | |
-| `Uint32` index buffers (meshes > 65 535 vertices) | |
-| Multi-material submeshes (OBJ `usemtl` groups) | |
+| Positions, UVs (`TEXCOORD_0`), indexed triangles | ✅ |
+| Per-vertex normals (`NORMAL`, or synthesized when absent) | ✅ |
+| Node hierarchy + per-node TRS (glTF) → `Matrix3d` | ✅ |
+| Per-vertex colors (`COLOR_0`, float / normalized byte/short) | ✅ |
+| `Uint32` index buffers (meshes > 65 535 vertices) | ✅ |
+| Multi-material submeshes (OBJ `usemtl` groups) | ✅ |
+| Vertex tangents (`TANGENT`) | ❌ — attribute ignored |
+| Multiple UV sets (`TEXCOORD_1`+) | ❌ |
+| Sparse accessors | ❌ |
+| Draco / Meshopt compression | ❌ |
 
 ### Materials & textures
 
-| Supported | Not yet |
+| Feature | Supported |
 |---|---|
-| One **diffuse / baseColor texture** per material | Metallic-roughness, normal, emissive, occlusion (AO) maps |
-| **Diffuse color** (`Kd` / `baseColorFactor`) as tint | Full PBR shading |
-| **Opacity** (`d` / `baseColorFactor.a`) | Alpha cutoff / per-material blend modes |
-| Per-vertex tint multiply (WebGL) | Two-color ("dark") tint on Canvas (WebGL-only) |
-| **Texture wrap** from the sampler (`wrapS` / `wrapT`, default REPEAT) | Mirrored repeat |
-| **External textures & buffers** (image / `.bin` files referenced by `uri`) | |
+| One diffuse / baseColor texture per material | ✅ |
+| Diffuse color (`Kd` / `baseColorFactor` RGB) as tint | ✅ |
+| Texture wrap from the sampler (`wrapS` / `wrapT`) | ✅ — default REPEAT |
+| External textures & buffers (image / `.bin` files referenced by relative `uri`) | ✅ |
+| Per-vertex tint multiply | ✅ — WebGL (Canvas uses a solid per-triangle fill) |
+| Material opacity (OBJ `d`) | ✅ |
+| Transparency / alpha blending (glTF `alphaMode`, `baseColorFactor.a`) | ❌ — meshes render opaque |
+| Metallic-roughness / normal / emissive / occlusion (AO) maps | ❌ |
+| Full PBR shading | ❌ |
+| Mirrored-repeat wrap | ❌ — falls back to repeat |
 
 ### Animation
 
 glTF **node animation** is supported: keyframed translation / rotation / scale, sampled and re-posed every frame over the node hierarchy (a parent transform carries its children). This drives rigid rigs — walking characters made of separate body parts, spinning pickups, opening doors, moving platforms. It plays through the **same API as a 2D `Sprite`** (see below).
 
-| Supported | Not yet |
+| Feature | Supported |
 |---|---|
-| **glTF node animation** (keyframed TRS channels, `LERP` / `SLERP` / `STEP`) | Skeletal animation / skinning (vertex-deforming bones) |
-| Hierarchical playback (an animated parent moves its children) | Morph targets (blend shapes) |
-| `CUBICSPLINE` channels (keyframe values; tangents approximated) | |
-| Transform animation you drive yourself (`mesh.rotate()` / `translate()`, tweens) | |
+| glTF node animation (keyframed TRS channels) | ✅ — `LERP` / `SLERP` / `STEP` |
+| Hierarchical playback (an animated parent moves its children) | ✅ |
+| `CUBICSPLINE` channels | ✅ — keyframe values (tangents approximated) |
+| Transform animation you drive yourself (`mesh.rotate()` / `translate()`, tweens) | ✅ |
+| Skeletal animation / skinning (vertex-deforming bones) | ❌ — imports at rest pose |
+| Morph targets (blend shapes) | ❌ |
 
 > Rigid (modular) characters like [Kenney's Blocky Characters](https://www.kenney.nl/assets/blocky-characters) animate this way — each limb is a separate mesh node rotated about its joint, no skinning. Rigged/skinned characters (a single mesh deformed by an armature) import at rest pose for now. For 2D skeletal animation, use the [Spine plugin](https://www.npmjs.com/package/@melonjs/spine-plugin).
 
