@@ -1,6 +1,6 @@
 _Part of **[Working in 3D](Working-in-3D)**._
 
-3D geometry loads through the standard asset pipeline (`me.loader`), the same as images, audio, or Tiled maps. Two formats are supported:
+3D geometry loads through the standard asset pipeline (`loader`), the same as images, audio, or Tiled maps. Two formats are supported:
 
 | Format | Asset `type` | Best for |
 |---|---|---|
@@ -12,20 +12,20 @@ _Part of **[Working in 3D](Working-in-3D)**._
 ## Loading an OBJ model
 
 ```javascript
-me.loader.preload([
+loader.preload([
   { name: "fox",    type: "obj",   src: "models/fox.obj" },
   { name: "fox",    type: "mtl",   src: "models/fox.mtl" },
   { name: "foxtex", type: "image", src: "models/fox.png" },
 ], () => {
-  const mesh = new me.Mesh(400, 300, {
+  const mesh = new Mesh(400, 300, {
     model: "fox", material: "fox", texture: "foxtex",
     width: 200, height: 200,
   });
-  me.game.world.addChild(mesh);
+  game.world.addChild(mesh);
 });
 ```
 
-`me.loader.getOBJ(name)` / `getMTL(name)` return the raw parsed data if you need it directly. Multi-material OBJ files (multiple `usemtl` groups) are supported — each group's diffuse color is baked into a per-vertex color buffer, so multiple materials don't cost extra draw calls.
+`loader.getOBJ(name)` / `getMTL(name)` return the raw parsed data if you need it directly. Multi-material OBJ files (multiple `usemtl` groups) are supported — each group's diffuse color is baked into a per-vertex color buffer, so multiple materials don't cost extra draw calls.
 
 For importing a full scene (many meshes + hierarchy + camera) rather than a single model, see **[Loading glTF / GLB scenes](3D-Loading-glTF-and-GLB-Scenes)**.
 
@@ -83,13 +83,13 @@ glTF **node animation** is supported: keyframed translation / rotation / scale, 
 When a glTF asset defines animation channels, it loads as a single **`GLTFModel`** — a container that keeps the node hierarchy intact and drives playback. Retrieve it from the world by the asset name, then use the `Sprite`-style API:
 
 ```javascript
-me.loader.preload(
+loader.preload(
   [{ name: "hero", type: "glb", src: "models/hero.glb" }],
   () => {
-    me.level.load("hero", { scale: 200 });
+    level.load("hero", { scale: 200 });
 
     // the animated asset loads as one GLTFModel, named after the asset
-    const hero = me.game.world.getChildByName("hero")[0];
+    const hero = game.world.getChildByName("hero")[0];
 
     hero.getAnimationNames();          // ["idle", "walk", "sprint", ...]
     hero.setCurrentAnimation("walk");  // loop forever
@@ -116,6 +116,6 @@ The same API works on a 2D `Sprite`, so 2D and 3D animation read identically.
 
 ### Lighting & shadows
 
-**Directional + ambient lighting** is supported for 3D meshes via `Light3d` — a world `Renderable` managed exactly like `Light2d`: `app.world.addChild(new me.Light3d({ direction, color, intensity }))`. Half-Lambert diffuse + a soft ambient fill (`new me.Light3d({ type: "ambient", ... })`). A glTF scene's authored `KHR_lights_punctual` directional lights (plus an ambient fill) are added automatically. Lights are mutable, so they can be animated in-game (day/night). See [Lighting](3D-Loading-glTF-and-GLB-Scenes#lighting) (with an in-game day/night example) and [Working in 3D → Meshes](Working-in-3D#meshes). With no directional lights active, meshes render fullbright (`texture × tint`), so existing scenes are unaffected.
+**Directional + ambient lighting** is supported for 3D meshes via `Light3d` — a world `Renderable` managed exactly like `Light2d`: `app.world.addChild(new Light3d({ direction, color, intensity }))`. Half-Lambert diffuse + a soft ambient fill (`new Light3d({ type: "ambient", ... })`). A glTF scene's authored `KHR_lights_punctual` directional lights (plus an ambient fill) are added automatically. Lights are mutable, so they can be animated in-game (day/night). See [Lighting](3D-Loading-glTF-and-GLB-Scenes#lighting) (with an in-game day/night example) and [Working in 3D → Meshes](Working-in-3D#meshes). With no directional lights active, meshes render fullbright (`texture × tint`), so existing scenes are unaffected.
 
 **Not yet:** point/spot light shading (parsed, not shaded), shadows, normal/PBR maps.

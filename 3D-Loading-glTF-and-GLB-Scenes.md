@@ -9,10 +9,10 @@ glTF 2.0 is the open, web-native scene format — the "JPEG of 3D". Author a sce
 A glTF/GLB asset **auto-registers with the [level director](MelonJS-Core) on preload**, so it loads into the world in one call — exactly like a Tiled map:
 
 ```javascript
-me.loader.preload([
+loader.preload([
   { name: "level", type: "glb", src: "models/level.glb" },
 ], () => {
-  me.level.load("level", {
+  level.load("level", {
     scale: 32,             // pixels per glTF unit (uniform scene scale)
     // rightHanded: true   // default for glTF — see "Coordinate system" below
     onLoaded: () => {
@@ -22,7 +22,7 @@ me.loader.preload([
 });
 ```
 
-`me.level.load(name, options)` instantiates **every mesh node as a [`Mesh`](Working-in-3D#meshes)** in the target container (`game.world` by default), each carrying its own world transform, so the scene's layout and relative scale are preserved.
+`level.load(name, options)` instantiates **every mesh node as a [`Mesh`](Working-in-3D#meshes)** in the target container (`game.world` by default), each carrying its own world transform, so the scene's layout and relative scale are preserved.
 
 | `load` option | Default | Effect (glTF/GLB) |
 |---|---|---|
@@ -37,7 +37,7 @@ View the scene under a [`Camera3d`](Working-in-3D#the-camera) for a coherent per
 
 ### Inspecting a scene with `getGLTF`
 
-For camera framing or custom instantiation, `me.loader.getGLTF(name)` returns the parsed descriptor `{ nodes, cameras, lights, bounds, graph, animations }` (or `null` if the asset failed to load) without touching the world:
+For camera framing or custom instantiation, `loader.getGLTF(name)` returns the parsed descriptor `{ nodes, cameras, lights, bounds, graph, animations }` (or `null` if the asset failed to load) without touching the world:
 
 - **`nodes`** — one entry per mesh node: world transform (`world`, column-major 4×4), geometry (`vertices` / `normals` / `uvs` / `indices` / `vertexCount`), decoded baseColor `image`, `baseColorFactor`, optional per-vertex `colors`, texture wrap (`textureRepeat`), a `name`, and a `doubleSided` flag.
 - **`cameras`** — parsed camera nodes (world matrix + perspective params).
@@ -47,7 +47,7 @@ For camera framing or custom instantiation, `me.loader.getGLTF(name)` returns th
 - **`animations`** — parsed node-animation clips (`{ name, duration, channels }`); empty for a static scene.
 
 ```javascript
-const { bounds } = me.loader.getGLTF("level");   // frame the Camera3d to the scene
+const { bounds } = loader.getGLTF("level");   // frame the Camera3d to the scene
 ```
 
 ## Materials & colors
@@ -79,10 +79,10 @@ The glTF camera node is parsed into `scene.cameras` (world matrix + `yfov` / `as
 
 ## Lighting
 
-If the scene carries **`KHR_lights_punctual` directional lights** (e.g. a Blender *Sun*), `me.level.load(...)` adds them to the world automatically — so the meshes are lit by the same sun the artist set up, no code required. Lit meshes use half-Lambert diffuse + a soft ambient fill for a stylized look.
+If the scene carries **`KHR_lights_punctual` directional lights** (e.g. a Blender *Sun*), `level.load(...)` adds them to the world automatically — so the meshes are lit by the same sun the artist set up, no code required. Lit meshes use half-Lambert diffuse + a soft ambient fill for a stylized look.
 
 ```javascript
-me.level.load("level", { scale: 32 });   // authored Sun lights the scene
+level.load("level", { scale: 32 });   // authored Sun lights the scene
 ```
 
 A `Light3d` is a world [`Renderable`](Working-in-3D), managed exactly like a [`Light2d`](Working-in-2D): add it to the world and it lights the scene; remove it to turn it off. There's no separate "environment" object.
@@ -129,7 +129,7 @@ class DayNight extends Renderable {
   }
 }
 
-// after me.level.load(...): grab the auto-loaded sun (or add your own) and animate it
+// after level.load(...): grab the auto-loaded sun (or add your own) and animate it
 const sun = app.world.getChildByType(Light3d).find((l) => l.type === "directional");
 app.world.addChild(new DayNight(sun));
 ```
@@ -151,16 +151,16 @@ How it fits together:
 | Shadows | ❌ |
 | Normal / PBR maps | ❌ |
 
-> Notes: pass `{ lights: false }` to `me.level.load(...)` to skip auto-lighting and manage it yourself. glTF directional intensity is authored in **lux** (often thousands) — not meaningful for stylized diffuse, so it's normalized to a unit intensity; tune `light.intensity` afterwards. `KHR_lights_punctual` has **no ambient** light type, so the loader adds a soft ambient `Light3d` itself; add/adjust your own `new Light3d({ type: "ambient", ... })` to taste.
+> Notes: pass `{ lights: false }` to `level.load(...)` to skip auto-lighting and manage it yourself. glTF directional intensity is authored in **lux** (often thousands) — not meaningful for stylized diffuse, so it's normalized to a unit intensity; tune `light.intensity` afterwards. `KHR_lights_punctual` has **no ambient** light type, so the loader adds a soft ambient `Light3d` itself; add/adjust your own `new Light3d({ type: "ambient", ... })` to taste.
 
 ## Animation
 
-If the asset defines **animation channels**, `me.level.load(...)` loads it as a single **`GLTFModel`** instead of flat meshes — a container that keeps the node hierarchy intact so an animated parent carries its children (rotate a character's `torso` and its `arm`/`head` follow). Retrieve it from the world by the asset name and play clips with the same API as a 2D [`Sprite`](Working-in-2D):
+If the asset defines **animation channels**, `level.load(...)` loads it as a single **`GLTFModel`** instead of flat meshes — a container that keeps the node hierarchy intact so an animated parent carries its children (rotate a character's `torso` and its `arm`/`head` follow). Retrieve it from the world by the asset name and play clips with the same API as a 2D [`Sprite`](Working-in-2D):
 
 ```javascript
-me.level.load("hero", { scale: 200 });
+level.load("hero", { scale: 200 });
 
-const hero = me.game.world.getChildByName("hero")[0];   // the GLTFModel
+const hero = game.world.getChildByName("hero")[0];   // the GLTFModel
 hero.getAnimationNames();           // ["idle", "walk", "sprint", ...]
 hero.play("walk");                  // switch to + play (shorthand for setCurrentAnimation)
 
