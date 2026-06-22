@@ -4,7 +4,7 @@ All the 2D conventions you already know — `Renderable`, `Container`, `addChild
 
 ## In this section
 
-- **General concepts** *(this page)* — opt-in, conventions, the camera, meshes, sprites + depth, smooth follow
+- **General concepts** *(this page)* — opt-in, conventions, the camera, meshes, sprites + depth, billboards (`Sprite3d`), smooth follow
 - **[Loading & supported 3D assets](3D-Loading-and-Supported-Assets)** — the asset pipeline, OBJ/MTL, and what's supported vs. not (materials, animation, lighting)
 - **[Loading glTF / GLB scenes](3D-Loading-glTF-and-GLB-Scenes)** — import a whole Blender-authored scene
 - **[3D spatial queries](3D-Spatial-Queries)** — sphere / ray / frustum queries against the 3D broadphase
@@ -157,6 +157,51 @@ Regular `Sprite` and `Renderable` work in 3D unchanged. Their `pos.z` (also acce
 ```javascript
 app.world.addChild(bullet, PLAYER_Z + 40);   // pos.z = 240 atomically
 ```
+
+### Sprite3d — billboards & animated sprites
+
+`Sprite3d` is the 3D counterpart of `Sprite`: a textured quad that lives in the 3D scene and renders under `Camera3d`. It's the workhorse for the 2.5D look — characters, pickups, foliage, signs, particles — a flat sprite placed in a perspective world. Being a thin `Mesh` subclass, it rides the same world-space pipeline (depth testing, frustum culling) and the same material flags (`lit`, `emissive`, `alphaCutoff`).
+
+Its headline feature is **billboarding** — keeping the quad facing the camera as the camera orbits:
+
+| `billboard` | behavior | use for |
+|---|---|---|
+| `false` (default) | fixed orientation — a flat quad in the XY plane | decals, posters, ground markers |
+| `true` / `"cylindrical"` | faces the camera but stays upright (rotates only around the world up axis) | trees, characters, items — the 2.5D default |
+| `"spherical"` | faces the camera on all axes | particles, glints, soft sprites |
+
+```javascript
+import { Sprite3d } from "melonjs";
+
+// a tree that always faces the camera but stays upright
+const tree = new Sprite3d(0, 0, {
+  image: "tree",
+  width: 64, height: 96,
+  z: -200,            // 3D depth (world z)
+  billboard: true,    // = "cylindrical"
+});
+app.world.addChild(tree);
+```
+
+Billboarding **only applies under a `Camera3d`** — under a 2D `Camera2d` there's no camera orientation to face, so use a regular `Sprite` for 2D. The quad's "up" follows the same convention as a loaded glTF scene, so billboards and imported meshes compose without flipping.
+
+**Frame animation** works through the exact same API as `Sprite` — pass `framewidth`/`frameheight` for a spritesheet (or a packed `TextureAtlas`), then drive it with `addAnimation` / `setCurrentAnimation` / `play` / `pause` / `stop`. The current frame is mapped onto the quad's texture coordinates each step:
+
+```javascript
+const coin = new Sprite3d(0, 0, {
+  image: "coins",
+  framewidth: 32, frameheight: 32,
+  width: 48, height: 48,
+  billboard: "spherical",
+});
+coin.addAnimation("spin", [0, 1, 2, 3, 4, 5]);
+coin.setCurrentAnimation("spin");
+app.world.addChild(coin);
+```
+
+Both `Sprite` and `Sprite3d` share one frame-animation engine (`FrameAnimation`), so timing, looping (`{ loop: false }`), chaining (`{ next: "idle" }`), completion callbacks (`{ onComplete }`) and the `{ speed }` multiplier behave identically in 2D and 3D.
+
+The [Billboard Sprites example](https://melonjs.github.io/melonJS/examples/#/billboard) shows all three modes side by side under an orbiting/pitching/dollying camera (no external assets — textures are baked at runtime).
 
 ### Light2d caveat
 
