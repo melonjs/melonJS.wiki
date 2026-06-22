@@ -35,15 +35,20 @@ const resources = [
 
 ### Preloading
 
-Load all resources at once using `loader.preload()`, with a callback for when everything is ready:
+Load all resources at once using `loader.preload()`. It returns a `Promise`, so you can either pass a callback or `await` it (both work):
 
 ```javascript
 import { loader, state } from "melonjs";
 
+// callback form
 loader.preload(resources, () => {
     // all assets loaded — start the game
     state.change(state.PLAY);
 });
+
+// ...or await it (the callback still fires too, if you pass one)
+await loader.preload(resources);
+state.change(state.PLAY);
 ```
 
 ### Resource Types
@@ -73,14 +78,18 @@ const tmx = loader.getTMX("level1");
 
 ### Lazy Loading
 
-To load a single resource after the initial preload:
+To load a single resource after the initial preload — callback form, or `await` the no-callback form:
 
 ```javascript
+// callback form (returns the resource count)
 loader.load(
     { name: "bonus", type: "image", src: "data/img/bonus.png" },
     () => { console.log("bonus loaded"); },
     () => { console.error("failed to load bonus"); }
 );
+
+// ...or await it (no callbacks → returns a Promise, rejects on failure)
+await loader.load({ name: "bonus", type: "image", src: "data/img/bonus.png" });
 ```
 
 ### Loader Options
