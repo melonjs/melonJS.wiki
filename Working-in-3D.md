@@ -106,6 +106,50 @@ Because of this, a mesh on the Camera3d (world-space) path **ignores `anchorPoin
 
 See **[Loading & supported 3D assets](3D-Loading-and-Supported-Assets)** for how to preload geometry, and **[Loading glTF / GLB scenes](3D-Loading-glTF-and-GLB-Scenes)** to import a whole authored scene.
 
+### Texture filtering
+
+> **WebGL / 3D feature.** This is part of the 3D (WebGL) rendering path. The 2D **Canvas** renderer has no per-texture filtering — it only has a single global image-smoothing toggle driven by `antiAlias` — so the controls below apply when rendering under WebGL.
+
+How a texture is sampled when scaled — **nearest** (crisp, pixel-art) vs **linear** (smooth) — is controlled separately from polygon-edge antialiasing (MSAA). A single `antiAlias` flag would conflate the two; melonJS keeps them independent so you can mix them freely:
+
+```javascript
+// smooth textures, but NO polygon-edge MSAA
+const app = new Application(1024, 768, {
+  renderer: video.WEBGL,
+  antiAlias: false,        // MSAA off
+  textureFilter: "linear", // textures still sampled smooth
+});
+
+// crisp pixel-art textures WITH MSAA-smoothed silhouettes
+new Application(1024, 768, {
+  renderer: video.WEBGL,
+  antiAlias: true,          // MSAA on
+  textureFilter: "nearest", // textures stay crisp
+});
+```
+
+`textureFilter` is the **global default** for every texture:
+
+| `textureFilter` | effect |
+|---|---|
+| `"auto"` (default) | follow `antiAlias` — `linear` when `true`, `nearest` when `false` |
+| `"nearest"` | crisp, regardless of `antiAlias` |
+| `"linear"` | smooth, regardless of `antiAlias` |
+
+A **`Mesh` overrides it per-mesh** with its own `textureFilter` (e.g. a pixel-art model in an otherwise-smooth scene stays crisp):
+
+```javascript
+const sign = new Mesh(0, 0, {
+  vertices, uvs, indices, texture: "neon-sign",
+  width: 64, normalize: false,
+  textureFilter: "nearest", // wins over the global default for this mesh
+});
+```
+
+The glTF loader sets this per-mesh automatically from each material's sampler `magFilter`, so pixel-art-textured imported models render crisp without any extra wiring. You can also change the global default at runtime with `app.renderer.setTextureFilter("nearest" | "linear" | "auto")`.
+
+> This differs from the 2D path on purpose: 2D sprites under WebGL still pick up the *global* `textureFilter`, but there's no 2D Canvas equivalent of the per-mesh override, and the Canvas renderer ignores `textureFilter` entirely (it has only the `antiAlias`-driven global smoothing).
+
 ### Sprites + Depth
 
 Regular `Sprite` and `Renderable` work in 3D unchanged. Their `pos.z` (also accessible as `.depth`) feeds the depth-sort painter's algorithm, so a sprite at higher z draws *before* one at lower z — i.e., farther sprites render first. Use `addChild(child, z)` to set the depth atomically at insertion:
