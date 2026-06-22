@@ -185,7 +185,7 @@ app.world.addChild(tree);
 
 Billboarding **only applies under a `Camera3d`** — under a 2D `Camera2d` there's no camera orientation to face, so use a regular `Sprite` for 2D. The quad's "up" follows the same convention as a loaded glTF scene, so billboards and imported meshes compose without flipping.
 
-**Frame animation** works through the exact same API as `Sprite` — pass `framewidth`/`frameheight` for a spritesheet (or a packed `TextureAtlas`), then drive it with `addAnimation` / `setCurrentAnimation` / `play` / `pause` / `stop`. The current frame is mapped onto the quad's texture coordinates each step:
+**Frame animation** works through the exact same API as `Sprite` — pass `framewidth`/`frameheight` for a spritesheet, then drive it with `addAnimation` / `setCurrentAnimation` / `play` / `pause` / `stop`. The current frame is mapped onto the quad's texture coordinates each step:
 
 ```javascript
 const coin = new Sprite3d(0, 0, {
@@ -200,6 +200,8 @@ app.world.addChild(coin);
 ```
 
 Both `Sprite` and `Sprite3d` share one frame-animation engine (`FrameAnimation`), so timing, looping (`{ loop: false }`), chaining (`{ next: "idle" }`), completion callbacks (`{ onComplete }`) and the `{ speed }` multiplier behave identically in 2D and 3D.
+
+> `Sprite3d` maps **axis-aligned, untrimmed** texture regions — a grid spritesheet always qualifies. Unlike the 2D `Sprite`, it does not yet re-map a packed atlas region's rotation or trim onto the quad, so pack atlases with rotation/trimming disabled (or use a plain spritesheet).
 
 The [Billboard Sprites example](https://melonjs.github.io/melonJS/examples/#/billboard) shows all three modes side by side under an orbiting/pitching/dollying camera (no external assets — textures are baked at runtime).
 
