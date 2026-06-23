@@ -203,6 +203,8 @@ Both `Sprite` and `Sprite3d` share one frame-animation engine (`FrameAnimation`)
 
 > **Transparency.** The 3D mesh pass is opaque (no alpha blending), so `Sprite3d` uses an **alpha cutout** for transparency: `alphaCutoff` defaults to `0.5`, discarding a sprite's transparent background for a clean silhouette with correct depth and no back-to-front sorting. Pass `alphaCutoff: 0` for a fully-opaque quad, or tune the threshold. (Smooth alpha *blending* — e.g. soft particles — isn't part of the opaque mesh pass.)
 
+> **Flipping.** `flipX()` / `flipY()` (and `flipX` / `flipY` settings) mirror the sprite — e.g. to face a character left or right. The flip mirrors the quad's local geometry, so it works in every billboard mode and for rotated/trimmed atlas frames alike.
+
 The [Billboard Sprites example](https://melonjs.github.io/melonJS/examples/#/billboard) shows all three modes side by side under an orbiting/pitching/dollying camera (no external assets — textures are baked at runtime).
 
 ### Light2d caveat
