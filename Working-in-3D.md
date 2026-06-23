@@ -173,13 +173,18 @@ Its headline feature is **billboarding** — keeping the quad facing the camera 
 ```javascript
 import { Sprite3d } from "melonjs";
 
-// a tree that always faces the camera but stays upright
+// a tree that always faces the camera but stays upright. Its texture has a
+// transparent background — the mesh pass is opaque, so the alpha cutout
+// (alphaCutoff, default 0.5) discards those texels for a clean silhouette.
 const tree = new Sprite3d(0, 0, {
-  image: "tree",
+  image: "tree",        // a preloaded image with transparency
   width: 64, height: 96,
-  z: -200,            // 3D depth (world z)
-  billboard: true,    // = "cylindrical"
+  z: -200,              // 3D depth (world z)
+  billboard: true,      // = "cylindrical"
+  // alphaCutoff: 0.5,  // the default — lower for softer edges, 0 = fully opaque
 });
+
+// add it to the game world, exactly like any other Renderable
 app.world.addChild(tree);
 ```
 
@@ -193,9 +198,11 @@ const coin = new Sprite3d(0, 0, {
   framewidth: 32, frameheight: 32,
   width: 48, height: 48,
   billboard: "spherical",
+  alphaCutoff: 0.5,     // cut out the transparent frame background (the default)
 });
 coin.addAnimation("spin", [0, 1, 2, 3, 4, 5]);
 coin.setCurrentAnimation("spin");
+coin.flipX();           // mirror it (e.g. to face the other way)
 app.world.addChild(coin);
 ```
 
