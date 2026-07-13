@@ -33,7 +33,7 @@ npm run dev
 ### Rendering
 
 * [Rendering API](Rendering-API) — full API reference with Canvas 2D comparison, gradients, dashed lines, bezier curves, and more
-* [Shader Effects](Shader-Effects) — built-in WebGL post-processing effects (glow, shine, blur, …) and writing your own
+* [Shader Effects](Shader-Effects) — built-in WebGL post-processing effects (glow, shine, blur, …), writing your own, screen-reading effects (`screen_texture` / `screen_uv` / `noise_uv`), and preloading shaders as assets
 * [API Documentation](https://melonjs.github.io/melonJS/) — auto-generated API docs
 
 ---

@@ -119,6 +119,8 @@ Useful builtins exposed by the engine's vertex stage:
 |---|---|---|
 | `uSampler` | `sampler2D` | The texture being drawn |
 | `vColor` | `vec4` | Vertex tint (sprite `tint` × per-vertex alpha) |
+| `screen_uv` | `vec2` | This fragment's position on screen, `[0, 1]` (available when referenced — see [screen-reading effects](#screen-reading-effects-screen_texture-screen_uv-noise_uv)) |
+| `noise_uv` | `vec2` | Frame-local `[0, 1]` across the drawn object, independent of where its frame sits in a texture atlas (available when referenced) |
 
 Anything else you need (time, mouse position, hover state, …) you declare
 yourself with `uniform` and update via `setUniform()`.
@@ -138,6 +140,127 @@ event.on(event.GAME_UPDATE, () => {
 });
 ```
 
+### Time-driven effects: `setTime()`
+
+Every `ShaderEffect` has a `setTime(seconds)` convenience for the common
+`uTime` pattern — it writes the shader's `uniform float uTime` if one is
+declared, and is a safe no-op otherwise:
+
+```ts
+event.on(event.GAME_UPDATE, () => {
+    myEffect.setTime(timer.getTime() / 1000.0);
+});
+```
+
+### Extra textures: `setTexture()`
+
+An effect can sample **additional** textures beyond the sprite it processes —
+a noise map, a mask, a color LUT, a flow table. Declare the `sampler2D` in
+your fragment and bind any image (or texture asset) to it by name; the engine
+handles the upload and the texture units:
+
+```ts
+import { NoiseTexture2d, ShaderEffect } from "melonjs";
+
+const noise = new NoiseTexture2d({
+    type: "cellular", width: 512, height: 512, seamless: true,
+});
+
+const ripple = new ShaderEffect(renderer, `
+    uniform sampler2D uNoise;
+    uniform float uTime;
+    vec4 apply(vec4 color, vec2 uv) {
+        vec2 offset = texture2D(uNoise, uv + uTime * 0.05).rg * 0.01;
+        return texture2D(uSampler, uv + offset);
+    }
+`);
+ripple.setTexture("uNoise", noise.getTexture(), "repeat");
+```
+
+The optional third argument sets the wrap mode (`"repeat"`, `"repeat-x"`,
+`"repeat-y"`, `"no-repeat"`). `NoiseTexture2d` pairs naturally with this:
+seamless procedural noise, bakeable as grayscale, a color ramp, or a normal
+map — see its class docs.
+
+## Screen-reading effects: `screen_texture`, `screen_uv`, `noise_uv`
+
+Some effects need to read **what is already on screen behind the object** —
+water refraction, heat haze, frosted glass, shock waves. Three builtin names
+make this a few lines of GLSL, with no JavaScript plumbing:
+
+- `uniform sampler2D <name> : screen_texture;` — annotate any sampler and the
+  engine keeps it filled with a capture of everything drawn so far (refreshed
+  automatically right before the effect draws)
+- `screen_uv` — this fragment's position in that capture, `[0, 1]` across the
+  screen
+- `noise_uv` — a `[0, 1]` coordinate across the drawn object itself, unaffected
+  by where the sprite's frame sits in its texture atlas (perfect for tiling a
+  seamless noise texture over an atlas-packed sprite)
+
+```ts
+const water = new ShaderEffect(renderer, `
+    uniform sampler2D uNoise;
+    uniform sampler2D screenTex : screen_texture;
+    uniform float uTime;
+    vec4 apply(vec4 color, vec2 uv) {
+        vec2 flow = texture2D(uNoise, noise_uv + uTime * 0.25).rg;
+        vec4 refracted = texture2D(screenTex, screen_uv + flow * 0.005);
+        return refracted * texture2D(uSampler, uv + flow * 0.005);
+    }
+`);
+water.setTexture("uNoise", noiseTexture.getTexture(), "repeat");
+pondSprite.addPostEffect(water);
+```
+
+That's a refracting pond: whatever is rendered behind the sprite (trees, sky,
+characters) shows through it, distorted by the flowing noise. See the
+[Water Overworld example](https://melonjs.github.io/melonJS/examples/#/waterOverworld)
+for the full scene.
+
+Notes:
+
+- The builtins only activate when referenced; existing shaders are unaffected
+  (a shader that declares its own `screen_uv`/`noise_uv` is left untouched).
+- Each draw of a `screen_texture` effect performs one GPU screen copy — cheap,
+  but worth knowing if you attach it to hundreds of objects.
+- For manual control of the capture (region, timing, multiple captures), use
+  [`renderer.toFrameTexture()`](https://melonjs.github.io/melonJS/docs/melonjs/classes/WebGLRenderer.html#toframetexture)
+  with `setTexture()` — the annotation is the automated version of exactly
+  that.
+
+## Preloading shaders as assets
+
+Shaders can be preloaded like any other asset with the `"shader"` type. The
+GLSL compiles **at load time**, so the compile cost lands in the loading
+screen and a compile error fails the load with the asset's name:
+
+```ts
+me.loader.preload([
+    // an apply() fragment body, from a file or inline via `data`
+    { name: "waterRipple", type: "shader", src: "shaders/waterRipple.frag" },
+    // or a complete {vertex, fragment} program pair
+    { name: "toonMesh", type: "shader", src: {
+        vertex: "shaders/toon.vert",
+        fragment: "shaders/toon.frag",
+    } },
+]);
+
+// a fragment body comes back as a shared ShaderEffect
+mySprite.addPostEffect(me.loader.getShader("waterRipple"));
+
+// a program pair comes back as a shared raw GLShader, for the advanced
+// paths that take one (Mesh custom shaders, renderer.customShader)
+renderer.drawMesh(myMesh, { shader: me.loader.getShader("toonMesh") });
+```
+
+`getShader()` returns the **shared, loader-owned instance** — the same object
+on every call, freed only by `loader.unload()` / `loader.unloadAll()`. When a
+renderable needs its own uniform values, take a private copy with `clone()`:
+
+```ts
+boss.addPostEffect(me.loader.getShader("flash").clone());
+```
+
 ### Chaining effects
 
 `addPostEffect()` can be called multiple times — effects run in the order
@@ -155,6 +278,11 @@ Effects are stateless per-renderable — one `ShineEffect` instance attached to
 N sprites runs the same shader for all of them, with one set of uniforms.
 That's usually what you want for grouped objects (every coin pulses in sync).
 If you need per-sprite phase offsets, give each sprite its own instance.
+
+When one instance is shared, set `effect.shared = true` so that removing it
+from (or destroying) one renderable never auto-destroys the GL program the
+others still use — you then own its lifecycle and call `destroy()` yourself.
+Effects returned by `loader.getShader()` come pre-flagged as shared.
 
 ### Best practices
 
