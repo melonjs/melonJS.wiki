@@ -9,6 +9,20 @@ melonJS 2 (ES6) Version
 
 >Note: To keep our code base as clean as possible, deprecated API are being kept until the next N+2 version, for example when publishing a new major 17.x version of melonJS, all deprecated API in version 14.x and before will be removed.
 
+# 19.x.x to 20.0.0 (upcoming — in development)
+* video : **the WebGL renderer is now WebGL 2 only** — the WebGL 1 fallback path has been removed ([#1509](https://github.com/melonjs/melonJS/issues/1509)). On the rare devices without WebGL 2 support, `renderer: video.AUTO` now falls back to the Canvas renderer, and an explicit `renderer: video.WEBGL` throws at construction time. No action needed for the overwhelming majority of devices (WebGL 2 has been universal for years, including Safari); if you must target WebGL-1-only hardware, stay on the 19.x line or use the Canvas renderer.
+* shaders : **no changes needed** — custom `ShaderEffect` bodies and raw `GLShader` sources written in GLSL ES 1.00 compile unchanged on WebGL 2 contexts (this is spec-guaranteed, and how every WebGL 2 install already ran them).
+* Application : the `preferWebGL1` setting and the `#webgl1` URL flag are removed (`#webgl` and `#webgl2` are synonyms)
+* device : `isWebGLSupported()` now probes for a WebGL **2** context, so it always agrees with what renderer construction actually requests
+* Renderer : `WebGLVersion` is deprecated and always returns `2`; `renderer.type` is always `"WebGL2"` for the WebGL renderer
+* behavior corrections on hardware that previously fell back to WebGL 1: `repeat` wrap now genuinely tiles non-power-of-two textures (was silently clamped with a console warning), the `"darken"` / `"lighten"` blend modes use true MIN/MAX blend equations (were silently downgraded to `"normal"`), and `createPattern()` accepts non-power-of-two sources (previously threw)
+* custom renderer authors : TMX GPU tilemap eligibility is now advertised via the `renderer.supportsShaderTileLayers` capability flag on the base `Renderer` class (replaces the internal WebGL-version check)
+
+# 19.9.0 to 19.9.1 (Stable)
+no breaking API changes — two behavior corrections worth knowing about:
+* Application : the game canvas now defaults to `display: block` (the browser's `inline` default created a baseline gap that could feed a canvas-growth loop under auto-scaling, [#1231](https://github.com/melonjs/melonJS/issues/1231)); set any inline `display` style on the canvas to keep your own value
+* Sprite : video sprites now genuinely pause on `state.pause()` — this was always the documented behavior, but the internal listener never fired
+
 # 19.6.x to 19.7.x (Stable)
 * video : `video.createCanvas(width, height, returnOffscreenCanvas)` is now deprecated — use the new `Renderer.createCanvas(width, height, returnOffscreenCanvas)` static method instead. The old call still works (with a console deprecation warning) but forwards to the renderer-side API. Centralizing canvas allocation on `Renderer` makes it reachable without an active renderer instance (e.g. from a Mesh constructor) and decouples it from the deprecating `video` namespace.
 
