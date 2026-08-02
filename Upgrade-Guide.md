@@ -10,7 +10,40 @@ melonJS 2 (ES6) Version
 >Note: To keep our code base as clean as possible, deprecated API are being kept until the next N+2 version, for example when publishing a new major 17.x version of melonJS, all deprecated API in version 14.x and before will be removed.
 
 # 19.x.x to 20.0.0 (upcoming — in development)
-* video : **the WebGL renderer is now WebGL 2 only** — the WebGL 1 fallback path has been removed ([#1509](https://github.com/melonjs/melonJS/issues/1509)). On the rare devices without WebGL 2 support, `renderer: video.AUTO` now falls back to the Canvas renderer, and an explicit `renderer: video.WEBGL` throws at construction time. No action needed for the overwhelming majority of devices (WebGL 2 has been universal for years, including Safari); if you must target WebGL-1-only hardware, stay on the 19.x line or use the Canvas renderer.
+* Application : **starting a game is now two steps — construct the `Application`, then `await app.init()`** — and calling `init()` is **mandatory**, not optional. `init()` is asynchronous because a WebGPU device cannot be acquired synchronously; it still resolves without suspending on the Canvas and WebGL backends. Renderer failures surface as a **rejection of `init()`**, no longer as a constructor throw.
+* Application : `app.destroy()` is now **terminal** — a destroyed Application cannot be re-initialized (`init()` rejects afterwards); construct a new instance to start again. A repeated `init()` on a live app is a warned no-op.
+* Application : the pre-created bootstrap application and the `legacy` setting are removed. The exported `me.game` now names the most recently **initialized** `Application` — it never points at a half-built app, and it is `undefined` until the first `init()` resolves. Hold your own reference (`const app = new Application(...)`) instead of reaching for the global.
+* Renderer : custom renderer classes gained an argument-less async `init()` lifecycle hook that `Application#init` awaits after construction. Classes extending `Renderer` need no changes (the base class resolves immediately); a custom renderer that already had its own `init()` method should expect the engine to call it with no arguments.
+* video : **`video.init()` is removed** (deprecated since 18.3.0). Use the `Application` entry point:
+```js
+// before
+if (!me.video.init(640, 480, { parent: "screen", renderer: me.video.AUTO })) {
+    alert("Your browser does not support HTML5 canvas.");
+    return;
+}
+
+// after
+try {
+    const app = new me.Application(640, 480, { parent: "screen", renderer: me.video.AUTO });
+    await app.init(); // mandatory — builds the renderer and appends the canvas
+} catch {
+    alert("Your browser does not support HTML5 canvas.");
+    return;
+}
+```
+Note the failure mode changed: `video.init()` returned `false` when the canvas could not be created, whereas `app.init()` **rejects**. `catch` the rejection if you were relying on the boolean.
+* video : **`video.renderer` is removed** (deprecated since 18.3.0). Use `app.renderer` — or `me.game.renderer` where only the global is in reach.
+* video : **`video.createCanvas()` is removed** (deprecated since 19.7.0). Use `app.renderer.createCanvas(width, height, [returnOffscreenCanvas])` — the renderer instance reached through `Application#renderer` is the supported entry point.
+```js
+// before
+const canvas = me.video.createCanvas(64, 64);
+// after
+const canvas = app.renderer.createCanvas(64, 64);
+```
+* video : **`video.getParent()` is removed** (deprecated since 18.3.0). Use `app.getParentElement()`.
+* Renderer : new capability flags on the base class, so feature checks no longer infer the backend from its type. `renderer.shaderLanguage` reports `"glsl"` (WebGL), or `null` when the backend has no programmable pipeline (Canvas); `renderer.supportsDepthBuffer` reports whether depth-sorted 3D (`Camera3d`) is available. Code that tested `typeof renderer.gl !== "undefined"` or `renderer instanceof WebGLRenderer` should read these instead — those tests answer "no" for any future backend that is in fact capable.
+* video : an **experimental WebGPU renderer** now exists, requestable as `renderer: video.WEBGPU` (or the `#webgpu` URI fragment). What exists today is the asynchronous bootstrap — adapter/device negotiation inside `await app.init()`, the workload the two-phase startup exists for — plus a real per-frame clear pass; every other drawing method is still a no-op. **It is deliberately excluded from `video.AUTO`** and stays opt-in until it reaches feature parity with WebGL, so no existing game can be moved onto it by a browser gaining support. `app.init()` rejects when WebGPU is unavailable in the environment.
+* video : **the WebGL renderer is now WebGL 2 only** — the WebGL 1 fallback path has been removed ([#1509](https://github.com/melonjs/melonJS/issues/1509)). On the rare devices without WebGL 2 support, `renderer: video.AUTO` now falls back to the Canvas renderer, and an explicit `renderer: video.WEBGL` makes `app.init()` reject. No action needed for the overwhelming majority of devices (WebGL 2 has been universal for years, including Safari); if you must target WebGL-1-only hardware, stay on the 19.x line or use the Canvas renderer.
 * shaders : **no changes needed** — custom `ShaderEffect` bodies and raw `GLShader` sources written in GLSL ES 1.00 compile unchanged on WebGL 2 contexts (this is spec-guaranteed, and how every WebGL 2 install already ran them).
 * Application : the `preferWebGL1` setting and the `#webgl1` URL flag are removed (`#webgl` and `#webgl2` are synonyms)
 * device : `isWebGLSupported()` now probes for a WebGL **2** context, so it always agrees with what renderer construction actually requests
