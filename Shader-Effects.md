@@ -123,6 +123,26 @@ class StripesEffect extends ShaderEffect {
 }
 ```
 
+### Providing only one language
+
+You never *have* to provide both bodies — an effect degrades gracefully on
+any backend it has no body for:
+
+| Body passed | WebGL | WebGPU | Canvas |
+|---|---|---|---|
+| `"...glsl..."` (plain string) | ✅ compiles | inert stub | inert stub |
+| `{ glsl }` | ✅ compiles | inert stub | inert stub |
+| `{ wgsl }` | inert stub | ✅ compiles | inert stub |
+| `{ glsl, wgsl }` | ✅ compiles | ✅ compiles | inert stub |
+
+An **inert stub** logs a single console warning at construction, reports
+`enabled === false`, and turns every method (`setUniform`, `setTime`,
+`setTexture`, `clone`, …) into a safe no-op — the renderable and the rest
+of the scene render normally without the effect, and nothing throws. This
+is the Canvas renderer's long-standing degradation contract, generalized
+to "no body for this backend's shading language". Check `effect.enabled`
+at runtime if you need to know whether the effect is live.
+
 ### The `apply` contract
 
 Every melonJS shader effect declares a fragment-stage function:
