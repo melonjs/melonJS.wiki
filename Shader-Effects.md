@@ -69,18 +69,25 @@ Check each class's docs for the exact setter list.
 
 ## Writing a Custom Effect
 
-Extend `ShaderEffect` and pass the GLSL body of an `apply(color, uv)`
-function — melonJS handles the rest of the vertex shader, the texture
-sampler, and the WebGL pipeline.
+Extend `ShaderEffect` and pass the body of an `apply(color, uv)` function —
+melonJS handles the rest of the vertex shader, the texture sampler, and the
+GPU pipeline.
+
+Since 20.0 an effect body is **dual-language**: a plain string is a GLSL
+body exactly as before (WebGL only), while `{ glsl, wgsl }` provides one
+body per shading language and the renderer compiles the one matching its
+`shaderLanguage` — GLSL on WebGL, WGSL on WebGPU. Uniform names are shared,
+so a single `setUniform` call drives both. When no body matches the active
+backend (or on the Canvas renderer), the effect warns once and stays
+disabled (`enabled === false`) while the scene keeps rendering.
 
 ```ts
 import { ShaderEffect } from "melonjs";
 
 class StripesEffect extends ShaderEffect {
     constructor(renderer, options = {}) {
-        super(
-            renderer,
-            `
+        super(renderer, {
+            glsl: `
             uniform vec3  uColor;
             uniform float uFrequency;
             uniform float uTime;
@@ -89,8 +96,24 @@ class StripesEffect extends ShaderEffect {
                 float stripe = step(0.5, fract(uv.y * uFrequency + uTime));
                 return vec4(mix(color.rgb, uColor, stripe * 0.4), color.a);
             }
-            `
-        );
+            `,
+            wgsl: `
+            struct StripesUniforms {
+                uColor : vec3f,
+                uFrequency : f32,
+                uTime : f32,
+            };
+            @group(3) @binding(0) var<uniform> fx : StripesUniforms;
+
+            fn apply(color : vec4f, uv : vec2f) -> vec4f {
+                if (color.a == 0.0) {
+                    return color;
+                }
+                let stripe = step(0.5, fract(uv.y * fx.uFrequency + fx.uTime));
+                return vec4f(mix(color.rgb, fx.uColor, stripe * 0.4), color.a);
+            }
+            `,
+        });
         this.setUniform("uColor", new Float32Array(options.color ?? [1.0, 0.0, 0.0]));
         this.setUniform("uFrequency", options.frequency ?? 8.0);
         this.setUniform("uTime", 0.0);
@@ -124,6 +147,35 @@ Useful builtins exposed by the engine's vertex stage:
 
 Anything else you need (time, mouse position, hover state, …) you declare
 yourself with `uniform` and update via `setUniform()`.
+
+### The WGSL convention
+
+A WGSL body mirrors the GLSL one — declarations plus the apply function,
+compiled verbatim inside the engine's scaffold:
+
+- The entry point is `fn apply(color : vec4f, uv : vec2f) -> vec4f` —
+  same contract as the GLSL `apply`.
+- Uniforms live in **one struct at `@group(3) @binding(0)`**, and the
+  struct **member names are the `setUniform` names** — keep them identical
+  to the GLSL twin so one call sets both.
+- Extra `setTexture()` samplers are texture/sampler pairs at explicit
+  consecutive group-3 bindings, starting from 1:
+  `@group(3) @binding(1) var uNoise : texture_2d<f32>;`
+  `@group(3) @binding(2) var uNoiseSampler : sampler;`
+  (the `"repeat"` mode passed to `setTexture` selects the bound sampler).
+- The source texture is `uTexture` with `uSampler`
+  (`textureSample(uTexture, uSampler, uv)` is the WGSL spelling of
+  GLSL's `texture2D(uSampler, uv)`), and the tint is `vColor`.
+- The shader builtins keep their names: `screen_uv`, `noise_uv`, and
+  `screen_texture` — sampled through `screen_sampler` (clamped) or
+  `screen_sampler_repeat` (wrapping), replacing the GLSL
+  `: screen_texture(repeat)` annotation.
+- Porting notes: a texture sampled after a non-uniform `return`/branch
+  needs `textureSampleLevel(uTexture, uSampler, uv, 0.0)` (a WGSL
+  uniform-control-flow rule; identical output for sprite textures), and a
+  frame capture from `renderer.toFrameTexture()` is **top-down** on WebGPU
+  where the GL capture is bottom-up — GLSL bodies flip with
+  `1.0 - uv.y`, their WGSL twins must not.
 
 ### Setting uniforms
 
@@ -243,7 +295,20 @@ me.loader.preload([
         vertex: "shaders/toon.vert",
         fragment: "shaders/toon.frag",
     } },
+    // or a dual-language body — the renderer fetches and compiles the
+    // language it speaks (URLs here; inline strings work via `data`)
+    { name: "ripple", type: "shader", src: {
+        glsl: "shaders/ripple.frag",
+        wgsl: "shaders/ripple.wgsl",
+    } },
 ]);
+```
+
+A GLSL-only asset still preloads successfully on the WebGPU renderer (and
+vice versa): the resulting effect is an inert stub — disabled, warn-once,
+safe to unload — so shared asset lists never fail the load.
+
+```ts
 
 // a fragment body comes back as a shared ShaderEffect
 mySprite.addPostEffect(me.loader.getShader("waterRipple"));
