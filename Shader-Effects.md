@@ -1,11 +1,14 @@
 # Shader Effects
 
-melonJS ships a library of WebGL post-processing effects that can be applied
+melonJS ships a library of post-processing effects that can be applied
 to any renderable (sprite, image layer, container, camera) without writing
-GLSL. You can also write your own effect by extending `ShaderEffect`.
+shader code. You can also write your own effect by extending `ShaderEffect`.
 
-> All shader effects require the **WebGL** renderer. Under Canvas they are
-> silently no-ops.
+> Shader effects run on both **GPU backends** — WebGL (GLSL bodies) and
+> WebGPU (WGSL bodies); a dual-language effect carries one body per
+> language and the renderer compiles the one it speaks. Under Canvas (or
+> when an effect has no body in the active renderer's language) effects
+> are silently inert — the scene keeps rendering un-effected.
 
 ## Built-in Effects
 
@@ -310,10 +313,14 @@ screen and a compile error fails the load with the asset's name:
 me.loader.preload([
     // an apply() fragment body, from a file or inline via `data`
     { name: "waterRipple", type: "shader", src: "shaders/waterRipple.frag" },
-    // or a complete {vertex, fragment} program pair
+    // or a complete program — a {vertex, fragment} GLSL pair and/or a
+    // full WGSL module: one GLShader carrying a realization per GPU
+    // backend (a wgsl source that declares its own @vertex entry point
+    // is recognized as a complete module rather than an effect body)
     { name: "toonMesh", type: "shader", src: {
         vertex: "shaders/toon.vert",
         fragment: "shaders/toon.frag",
+        wgsl: "shaders/toon.wgsl",
     } },
     // or a dual-language body — the renderer fetches and compiles the
     // language it speaks (URLs here; inline strings work via `data`)
@@ -333,9 +340,9 @@ safe to unload — so shared asset lists never fail the load.
 // a fragment body comes back as a shared ShaderEffect
 mySprite.addPostEffect(me.loader.getShader("waterRipple"));
 
-// a program pair comes back as a shared raw GLShader, for the advanced
-// paths that take one (Mesh custom shaders, renderer.customShader)
-renderer.drawMesh(myMesh, { shader: me.loader.getShader("toonMesh") });
+// a complete program comes back as a shared raw GLShader, for the hosted
+// paths that take one — assign it to a mesh to replace its built-in shading
+myMesh.shader = me.loader.getShader("toonMesh");
 ```
 
 `getShader()` returns the **shared, loader-owned instance** — the same object
@@ -380,3 +387,25 @@ Effects returned by `loader.getShader()` come pre-flagged as shared.
   only act on visible pixels (avoids tinting transparent padding).
 - **Animate via `setUniform()`, not by rebuilding the shader.** Recreating a
   `ShaderEffect` triggers a WebGL program recompile.
+
+
+## Custom mesh shaders
+
+Post-effects operate on **quads** (sprites, layers, cameras). To replace a
+3D **mesh's** built-in shading instead, assign a complete shader program to
+`mesh.shader` — a `GLShader` carrying a `{vertex, fragment}` GLSL pair for
+WebGL and/or a complete WGSL module for WebGPU (one object serves both
+backends; a missing realization degrades to the built-in shading):
+
+```ts
+myMesh.shader = new me.GLShader(app.renderer.gl, {
+    vertex: toonVertexGLSL,      // mesh contract: aVertex/aRegion/aColor +
+    fragment: toonFragmentGLSL,  // uProjectionMatrix/uViewMatrix/uModelMatrix
+    wgsl: toonModuleWGSL,        // vertex_main / fragment_main entry points
+});
+```
+
+The exact vertex layouts, bind groups and the WGSL module contract are
+documented on the [`GLShader`](https://melonjs.github.io/melonJS/docs/classes/GLShader.html)
+class, and the shader-asset shape above (`src: {vertex, fragment, wgsl}`)
+preloads one ready to assign via `loader.getShader()`.

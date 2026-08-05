@@ -7,7 +7,7 @@ _Part of **[Working in 3D](Working-in-3D)**._
 | **Wavefront OBJ/MTL** | `"obj"` + `"mtl"` | a single static model (prop, character billboard) |
 | **glTF 2.0 / GLB** | `"gltf"` / `"glb"` | a whole authored *scene* — node hierarchy, multiple meshes, a camera (see **[Loading glTF / GLB scenes](3D-Loading-glTF-and-GLB-Scenes)**) |
 
-> **WebGL required.** 3D meshes render only under the WebGL renderer (`renderer: video.WEBGL`). The Canvas2D renderer has no mesh path.
+> **GPU backend required.** The full 3D tier (Camera3d, depth testing, retained meshes, lighting) runs on WebGL 2 and WebGPU alike — the default `video.AUTO` picks the best one; gate on `renderer.supportsDepthBuffer`. The Canvas2D renderer only has the limited CPU-projected mesh path under a 2D camera (no depth buffer, no lighting).
 
 ## Loading an OBJ model
 
@@ -57,7 +57,7 @@ The following applies to all 3D meshes regardless of source format.
 | Texture wrap from the sampler (`wrapS` / `wrapT`) | ✅ — default REPEAT |
 | Texture magnification filter from the sampler (`magFilter` → nearest / linear) | ✅ — pixel-art renders crisp |
 | External textures & buffers (image / `.bin` files referenced by relative `uri`) | ✅ |
-| Per-vertex tint multiply | ✅ — WebGL (Canvas uses a solid per-triangle fill) |
+| Per-vertex tint multiply | ✅ — GPU backends (Canvas uses a solid per-triangle fill) |
 | Material opacity (OBJ `d`) | ✅ |
 | Unlit materials (`KHR_materials_unlit`) | ✅ — rendered fullbright, not re-shaded |
 | Alpha cutout (glTF `alphaMode: "MASK"` + `alphaCutoff`) | ✅ — hard-edged, no sorting |
@@ -84,7 +84,7 @@ const sign = new Mesh(0, 0, {
 - **`alphaCutoff`** — fragments below this alpha are discarded (hard cutout for foliage / fences / chain-link / decals). `0` (default) disables it. No blending or back-to-front sorting needed.
 - **`emissive`** — an `[r, g, b]` self-illumination color added on top of the lit/unlit result (neon, lava, screens, glowing eyes). May exceed `1` for HDR glow. Omit / all-zero for none.
 
-> All three are WebGL-only and unlit materials skip lighting via the engine's lit/unlit batcher split — standalone unlit meshes pay nothing for lighting.
+> All three run on both GPU backends (the Canvas renderer ignores them), and unlit materials skip lighting via the engine's lit/unlit batcher split — standalone unlit meshes pay nothing for lighting.
 
 ### Animation
 
@@ -139,6 +139,6 @@ The same API works on a 2D `Sprite`, so 2D and 3D animation read identically.
 
 ### Lighting & shadows
 
-**Directional + ambient lighting** is supported for 3D meshes via `Light3d` — a world `Renderable` managed exactly like `Light2d`: `app.world.addChild(new Light3d({ direction, color, intensity }))`. Half-Lambert diffuse + a soft ambient fill (`new Light3d({ type: "ambient", ... })`). A glTF scene's authored `KHR_lights_punctual` directional lights (plus an ambient fill) are added automatically. Lights are mutable, so they can be animated in-game (day/night). See [Lighting](3D-Loading-glTF-and-GLB-Scenes#lighting) (with an in-game day/night example) and [Working in 3D → Meshes](Working-in-3D#meshes). With no directional lights active, meshes render fullbright (`texture × tint`), so existing scenes are unaffected.
+**Directional, ambient, point and spot lighting** is supported for 3D meshes via `Light3d` — a world `Renderable` managed exactly like `Light2d`: `app.world.addChild(new Light3d({ direction, color, intensity }))`. Half-Lambert diffuse from directional suns, quadratic-falloff point lamps (`position` + `range`), smooth-edged spot cones (`innerConeAngle`/`outerConeAngle`), and a soft ambient fill (`new Light3d({ type: "ambient", ... })`). A glTF scene's authored `KHR_lights_punctual` lights — all three punctual types — are added automatically, each carrying its authored name. Lights are mutable, so they can be animated in-game (day/night). See [Working in 3D → Lighting](Working-in-3D#lighting-light3d) for the full table + examples, and [Lighting](3D-Loading-glTF-and-GLB-Scenes#lighting) for the glTF flow (with an in-game day/night example). With no lights active, lit meshes render fullbright (`texture × tint`), so existing scenes are unaffected.
 
-**Not yet:** point/spot light shading (parsed, not shaded), shadows, alpha *blending* (only the hard MASK cutout is supported), and texture maps beyond baseColor (normal / emissive / metallic-roughness / AO).
+**Not yet:** shadows, alpha *blending* (only the hard MASK cutout is supported), and texture maps beyond baseColor (normal / emissive / metallic-roughness / AO).

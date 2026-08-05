@@ -33,16 +33,16 @@ npm run dev
 ### Rendering
 
 * [Rendering API](Rendering-API) — full API reference with Canvas 2D comparison, gradients, dashed lines, bezier curves, and more
-* [Shader Effects](Shader-Effects) — built-in WebGL post-processing effects (glow, shine, blur, …), writing your own, screen-reading effects (`screen_texture` / `screen_uv` / `noise_uv`), and preloading shaders as assets
+* [Shader Effects](Shader-Effects) — built-in post-processing effects on both GPU backends (glow, shine, blur, …), writing your own (GLSL and/or WGSL bodies), screen-reading effects (`screen_texture` / `screen_uv` / `noise_uv`), custom mesh shaders, and preloading shaders as assets
 * [API Documentation](https://melonjs.github.io/melonJS/) — auto-generated API docs
 
 ---
 
 ### Working in 3D
 
-* [Working in 3D](Working-in-3D) — general concepts: `Camera3d` opt-in, conventions (Y-down + +Z forward), `Mesh` / OBJ rendering, sprites + depth, and frame-rate-independent smoothing (`math.damp`). Worked example: AfterBurner showcase.
+* [Working in 3D](Working-in-3D) — general concepts: `Camera3d` opt-in, conventions (Y-down + +Z forward), `Mesh` / OBJ rendering (retained on both GPU backends), lighting (`Light3d` — directional/ambient/point/spot), sprites + depth, and frame-rate-independent smoothing (`math.damp`). Worked example: AfterBurner showcase.
 * [Loading & supported 3D assets](3D-Loading-and-Supported-Assets) — the asset pipeline (OBJ/MTL), and what's supported vs. not across geometry, materials/textures, animation, and lighting.
-* [Loading glTF / GLB scenes](3D-Loading-glTF-and-GLB-Scenes) — import a whole Blender-authored scene (node graph, meshes, camera) and place each node as a `Mesh`.
+* [Loading glTF / GLB scenes](3D-Loading-glTF-and-GLB-Scenes) — import a whole Blender-authored scene (node graph, meshes, camera, lights, node animation) and place each node as a `Mesh`.
 * [3D spatial queries](3D-Spatial-Queries) — `Sphere`, `world.adapter.querySphere`, `raycast3d`, and bulk frustum culling (`Camera3d.queryVisible`).
 * [2.5D games (Paper Mario-style)](2.5D-Games) — perspective camera for depth, gameplay on a flat Z plane.
 

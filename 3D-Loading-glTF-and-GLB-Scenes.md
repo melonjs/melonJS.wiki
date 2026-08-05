@@ -2,7 +2,7 @@ _Part of **[Working in 3D](Working-in-3D)**._
 
 glTF 2.0 is the open, web-native scene format — the "JPEG of 3D". Author a scene in **Blender** (or any DCC tool: Maya, 3ds Max, Cinema 4D, …), export `.glb`, and load it like a TMX map. Where an [OBJ model](3D-Loading-and-Supported-Assets#loading-an-obj-model) is a single mesh, a glTF scene carries a **node hierarchy, multiple meshes, materials, and a camera**.
 
-> **Requires melonJS 19.8+** (glTF/GLB scene loading via the level director). **WebGL required**, same as all 3D meshes (`renderer: video.WEBGL`).
+> **Requires melonJS 19.8+** (glTF/GLB scene loading via the level director). **GPU backend required**, same as all 3D meshes — WebGL 2 or WebGPU; the default `video.AUTO` picks the best one (gate on `renderer.supportsDepthBuffer`).
 
 ## Loading a scene
 
@@ -30,6 +30,8 @@ loader.preload([
 | `rightHanded` | `true` | Convert the Y-up right-handed source to the engine's Y-down by a **rotation** (not a mirror) — see [Coordinate system](#coordinate-system-righthanded). |
 | `container` | `game.world` | Where to instantiate the meshes. |
 | `onLoaded` | `game.onLevelLoaded` | Called once the scene is in the container. |
+| `lights` | `true` | Instantiate the scene's authored `KHR_lights_punctual` lights (directional, point, spot — plus a soft ambient fill) as `Light3d` world children. `false` to manage lighting yourself. |
+| `lightIntensityScale` | *(unset)* | Multiply each light's **authored** physical intensity (lux/candela) by this factor instead of normalizing it to 1 — e.g. `0.001` maps a 1000-lux Blender sun to 1 while keeping the authored ratios between lights. |
 
 Each node's translation is carried by the mesh's `pos`/`depth` and its rotation/scale by `currentTransform`, so `Camera3d` frustum culling and depth-sorting see each mesh at its true world location. Per-node depth re-assignment is disabled (`container.autoDepth = false`) — the GPU depth test resolves occlusion between meshes. Double-sided glTF materials are honored (their meshes aren't back-face culled), and each mesh keeps its authored `node.name` for lookup.
 
@@ -39,9 +41,9 @@ View the scene under a [`Camera3d`](Working-in-3D#the-camera) for a coherent per
 
 For camera framing or custom instantiation, `loader.getGLTF(name)` returns the parsed descriptor `{ nodes, cameras, lights, bounds, graph, animations }` (or `null` if the asset failed to load) without touching the world:
 
-- **`nodes`** — one entry per mesh node: world transform (`world`, column-major 4×4), geometry (`vertices` / `normals` / `uvs` / `indices` / `vertexCount`), decoded baseColor `image`, `baseColorFactor`, optional per-vertex `colors`, texture wrap (`textureRepeat`), a `name`, and a `doubleSided` flag.
+- **`nodes`** — one entry per mesh node: world transform (`world`, column-major 4×4), geometry (`vertices` / `normals` / `uvs` / `indices` / `vertexCount`), decoded baseColor `image`, `baseColorFactor`, optional per-vertex `colors`, sampler-derived `textureRepeat` / `textureFilter`, `alphaCutoff` (alphaMode MASK), `emissive`, `unlit` (KHR_materials_unlit), a `name`, and a `doubleSided` flag.
 - **`cameras`** — parsed camera nodes (world matrix + perspective params).
-- **`lights`** — parsed `KHR_lights_punctual` lights (`type`, `color`, `intensity`, world-space `direction`/`position`).
+- **`lights`** — parsed `KHR_lights_punctual` lights (`type`, `color`, `intensity`, `range`, spot cone angles, world-space `direction`/`position`, `name`).
 - **`bounds`** — `{ min, max }` of the whole scene, handy for framing the camera before/after `level.load`.
 - **`graph`** — the full node hierarchy (`{ roots, nodes }`, keyed by glTF node index) used by the animated path.
 - **`animations`** — parsed node-animation clips (`{ name, duration, channels }`); empty for a static scene.
@@ -138,29 +140,31 @@ class DayNight extends Renderable {
   }
 }
 
-// after level.load(...): grab the auto-loaded sun (or add your own) and animate it
-const sun = app.world.getChildByType(Light3d).find((l) => l.type === "directional");
+// after level.load(...): every instantiated light carries its authored name —
+// grab the Blender sun directly and animate it
+const sun = app.world.getChildByName("Sun")[0];
 app.world.addChild(new DayNight(sun));
 ```
 
-The same pattern fades lights in/out (`light.intensity`), recolors them, or moves a (future) point light by mutating `light.pos`.
+The same pattern fades lights in/out (`light.intensity`), recolors them, or moves a point/spot lamp by mutating `light.position`.
 
 How it fits together:
 
-- **`Light3d`** — a world `Renderable` light. `"directional"` (a sun: only its `direction` matters — rotating it changes the lighting angle) and `"ambient"` (a flat fill, `direction` ignored). Add/remove it from the world to enable/disable it.
-- **`mesh.lit`** — only meshes flagged `lit` go through the lighting path (a dedicated lit batcher). The loader sets it on scene meshes when the scene has lights; standalone unlit meshes stay on the lean path and pay nothing for lighting. With no directional lights active, everything renders fullbright.
+- **`Light3d`** — a world `Renderable` light. Four types: `"directional"` (a sun: only its `direction` matters — rotating it changes the lighting angle), `"ambient"` (a flat fill), `"point"` (a lamp with quadratic falloff over `range`) and `"spot"` (a cone with `innerConeAngle`/`outerConeAngle`). Add/remove it from the world to enable/disable it — see [Working in 3D → Lighting](Working-in-3D#lighting-light3d).
+- **`mesh.lit`** — only meshes flagged `lit` go through the lighting path (a dedicated lit batcher). The loader sets it on scene meshes when the scene carries any shading-capable light (directional, point or spot); standalone unlit meshes stay on the lean path and pay nothing for lighting. With no lights active at all, lit meshes render fullbright.
 
 | Feature | Supported |
 |---|---|
 | Directional lights (parsed + shaded), auto-loaded from the scene | ✅ |
+| Point / spot lights (parsed + shaded, scene-scaled position/range, spot cones) | ✅ since 20.0 |
 | Ambient fill (`Light3d` `type: "ambient"`) | ✅ |
 | Per-vertex normals (read or synthesized) + half-Lambert | ✅ |
 | Runtime light control (add / remove / animate `Light3d` in the world) | ✅ |
-| Point / spot light shading | ❌ — parsed into `scene.lights`, not shaded |
+| Authored light names carried onto `Light3d` (`getChildByName("Sun")`) | ✅ since 20.0 |
 | Shadows | ❌ |
 | Normal / PBR maps | ❌ |
 
-> Notes: pass `{ lights: false }` to `level.load(...)` to skip auto-lighting and manage it yourself. glTF directional intensity is authored in **lux** (often thousands) — not meaningful for stylized diffuse, so it's normalized to a unit intensity; tune `light.intensity` afterwards. `KHR_lights_punctual` has **no ambient** light type, so the loader adds a soft ambient `Light3d` itself; add/adjust your own `new Light3d({ type: "ambient", ... })` to taste.
+> Notes: pass `{ lights: false }` to `level.load(...)` to skip auto-lighting and manage it yourself. glTF intensities are authored in physical units — **lux** for suns, **candela** for lamps (often thousands) — not meaningful for stylized diffuse, so they're normalized to a unit intensity by default; tune `light.intensity` afterwards, or pass `lightIntensityScale` to `level.load(...)` to keep the authored ratios at a chosen scale (e.g. `0.001`). `KHR_lights_punctual` has **no ambient** light type, so the loader adds a soft ambient `Light3d` itself; add/adjust your own `new Light3d({ type: "ambient", ... })` to taste.
 
 ## Animation
 
@@ -191,4 +195,4 @@ This is **node/TRS animation** (rigid body parts, no vertex skinning): walking m
 | External `.bin` + image files referenced by relative `uri` (resolved against the asset) | ✅ |
 | Draco / Meshopt compression | ❌ |
 
-For what's supported in terms of geometry and materials once loaded, see **[Loading & supported 3D assets](3D-Loading-and-Supported-Assets#current-support--limitations)** (those limits apply to all 3D meshes, glTF included). Current glTF limits: directional lights only (point/spot are parsed but not shaded), no PBR maps or shadows, alpha *cutout* (`alphaMode: "MASK"`) is supported but alpha *blending* (`"BLEND"`) is not, and no skeletal/skinned animation (node animation **is** supported).
+For what's supported in terms of geometry and materials once loaded, see **[Loading & supported 3D assets](3D-Loading-and-Supported-Assets#current-support--limitations)** (those limits apply to all 3D meshes, glTF included). Current glTF limits: no PBR maps or shadows, alpha *cutout* (`alphaMode: "MASK"`) is supported but alpha *blending* (`"BLEND"`) is not, and no skeletal/skinned animation (node animation **is** supported). Directional, point and spot lights are all parsed **and** shaded since 20.0.

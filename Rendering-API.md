@@ -1,4 +1,4 @@
-The melonJS rendering API is designed to feel familiar to anyone who has used the HTML5 Canvas 2D API ([`CanvasRenderingContext2D`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D)). Whether you choose the **Canvas** or **WebGL** renderer, the API remains the same — write your game once, and it runs on both backends with zero code changes.
+The melonJS rendering API is designed to feel familiar to anyone who has used the HTML5 Canvas 2D API ([`CanvasRenderingContext2D`](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D)). Whether you choose the **Canvas**, **WebGL** or **WebGPU** renderer, the API remains the same — write your game once, and it runs on every backend with zero code changes.
 
 ## Quick Example
 
@@ -177,16 +177,15 @@ renderer.setLineDash([]); // back to solid
 | `toDataURL(type, quality)` | `canvas.toDataURL()` | Export the current frame as a data URL |
 | `toImageBitmap(type, quality)` | `createImageBitmap(canvas)` | Export the current frame as an ImageBitmap |
 
-### WebGL-Specific
+### GPU-Backend-Specific
 
-These methods are available on both renderers but only return meaningful results on WebGL. On Canvas they are safe to call but have no effect or return empty/default values:
+These methods are available on every renderer but only do meaningful work on the GPU backends (WebGL and WebGPU). On Canvas they are safe to call but have no effect or return empty/default values:
 
 | melonJS | Description |
 |---------|-------------|
-| `addBatcher(batcher, name)` | Add a custom batcher for specialized rendering (WebGL only) |
-| `setBatcher(name, shader)` | Switch the active rendering batcher (WebGL only) |
-| `setViewport(x, y, w, h)` | Set the WebGL viewport rectangle (WebGL only) |
-| `WebGLVersion` | Returns the WebGL version in use (1 or 2), undefined on Canvas |
+| `addBatcher(batcher, name)` | Add a custom batcher for specialized rendering (extend `WebGLBatcher` / `WebGPUBatcher` to match the active backend) |
+| `setBatcher(name, shader)` | Switch the active rendering batcher |
+| `setViewport(x, y, w, h)` | Set the viewport rectangle (split-screen cameras) |
 | `getSupportedCompressedTextureFormats()` | List supported GPU compressed texture formats (returns empty on Canvas) |
 
 ## Key Differences from Canvas 2D
@@ -199,26 +198,35 @@ While the API mirrors Canvas 2D closely, there are a few design differences:
 
 3. **Tinting** — `setTint()` / `clearTint()` provide sprite-level color tinting with no Canvas 2D equivalent.
 
-4. **Automatic batching** — The WebGL renderer automatically batches draw calls. Call `flush()` explicitly only when you need to force a batch submission (e.g. before reading pixels).
+4. **Automatic batching** — The GPU renderers automatically batch draw calls. Call `flush()` explicitly only when you need to force a batch submission (e.g. before reading pixels).
 
-5. **Blend modes** — Both renderers support the same blend mode names (`normal`, `multiply`, `screen`, `additive`, etc.), abstracting away the difference between `globalCompositeOperation` (Canvas) and GL blend functions (WebGL).
+5. **Blend modes** — Every renderer supports the same blend mode names (`normal`, `multiply`, `screen`, `additive`, `darken`, `lighten`, `none`, etc.), abstracting away the difference between `globalCompositeOperation` (Canvas), GL blend functions (WebGL), and pipeline blend states (WebGPU).
 
 ## Choosing a Renderer
 
 ```javascript
 import { Application, video } from "melonjs";
 
-// Auto-detect (WebGL with Canvas fallback)
+// Auto-negotiate the best backend: WebGPU → WebGL 2 → Canvas
 const app = new Application(800, 600, { renderer: video.AUTO });
+
+// Force one backend — app.init() rejects if it's unavailable (no substitution)
+const app = new Application(800, 600, { renderer: video.WEBGPU });
+const app = new Application(800, 600, { renderer: video.WEBGL });
 
 // Force Canvas
 const app = new Application(800, 600, { renderer: video.CANVAS });
-
-// Force WebGL
-const app = new Application(800, 600, { renderer: video.WEBGL });
 ```
 
-The renderer is accessed via `app.renderer` and provides the full API listed above regardless of which backend is active.
+The renderer is accessed via `app.renderer` and provides the full API listed above regardless of which backend is active. Code that needs to know what it got should read the **capability flags** rather than sniff types:
+
+| Flag | Canvas | WebGL | WebGPU |
+|---|---|---|---|
+| `renderer.type` | `"CANVAS"` | `"WebGL2"` | `"WebGPU"` |
+| `renderer.shaderLanguage` | `null` | `"glsl"` | `"wgsl"` |
+| `renderer.supportsDepthBuffer` (Camera3d / 3D meshes) | `false` | `true` | `true` |
+| `renderer.supportsRetainedMesh` (GPU-resident mesh geometry) | `false` | `true` | `true` |
+| `renderer.supportsShaderTileLayers` (GPU tilemap path) | `false` | `true` | `true` |
 
 ## Path2D
 
@@ -370,13 +378,14 @@ mesh.cullBackFaces = false; // render both sides
 
 ### Renderer drawMesh API
 
-The low-level `drawMesh(mesh)` method is available on both renderers:
+The low-level `drawMesh(mesh, modelMatrix?)` method is available on every renderer:
 
 | melonJS | Description |
 |---------|-------------|
-| `drawMesh(mesh)` | Draw a textured triangle mesh with optional backface culling and depth testing |
+| `drawMesh(mesh)` | Draw a textured triangle mesh from CPU-projected vertices (the 2D-camera path) |
+| `drawMesh(mesh, modelMatrix)` | GPU backends: draw the mesh from **retained** GPU-resident geometry, placed by the matrix — redrawing never re-uploads vertices (`renderer.supportsRetainedMesh`) |
 
-**WebGL**: Uses hardware depth buffer for correct Z-ordering, GPU backface culling, and batched indexed drawing. Large meshes are automatically chunked to fit buffer limits.
+**GPU backends (WebGL / WebGPU)**: Hardware depth buffer for correct Z-ordering, GPU backface culling, and batched indexed drawing. Large CPU-projected meshes are automatically chunked to fit buffer limits; retained meshes draw whole in one call. `Mesh.draw` picks the right form automatically — see [Working in 3D → Retained rendering](Working-in-3D#retained-rendering--geometry-uploads-once).
 
 **Canvas**: Uses painter's algorithm (back-to-front triangle sorting), per-triangle affine texture mapping with clip paths, and winding-order backface culling. Best suited for convex shapes; concave/self-overlapping geometry may have depth artifacts.
 
@@ -389,7 +398,7 @@ The OBJ parser supports:
 - Quad and n-gon triangulation (fan from first vertex)
 - Automatic CW → CCW winding correction via signed volume test
 
-Normals (`vn`) are parsed but not currently used. The `mtllib` reference is extracted and stored with the parsed data.
+Normals (`vn`) are parsed and used by the lighting path (`mesh.lit` + `Light3d`); when absent they are synthesized per face. The `mtllib` reference is extracted and stored with the parsed data.
 
 ### MTL Material Support
 
@@ -415,13 +424,14 @@ loader.preload([
 
 **Supported MTL properties:**
 - `newmtl` — material name
-- `Kd` — diffuse color (applied as tint)
+- `Kd` — diffuse color (baked as a per-vertex tint, per `usemtl` group)
+- `Ke` — emissive color (applied as `Mesh.emissive` — self-illumination)
 - `d` / `Tr` — opacity / transparency
 - `map_Kd` — diffuse texture path (auto-resolved relative to MTL file)
+- **Multiple materials per mesh** (`usemtl` groups) — each group's `Kd` is baked into a per-vertex color buffer, so multi-material models cost no extra draw calls (see the [Multi-Material Mesh example](https://melonjs.github.io/melonJS/examples/#/multi-material-mesh))
 
 **Limitations:**
-- Only one texture per material (`map_Kd`) is supported
-- Multiple materials per mesh (`usemtl` groups) are not supported — only the first material is used
+- Only one texture per **mesh** (`map_Kd`) is supported — per-group colors, not per-group textures
 - Specular maps (`map_Ks`), normal maps (`map_bump`), and other texture maps are not supported
 - `Ka` (ambient), `Ns` (specular exponent), and `illum` (illumination model) are parsed but ignored
 
