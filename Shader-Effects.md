@@ -387,6 +387,13 @@ Effects returned by `loader.getShader()` come pre-flagged as shared.
   only act on visible pixels (avoids tinting transparent padding).
 - **Animate via `setUniform()`, not by rebuilding the shader.** Recreating a
   `ShaderEffect` triggers a WebGL program recompile.
+- **Post effects keep MSAA (20.0+).** With `antiAlias: true`, the offscreen
+  capture target a post-effect chain renders into is itself multisampled (up
+  to 4×) on both GPU backends, so adding an effect no longer switches edge
+  antialiasing off. Budget for it: a 4× capture target costs roughly 30
+  extra bytes of GPU memory per pixel (~55 MB at 1080p, scaling with
+  resolution) plus one resolve per effect bracket per frame. With
+  `antiAlias: false` (the default) no multisampled storage is allocated.
 
 
 ## Custom mesh shaders
