@@ -7,7 +7,7 @@
 6. [Handling pointer events on overlapping objects](#overlapping_touches)
 7. [Using form inputs in your game](#form_inputs)
 8. [Resolving collisions properly](#collisions)
-9. [What is the difference between video.init() and new Application()?](#application)
+9. [How do I start a melonJS game? (and what happened to video.init()?)](#application)
 10. [How to use WebGL vs Canvas renderer](#renderer_choice)
 11. [How to handle screen resize and scaling](#scaling)
 12. [How to debug my game](#debugging)
@@ -37,6 +37,9 @@ const app = new Application(800, 600, {
     parent: "screen",
     scale: "auto",
 });
+
+// mandatory since 20.0 — builds the renderer and appends the canvas
+await app.init();
 
 app.world.addChild(new Text(400, 300, {
     font: "Arial",
@@ -225,9 +228,9 @@ onCollision(response, other) {
 
 ***
 
-### <a name="application"></a> **9. What is the difference between video.init() and new Application()?**
+### <a name="application"></a> **9. How do I start a melonJS game? (and what happened to video.init()?)**
 
-`new Application(width, height, options)` is the recommended way to start a melonJS game since version 18.3. It creates the renderer, game world, viewport, and starts the game loop in a single call.
+Starting a game is **two steps**: construct the `Application`, then `await` its `init()`.
 
 ```javascript
 import { Application } from "melonjs";
@@ -236,9 +239,18 @@ const app = new Application(800, 600, {
     parent: "screen",
     scale: "auto",
 });
+
+// mandatory since 20.0 — builds the renderer, appends the canvas,
+// and starts the game loop
+await app.init();
 ```
 
-`video.init()` is the legacy entry point — it still works but is deprecated. It internally calls `Application.init()` on the default game instance.
+**Why is it asynchronous?** A WebGPU device cannot be acquired synchronously, and WebGPU is the first backend `video.AUTO` negotiates since 20.0. `init()` still resolves without suspending on the WebGL and Canvas backends. Two consequences worth knowing:
+
+* Renderer failures now surface as a **rejection of `init()`** rather than a constructor throw — `catch` it if you want to show a "your browser is not supported" message.
+* `app.destroy()` is **terminal**: a destroyed application cannot be re-initialized (construct a new one instead), and calling `init()` twice on a live app is a warned no-op.
+
+**What about `video.init()`?** It was the legacy entry point and is **removed in 20.0** (deprecated since 18.3). Replace it with the two-step form above; note the failure mode differs — `video.init()` returned `false` when the canvas could not be created, whereas `app.init()` rejects. `video.renderer` is gone too: use `app.renderer`.
 
 Key benefits of `Application`:
 * **Explicit ownership** — `app.renderer`, `app.world`, `app.viewport` are all on the instance
@@ -248,22 +260,24 @@ Key benefits of `Application`:
 
 ***
 
-### <a name="renderer_choice"></a> **10. How to use WebGL vs Canvas renderer:**
+### <a name="renderer_choice"></a> **10. How to choose between the WebGPU, WebGL and Canvas renderers:**
 
 ```javascript
 import { Application, video } from "melonjs";
 
-// Auto-detect: tries WebGL first, falls back to Canvas
+// Auto-negotiate the best available backend: WebGPU → WebGL 2 → Canvas
 const app = new Application(800, 600, { renderer: video.AUTO });
+await app.init();
 
-// Force Canvas 2D
-const app = new Application(800, 600, { renderer: video.CANVAS });
-
-// Force WebGL
-const app = new Application(800, 600, { renderer: video.WEBGL });
+// Or force one — init() rejects if it is unavailable (never substitutes)
+new Application(800, 600, { renderer: video.WEBGPU });
+new Application(800, 600, { renderer: video.WEBGL });
+new Application(800, 600, { renderer: video.CANVAS });
 ```
 
-The rendering API is identical on both backends — your game code doesn't change. WebGL offers better performance for most games (GPU-accelerated batching), while Canvas is a reliable fallback. See the [Rendering API](Rendering-API) page for the full API reference.
+The rendering API is identical on all three backends — your game code doesn't change. Since 20.0 the default `video.AUTO` prefers **WebGPU**, then WebGL 2, then Canvas; the two GPU backends render the entire engine feature set identically (sprites, shader effects, lights, meshes, `Camera3d`, GPU tilemaps), while Canvas remains the universally-available fallback without the GPU-only features. You can also force a backend for a single run with the `#webgpu` / `#webgl` / `#canvas` URI fragment.
+
+Code that needs to know what it actually got should read the capability flags (`renderer.type`, `renderer.shaderLanguage`, `renderer.supportsDepthBuffer`, …) rather than sniff the class. See the [Rendering API](Rendering-API) page for the full API reference and the flag table.
 
 ***
 
@@ -277,6 +291,7 @@ const app = new Application(800, 600, {
     scale: "auto",           // auto-scale to fit the parent element
     scaleMethod: "flex-width" // stretch width, keep height
 });
+await app.init();
 ```
 
 Available `scaleMethod` values:

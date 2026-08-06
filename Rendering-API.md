@@ -3,7 +3,7 @@ The melonJS rendering API is designed to feel familiar to anyone who has used th
 ## Quick Example
 
 ```javascript
-// This code works identically on Canvas and WebGL
+// This code works identically on Canvas, WebGL and WebGPU
 renderer.save();
 renderer.translate(100, 50);
 renderer.rotate(Math.PI / 4);
@@ -210,6 +210,9 @@ import { Application, video } from "melonjs";
 // Auto-negotiate the best backend: WebGPU → WebGL 2 → Canvas
 const app = new Application(800, 600, { renderer: video.AUTO });
 
+// mandatory since 20.0 — the WebGPU device is acquired asynchronously
+await app.init();
+
 // Force one backend — app.init() rejects if it's unavailable (no substitution)
 const app = new Application(800, 600, { renderer: video.WEBGPU });
 const app = new Application(800, 600, { renderer: video.WEBGL });
@@ -286,7 +289,7 @@ class MyGraphics extends Renderable {
 
 ## 3D Mesh Rendering
 
-melonJS supports rendering textured 3D triangle meshes on both WebGL and Canvas renderers. Meshes can be loaded from Wavefront OBJ files or created from raw geometry data.
+melonJS supports rendering textured 3D triangle meshes on all three renderers — WebGPU, WebGL and Canvas. Meshes can be loaded from Wavefront OBJ files or created from raw geometry data.
 
 ### Live Example
 

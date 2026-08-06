@@ -21,6 +21,7 @@ const app = new Application(1024, 768, {
   parent: "screen",
   cameraClass: Camera3d,   // ← opt in
 });
+await app.init();
 ```
 
 That's it. The world's depth sort flips to `"depth"`, the broadphase switches to a 3D index, sprites + meshes are rendered with perspective projection. Existing 2D code keeps working — Camera3d extends Camera2d, so follow, fade, shake, and post-effects all carry over.
@@ -137,12 +138,20 @@ const app = new Application(1024, 768, {
 });
 
 // crisp pixel-art textures WITH MSAA-smoothed silhouettes
-new Application(1024, 768, {
+const app = new Application(1024, 768, {
   renderer: video.WEBGL,
   antiAlias: true,          // MSAA on
   textureFilter: "nearest", // textures stay crisp
 });
+await app.init();
 ```
+
+Since 20.0 the MSAA half of `antiAlias` also **survives post-processing**: the
+offscreen target a post-effect chain rasterizes the scene into is multisampled
+to match, so adding a camera vignette or a blur no longer silently flattens
+your polygon edges. It is not free — a 4× capture target costs roughly 30
+extra bytes of GPU memory per pixel (~55 MB at 1080p) plus one resolve per
+effect bracket per frame — and with `antiAlias: false` none of it is allocated.
 
 `textureFilter` is the **global default** for every texture:
 

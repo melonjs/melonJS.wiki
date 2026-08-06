@@ -75,12 +75,13 @@ import {
 
 await lockOrientation("landscape");
 
-// `new Application(...)` boots the engine and creates the renderer
-// in a single call.
+// Construction, then `init()` — the two-phase startup that lets the
+// WebGPU backend acquire its device asynchronously (since 20.0).
 const app = new Application(1024, 768, {
     parent: "screen",
     scaleMethod: "flex",
 });
+await app.init();
 
 // Wires lifecycle + back-button forwarding in one call.
 plugin.register(CapacitorPlugin, "capacitor", {

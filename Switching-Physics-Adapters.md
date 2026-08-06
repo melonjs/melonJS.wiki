@@ -15,13 +15,14 @@ import { Application, BuiltinAdapter, video } from "melonjs";
 import { MatterAdapter } from "@melonjs/matter-adapter";
 import { PlanckAdapter } from "@melonjs/planck-adapter";
 
-new Application(800, 600, {
+const app = new Application(800, 600, {
     parent: "screen",
     renderer: video.AUTO,
     physic: new BuiltinAdapter(),          // default; same as omitting `physic`
     // physic: new MatterAdapter({ gravity: { x: 0, y: 5 } }),
     // physic: new PlanckAdapter({ gravity: new Vector2d(0, 320) }), // px/s²
 });
+await app.init();   // mandatory since 20.0
 ```
 
 `Application` accepts either an adapter instance or one of the built-in `physic: "builtin"` / `"matter"` / `"planck"` shortcuts.
@@ -356,11 +357,12 @@ A minimal player entity. The same class on the built-in adapter, then ported to 
 ```ts
 import { Application, collision, input, Rect, Sprite, video } from "melonjs";
 
-new Application(800, 600, {
+const app = new Application(800, 600, {
     parent: "screen",
     renderer: video.AUTO,
     // physic: defaults to BuiltinAdapter
 });
+await app.init();
 
 const MAX_VEL_X = 3;
 const MAX_VEL_Y = 15;
@@ -425,7 +427,7 @@ class Player extends Sprite {
 import { Application, collision, input, Rect, Sprite, video } from "melonjs";
 import { MatterAdapter } from "@melonjs/matter-adapter";
 
-new Application(800, 600, {
+const app = new Application(800, 600, {
     parent: "screen",
     renderer: video.AUTO,
     // (1) Swap the adapter. Pick a gravity that feels right for your sprite scale —
@@ -433,6 +435,7 @@ new Application(800, 600, {
     //     legacy SAT feel.
     physic: new MatterAdapter({ gravity: { x: 0, y: 5 } }),
 });
+await app.init();
 
 const MAX_VEL_X = 3;
 const MAX_VEL_Y = 15;

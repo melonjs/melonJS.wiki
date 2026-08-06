@@ -48,7 +48,7 @@ import { Application, event, state } from 'melonjs';
 import { PlayScreen } from './screens/play.js';
 
 // wait for the FB SDK to be ready
-FBInstant.initializeAsync().then(() => {
+FBInstant.initializeAsync().then(async () => {
     // retrieve player info if needed
     const playerName = FBInstant.player.getName();
     const playerPhoto = FBInstant.player.getPhoto();
@@ -58,6 +58,8 @@ FBInstant.initializeAsync().then(() => {
         parent: "screen",
         scale: "auto",
     });
+    // mandatory since 20.0 (asynchronous WebGPU device acquisition)
+    await app.init();
 
     // notify Facebook of loading progress
     event.on(event.LOADER_PROGRESS, (progress) => {

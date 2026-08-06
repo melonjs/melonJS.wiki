@@ -55,6 +55,10 @@ const app = new Application(800, 600, {
     parent: "screen",
     scale: "auto",
 });
+
+// mandatory since 20.0 — builds the renderer and appends the canvas
+// (asynchronous because the WebGPU backend acquires its device that way)
+await app.init();
 ```
 
 The game loop uses `requestAnimationFrame` to run at up to 60fps. Each frame executes two phases: **update** and **draw**.

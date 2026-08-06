@@ -57,6 +57,8 @@ const app = new Application(1024, 768, {
     scale: "auto",
     scaleMethod: "stretch",
 });
+// mandatory since 20.0 (asynchronous WebGPU device acquisition)
+await app.init();
 
 // initialize the audio
 audio.init("mp3,ogg");
