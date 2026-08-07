@@ -281,6 +281,88 @@ Meshes opt in with `lit: true` (the glTF loader sets it automatically when the s
 
 `Light2d` is 2D-only and produces visible artifacts under perspective projection. Avoid combining it with Camera3d — use `Light3d` (above) for 3D scenes.
 
+## Drawing one mesh many times: `InstancedMesh`
+
+Many 3D scenes are the *same mesh repeated* — a forest, a crowd, a city of
+identical buildings, a field of asteroids. Done with one `Mesh` per repeat,
+the cost scales with `instances × vertices`: every copy is its own geometry
+on the GPU even though they are identical.
+
+An `InstancedMesh` uploads the geometry **once** and stamps out the copies
+from a small per-instance record, in a **single draw call**:
+
+```js
+const forest = new me.InstancedMesh(0, 0, {
+    model: "tree", material: "tree", width: 64, lit: true,
+    instanceCount: 5000,      // pre-allocate
+    instanceColors: true,     // opt in: per-instance colour  (+16 B)
+    instanceData: true,       // opt in: per-instance vec4     (+16 B)
+});
+
+const placement = new me.Matrix3d();   // one scratch — zero allocation
+for (let i = 0; i < forest.instanceCount; i++) {
+    placement.identity().translate(x, y, z).rotate(angle, UP).scale(s);
+    forest.setInstance(i, placement);
+    forest.setInstanceColor(i, autumnTint);
+    forest.setInstanceData(i, windPhase, seed, 0, 0);
+}
+app.world.addChild(forest, 10);
+```
+
+It extends `Mesh`, so every mesh setting works unchanged — `model` +
+`material`, raw geometry, `lit`, `cullBackFaces`, `rightHanded`, `tint`,
+`textureRepeat`, even a custom `shader`.
+
+### What is free, and what is not
+
+The mesh's own position, rotation and scale act as the **group** transform,
+and placement rides uniforms exactly as it does for a retained mesh:
+
+| Change | Cost |
+|---|---|
+| Moving / rotating / re-tinting the **whole group** | one uniform — **no upload** |
+| Moving **one** instance | one record (48–80 bytes) |
+| Editing a contiguous run | one upload spanning it |
+| `visibleInstanceCount` | **nothing** — the draw is just shorter |
+
+`visibleInstanceCount` is the cheap level-of-detail knob: sort your
+instances by distance once, then draw fewer of them by moving one integer.
+`getBounds3d()` covers every instance, so the group frustum-culls as a
+single object.
+
+### The per-instance slots
+
+Every instance carries a transform. Two further slots are **opt-in**, so
+nothing pays for what it does not declare:
+
+- `instanceColors` — a colour multiplied into the mesh tint.
+- `instanceData` — an opaque `vec4`. The built-in shading reads its `rgb`
+  as **emissive** (per-tree glow, per-window light); a custom mesh shader
+  is free to read the same slot as a wind phase, an atlas offset or a
+  random seed.
+
+### Loading instanced scenes: `EXT_mesh_gpu_instancing`
+
+Authored instancing needs no code at all. A glTF node may carry
+per-instance `TRANSLATION` / `ROTATION` / `SCALE` accessors — what
+exporters write for **linked duplicates** — and `level.load()` turns such a
+node into an `InstancedMesh` automatically, leaving ordinary nodes as
+ordinary meshes:
+
+```js
+me.loader.preload([{ name: "forest", type: "glb", src: "forest.glb" }], () => {
+    me.level.load("forest", { scale: 26 });   // that is the whole of it
+});
+```
+
+See the **Instanced Forest** example: 100 000 trees from one 52-vertex
+geometry in a single draw call, scattered entirely by the asset.
+
+> **Requires a GPU backend.** `renderer.supportsInstancing` reports it
+> (`true` on WebGL 2 and WebGPU). Under the Canvas renderer an
+> `InstancedMesh` still renders, by drawing each instance individually —
+> correct, but without any of the benefit.
+
 ## Smooth Follow + Damping
 
 `math.damp` is the frame-rate-independent way to smoothly chase a target value. Use it for camera follow, mouse smoothing, value tracking — anywhere you've reached for `lerp(x, target, alpha)` per frame and noticed the feel changes between 60 and 30 fps.
