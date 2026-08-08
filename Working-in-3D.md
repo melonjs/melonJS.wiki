@@ -4,7 +4,7 @@ All the 2D conventions you already know — `Renderable`, `Container`, `addChild
 
 ## In this section
 
-- **General concepts** *(this page)* — opt-in, conventions, the camera, meshes (retained rendering), lighting (`Light3d`), sprites + depth, billboards (`Sprite3d`), smooth follow
+- **General concepts** *(this page)* — opt-in, conventions, the camera, meshes (retained rendering), lighting (`Light3d`), ground shadows, sprites + depth, billboards (`Sprite3d`), smooth follow
 - **[Loading & supported 3D assets](3D-Loading-and-Supported-Assets)** — the asset pipeline, OBJ/MTL, and what's supported vs. not (materials, animation, lighting)
 - **[Loading glTF / GLB scenes](3D-Loading-glTF-and-GLB-Scenes)** — import a whole Blender-authored scene
 - **[3D spatial queries](3D-Spatial-Queries)** — sphere / ray / frustum queries against the 3D broadphase
@@ -276,6 +276,64 @@ lamp.intensity = 0.8 + 0.2 * Math.sin(t);
 ```
 
 Meshes opt in with `lit: true` (the glTF loader sets it automatically when the scene carries authored lights); unlit meshes pay nothing for lighting. Up to 32 lights are shaded per scene. Falloff is a stylized quadratic-over-`range` (tuned for pixel-unit worlds), not physical inverse-square. Loading a glTF/GLB scene instantiates its authored suns and lamps for you — see [Loading glTF / GLB scenes](3D-Loading-glTF-and-GLB-Scenes).
+
+### Ground shadows
+
+3D objects cast a soft "blob" shadow on the ground — **on by default** since
+20.0. It is deliberately *not* a simulated shadow: for the paper-thin
+billboards a 2.5D game is made of, a shadow map costs far more than this engine
+wants to spend *and* looks worse, because a flat silhouette has to be
+special-cased to cast anything sensible. What the player needs from a shadow
+here is **contact** — where the object is standing, and how far off the ground
+it is mid-jump — and a blob says exactly that.
+
+```js
+const crate = new Mesh(x, y, {
+  model: "crate", material: "crate", width: 150,
+  shadowGroundY: 0,     // the floor's world Y
+  shadowOpacity: 0.45,  // the default
+});
+```
+
+| property | default | meaning |
+|---|---|---|
+| `castGroundShadow` | *unset* → follows the application setting | the opt-in |
+| `shadowGroundY` | `undefined` | world Y of the floor; unset means "standing on the ground" — blob at the object's own base, full strength, no falloff |
+| `shadowOpacity` | `0.45` | darkest value, directly beneath |
+
+Set `shadowGroundY` and the blob **shrinks and fades** as the object rises
+above that floor. The shape follows the caster: it is an ellipse sized from the
+object's own footprint and turned by its rotation, so a thin upright panel gets
+a thin shadow lying along the panel rather than a disc, and it spreads slightly
+past the footprint the way a real contact shadow does.
+
+**Where the opt-in comes from**, most specific first:
+
+1. `mesh.castGroundShadow` — always obeyed
+2. `level.load(name, { castGroundShadow })` — one glTF scene
+3. the `castGroundShadow` **application setting** — ships `true`
+
+```js
+// opt one 3D game out wholesale (its lighting is already baked, say)
+const app = new Application(1024, 768, {
+  cameraClass: Camera3d,
+  castGroundShadow: false,
+});
+```
+
+The two blanket forms carry one safeguard the per-object form does not: they
+skip meshes with **no vertical extent**, because a flat plane lying on the
+floor *is* the floor and shadowing it with itself smears the whole ground.
+
+Cost is one extra draw per shadowed object, and for an `InstancedMesh` **one
+extra draw for the whole scatter regardless of instance count** — the blobs are
+read from the same instance buffer the meshes draw from. Requires a GPU backend
+and a `Camera3d`: the Canvas renderer has no depth buffer, and the 2D-camera
+path draws none, so a 2D game is untouched whatever the setting says.
+
+Live in the [Per-material Textures](https://melonjs.github.io/melonJS/examples/#/material-textures),
+[Billboard Sprites](https://melonjs.github.io/melonJS/examples/#/billboard) and
+[Instanced Forest](https://melonjs.github.io/melonJS/examples/#/forest) examples.
 
 ### Light2d caveat
 

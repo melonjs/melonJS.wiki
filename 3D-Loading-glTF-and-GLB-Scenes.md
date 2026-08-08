@@ -161,8 +161,38 @@ How it fits together:
 | Per-vertex normals (read or synthesized) + half-Lambert | ✅ |
 | Runtime light control (add / remove / animate `Light3d` in the world) | ✅ |
 | Authored light names carried onto `Light3d` (`getChildByName("Sun")`) | ✅ since 20.0 |
-| Shadows | ❌ |
+| Ground (blob) shadows, scene-wide via `castGroundShadow` | ✅ since 20.0 |
+| Real shadow mapping (objects shadowing each other) | ❌ |
 | Normal / PBR maps | ❌ |
+
+### Ground shadows
+
+`level.load(...)` gives a whole scene blob shadows in one option:
+
+```js
+level.load("diorama", {
+  scale: 32,
+  castGroundShadow: true,   // every prop in the scene casts
+  shadowGroundY: 0,         // optional: the floor's world Y
+});
+```
+
+Ground shadows are **on by default** application-wide (the `castGroundShadow`
+application setting), so a glTF scene under a `Camera3d` already has them —
+this option overrides that setting for one scene, in either direction.
+
+Omit `shadowGroundY` and each blob sits at its own object's base at full
+strength, which is right for a diorama whose props rest on platforms at several
+different heights. Give it, and shadows shrink and fade with height above that
+floor — what reads as a jump.
+
+As a *scene-wide* opt-in it skips nodes with **no vertical extent**: a scene
+ships its ground as a flat plane, and shadowing that with itself would smear a
+blob across the whole floor. A per-object `mesh.castGroundShadow = true` is an
+explicit instruction and bypasses that. An instanced node (`EXT_mesh_gpu_instancing`)
+costs **one** extra draw for the entire scatter, however many copies it holds.
+
+See [Working in 3D → Ground shadows](Working-in-3D#ground-shadows).
 
 > Notes: pass `{ lights: false }` to `level.load(...)` to skip auto-lighting and manage it yourself. glTF intensities are authored in physical units — **lux** for suns, **candela** for lamps (often thousands) — not meaningful for stylized diffuse, so they're normalized to a unit intensity by default; tune `light.intensity` afterwards, or pass `lightIntensityScale` to `level.load(...)` to keep the authored ratios at a chosen scale (e.g. `0.001`). `KHR_lights_punctual` has **no ambient** light type, so the loader adds a soft ambient `Light3d` itself; add/adjust your own `new Light3d({ type: "ambient", ... })` to taste.
 
@@ -195,4 +225,4 @@ This is **node/TRS animation** (rigid body parts, no vertex skinning): walking m
 | External `.bin` + image files referenced by relative `uri` (resolved against the asset) | ✅ |
 | Draco / Meshopt compression | ❌ |
 
-For what's supported in terms of geometry and materials once loaded, see **[Loading & supported 3D assets](3D-Loading-and-Supported-Assets#current-support--limitations)** (those limits apply to all 3D meshes, glTF included). Current glTF limits: no PBR maps or shadows, alpha *cutout* (`alphaMode: "MASK"`) is supported but alpha *blending* (`"BLEND"`) is not, and no skeletal/skinned animation (node animation **is** supported). Directional, point and spot lights are all parsed **and** shaded since 20.0.
+For what's supported in terms of geometry and materials once loaded, see **[Loading & supported 3D assets](3D-Loading-and-Supported-Assets#current-support--limitations)** (those limits apply to all 3D meshes, glTF included). Current glTF limits: no PBR maps and no real shadow mapping (ground shadows **are** supported — see below), alpha *cutout* (`alphaMode: "MASK"`) is supported but alpha *blending* (`"BLEND"`) is not, and no skeletal/skinned animation (node animation **is** supported). Directional, point and spot lights are all parsed **and** shaded since 20.0.
