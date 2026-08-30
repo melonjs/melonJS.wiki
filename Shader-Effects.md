@@ -341,8 +341,8 @@ safe to unload — so shared asset lists never fail the load.
 mySprite.addPostEffect(me.loader.getShader("waterRipple"));
 
 // a complete program comes back as a shared raw GLShader, for the hosted
-// paths that take one — assign it to a mesh to replace its built-in shading
-myMesh.shader = me.loader.getShader("toonMesh");
+// paths that take one — give it to a mesh to replace its built-in shading
+myMesh.addPostEffect(me.loader.getShader("toonMesh"));
 ```
 
 `getShader()` returns the **shared, loader-owned instance** — the same object
@@ -399,20 +399,20 @@ Effects returned by `loader.getShader()` come pre-flagged as shared.
 ## Custom mesh shaders
 
 Post-effects operate on **quads** (sprites, layers, cameras). To replace a
-3D **mesh's** built-in shading instead, assign a complete shader program to
-`mesh.shader` — a `GLShader` carrying a `{vertex, fragment}` GLSL pair for
-WebGL and/or a complete WGSL module for WebGPU (one object serves both
+3D **mesh's** built-in shading instead, give the mesh a complete shader program
+through `addPostEffect` — a `GLShader` carrying a `{vertex, fragment}` GLSL pair
+for WebGL and/or a complete WGSL module for WebGPU (one object serves both
 backends; a missing realization degrades to the built-in shading):
 
 ```ts
-myMesh.shader = new me.GLShader(app.renderer.gl, {
+myMesh.addPostEffect(new me.GLShader(app.renderer.gl, {
     vertex: toonVertexGLSL,      // mesh contract: aVertex/aRegion/aColor +
     fragment: toonFragmentGLSL,  // uProjectionMatrix/uViewMatrix/uModelMatrix
     wgsl: toonModuleWGSL,        // vertex_main / fragment_main entry points
-});
+}));
 ```
 
 The exact vertex layouts, bind groups and the WGSL module contract are
 documented on the [`GLShader`](https://melonjs.github.io/melonJS/docs/classes/GLShader.html)
 class, and the shader-asset shape above (`src: {vertex, fragment, wgsl}`)
-preloads one ready to assign via `loader.getShader()`.
+preloads one ready to use via `loader.getShader()`.
