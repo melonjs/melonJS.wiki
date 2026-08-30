@@ -44,7 +44,7 @@ Camera3d follows melonJS's existing 2D conventions, just extended into the third
 
 - **Y-down.** A sprite at higher `pos.y` appears *lower* on screen — same as Camera2d.
 - **+Z forward.** A sprite at higher `pos.z` is *farther* from the camera (smaller after projection).
-- Rotations are extrinsic XYZ: `camera.pitch` (look up/down), `camera.yaw` (look left/right), `camera.roll` (screen-plane bank).
+- Rotations are extrinsic XY: `camera.pitch` (look up/down) and `camera.yaw` (look left/right). There is no roll — the inherited `Camera2d.rotation` is not read by the view transform or the frustum rebuild, so a screen-plane bank has no effect on a 3D camera.
 
 This is the inverse of OpenGL's Y-up + −Z forward, but it means Camera2d code translates directly: anywhere you used `pos.x` / `pos.y`, you can add `pos.z` and the math still works.
 

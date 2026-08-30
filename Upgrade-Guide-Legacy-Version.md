@@ -222,7 +222,7 @@ me.input.bindGamepad(
 ````
 
 ### Preloader
-* the [`me.loader.preloader`](http://melonjs.github.io/melonJS/docs/me.loader.html#preload) function now takes two additional (and optional) parameters that allow to directly specify the unload callback and if you want to switch to the built-in loading screen/state (default being yes). Note that both the following examples are still working, this just provide a shorter way to perform the same operation
+* the [`me.loader.preloader`](http://melonjs.github.io/melonJS/docs/me.loader.html#preload) function now takes two additional (and optional) parameters that allow to directly specify the unload callback and if you want to switch to the built-in loading screen/state (default being yes). Note that the shorter form below is the supported one: `me.loader.onload` was deprecated in 18.2.0 and removed in 20.3 — being a module binding it could never be assigned from outside anyway. Pass the callback to `preload()`, or subscribe to `me.event.LOADER_COMPLETE`
 
 before :
 ````javascript

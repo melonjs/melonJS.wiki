@@ -7,7 +7,7 @@ This page walks through the full workflow:
 - Wire them into a `TextureAtlas` and / or `Sprite` in melonJS
 - Add a `Light2d` to drive the lighting
 
-> Per-pixel normal-map lighting requires the **WebGL** renderer. The Canvas renderer silently ignores `normalMap` and emits a one-shot console warning if any active light is uploaded — flat sprites still render correctly.
+> Per-pixel normal-map lighting requires a **GPU backend** — WebGL 2 or WebGPU, both of which implement the lit pipeline. The Canvas renderer ignores `normalMap` and emits a one-shot console warning if any active light is uploaded; flat sprites still render correctly, and `Light2d` glow and stage ambient lighting still draw there.
 
 # Step 1 — Generate normal maps
 
