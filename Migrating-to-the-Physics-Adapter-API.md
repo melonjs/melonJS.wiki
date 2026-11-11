@@ -1,10 +1,10 @@
 # Migrating to the Physics Adapter API
 
-melonJS 19.5 introduces the `PhysicsAdapter` interface — a portable physics layer that lets game code work on the built-in SAT physics (default), `@melonjs/matter-adapter`, or `@melonjs/planck-adapter` (faithful Box2D 2.3.0 port). This page covers migrating from the legacy `new me.Body(this, shape)` pattern to the new declarative `bodyDef` API, **all on the built-in adapter**. No engine swap, no behavioural change — just a code-style migration that prepares your game to switch engines later if you want to.
+melonJS 19.5 introduces the `PhysicsAdapter` interface — a portable physics layer that lets game code work on the built-in SAT physics (default), `@melonjs/matter-adapter`, `@melonjs/planck-adapter` (faithful Box2D 2.3.0 port), or `@melonjs/rapier2d-adapter` (Rapier, melonJS 20.14+). This page covers migrating from the legacy `new me.Body(this, shape)` pattern to the new declarative `bodyDef` API, **all on the built-in adapter**. No engine swap, no behavioural change — just a code-style migration that prepares your game to switch engines later if you want to.
 
 **The legacy API still works on the built-in adapter and is not slated for removal.** You only need to migrate if:
 
-- You plan to switch to `@melonjs/matter-adapter` or `@melonjs/planck-adapter` (or a future Rapier adapter)
+- You plan to switch to `@melonjs/matter-adapter`, `@melonjs/planck-adapter` or `@melonjs/rapier2d-adapter`
 - You want your game code to be portable across adapters
 - You want to use the new collision lifecycle hooks (`onCollisionStart` / `onCollisionActive` / `onCollisionEnd`) — note these are **not drop-in replacements** for the legacy `onCollision`; they have an intentionally different contract (see [the section below](#oncollision-and-oncollisionactive-are-not-drop-in-equivalents))
 
@@ -162,7 +162,7 @@ This is the most important migration nuance on the page. The legacy `onCollision
 
 **Supersedes rule (per renderable):** if a renderable defines `onCollisionActive`, the legacy `onCollision` is **not dispatched on that renderable** — they are the same every-frame handler in two API styles, and dispatching both for the same overlap with different response shapes would be a footgun. Per-side, so renderable A can be on the modern handler while renderable B is on the legacy one in the same pair; each gets the contract it asked for.
 
-**Push-out default (matter-aligned):** with no `onCollision` defined, push-out happens by default for dynamic non-sensor bodies on both adapters. Migrating from `onCollision` to `onCollisionActive` does **not** silently make your bodies pass through each other — solid stays solid. To opt out of push-out, mark the body as a sensor (`bodyDef.isSensor: true` or `body.setSensor(true)`). The pre-19.5 "no `onCollision` defined ⇒ implicit sensor" quirk is gone; the explicit flag replaces it.
+**Push-out default (matter-aligned):** with no `onCollision` defined, push-out happens by default for dynamic non-sensor bodies on every adapter. Migrating from `onCollision` to `onCollisionActive` does **not** silently make your bodies pass through each other — solid stays solid. To opt out of push-out, mark the body as a sensor (`bodyDef.isSensor: true` or `body.setSensor(true)`). The pre-19.5 "no `onCollision` defined ⇒ implicit sensor" quirk is gone; the explicit flag replaces it.
 
 ### Other changes in the example above
 
@@ -178,7 +178,7 @@ This is the most important migration nuance on the page. The legacy `onCollision
 | `body.setFriction(x, y)` | `bodyDef.frictionAir: { x, y }` | Renamed to match matter; scalar form also accepted |
 | `body.setStatic(true)` | `bodyDef.type: "static"` | `body.setStatic(true)` still works at runtime |
 | `body.bounce = X` | `bodyDef.restitution: X` | Renamed to match matter |
-| `body.mass = X` | `bodyDef.density: X` | Built-in: 1:1 with mass. Matter: `density × shape area`. See [BuiltinAdapter Quirks #4](./BuiltinAdapter-Quirks#4-defdensity-maps-11-to-bodymass) |
+| `body.mass = X` | `bodyDef.density: X` | Built-in: 1:1 with mass. matter, planck and Rapier: `density × shape area`. See [BuiltinAdapter Quirks #4](./BuiltinAdapter-Quirks#4-defdensity-maps-11-to-bodymass) |
 | `body.gravityScale = X` | `bodyDef.gravityScale: X` | |
 | `body.ignoreGravity = true` | `bodyDef.gravityScale: 0` | Same effect, portable |
 | `body.collisionType = X` | `bodyDef.collisionType: X` | |
@@ -193,10 +193,10 @@ This is the most important migration nuance on the page. The legacy `onCollision
 
 If you're staying on the built-in adapter, the only practical benefit of migrating is access to the new collision lifecycle hooks (`onCollisionStart`, `onCollisionEnd`) and the body method API (`body.setVelocity`, `body.applyForce`, etc.). The legacy patterns continue to work indefinitely.
 
-The real motivation is **forward portability**. The adapter-API form is the same on every physics engine. If you ever want to try `@melonjs/matter-adapter` or `@melonjs/planck-adapter` for a specific feature — constraints / joints, sleeping bodies, continuous collision detection, native rotational dynamics — the migration is a single line in `new Application(…)` rather than a full code rewrite.
+The real motivation is **forward portability**. The adapter-API form is the same on every physics engine. If you ever want to try `@melonjs/matter-adapter`, `@melonjs/planck-adapter` or `@melonjs/rapier2d-adapter` for a specific feature — constraints / joints, sleeping bodies, continuous collision detection, native rotational dynamics — the switch is a single line in `new Application(…)`, or a `world.setAdapter()` call while the game runs (20.14+), rather than a full code rewrite.
 
 ## See also
 
-- [Switching Physics Adapters](./Switching-Physics-Adapters) — once on the adapter API, this is the page for actually swapping built-in for matter (or another future adapter).
+- [Switching Physics Adapters](./Switching-Physics-Adapters) — once on the adapter API, this is the page for actually swapping built-in for matter, planck or Rapier.
 - [BuiltinAdapter Quirks](./BuiltinAdapter-Quirks) — SAT-specific behaviors that don't carry to other engines, useful if you're planning to switch.
 - [Adding a Physic Body to a Renderable](./Adding-a-Physic-Body-to-a-Renderable) — general primer on physics bodies in melonJS.

@@ -1,6 +1,6 @@
 # Switching Physics Adapters
 
-melonJS 19.5+ has a swappable physics layer. The built-in SAT physics is the default; alternative engines (`@melonjs/matter-adapter`, `@melonjs/planck-adapter` — faithful Box2D 2.3.0 port, custom adapters) plug in via the same `PhysicsAdapter` interface.
+melonJS 19.5+ has a swappable physics layer. The built-in SAT physics is the default; rigid-body engines plug in through the same `PhysicsAdapter` interface: `@melonjs/matter-adapter` (matter-js), `@melonjs/planck-adapter` (a faithful Box2D 2.3.0 port), `@melonjs/rapier2d-adapter` (Rapier compiled to WebAssembly, melonJS 20.14+), or your own.
 
 **Per-renderable collision dispatch is normalized across every adapter.** Every `Renderable` receives `onCollisionStart` / `onCollisionActive` / `onCollisionEnd` callbacks with a `(response, other)` signature — you write the same handlers no matter which engine is running underneath, and the adapter routes pair-level events to the right renderables for you.
 
@@ -14,18 +14,40 @@ This page covers what stays the same, what changes by design, and the porting pi
 import { Application, BuiltinAdapter, video } from "melonjs";
 import { MatterAdapter } from "@melonjs/matter-adapter";
 import { PlanckAdapter } from "@melonjs/planck-adapter";
+import { RapierAdapter } from "@melonjs/rapier2d-adapter";
 
 const app = new Application(800, 600, {
     parent: "screen",
     renderer: video.AUTO,
-    physic: new BuiltinAdapter(),          // default; same as omitting `physic`
-    // physic: new MatterAdapter({ gravity: { x: 0, y: 5 } }),
-    // physic: new PlanckAdapter({ gravity: new Vector2d(0, 320) }), // px/s²
+    physic: await BuiltinAdapter.create(),   // default; same as omitting `physic`
+    // physic: await MatterAdapter.create({ gravity: { x: 0, y: 5 } }),
+    // physic: await PlanckAdapter.create({ gravity: { x: 0, y: 320 } }), // px/s²
+    // physic: await RapierAdapter.create({ gravity: { x: 0, y: 320 } }), // px/s²
 });
 await app.init();   // mandatory since 20.0
 ```
 
-`Application` accepts either an adapter instance or one of the built-in `physic: "builtin"` / `"matter"` / `"planck"` shortcuts.
+`physic` takes an adapter, `"builtin"` (the default) or `"none"` (no physics: the world is a plain scene graph).
+
+**Make an adapter with `await X.create(options)`** (melonJS 20.14+). Every adapter class has the same static pair: `load()` resolves once the adapter can be built, and `create()` waits for it, then constructs. The built-in, matter and planck adapters are plain JavaScript, so `new X(options)` still works for them, and is the form to use before 20.14. Rapier downloads and compiles its WebAssembly in `load()`, so make it with `create()`, or with `new` once `await RapierAdapter.load()` has resolved.
+
+**Which one?** Stay on the built-in for platformers, top-down games, shoot-'em-ups and 2.5D with height. Move to an adapter when the game needs rotation that collides, stacking, joints, real friction or continuous collision. The [physics skill](https://github.com/melonjs/melonJS/blob/master/packages/melonjs/skills/melonjs-physics/SKILL.md#picking-one) has a table, game type by game type.
+
+## Switching while the game runs
+
+Since melonJS 20.14, `world.setAdapter()` replaces the adapter of a running game, between two screens for example:
+
+```ts
+app.world.setAdapter(await PlanckAdapter.create({ gravity: { x: 0, y: 320 } }));
+```
+
+- The old adapter loses every body, at any depth, and is destroyed (that frees Rapier's WebAssembly memory).
+- The new one builds every body again from its renderable's `bodyDef`, where the renderable stands. Velocities, forces, contacts and joints start again from rest. A body added with a direct `adapter.addBody()` call is not rebuilt, and a legacy `Body` without a `bodyDef` only works on the built-in adapter.
+- `world.physic` takes the new adapter's label (`"builtin"`, `"matter"`, `"planck"`, `"rapier"`), and the console prints `physics: <label>`.
+- Called during a physics step, from a collision handler for example, the swap happens once that step ends. Called twice in one step, the last adapter wins.
+- A body the new adapter cannot build (a `Box3d`, `Sphere` or `Point` moving to a 2D engine) does not stop the swap: the other bodies move, and `setAdapter()` throws once afterwards, naming the first refusal (a deferred swap reports it with `console.error`).
+- `world.adapter` is read-only: assigning it throws. Use `setAdapter()`.
+- Gravity, velocities and forces are in each adapter's own units: re-tune them (see below).
 
 ## What stays the same
 
@@ -38,36 +60,36 @@ The `PhysicsAdapter` interface is the portable surface. Code written against the
 - `setPosition` / `setStatic` / `setGravityScale` / `setFrictionAir` / `setMaxVelocity`
 - `setCollisionType` / `setCollisionMask`
 - `setSensor` — solid ⇄ pass-through toggle
-- `isGrounded` — currently in contact with a body below me
+- `isGrounded` — standing on something (each adapter decides it a little differently, see below)
 - The four collision hooks on `Renderable`: `onCollision`, `onCollisionStart`, `onCollisionActive`, `onCollisionEnd`
-- The `(response, other)` signature of those hooks. The modern handlers (`onCollisionStart` / `onCollisionActive` / `onCollisionEnd`) share an identical core shape across every adapter (`{ a, b, normal, depth, pair? }`) — see [Response shape](#response-shape) below. The legacy `onCollision` handler is built-in-only and uses the SAT-shaped response.
+- The `(response, other)` signature of those hooks. The modern handlers (`onCollisionStart` / `onCollisionActive` / `onCollisionEnd`) share an identical core shape across every adapter (`{ a, b, normal, depth, pair? }`) — see [Response shape](#response-shape) below. The legacy `onCollision` gets the SAT-shaped response on the built-in adapter; on matter, planck and Rapier a renderable without `onCollisionActive` gets `onCollision` every frame of contact, with the modern response, and its return value is ignored.
 
 If your gameplay code only touches the list above, it's portable across adapters.
 
 ## Optional / capability-gated APIs
 
-`raycast(from, to)` and `queryAABB(rect)` are **portable across every adapter** as of 19.5 — `raycast` is capability-gated via `adapter.capabilities.raycasts` (all three official adapters return `true`), and `queryAABB` is **mandatory** on the `PhysicsAdapter` interface. Both return the same shapes regardless of engine (`RaycastHit = { renderable, point, normal, fraction }`, `queryAABB → Renderable[]`).
+`raycast(from, to)` and `queryAABB(rect)` are **portable across every adapter** as of 19.5 — `raycast` is capability-gated via `adapter.capabilities.raycasts` (every official adapter returns `true`), and `queryAABB` is **mandatory** on the `PhysicsAdapter` interface. Both return the same shapes regardless of engine (`RaycastHit = { renderable, point, normal, fraction }`, `queryAABB → Renderable[]`).
 
 The remaining capability-gated methods:
 
 | Method | Available on | Notes |
 |---|---|---|
-| `setAngle(r, angle)` | matter, planck | builtin is a no-op stub — SAT bodies don't rotate |
+| `setAngle(r, angle)` | every adapter | on the built-in the rotation is visual only: the sprite turns, its collision shapes do not |
 | `getMaxVelocity(r)` | every adapter | `capabilities.velocityLimit` is `true` everywhere |
-| `querySphere(center, radius)` / `querySphere(sphere)` | builtin only (since 19.7) | optional 3D sphere region query — the BuiltinAdapter's `Octree` broadphase implements both call shapes; matter / planck omit the method. Narrow-phase is a centre-distance test against each candidate's `getAbsolutePosition()`. Call as `world.adapter.querySphere?.(...) ?? []`. |
-| `raycast3d(from, to)` | builtin only (since 19.7) | optional 3D variant of `raycast`, capability-gated by `capabilities.raycasts3d`. BuiltinAdapter implements it via `Octree.queryRay` + per-candidate ray-vs-bounding-sphere narrow phase. Matter / planck declare `raycasts3d: false` and omit the method. Call as `world.adapter.raycast3d?.(from, to) ?? null`. |
+| `querySphere(center, radius)` / `querySphere(sphere)` | builtin only (since 19.7) | optional 3D sphere region query — the BuiltinAdapter's `Octree` broadphase implements both call shapes; matter, planck and Rapier omit the method. Narrow-phase is a centre-distance test against each candidate's `getAbsolutePosition()`. Call as `world.adapter.querySphere?.(...) ?? []`. |
+| `raycast3d(from, to)` | builtin only (since 19.7) | optional 3D variant of `raycast`, capability-gated by `capabilities.raycasts3d`. BuiltinAdapter implements it via `Octree.queryRay` + per-candidate ray-vs-bounding-sphere narrow phase. matter, planck and Rapier declare `raycasts3d: false` and omit the method. Call as `world.adapter.raycast3d?.(from, to) ?? null`. |
 
 For optional features without a dedicated method, check the matching `capabilities.<feature>` flag:
 
-| Capability | builtin | matter | planck |
-|---|---|---|---|
-| `constraints` | ✗ | ✓ (Matter.Constraint) | ✓ (planck joints) |
-| `continuousCollisionDetection` | ✗ | ✓ | ✓ (per-body `bullet` flag) |
-| `sleepingBodies` | ✗ | ✓ | ✓ |
-| `raycasts` | ✓ | ✓ | ✓ |
-| `raycasts3d` (since 19.7) | ✓ | ✗ | ✗ |
-| `velocityLimit` | ✓ | ✓ | ✓ |
-| `isGrounded` | ✓ (flag-based, see [Quirks](./BuiltinAdapter-Quirks#11-isgrounded-is-flag-based-not-contact-based)) | ✓ (contact-based) | ✓ (contact-based) |
+| Capability | builtin | matter | planck | Rapier |
+|---|---|---|---|---|
+| `constraints` | ✗ | ✓ (Matter.Constraint) | ✓ (planck joints) | ✓ (Rapier joints) |
+| `continuousCollisionDetection` | ✗ | ✗ (matter-js has none: raise `subSteps`; matter-adapter < 1.6.0 reported ✓) | ✓ (per-body `bullet` flag) | ✓ (per-body `enableCcd`) |
+| `sleepingBodies` | ✗ | ✓ | ✓ | ✓ |
+| `raycasts` | ✓ | ✓ | ✓ | ✓ |
+| `raycasts3d` (since 19.7) | ✓ | ✗ | ✗ | ✗ |
+| `velocityLimit` | ✓ | ✓ | ✓ | ✓ |
+| `isGrounded` | ✓ (the last step's push-out, see [Quirks](./BuiltinAdapter-Quirks#11-isgrounded-reads-the-last-steps-push-out)) | ✓ (contact-based) | ✓ (contact-based) | ✓ (contact-based) |
 
 ## Behavioural differences (by design)
 
@@ -75,36 +97,41 @@ These differences are **expected** and stem from each engine's design — they'r
 
 > **Also:** see [BuiltinAdapter Quirks](./BuiltinAdapter-Quirks) for the list of SAT-only behaviors that work today but won't carry to other engines — patterns to avoid baking into code that might switch adapters later.
 
-| Behaviour | Builtin (SAT) | Matter | Planck (Box2D) |
-|---|---|---|---|
-| `setVelocity` units | px/step (added directly to pos each frame; dt-ignored) | px/step (matter's Verlet; dt-ignored) | **px/s** (integrated by `dt`; converted to m/s internally) |
-| `applyForce` units | `force.x` is added directly to `vel.x` each frame (units = px/frame²) | `force / mass * dt²` per step (Newtonian; small forces) | Newtonian; `force` is in (px·kg)/s², converted to m/s² via `pixelsPerMeter` |
-| Walking up a 45° slope | Force-per-frame; even small `WALK_FORCE` climbs | Newtonian; needs `walk_force > mass * g * sin θ` to overcome gravity-along-slope | Same as matter |
-| `onCollision` returning `false` to opt out of solid response | ✅ honored | ❌ ignored — matter's solver has already resolved separation by the time the hook fires; use `setSensor` instead | ❌ ignored — same reason |
-| Body rotation under torque | ❌ ignored (SAT bodies don't rotate) | ✅ unless `fixedRotation: true` (matter-adapter default to match SAT) | ✅ unless `fixedRotation: true` (planck-adapter default to match SAT) |
-| One-way platforms | `return false` from `onCollision` (SAT skips the response) | `setSensor(platform, true)` + manual landing snap in `onCollisionActive` | Same as matter |
-| Slope handling | Custom slope-hack pattern (`response.overlapV.y = abs(overlap)` to force upward push) | Geometric — slopes must be authored as proper ramps; alternatively snap-to-surface in `onCollisionActive` | Same as matter |
-| Continuous collision detection | ❌ — fast objects can tunnel | ✅ matter has it | ✅ per-body `bullet` flag (Box2D's native CCD) |
-| Sleeping bodies | ❌ | ✅ | ✅ |
-| Constraints / joints | ❌ | ✅ via `Matter.Constraint` (reach via `adapter.engine`) | ✅ via planck's joint API (reach via `adapter.world.createJoint(...)`) |
-| `isGrounded` | Flag-based — gravity flips `body.falling` each frame, may read TRUE in free fall and FALSE at rest. See [Quirks](./BuiltinAdapter-Quirks#11-isgrounded-is-flag-based-not-contact-based). | Contact-based — TRUE iff there's a contact pair below | Contact-based — TRUE iff there's a contact below |
+| Behaviour | Builtin (SAT) | Matter | Planck (Box2D) | Rapier |
+|---|---|---|---|---|
+| `setVelocity` units | px/step (added directly to pos each frame; dt-ignored) | px/step (matter's Verlet; dt-ignored) | **px/s** (integrated by `dt`; converted to m/s internally) | **px/s**, as planck |
+| `applyForce` units | `force.x` is added directly to `vel.x` each frame (units = px/frame²) | `force / mass * dt²` per step (Newtonian; small forces) | Newtonian; `force` is in (px·kg)/s², converted to m/s² via `pixelsPerMeter` | `(x, y) / mass` px/s², acting for the whole frame across sub-steps |
+| Default gravity | `0.98` px/step², about 3600 px/s² | `{ x: 0, y: 1 }`, about 900 px/s² | `320` px/s² | `320` px/s² |
+| Walking up a 45° slope | Force-per-frame; even small `WALK_FORCE` climbs | Newtonian; needs `walk_force > mass * g * sin θ` to overcome gravity-along-slope | Same as matter | Same as matter, or Rapier's character controller |
+| Standing still on a slope | ❌ no surface friction: a body slides down it | ✅ surface friction | ✅ | ✅ |
+| `onCollision` returning `false` to opt out of solid response | ✅ honored | ❌ ignored — the solver has already resolved separation by the time the hook fires; use `setSensor` instead | ❌ ignored — same reason | ❌ ignored — same reason |
+| Body rotation under torque | visual only: the sprite turns, its collision shapes never do | ✅ unless `fixedRotation: true` (defaults to `false` since matter-adapter 1.4.0) | ✅ unless `fixedRotation: true` (defaults to `false` since planck-adapter 1.5.0) | ✅ unless `fixedRotation: true` (defaults to `false`) |
+| `kinematic` bodies | built as dynamic (falls under gravity) | built as dynamic | ✅ moved by their velocity | ✅ moved by their velocity |
+| One-way platforms | `return false` from `onCollision` (SAT skips the response) | `setSensor(platform, true)` + manual landing snap in `onCollisionActive`, or per-platform mask bits (the Matter Platformer example) | Same as matter | Same as matter |
+| Slope handling | Custom slope-hack pattern (`response.overlapV.y = abs(overlap)` to force upward push) | Geometric — slopes must be authored as proper ramps; alternatively snap-to-surface in `onCollisionActive` | Same as matter | Same as matter, or Rapier's character controller |
+| Continuous collision detection | ❌ — fast objects can tunnel | ❌ — matter-js has none: raise `subSteps` so a body moves less than its size per sub-step | ✅ per-body `bullet` flag (Box2D's native CCD) | ✅ per-body `enableCcd(true)` |
+| Sleeping bodies | ❌ | ✅ | ✅ | ✅ |
+| Constraints / joints | ❌ | ✅ via `Matter.Constraint` (reach via `adapter.matter`) | ✅ via planck's joint API (reach via `adapter.world.createJoint(...)`) | ✅ via Rapier's joints (reach via `adapter.world.createImpulseJoint(...)`) |
+| Default `collisionType` | `ENEMY_OBJECT` | `PLAYER_OBJECT` | `PLAYER_OBJECT` | `PLAYER_OBJECT` |
+| Pausing | a renderable with `updateWhenPaused` keeps moving | the whole simulation stops | the whole simulation stops | the whole simulation stops |
+| `isGrounded` | the last step's push-out from below, with `falling` / `jumping` clear. See [Quirks](./BuiltinAdapter-Quirks#11-isgrounded-reads-the-last-steps-push-out). | a touching contact that pushes the body up (walls do not count) | same as matter | same as matter |
 
 ## Porting pitfalls
 
 ### `isGrounded` is **literal**, not predictive
 
-It returns `true` whenever there's at least one active contact with a body whose center is below this one's. Inside an `onCollisionStart` handler for a stomp, the enemy you just landed on already counts as "ground" — so `!isGrounded` is **not** a reliable proxy for "I was airborne before this contact started."
+On matter, planck and Rapier it returns `true` while a touching contact pushes the body up: a floor or a slope, not the side of a wall (a contact with a sensor counts when the sensor's centre is below the body's). On the built-in adapter it reads the last step's push-out (see [Quirks #11](./BuiltinAdapter-Quirks#11-isgrounded-reads-the-last-steps-push-out)). Either way, inside an `onCollisionStart` handler for a stomp, the enemy you just landed on already counts as "ground" — so `!isGrounded` is **not** a reliable proxy for "I was airborne before this contact started."
 
 Use the body's pre-contact **velocity** instead (`vel.y > 0` = I was falling at the moment of contact).
 
-### Velocity units shift when switching to planck — same call, different magnitude
+### Velocity units shift when switching to planck or Rapier — same call, different magnitude
 
-`setVelocity` reads in **px/step** on builtin and matter (the value is added directly to position each frame; `dt` is ignored). On planck it's **px/second** — the value is integrated over `dt`, so the same call moves the body ~60× more slowly at 60fps. A `setVelocity(0, 60)` jump:
+`setVelocity` reads in **px/step** on builtin and matter (the value is added directly to position each frame; `dt` is ignored). On planck and Rapier it's **px/second** — the value is integrated over `dt`, so the same call moves the body ~60× more slowly at 60fps. A `setVelocity(0, 60)` jump:
 
 - Builtin / matter: body moves 60 px in **one step**.
-- Planck: body moves 60 px in **one second** (≈ 1 px / step at 60fps).
+- Planck, Rapier: body moves 60 px in **one second** (≈ 1 px / step at 60fps).
 
-When porting a builtin or matter game to planck, multiply impulse velocities by your frame rate (typically 60). Force-driven motion auto-scales because planck's `applyForce` is also dt-integrated; only the impulse-style `setVelocity` / `applyImpulse` calls need adjustment.
+When porting a builtin or matter game to planck or Rapier, multiply impulse velocities by your frame rate (typically 60). Force-driven motion auto-scales because planck's `applyForce` is also dt-integrated; only the impulse-style `setVelocity` / `applyImpulse` calls need adjustment.
 
 ### Matter forces are *much* smaller than builtin forces
 
@@ -118,9 +145,9 @@ It's a sustained Newtonian force. matter resets `body.force` to zero at the end 
 
 If your code reads `body.position` directly to put a UI marker over the body, the marker is offset by half the sprite's size. Either read `renderable.pos` (which the adapter keeps in sync), or compute `body.position - posOffset` where `posOffset` is half the sprite's extents.
 
-### Polyline bodies (zero-thickness lines) don't translate to matter
+### Polylines (`Line` shapes) are 2px quads on matter and planck
 
-matter can't build a body from collinear vertices. The TMX object factory still creates a `Line` shape for `<polyline>` objects, but the matter adapter falls back to an axis-aligned bounding box (also zero-area, so effectively unusable). Replace polyline bodies with thin rectangles when using matter — or post-process at load time and call `adapter.updateShape(child, [new Rect(0, 0, w, thickness)])`.
+Tiled emits a `Line` for every polyline. matter and planck have no segment primitive, so they simulate it as a thin quad, 2px across, following the segment (matter-adapter 1.5.0+, planck-adapter 1.6.0+; before that matter used the line's bounding box and planck a one-metre square). Rapier uses a true segment on a static or kinematic body, and the same thin quad on a dynamic one. A thin quad can be tunnelled by a fast-falling body, so give platforms some thickness at load time with `adapter.updateShape(child, [new Rect(0, 0, w, thickness)])`, as the Matter Platformer example does.
 
 ### Response shape
 
@@ -134,7 +161,7 @@ The collision response shape depends on which handler family receives it:
     b:      Renderable,             // always === other (the partner)
     normal: { x: number, y: number }, // unit MTV for the receiver
     depth:  number,                 // penetration depth (always positive)
-    pair?:  unknown,                // engine-native pair (matter only — Matter.Pair)
+    pair?:  unknown,                // engine-native pair: Matter.Pair (matter), a planck Contact (planck), { collider1, collider2 } (Rapier); absent on builtin
     // builtin-only @deprecated SAT extras, flipped per receiver:
     overlap?:  number,
     overlapN?: { x, y },
@@ -142,7 +169,7 @@ The collision response shape depends on which handler family receives it:
 }
 ```
 
-The portable stomp idiom is **`response.normal.y < -0.7`** ("push me up to escape" ⇒ I'm on top of `b`). Same expression on every adapter. `response.pair` shape is adapter-specific (`Matter.Pair` under `@melonjs/matter-adapter`; future Rapier / Box2D adapters would expose their own `ContactPair` / `b2Contact`).
+The portable stomp idiom is **`response.normal.y < -0.7`** ("push me up to escape" ⇒ I'm on top of `b`). Same expression on every adapter. `response.depth` is the overlap in pixels on every adapter. `response.pair` is adapter-specific: reading it ties the handler to that engine.
 
 **Legacy `onCollision` handler — built-in SAT contract, unchanged from 19.4:**
 
@@ -157,7 +184,7 @@ The portable stomp idiom is **`response.normal.y < -0.7`** ("push me up to escap
 
 The legacy stomp idiom is `response.overlapV.y > 0 && response.a === this` (the `response.a === this` check is necessary because `a`/`b` are fixed per pair and the same handler fires once for each iteration order — see the [BuiltinAdapter Quirks](./BuiltinAdapter-Quirks) page).
 
-`onCollision` is only meaningful under the built-in adapter; `@melonjs/matter-adapter` does not synthesize SAT-shape fields, so legacy `onCollision` is best treated as builtin-only.
+On matter, planck and Rapier, `onCollision` receives the modern response above (no SAT fields) and its return value is ignored, so a handler written against `overlapV` needs porting.
 
 ### A truly portable read
 
@@ -173,7 +200,7 @@ onCollisionStart(_response, _other) {
 
 Use the contact normal for direction-of-contact reads; use velocity for "what was I doing right before this contact" reads.
 
-### Collision filter / mask: both names work in both adapters
+### Collision filter / mask aliases
 
 ```ts
 // All four assignments are equivalent — use whichever matches your background:
@@ -184,11 +211,11 @@ body.collisionMask = collision.types.ENEMY_OBJECT;
 body.collisionFilter.mask = collision.types.ENEMY_OBJECT;
 ```
 
-In `@melonjs/matter-adapter`, these are live getters/setters over the same underlying state — they can't drift.
+In `@melonjs/matter-adapter`, these are live getters/setters over the same underlying state — they can't drift. On planck and Rapier a body can carry several shapes, each with its own filter: `body.collisionType` / `body.collisionMask` read the first shape's values and write every shape's.
 
 ## Recipes
 
-Concrete patterns for common gameplay needs. Each recipe is labelled **Portable** (same renderable code under any adapter), **Portable via velocity** (same code, just route through the body's velocity rather than the contact response), or **Matter-only** (uses a feature gated by `adapter.capabilities`).
+Concrete patterns for common gameplay needs. Each recipe is labelled **Portable** (same renderable code under any adapter), **Portable via velocity** (same code, just route through the body's velocity rather than the contact response), or names the adapters it needs (a feature gated by `adapter.capabilities`).
 
 ### Jump — instant upward impulse (Portable)
 
@@ -231,12 +258,12 @@ A sensor body + manual snap-to-top from the player. Falling players land; jumpin
 this.bodyDef = {
     type: "static",
     shapes: [new Rect(0, 0, width, height)],
-    isSensor: true,        // <-- key: matter doesn't try to resolve the contact
+    isSensor: true,        // <-- key: the solver doesn't try to resolve the contact
     collisionType: collision.types.WORLD_SHAPE,
     collisionMask: collision.types.PLAYER_OBJECT,
 };
 
-// Player handler — same on both adapters
+// Player handler — same on every adapter
 onCollisionActive(_response, other) {
     if (other.type !== "platform") return;
     if (input.keyStatus("down")) return;              // drop-through
@@ -269,11 +296,11 @@ onCollisionStart(_response, other) {
 }
 ```
 
-If you do want adapter-native contact info (slope normals, penetration depth) you can branch on `adapter.name === "@melonjs/matter-adapter"` and reach `response.normal` / `response.depth` / `response.pair` — but that handler is no longer portable.
+`response.normal` and `response.depth` are portable too, if you want the contact's direction or how deep it is. Only `response.pair` is engine-native: a handler that reads it is tied to that engine (branch on `app.world.physic` if you must).
 
-### Spring / hinge between two bodies (Matter or Planck)
+### Spring / hinge between two bodies (Matter, Planck or Rapier)
 
-Both matter and planck expose `capabilities.constraints: true`. Reach the engine through the adapter's escape hatch — no need to add the underlying physics library as a direct dependency.
+matter, planck and Rapier expose `capabilities.constraints: true`. Reach the engine through the adapter's escape hatch — no need to add the underlying physics library as a direct dependency.
 
 **Matter** — `Matter.Constraint`:
 
@@ -313,11 +340,29 @@ if (adapter.capabilities.constraints) {
 }
 ```
 
-Both adapters' constraint solvers run inside their own `step()` — no extra integration code is needed in your update loop.
+**Rapier** — Rapier's joints, through `adapter.rapier` and `adapter.world`:
 
-### Sleeping bodies (Matter or Planck)
+```ts
+const adapter = app.world.adapter as RapierAdapter;
+const { rapier, world } = adapter;
 
-Both adapters can mark idle bodies as "sleeping" and skip integrating them entirely until disturbed — a meaningful CPU win when you have dozens of static-after-settling props (debris, fallen blocks, settled stacks).
+// a hinge between two bodies, at their centres (in meters, body-local)
+const params = rapier.JointData.revolute({ x: 0, y: 0 }, { x: 0, y: 0 });
+world.createImpulseJoint(
+    params,
+    door.body as RapierAdapter.Body,
+    frame.body as RapierAdapter.Body,
+    true,
+);
+```
+
+Rapier's other joint types are `JointData.fixed`, `spring`, `rope` and `prismatic`. Its objects live in WebAssembly memory: free a joint you created with `world.removeImpulseJoint()`.
+
+Each adapter's constraint solver runs inside its own `step()` — no extra integration code is needed in your update loop.
+
+### Sleeping bodies (Matter, Planck or Rapier)
+
+These adapters can mark idle bodies as "sleeping" and skip integrating them entirely until disturbed — a meaningful CPU win when you have dozens of static-after-settling props (debris, fallen blocks, settled stacks).
 
 **Matter** — enable at engine construction:
 
@@ -345,6 +390,8 @@ adapter.world.setAllowSleeping(true);   // default — bodies sleep when idle
 // Wake a specific body:
 (this.body as planck.Body).setAwake(true);
 ```
+
+**Rapier** — bodies sleep when they come to rest and wake on contact; `body.sleep()` and `body.wakeUp()` force it.
 
 The builtin adapter has no equivalent — there's no integration cost to skip, since SAT only runs collisions, not Verlet integration.
 
@@ -432,8 +479,8 @@ const app = new Application(800, 600, {
     renderer: video.AUTO,
     // (1) Swap the adapter. Pick a gravity that feels right for your sprite scale —
     //     matter's native (0, 1) is moon-like at 32px-arcade scale; ~5 is closer to
-    //     legacy SAT feel.
-    physic: new MatterAdapter({ gravity: { x: 0, y: 5 } }),
+    //     legacy SAT feel. (`new MatterAdapter(...)` before melonJS 20.14.)
+    physic: await MatterAdapter.create({ gravity: { x: 0, y: 5 } }),
 });
 await app.init();
 
@@ -476,7 +523,7 @@ class Player extends Sprite {
         }
 
         // (5) Jump: setVelocity is portable — instant velocity change works the same
-        //     way on both adapters. No change needed.
+        //     way on every adapter. No change needed.
         if (input.isKeyPressed("jump")) {
             adapter.setVelocity(this, { x: vel.x, y: -MAX_VEL_Y });
         }
@@ -485,7 +532,7 @@ class Player extends Sprite {
     }
 
     // (6) Use onCollisionStart — fires exactly once per contact entry. The legacy
-    //     `onCollision` alias still works on both adapters and fires every frame
+    //     `onCollision` alias still works on every adapter and fires every frame
     //     during contact; pick whichever cadence fits your handler logic.
     onCollisionStart(response, other) {
         if (other.body.collisionType !== collision.types.ENEMY_OBJECT) return;
@@ -525,13 +572,13 @@ class Player extends Sprite {
 
 ## Recommended porting checklist
 
-1. **Boot banner** — verify your adapter's `physic: <name>` line appears in the console.
-2. **Gravity** — start with `gravity: { x: 0, y: 4 }` (matter-native default × ~4) for arcade-feel platformers; tune from there.
+1. **Boot banner** — verify the console prints `physics: <label>` for your adapter (since 20.14 also after every `setAdapter()`).
+2. **Gravity** — each adapter has its own unit (see the table above). For matter, start with `gravity: { x: 0, y: 4 }` (matter-native default × ~4) for arcade-feel platformers; planck and Rapier take px/s². Tune from there.
 3. **Forces** — divide your existing builtin `applyForce` magnitudes by ~30–100 as a starting point.
-4. **`fixedRotation`** — pass `fixedRotation: true` in any `bodyDef` that should stay axis-aligned (the matter adapter defaults this to `true` to match SAT, but it's explicit-is-better).
+4. **`fixedRotation`** — pass `fixedRotation: true` in any `bodyDef` that should stay upright, such as a platformer actor: matter (1.4.0+), planck (1.5.0+) and Rapier default it to `false`, as the engines themselves do.
 5. **One-way platforms / slopes** — replace SAT-response hacks with `setSensor` + manual snap-to-surface in `onCollisionActive`.
 6. **Stomp / "was I airborne" checks** — replace `!isGrounded` with `vel.y > 0` reads (the pre-contact velocity).
-7. **TMX polylines** — give them thickness at load time.
+7. **TMX polylines** — give platforms thickness at load time (see [Polylines](#polylines-line-shapes-are-2px-quads-on-matter-and-planck)).
 8. **Test** — collision events fire as expected, no false hurts on stomp, no stuck-on-slope behaviour.
 
 If you hit something that surprises you and isn't on this list, [open an issue](https://github.com/melonjs/melonJS/issues) — it probably belongs here.
