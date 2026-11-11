@@ -1,6 +1,6 @@
 # Migrating to the Physics Adapter API
 
-melonJS 19.5 introduces the `PhysicsAdapter` interface — a portable physics layer that lets game code work on the built-in SAT physics (default), `@melonjs/matter-adapter`, `@melonjs/planck-adapter` (faithful Box2D 2.3.0 port), or `@melonjs/rapier2d-adapter` (Rapier, melonJS 20.14+). This page covers migrating from the legacy `new me.Body(this, shape)` pattern to the new declarative `bodyDef` API, **all on the built-in adapter**. No engine swap, no behavioural change — just a code-style migration that prepares your game to switch engines later if you want to.
+melonJS 19.5 introduces the `PhysicsAdapter` interface — a portable physics layer that lets game code work on the built-in SAT physics (default), `@melonjs/matter-adapter`, `@melonjs/planck-adapter` (faithful Box2D 2.3.0 port), or `@melonjs/rapier2d-adapter` (Rapier, melonJS 20.0+). This page covers migrating from the legacy `new me.Body(this, shape)` pattern to the new declarative `bodyDef` API, **all on the built-in adapter**. No engine swap, no behavioural change — just a code-style migration that prepares your game to switch engines later if you want to.
 
 **The legacy API still works on the built-in adapter and is not slated for removal.** You only need to migrate if:
 

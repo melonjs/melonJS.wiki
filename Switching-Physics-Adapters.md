@@ -1,6 +1,6 @@
 # Switching Physics Adapters
 
-melonJS 19.5+ has a swappable physics layer. The built-in SAT physics is the default; rigid-body engines plug in through the same `PhysicsAdapter` interface: `@melonjs/matter-adapter` (matter-js), `@melonjs/planck-adapter` (a faithful Box2D 2.3.0 port), `@melonjs/rapier2d-adapter` (Rapier compiled to WebAssembly, melonJS 20.14+), or your own.
+melonJS 19.5+ has a swappable physics layer. The built-in SAT physics is the default; rigid-body engines plug in through the same `PhysicsAdapter` interface: `@melonjs/matter-adapter` (matter-js), `@melonjs/planck-adapter` (a faithful Box2D 2.3.0 port), `@melonjs/rapier2d-adapter` (Rapier compiled to WebAssembly, melonJS 20.0+), or your own.
 
 **Per-renderable collision dispatch is normalized across every adapter.** Every `Renderable` receives `onCollisionStart` / `onCollisionActive` / `onCollisionEnd` callbacks with a `(response, other)` signature — you write the same handlers no matter which engine is running underneath, and the adapter routes pair-level events to the right renderables for you.
 
