@@ -106,7 +106,7 @@ au.pause();
 * **Asset loading**: JSON, audio and other binary files may require a full URL (relative paths may not work). Behavior might differ between the simulator and a real device.
 
 # Links
-* [Official melonJS documentation](https://melonjs.github.io/melonJS/docs/)
+* [Official melonJS documentation](https://melonjs.github.io/melonJS/)
 * [melonJS GitHub](https://github.com/melonjs/melonJS)
 * [Official Mini Game documentation (Chinese)](https://developers.weixin.qq.com/minigame/dev/)
 

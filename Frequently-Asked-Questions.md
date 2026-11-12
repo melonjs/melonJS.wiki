@@ -52,7 +52,7 @@ app.world.addChild(new Text(400, 300, {
 ***
 
 ### <a name="optimization"></a> **2. How to optimize your game for performance:**
-  * Use [Object Pooling](https://melonjs.github.io/melonJS/docs/pool.html) to reduce memory usage by reusing objects and lowering garbage collection pressure.
+  * Use [Object Pooling](https://melonjs.github.io/melonJS/modules/pool.html) to reduce memory usage by reusing objects and lowering garbage collection pressure.
   * Use a [Texture Atlas](How-to-use-Texture-Atlas-with-TexturePacker) to batch draw calls. Unless you target WebGL1 only, texture sizes don't need to be power-of-two, but keeping them reasonable helps GPU memory.
   * Avoid using `Text` extensively during gameplay — prefer `BitmapText`, especially when using WebGL.
   * The game resolution directly impacts performance. Try lowering the resolution in your Application constructor.
@@ -275,7 +275,7 @@ new Application(800, 600, { renderer: video.WEBGL });
 new Application(800, 600, { renderer: video.CANVAS });
 ```
 
-The rendering API is identical on all three backends — your game code doesn't change. Since 20.0 the default `video.AUTO` prefers **WebGPU**, then WebGL 2, then Canvas; the two GPU backends render the entire engine feature set identically (sprites, shader effects, lights, meshes, `Camera3d`, GPU tilemaps), while Canvas remains the universally-available fallback without the GPU-only features. You can also force a backend for a single run with the `#webgpu` / `#webgl` / `#canvas` URI fragment.
+The rendering API is identical on all three backends — your game code doesn't change. Since 20.0 the default `video.AUTO` prefers **WebGPU**, then WebGL 2, then Canvas; the two GPU backends render the entire engine feature set identically (sprites, shader effects, lights, meshes, `Camera3d`, GPU tilemaps), while Canvas remains the universally-available fallback without the GPU-only features. For 3D, target a GPU backend: a `Camera3d` scene does not draw on Canvas, and a mesh under a 2D camera only draws there as a last resort (CPU-projected, unlit). You can also force a backend for a single run with the `#webgpu` / `#webgl` / `#canvas` URI fragment.
 
 Code that needs to know what it actually got should read the capability flags (`renderer.type`, `renderer.shaderLanguage`, `renderer.supportsDepthBuffer`, …) rather than sniff the class. See the [Rendering API](Rendering-API) page for the full API reference and the flag table.
 

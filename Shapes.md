@@ -1,6 +1,6 @@
 ## Collision Shapes
 
-A collision shape is a [Rect](https://melonjs.github.io/melonJS/docs/melonjs/Rect.html), [Ellipse](https://melonjs.github.io/melonJS/docs/melonjs/Ellipse.html), [Line](https://melonjs.github.io/melonJS/docs/melonjs/Line.html), or [Polygon](https://melonjs.github.io/melonJS/docs/melonjs/Polygon.html) object attached to a renderable's [Body](https://melonjs.github.io/melonJS/docs/melonjs/Body.html). When using Tiled, collision shapes are automatically added based on the object size and shape defined in the map editor.
+A collision shape is a [Rect](https://melonjs.github.io/melonJS/classes/Rect.html), [Ellipse](https://melonjs.github.io/melonJS/classes/Ellipse.html), [Line](https://melonjs.github.io/melonJS/classes/Line.html), or [Polygon](https://melonjs.github.io/melonJS/classes/Polygon.html) object attached to a renderable's [Body](https://melonjs.github.io/melonJS/classes/Body.html). When using Tiled, collision shapes are automatically added based on the object size and shape defined in the map editor.
 
 ### Managing Shapes
 

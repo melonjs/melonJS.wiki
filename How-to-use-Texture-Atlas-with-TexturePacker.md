@@ -52,7 +52,7 @@ const resources = [
 
 ## Creating the TextureAtlas
 
-After preloading, create a [TextureAtlas](https://melonjs.github.io/melonJS/docs/melonjs/TextureAtlas.html) instance:
+After preloading, create a [TextureAtlas](https://melonjs.github.io/melonJS/classes/TextureAtlas.html) instance:
 
 ```javascript
 import { TextureAtlas, loader } from "melonjs";

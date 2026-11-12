@@ -299,7 +299,7 @@ Notes:
 - Each draw of a `screen_texture` effect performs one GPU screen copy — cheap,
   but worth knowing if you attach it to hundreds of objects.
 - For manual control of the capture (region, timing, multiple captures), use
-  [`renderer.toFrameTexture()`](https://melonjs.github.io/melonJS/docs/melonjs/classes/WebGLRenderer.html#toframetexture)
+  [`renderer.toFrameTexture()`](https://melonjs.github.io/melonJS/classes/WebGLRenderer.html#toframetexture)
   with `setTexture()` — the annotation is the automated version of exactly
   that.
 
@@ -413,6 +413,6 @@ myMesh.addPostEffect(new me.GLShader(app.renderer.gl, {
 ```
 
 The exact vertex layouts, bind groups and the WGSL module contract are
-documented on the [`GLShader`](https://melonjs.github.io/melonJS/docs/classes/GLShader.html)
+documented on the [`GLShader`](https://melonjs.github.io/melonJS/classes/GLShader.html)
 class, and the shader-asset shape above (`src: {vertex, fragment, wgsl}`)
 preloads one ready to use via `loader.getShader()`.

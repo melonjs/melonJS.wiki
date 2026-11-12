@@ -6,7 +6,7 @@
 
 **Overview** — The base class for all visual objects in melonJS. It provides positioning, transforms, anchor point, opacity, and a `draw()` method you can override for custom rendering.
 
-The [Renderable](https://melonjs.github.io/melonJS/docs/melonjs/Renderable.html) class extends `Rect` and is the foundation for all display objects. It doesn't draw anything by default — you override `draw(renderer)` with your own rendering logic using the [Rendering API](Rendering-API).
+The [Renderable](https://melonjs.github.io/melonJS/classes/Renderable.html) class extends `Rect` and is the foundation for all display objects. It doesn't draw anything by default — you override `draw(renderer)` with your own rendering logic using the [Rendering API](Rendering-API).
 
 ```javascript
 import { Renderable } from "melonjs";
@@ -44,7 +44,7 @@ Key properties:
 
 **Overview** — Draws sprite images from single frames, spritesheets, or packed texture atlases. Supports animations, flipping, scaling, and rotation.
 
-[Sprite](https://melonjs.github.io/melonJS/docs/melonjs/Sprite.html) extends `Renderable` and handles image rendering with animation support:
+[Sprite](https://melonjs.github.io/melonJS/classes/Sprite.html) extends `Renderable` and handles image rendering with animation support:
 
 ```javascript
 import { Sprite } from "melonjs";
@@ -90,7 +90,7 @@ const player = new Sprite(0, 0, {
 
 **Overview** — Render text using system fonts (`Text`) or bitmap fonts (`BitmapText`).
 
-[Text](https://melonjs.github.io/melonJS/docs/melonjs/Text.html) uses the browser's font rendering:
+[Text](https://melonjs.github.io/melonJS/classes/Text.html) uses the browser's font rendering:
 
 ```javascript
 import { Text } from "melonjs";
@@ -106,7 +106,7 @@ const label = new Text(100, 50, {
 app.world.addChild(label);
 ```
 
-[BitmapText](https://melonjs.github.io/melonJS/docs/melonjs/BitmapText.html) uses a pre-rendered bitmap font for consistent rendering across platforms (recommended for WebGL):
+[BitmapText](https://melonjs.github.io/melonJS/classes/BitmapText.html) uses a pre-rendered bitmap font for consistent rendering across platforms (recommended for WebGL):
 
 ```javascript
 import { BitmapText } from "melonjs";

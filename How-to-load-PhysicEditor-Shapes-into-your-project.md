@@ -64,7 +64,7 @@ Anything you state on the definition yourself wins over the file:
 this.bodyDef = { type: "dynamic", shapes: "shapesdef", id: "hotdog", restitution: 0.9 };
 ```
 
-The exporter's own collision **`filter`** block is deliberately not read, in any spelling. Its `categoryBits` and `maskBits` are numbers in the exporting tool's namespace rather than [`collision.types`](https://melonjs.github.io/melonJS/docs/enums/collision.types.html) values, and a template writes its defaults for every fixture whether or not you set anything: importing them would silently tag your shapes as something they are not and stop them colliding. Set `collisionType` and `collisionMask` on the body definition instead.
+The exporter's own collision **`filter`** block is deliberately not read, in any spelling. Its `categoryBits` and `maskBits` are numbers in the exporting tool's namespace rather than [`collision.types`](https://melonjs.github.io/melonJS/enums/collision.types.html) values, and a template writes its defaults for every fixture whether or not you set anything: importing them would silently tag your shapes as something they are not and stop them colliding. Set `collisionType` and `collisionMask` on the body definition instead.
 
 If you want per-shape filtering from the editor, PhysicsEditor lets you define your own custom parameters. Name them `collisionType` and `collisionMask` and they are read per fixture, in melonJS's own namespace.
 

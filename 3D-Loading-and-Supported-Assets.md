@@ -7,25 +7,35 @@ _Part of **[Working in 3D](Working-in-3D)**._
 | **Wavefront OBJ/MTL** | `"obj"` + `"mtl"` | a single static model (prop, character billboard) |
 | **glTF 2.0 / GLB** | `"gltf"` / `"glb"` | a whole authored *scene* — node hierarchy, multiple meshes, a camera (see **[Loading glTF / GLB scenes](3D-Loading-glTF-and-GLB-Scenes)**) |
 
-> **GPU backend required.** The full 3D tier (Camera3d, depth testing, retained meshes, lighting) runs on WebGL 2 and WebGPU alike — the default `video.AUTO` picks the best one; gate on `renderer.supportsDepthBuffer`. The Canvas2D renderer only has the limited CPU-projected mesh path under a 2D camera (no depth buffer, no lighting).
+> **GPU backend required.** The full 3D tier (Camera3d, depth testing, retained meshes, lighting) runs on WebGL 2 and WebGPU alike — the default `video.AUTO` picks the best one; gate on `renderer.supportsDepthBuffer`. The Canvas2D renderer only has the limited CPU-projected mesh path under a 2D camera (no depth buffer, no lighting): a last-resort fallback for a device with no GPU backend, not a target.
 
 ## Loading an OBJ model
 
 ```javascript
 loader.preload([
-  { name: "fox",    type: "obj",   src: "models/fox.obj" },
-  { name: "fox",    type: "mtl",   src: "models/fox.mtl" },
-  { name: "foxtex", type: "image", src: "models/fox.png" },
+  { name: "fox", type: "obj", src: "models/fox.obj" },
+  // its map_Kd textures load with it, resolved next to the .mtl file
+  { name: "fox", type: "mtl", src: "models/fox.mtl" },
 ], () => {
   const mesh = new Mesh(400, 300, {
-    model: "fox", material: "fox", texture: "foxtex",
+    model: "fox", material: "fox",
     width: 200, height: 200,
   });
-  game.world.addChild(mesh);
+  app.world.addChild(mesh);
 });
 ```
 
-`loader.getOBJ(name)` / `getMTL(name)` return the raw parsed data if you need it directly. Multi-material OBJ files (multiple `usemtl` groups) are supported — each group's diffuse color is baked into a per-vertex color buffer, so multiple materials don't cost extra draw calls.
+Pass `texture:` only to override the material: an explicit texture is drawn over the whole model, and turns per-material textures off.
+
+```javascript
+// one texture for the whole model, whatever the MTL says
+const mesh = new Mesh(400, 300, {
+  model: "fox", material: "fox", texture: "fox-winter",
+  width: 200, height: 200,
+});
+```
+
+`loader.getOBJ(name)` / `getMTL(name)` return the raw parsed data if you need it directly. Multi-material OBJ files (multiple `usemtl` groups) are supported — each group's diffuse color (`Kd`) is baked into a per-vertex color buffer, and each material's own `map_Kd` is bound for its slice, so the GPU backends draw once per distinct texture, not once per material. The Canvas fallback draws one texture (the first `map_Kd`) over the whole model.
 
 For importing a full scene (many meshes + hierarchy + camera) rather than a single model, see **[Loading glTF / GLB scenes](3D-Loading-glTF-and-GLB-Scenes)**.
 
@@ -43,31 +53,39 @@ The following applies to all 3D meshes regardless of source format.
 | Per-vertex colors (`COLOR_0`, float / normalized byte/short) | ✅ |
 | `Uint32` index buffers (meshes > 65 535 vertices) | ✅ |
 | Multi-material submeshes (OBJ `usemtl` groups) | ✅ |
+| GPU instancing (glTF `EXT_mesh_gpu_instancing`) | ✅ — becomes an `InstancedMesh` |
 | Vertex tangents (`TANGENT`) | ❌ — attribute ignored |
 | Multiple UV sets (`TEXCOORD_1`+) | ❌ |
 | Sparse accessors | ❌ |
 | Draco / Meshopt compression | ❌ |
+| Triangle strips, fans, lines, points (glTF `mode`) | ❌ — every primitive is read as a triangle list |
 
 ### Materials & textures
 
 | Feature | Supported |
 |---|---|
 | One diffuse / baseColor texture per material | ✅ |
+| Per-material diffuse textures (OBJ `map_Kd` per `usemtl` group) | ✅ — GPU backends, one draw per distinct texture; Canvas draws the first one over the whole model |
 | Diffuse color (`Kd` / `baseColorFactor` RGB) as tint | ✅ |
-| Texture wrap from the sampler (`wrapS` / `wrapT`) | ✅ — default REPEAT |
-| Texture magnification filter from the sampler (`magFilter` → nearest / linear) | ✅ — pixel-art renders crisp |
+| Texture wrap from the sampler (`wrapS` / `wrapT`) | ✅ — GPU backends, default REPEAT (Canvas draws the image once, no tiling) |
+| Texture magnification filter from the sampler (`magFilter` → nearest / linear) | ✅ — GPU backends; pixel-art renders crisp |
 | External textures & buffers (image / `.bin` files referenced by relative `uri`) | ✅ |
-| Per-vertex tint multiply | ✅ — GPU backends (Canvas uses a solid per-triangle fill) |
-| Material opacity (OBJ `d`) | ✅ |
+| Per-vertex tint multiply | ✅ — the GPU interpolates it per vertex; Canvas multiplies the texture by one color per triangle (since 20.14; before, Canvas filled a textured model with the color) |
+| Material opacity (OBJ `d`) | ✅ — fades through the transparent pass (GPU + `Camera3d`) |
 | Unlit materials (`KHR_materials_unlit`) | ✅ — rendered fullbright, not re-shaded |
 | Alpha cutout (glTF `alphaMode: "MASK"` + `alphaCutoff`) | ✅ — hard-edged, no sorting |
-| Emissive color (glTF `emissiveFactor` × `KHR_materials_emissive_strength` / OBJ `Ke`) | ✅ — self-illumination |
-| Alpha blending (glTF `alphaMode: "BLEND"`, `baseColorFactor.a`) | ❌ — meshes render opaque |
-| Metallic-roughness / normal / emissive / occlusion (AO) *textures* | ❌ — emissive/AO etc. as maps |
+| Emissive color (glTF `emissiveFactor` × `KHR_materials_emissive_strength` / OBJ `Ke`) | ✅ — self-illumination (OBJ: single-material models) |
+| Specular highlights (MTL `Ks` + `Ns`; MTL `Pr`/`Pm` and glTF metallic/roughness *factors* approximated) | ✅ — lit meshes under `Camera3d`, GPU backends (OBJ: single-material models; `Ks`/`Ns` win over `Pr`/`Pm`) |
+| Normal maps (MTL `map_bump` / `map_Bump` / `bump` / `norm`, or the `normalMap` setting) | ✅ — lit meshes under `Camera3d`, GPU backends, per material; no tangent attribute needed |
+| Alpha map (MTL `map_d`) | ✅ — GPU backends; per-texel opacity, combined with an `alphaCutoff` you set |
+| MTL `Ka` (ambient) and `illum` | read onto the material, not used for shading |
+| Alpha blending (`transparent: true`, or a fractional opacity) | ✅ — GPU + `Camera3d`, blended and sorted back to front per object |
+| glTF `alphaMode: "BLEND"` / `baseColorFactor.a` applied by the loader | ❌ — the loader leaves the mesh opaque: set `transparent: true` yourself |
+| Metallic-roughness / emissive / occlusion (AO) *textures*, glTF `normalTexture` | ❌ |
 | Full PBR shading | ❌ |
 | Mirrored-repeat wrap | ❌ — falls back to repeat |
 
-These material settings are read from the glTF/MTL material automatically when you `level.load(...)` a scene — author them in Blender and they "just work". They're also plain [`Mesh`](https://melonjs.github.io/melonJS/docs/melonjs/Mesh.html) settings, so you can set them yourself on a hand-built mesh:
+These material settings are read from a glTF material automatically when you `level.load(...)` a scene — author them in Blender and they "just work" (from an MTL, `Ke` sets `emissive`). They're also plain [`Mesh`](https://melonjs.github.io/melonJS/classes/Mesh.html) settings, so you can set them yourself on a hand-built mesh:
 
 ```javascript
 const sign = new Mesh(0, 0, {
@@ -94,7 +112,7 @@ glTF **node animation** is supported: keyframed translation / rotation / scale, 
 |---|---|
 | glTF node animation (keyframed TRS channels) | ✅ — `LERP` / `SLERP` / `STEP` |
 | Hierarchical playback (an animated parent moves its children) | ✅ |
-| `CUBICSPLINE` channels | ✅ — keyframe values (tangents approximated) |
+| `CUBICSPLINE` channels | ✅ — keyframe values only (tangents ignored) |
 | Transform animation you drive yourself (`mesh.rotate()` / `translate()`, tweens) | ✅ |
 | Skeletal animation / skinning (vertex-deforming bones) | ❌ — imports at rest pose |
 | Morph targets (blend shapes) | ❌ |
@@ -139,8 +157,8 @@ The same API works on a 2D `Sprite`, so 2D and 3D animation read identically.
 
 ### Lighting & shadows
 
-**Directional, ambient, point and spot lighting** is supported for 3D meshes via `Light3d` — a world `Renderable` managed exactly like `Light2d`: `app.world.addChild(new Light3d({ direction, color, intensity }))`. Half-Lambert diffuse from directional suns, quadratic-falloff point lamps (`position` + `range`), smooth-edged spot cones (`innerConeAngle`/`outerConeAngle`), and a soft ambient fill (`new Light3d({ type: "ambient", ... })`). A glTF scene's authored `KHR_lights_punctual` lights — all three punctual types — are added automatically, each carrying its authored name. Lights are mutable, so they can be animated in-game (day/night). See [Working in 3D → Lighting](Working-in-3D#lighting-light3d) for the full table + examples, and [Lighting](3D-Loading-glTF-and-GLB-Scenes#lighting) for the glTF flow (with an in-game day/night example). With no lights active, lit meshes render fullbright (`texture × tint`), so existing scenes are unaffected.
+**Directional, ambient, point and spot lighting** is supported for 3D meshes via `Light3d` — a world `Renderable` managed exactly like `Light2d`: `app.world.addChild(new Light3d({ direction, color, intensity }))`. Half-Lambert diffuse from directional suns, Blinn-Phong specular highlights and MTL normal maps on lit meshes, quadratic-falloff point lamps (`position` + `range`), smooth-edged spot cones (`innerConeAngle`/`outerConeAngle`), and a soft ambient fill (`new Light3d({ type: "ambient", ... })`). A glTF scene's authored `KHR_lights_punctual` lights — all three punctual types — are added automatically, each carrying its authored name. Lights are mutable, so they can be animated in-game (day/night). See [Working in 3D → Lighting](Working-in-3D#lighting-light3d) for the full table + examples, and [Lighting](3D-Loading-glTF-and-GLB-Scenes#lighting) for the glTF flow (with an in-game day/night example). With no lights active, lit meshes render fullbright (`texture × tint`), so existing scenes are unaffected.
 
 **Ground shadows** ([Working in 3D → Ground shadows](Working-in-3D#ground-shadows)) put a soft blob under every 3D object — on by default since 20.0, for meshes, `Sprite3d` billboards and whole `InstancedMesh` scatters alike. They are deliberately *not* simulated: a blob answers "where is this standing", which is what a 2.5D scene needs from a shadow, at one extra draw per object.
 
-**Not yet:** real shadow mapping (a light-space depth pass, so objects shadow *each other* rather than just the ground), alpha *blending* (only the hard MASK cutout is supported), and texture maps beyond baseColor (normal / emissive / metallic-roughness / AO).
+**Not yet:** real shadow mapping (a light-space depth pass, so objects shadow *each other* rather than just the ground), applying glTF `BLEND` materials automatically (set `transparent: true` yourself), and glTF texture maps beyond baseColor (normal / emissive / metallic-roughness / AO).

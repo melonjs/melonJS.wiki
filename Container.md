@@ -1,8 +1,8 @@
 ## The Container
 
-All visual objects in melonJS live inside a [Container](https://melonjs.github.io/melonJS/docs/melonjs/Container.html) — a scene graph node that manages child renderables and calls their `update()` and `draw()` methods as part of the game loop.
+All visual objects in melonJS live inside a [Container](https://melonjs.github.io/melonJS/classes/Container.html) — a scene graph node that manages child renderables and calls their `update()` and `draw()` methods as part of the game loop.
 
-The root container is the **World** (`app.world`), an instance of the [`World`](https://melonjs.github.io/melonJS/docs/melonjs/World.html) class which extends `Container`. Every object you add to the game goes into this tree:
+The root container is the **World** (`app.world`), an instance of the [`World`](https://melonjs.github.io/melonJS/classes/World.html) class which extends `Container`. Every object you add to the game goes into this tree:
 
 ```javascript
 app.world.addChild(mySprite);

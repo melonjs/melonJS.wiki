@@ -1,4 +1,4 @@
-Since 19.7, melonJS ships a perspective 3D camera, 3D meshes, 3D spatial queries, and frame-rate-independent smoothing helpers — enough surface to build a full behind-the-plane arcade shooter ([AfterBurner showcase](https://melonjs.github.io/melonJS/examples/#/after-burner)) without leaving the engine. Since 20.0 the whole 3D tier — including lighting — runs identically on **both GPU backends** (WebGL 2 and WebGPU; the default `video.AUTO` picks the best one), gated by the `renderer.supportsDepthBuffer` capability flag. The Canvas renderer has no depth path.
+Since 19.7, melonJS ships a perspective 3D camera, 3D meshes, 3D spatial queries, and frame-rate-independent smoothing helpers — enough surface to build a full behind-the-plane arcade shooter ([AfterBurner showcase](https://melonjs.github.io/melonJS/examples/#/after-burner)) without leaving the engine. Since 20.0 the whole 3D tier — including lighting — runs identically on **both GPU backends** (WebGL 2 and WebGPU; the default `video.AUTO` picks the best one), gated by the `renderer.supportsDepthBuffer` capability flag. Target one of them: the Canvas renderer has no depth path, so a `Camera3d` scene cannot draw there, and a mesh under a 2D camera only draws there as a last-resort fallback (CPU-projected, unlit).
 
 All the 2D conventions you already know — `Renderable`, `Container`, `addChild`, pointer events, audio, particle emitters, tweens — still work. 3D mode just opens up a perspective projection, a depth-sorted scene graph, and 3D spatial queries on top.
 
@@ -25,6 +25,20 @@ await app.init();
 ```
 
 That's it. The world's depth sort flips to `"depth"`, the broadphase switches to a 3D index, sprites + meshes are rendered with perspective projection. Existing 2D code keeps working — Camera3d extends Camera2d, so follow, fade, shake, and post-effects all carry over.
+
+### On a device with no GPU backend
+
+`video.AUTO` falls back to Canvas only where neither WebGPU nor WebGL 2 is available, and a `Camera3d` scene cannot draw there. Check after `init()` and tell the player, rather than leaving them with an empty screen (the engine also logs a warning):
+
+```javascript
+await app.init();
+if (!app.renderer.supportsDepthBuffer) {
+  alert("This game needs WebGL 2 or WebGPU.");
+  throw new Error("no GPU backend available (Canvas fallback)");
+}
+```
+
+To fail without the check, ask for a backend by name: `renderer: video.WEBGL` (or `video.WEBGPU`) makes `app.init()` reject when it is unavailable.
 
 Per-stage opt-in works too (useful when the loading screen is 2D but the game stage is 3D):
 

@@ -123,9 +123,9 @@ class Smilie extends me.Sprite {
     }
 };
 ````
-> Note: with collision being check for all active dynamic bodies, [collision masks](http://melonjs.github.io/melonJS/docs/me.Body.html#.setCollisionMask) should really be used to optimise collision in your games, and prevent unnecessary check between objects (e.g. you do not want your NPC or Enemy to check for collision with each others)
+> Note: with collision being check for all active dynamic bodies, [collision masks](https://melonjs.github.io/melonJS/classes/Body.html#setcollisionmask) should really be used to optimise collision in your games, and prevent unnecessary check between objects (e.g. you do not want your NPC or Enemy to check for collision with each others)
 
-7. as the minPubSub event based implementation has been replaced by a nodeJS event emitter based implementation, if your game was subscribing to any system event, you will need to replace all call to `me.event.subscribe()` and `me.event.unsubscribe()` by a call to [`me.event.on()`](https://melonjs.github.io/melonJS/docs/me.event.html#.on) (or [`me.event.once()`](https://melonjs.github.io/melonJS/docs/me.event.html#.once)) and [`me.event.off()`](https://melonjs.github.io/melonJS/docs/me.event.html#.off).
+7. as the minPubSub event based implementation has been replaced by a nodeJS event emitter based implementation, if your game was subscribing to any system event, you will need to replace all call to `me.event.subscribe()` and `me.event.unsubscribe()` by a call to [`me.event.on()`](https://melonjs.github.io/melonJS/functions/event.on.html) (or [`me.event.once()`](https://melonjs.github.io/melonJS/functions/event.once.html)) and [`me.event.off()`](https://melonjs.github.io/melonJS/functions/event.off.html).
 
 8. and now you should be done, double check it's all working by opening the console again, you should now have this being displayed, with no warning or error messages :
 ````javascript

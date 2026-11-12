@@ -6,18 +6,18 @@ Legacy Version
 --------------
 
 # 8.0.x to 9.1.x (Stable)
-* Tilemap: `me.levelDirector` has been renamed to [`me.level`](http://melonjs.github.io/melonJS/docs/me.level.html), together with the functions `loadLevel()`, `reloadLevel()`, `nextLevel()` and `previousLevel`, respectively renamed to `load()`, `reload()`, `next()` and `previous()`
+* Tilemap: `me.levelDirector` has been renamed to [`me.level`](https://melonjs.github.io/melonJS/modules/level.html), together with the functions `loadLevel()`, `reloadLevel()`, `nextLevel()` and `previousLevel`, respectively renamed to `load()`, `reload()`, `next()` and `previous()`
 * Shape: `translateV()` is now deprecated and available through a single `translate()` method accepting both numerals or vector as parameter(s)
 * Shape: `containsPoint()` and `containsPointV()` are now deprecated and available through a single `contains()` method accepting numerals, vector, or other similar shape object as parameter(s)
 * Container: following the rewrite of bound management in the 9.0 version, `childBounds` is now deprecated. If you need to access the Container bounds object, use the `getBounds()` methods as for any other renderable object.
-* Renderer : WebGL2 is now the default mode when using the WebGL renderer (use `preferWebGL1 = true` when calling [me.video.init](http://melonjs.github.io/melonJS/docs/me.video.html#.init) if you need to force WebGL1)
-* Entity: `me.CollectableEntity` and `me.LevelEntity` are now deprecated and replaced respectively by more generic [`me.Collectable`](https://melonjs.github.io/melonJS/docs/me.Collectable.html) and [`me.Trigger`](https://melonjs.github.io/melonJS/docs/me.Trigger.html) objects that do not extend me.Entity anymore
-* `me.video.getWrapper()` has been renamed to [`me.video.getParent()`](http://melonjs.github.io/melonJS/docs/me.video.html#.getParent)
+* Renderer : WebGL2 is now the default mode when using the WebGL renderer (use `preferWebGL1 = true` when calling [me.video.init](https://melonjs.github.io/melonJS/modules/video.html) if you need to force WebGL1)
+* Entity: `me.CollectableEntity` and `me.LevelEntity` are now deprecated and replaced respectively by more generic [`me.Collectable`](https://melonjs.github.io/melonJS/classes/Collectable.html) and [`me.Trigger`](https://melonjs.github.io/melonJS/classes/Trigger.html) objects that do not extend me.Entity anymore
+* `me.video.getWrapper()` has been renamed to [`me.video.getParent()`](https://melonjs.github.io/melonJS/modules/video.html)
 
 # 7.1.x to 8.0.x (Stable)
 
-* Physic : [`me.game.world`](http://melonjs.github.io/melonJS/docs/me.game.html#.world) is now a specific container (as opposed to a generic `me.Container` object) that will manage all related physic updates, and that contains properties and instances used by the physic simulation such as the global gravity setting or the quadtree used for broadphase.
-* Physic : gravity for physic bodies is now defined globally under [`me.game.world.gravity`](http://melonjs.github.io/melonJS/docs/me.World.html#.gravity), and can be scaled individually using [`me.Body.gravityScale`](http://melonjs.github.io/melonJS/docs/me.Body.html#.gravityScale). As a consequences `me.sys.gravity` is now deprecated and when set will automatically change the value of `me.game.world.gravity.y`. Similarly the `gravity` property of [`me.Body`](http://melonjs.github.io/melonJS/docs/me.Body.html) is replaced by [`me.Body.gravityScale`](http://melonjs.github.io/melonJS/docs/me.Body.html#.gravityScale) that allows specifying individually to which degree a specific body is affected by the world gravity.
+* Physic : [`me.game.world`](https://melonjs.github.io/melonJS/variables/game.html#world) is now a specific container (as opposed to a generic `me.Container` object) that will manage all related physic updates, and that contains properties and instances used by the physic simulation such as the global gravity setting or the quadtree used for broadphase.
+* Physic : gravity for physic bodies is now defined globally under [`me.game.world.gravity`](https://melonjs.github.io/melonJS/classes/World.html#gravity), and can be scaled individually using [`me.Body.gravityScale`](https://melonjs.github.io/melonJS/classes/Body.html#gravityscale). As a consequences `me.sys.gravity` is now deprecated and when set will automatically change the value of `me.game.world.gravity.y`. Similarly the `gravity` property of [`me.Body`](https://melonjs.github.io/melonJS/classes/Body.html) is replaced by [`me.Body.gravityScale`](https://melonjs.github.io/melonJS/classes/Body.html#gravityscale) that allows specifying individually to which degree a specific body is affected by the world gravity.
 
  before (now deprecated) :
  ````javascript
@@ -36,26 +36,26 @@ Legacy Version
  this.body.gravityScale = 0;
  ````
 
-* Physic : [`me.Body.addShapesFromJSON `](http://melonjs.github.io/melonJS/docs/me.Body.html#.addShapesFromJSON) has been renamed to [`me.Body.fromJSON `](http://melonjs.github.io/melonJS/docs/me.Body.html#.fromJSON)
+* Physic : [`me.Body.addShapesFromJSON `](https://melonjs.github.io/melonJS/classes/Body.html#addshapesfromjson) has been renamed to [`me.Body.fromJSON `](https://melonjs.github.io/melonJS/classes/Body.html#fromjson)
 
 * Input : melonJS will now automatically release any registered event on a renderable as soon as the object is destroy. This does not break any API nor throw any exception as calling this one twice or combined with `releasePointerEvent` will fail silently if an event is already released, but as events will automatically released and in order for object recycling and event registration to work properly, `registerPointerEvent` should not be called from the object constructor but from the `onResetEvent` method or similar.
 
 * Timer : all fps and related timing properties previously under `me.sys` have been moved to either me.timer or `me.game.world` :
-> * `me.sys.fps` -> [`me.timer.maxfps`](http://melonjs.github.io/melonJS/docs/me.timer.html#.maxfps), to specify the maximum display refresh rate
-> * `me.sys.updatesPerSecond` -> [`me.game.world.fps`](http://melonjs.github.io/melonJS/docs/me.World.html#.fps), that specify at which rate the game world is updated (can be lower or higher than the display refresh rate)
-> * `me.sys.interpolation` -> [`me.timer.interpolation`](http://melonjs.github.io/melonJS/docs/me.timer.html#.interpolation), to enable/disable frame interpolation
-* video : the `options.wrapper` element from the [video init parameters](http://melonjs.github.io/melonJS/docs/me.video.html#.init), that is used to indicate the DOM element where to hold the canvas in the HTML file, has been renamed to `options.parent`.
+> * `me.sys.fps` -> [`me.timer.maxfps`](https://melonjs.github.io/melonJS/variables/timer.html#maxfps), to specify the maximum display refresh rate
+> * `me.sys.updatesPerSecond` -> [`me.game.world.fps`](https://melonjs.github.io/melonJS/classes/World.html#fps), that specify at which rate the game world is updated (can be lower or higher than the display refresh rate)
+> * `me.sys.interpolation` -> [`me.timer.interpolation`](https://melonjs.github.io/melonJS/variables/timer.html#interpolation), to enable/disable frame interpolation
+* video : the `options.wrapper` element from the [video init parameters](https://melonjs.github.io/melonJS/modules/video.html), that is used to indicate the DOM element where to hold the canvas in the HTML file, has been renamed to `options.parent`.
 
 # 7.0.0 to 7.1.0 (Stable)
 
-* video : `me.video.updateDisplaySize()` and `me.Renderer.scaleCanvas()` are deprecated and replaced by [`me.video.scale()`](http://melonjs.github.io/melonJS/docs/me.video.html#.scale) as the two former methods were actually redundant and doing basically the same thing.
-* Renderable : `distanceToPoint()`, and `angleToPoint()` are now deprecated and have been merged respectively with the [`distanceTo()`](http://melonjs.github.io/melonJS/docs/me.Renderable.html#.distanceTo) and [`angleTo`](http://melonjs.github.io/melonJS/docs/me.Renderable.html#.angleTo) method.
+* video : `me.video.updateDisplaySize()` and `me.Renderer.scaleCanvas()` are deprecated and replaced by [`me.video.scale()`](https://melonjs.github.io/melonJS/modules/video.html) as the two former methods were actually redundant and doing basically the same thing.
+* Renderable : `distanceToPoint()`, and `angleToPoint()` are now deprecated and have been merged respectively with the [`distanceTo()`](https://melonjs.github.io/melonJS/classes/Renderable.html#distanceto) and [`angleTo`](https://melonjs.github.io/melonJS/classes/Renderable.html#angleto) method.
 
 # 6.4.0 to 7.0.0
 
 * CocoonJS : following the service shutdown (https://blog.cocoon.io/shutting-down-cocoon/) the support for CocoonJS has been removed from melonJS
 * Renderer : although not a API change, the renderer selection is now set to AUTO by default (Attempt WebGL first, with fallback to Canvas). The WebGL renderer is now stable since several releases, and offer multiple advantages over the Canvas one, including both higher performances and additional features (e.g. shader, color tinting, ...)
-* WebGL Shaders : the shader implementation has been rewritten to allow for a much more generic approach, and ease the use of custom shader with the [Compositor](http://melonjs.github.io/melonJS/docs/me.WebGLRenderer.Compositor.html). Custom shaders can now be created by extending or using the base [me.GLShader](http://melonjs.github.io/melonJS/docs/me.GLShader.html) object as follow :
+* WebGL Shaders : the shader implementation has been rewritten to allow for a much more generic approach, and ease the use of custom shader with the Compositor. Custom shaders can now be created by extending or using the base [me.GLShader](https://melonjs.github.io/melonJS/classes/GLShader.html) object as follow :
 ````javascript
 // create a basic shader
 var myShader = new me.GLShader(
@@ -94,10 +94,10 @@ var myShader = new me.GLShader(
 # 6.1.0 to 6.2.0
 
 ### State
-* `me.ScreenObject` is now deprecated and replaced by [`me.Stage`](http://melonjs.github.io/melonJS/docs/me.Stage.html) (`me.ScreenObject` still available as an alias for backward compatibility)
+* `me.ScreenObject` is now deprecated and replaced by [`me.Stage`](https://melonjs.github.io/melonJS/classes/Stage.html) (`me.ScreenObject` still available as an alias for backward compatibility)
 
 ### Renderable
-* `me.Font` and `me.BitmapFont` are now deprecated and replaced by `me.Text` and `me.BitmapText` (former objects are still available to guarantee backward compatibility). The new [`me.Text`](http://melonjs.github.io/melonJS/docs/me.Text.html) and [`me.BitmapText`](http://melonjs.github.io/melonJS/docs/me.BitmapText.html) objects are now much more generic, can be added directly to a container, and their corresponding bounding boxes are now properly computed. Additionally it allows melonJS to add support for the Text Object Feature introduced recently in Tiled.
+* `me.Font` and `me.BitmapFont` are now deprecated and replaced by `me.Text` and `me.BitmapText` (former objects are still available to guarantee backward compatibility). The new [`me.Text`](https://melonjs.github.io/melonJS/classes/Text.html) and [`me.BitmapText`](https://melonjs.github.io/melonJS/classes/BitmapText.html) objects are now much more generic, can be added directly to a container, and their corresponding bounding boxes are now properly computed. Additionally it allows melonJS to add support for the Text Object Feature introduced recently in Tiled.
 
 # 6.0.0 to 6.1.0
 
@@ -147,10 +147,10 @@ no breaking API changes
 # 5.0.x to 5.1.0 (Stable)
 
 ### Bootstrap
-* `window.onReady` has been deprecated, in favor of [`me.device.onReady`](http://melonjs.github.io/melonJS/docs/me.device.html#onReady). This is to ensure that melonJS is contained as much as possible under the `me` namespace.
+* `window.onReady` has been deprecated, in favor of [`me.device.onReady`](https://melonjs.github.io/melonJS/functions/device.onReady.html). This is to ensure that melonJS is contained as much as possible under the `me` namespace.
 
 ### Renderable
-* [`isKinematic`](http://melonjs.github.io/melonJS/docs/me.Renderable.html#isKinematic) is now true by default except for `me.Entity`, `me.Container` and `me.GUI` objects. Which means that if you use `me.Renderable` as a base for a custom object responding to collision or pointer event, you will need to set it back to false within the constructor.
+* [`isKinematic`](https://melonjs.github.io/melonJS/classes/Renderable.html#iskinematic) is now true by default except for `me.Entity`, `me.Container` and `me.GUI` objects. Which means that if you use `me.Renderable` as a base for a custom object responding to collision or pointer event, you will need to set it back to false within the constructor.
 
 # 4.x.x to 5.0.x (Stable)
 
@@ -159,7 +159,7 @@ no breaking API changes
 
 ### Input
 * remove a set of deprecated items : argument type for `me.input.bindGamepad()`, `mousewheel` event, and `MS` prefixed Pointer Event
-* melonJS will now provide a [me.Pointer](http://melonjs.github.io/melonJS/docs/me.Pointer.html) object to callback (when registering on pointer event), instead of providing the corresponding Event Object. Implementation is still backward compatible as most of the useful standard properties are provided directly through me.Pointer
+* melonJS will now provide a [me.Pointer](https://melonjs.github.io/melonJS/classes/Pointer.html) object to callback (when registering on pointer event), instead of providing the corresponding Event Object. Implementation is still backward compatible as most of the useful standard properties are provided directly through me.Pointer
 
 # 3.x.x to 4.0.x (Stable)
 
@@ -203,7 +203,7 @@ if (me.game.HASH.debug === true) {
 ````
 
 ### Input
-* The [`bindGamepad`](http://melonjs.github.io/melonJS/docs/me.input.html#bindGamepad) function has been improved to allow binding of axes. Note that the function is still backward compatible with the 3.0.x API and will still accept the old parameter definition (it is recommended to follow the new parameter signature, as the deprecated one will be removed in future versions)
+* The [`bindGamepad`](https://melonjs.github.io/melonJS/functions/input.bindGamepad.html) function has been improved to allow binding of axes. Note that the function is still backward compatible with the 3.0.x API and will still accept the old parameter definition (it is recommended to follow the new parameter signature, as the deprecated one will be removed in future versions)
 
 before (now deprecated) :
 ````javascript
@@ -222,7 +222,7 @@ me.input.bindGamepad(
 ````
 
 ### Preloader
-* the [`me.loader.preloader`](http://melonjs.github.io/melonJS/docs/me.loader.html#preload) function now takes two additional (and optional) parameters that allow to directly specify the unload callback and if you want to switch to the built-in loading screen/state (default being yes). Note that the shorter form below is the supported one: `me.loader.onload` was deprecated in 18.2.0 and removed in 20.3 — being a module binding it could never be assigned from outside anyway. Pass the callback to `preload()`, or subscribe to `me.event.LOADER_COMPLETE`
+* the [`me.loader.preloader`](https://melonjs.github.io/melonJS/functions/loader.preload.html) function now takes two additional (and optional) parameters that allow to directly specify the unload callback and if you want to switch to the built-in loading screen/state (default being yes). Note that the shorter form below is the supported one: `me.loader.onload` was deprecated in 18.2.0 and removed in 20.3 — being a module binding it could never be assigned from outside anyway. Pass the callback to `preload()`, or subscribe to `me.event.LOADER_COMPLETE`
 
 before :
 ````javascript

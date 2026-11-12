@@ -1,4 +1,4 @@
-To enable interaction between a renderable and the physics world, a [Body](https://melonjs.github.io/melonJS/docs/melonjs/Body.html) can be added to any [Renderable](https://melonjs.github.io/melonJS/docs/melonjs/Renderable.html):
+To enable interaction between a renderable and the physics world, a [Body](https://melonjs.github.io/melonJS/classes/Body.html) can be added to any [Renderable](https://melonjs.github.io/melonJS/classes/Renderable.html):
 
 ```javascript
 import { Body, Rect, Renderable } from "melonjs";

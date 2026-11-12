@@ -24,7 +24,7 @@ Add the font files to your resources list:
 
 ## Using Your Bitmap Font
 
-Create a [BitmapText](https://melonjs.github.io/melonJS/docs/melonjs/BitmapText.html) instance:
+Create a [BitmapText](https://melonjs.github.io/melonJS/classes/BitmapText.html) instance:
 
 ```javascript
 import { BitmapText } from "melonjs";
@@ -41,7 +41,7 @@ Add it to the game world:
 app.world.addChild(myFont);
 ```
 
-For more details on alignment, size, and other options, see the [BitmapText documentation](https://melonjs.github.io/melonJS/docs/melonjs/BitmapText.html).
+For more details on alignment, size, and other options, see the [BitmapText documentation](https://melonjs.github.io/melonJS/classes/BitmapText.html).
 
 ## Available Tools and Resources
 

@@ -289,7 +289,15 @@ class MyGraphics extends Renderable {
 
 ## 3D Mesh Rendering
 
-melonJS supports rendering textured 3D triangle meshes on all three renderers — WebGPU, WebGL and Canvas. Meshes can be loaded from Wavefront OBJ files or created from raw geometry data.
+melonJS renders textured 3D triangle meshes, loaded from Wavefront OBJ files or created from raw geometry data. Meshes are built for the GPU backends, **WebGPU and WebGL 2**: hardware depth testing, lighting, the full material set and `Camera3d`. The Canvas renderer still draws a mesh under a 2D camera, as a **last-resort fallback** for a device with no GPU backend, not as a target (see [Canvas](#renderer-drawmesh-api) below).
+
+```javascript
+await app.init();
+if (!app.renderer.supportsDepthBuffer) {
+    // the Canvas fallback: 2D-camera meshes still draw, CPU-projected and
+    // unlit; a Camera3d scene cannot, so tell the player instead
+}
+```
 
 ### Live Example
 
@@ -390,55 +398,76 @@ The low-level `drawMesh(mesh, modelMatrix?)` method is available on every render
 
 **GPU backends (WebGL / WebGPU)**: Hardware depth buffer for correct Z-ordering, GPU backface culling, and batched indexed drawing. Large CPU-projected meshes are automatically chunked to fit buffer limits; retained meshes draw whole in one call. `Mesh.draw` picks the right form automatically — see [Working in 3D → Retained rendering](Working-in-3D#retained-rendering--geometry-uploads-once).
 
-**Canvas**: Uses painter's algorithm (back-to-front triangle sorting), per-triangle affine texture mapping with clip paths, and winding-order backface culling. Best suited for convex shapes; concave/self-overlapping geometry may have depth artifacts.
+**Canvas** (a last-resort fallback, 2D camera only): uses the painter's algorithm (back-to-front triangle sorting), per-triangle affine texture mapping with clip paths, and winding-order backface culling. The texture is multiplied by each triangle's MTL color, and a triangle whose UVs collapse to a line (a palette model, such as the Kenney kits) is filled with the texels along that line, as the GPU interpolates them (both since 20.14). Best suited for convex shapes; concave or self-overlapping geometry may show slivers of the wrong triangle, large faces are mapped without perspective correction, and the cost grows with the triangle count. Canvas has no lighting, per-material textures, texture wrap, `textureFilter`, `alphaCutoff` or `emissive`.
 
 ### OBJ Format Support
 
 The OBJ parser supports:
 - `v` — vertex positions (x, y, z)
 - `vt` — texture coordinates (u, v)
-- `f` — faces in `v`, `v/vt`, or `v/vt/vn` format
+- `f` — faces in `v`, `v/vt`, `v//vn` or `v/vt/vn` format
 - Quad and n-gon triangulation (fan from first vertex)
 - Automatic CW → CCW winding correction via signed volume test
 
-Normals (`vn`) are parsed and used by the lighting path (`mesh.lit` + `Light3d`); when absent they are synthesized per face. The `mtllib` reference is extracted and stored with the parsed data.
+Normals (`vn`) are parsed and used by the lighting path (`mesh.lit` + `Light3d`); when absent they are generated smooth (angle-weighted per position, ignoring `s` groups), so author `vn` for hard edges. The `mtllib` reference is extracted and stored with the parsed data.
 
 ### MTL Material Support
 
 melonJS supports Wavefront MTL material files for automatic texture and color assignment:
 
 ```javascript
-// preload OBJ + MTL + texture
+import { loader, Mesh } from "melonjs";
+
+// preload the OBJ and its MTL: the MTL's map_Kd textures load with it,
+// resolved next to the .mtl file
 loader.preload([
     { name: "fox", type: "obj", src: "models/fox.obj" },
     { name: "fox", type: "mtl", src: "models/fox.mtl" },
-    { name: "colormap", type: "image", src: "models/colormap.png" },
 ], () => {
-    // texture, tint, and opacity auto-resolved from the MTL file
-    const mesh = new me.Mesh(400, 300, {
+    // texture(s), colors and opacity come from the MTL
+    const mesh = new Mesh(400, 300, {
         model: "fox",
         material: "fox",
-        texture: "colormap",
         width: 200,
         height: 200,
     });
+    app.world.addChild(mesh);
+});
+```
+
+Passing `texture:` as well overrides the material: that one texture is drawn over the whole model, and per-material textures are turned off.
+
+```javascript
+// one texture for the whole model, whatever the MTL says
+const winterFox = new Mesh(400, 300, {
+    model: "fox",
+    material: "fox",
+    texture: "fox-winter",
+    width: 200,
+    height: 200,
 });
 ```
 
 **Supported MTL properties:**
 - `newmtl` — material name
-- `Kd` — diffuse color (baked as a per-vertex tint, per `usemtl` group)
+- `Kd` — diffuse color: the mesh tint on a single-material model, baked per vertex on a multi-material one
+- `d` / `Tr` — opacity / transparency (fades through the transparent pass on the GPU backends under `Camera3d`)
+- `map_Kd` — diffuse texture, resolved relative to the MTL file and loaded with it. **Each material's own texture** is bound for its slice on the GPU backends, one draw per distinct texture
+- `map_bump` / `map_Bump` / `bump` / `norm` — tangent-space **normal map**, per material (lit meshes under `Camera3d`, GPU backends)
+- `Ks` + `Ns` — **specular** color and exponent (Blinn-Phong); `Ns 0` means no highlight
+- `Pr` / `Pm` — PBR roughness / metalness, approximated as specular when there is no `Ks`/`Ns`
 - `Ke` — emissive color (applied as `Mesh.emissive` — self-illumination)
-- `d` / `Tr` — opacity / transparency
-- `map_Kd` — diffuse texture path (auto-resolved relative to MTL file)
-- **Multiple materials per mesh** (`usemtl` groups) — each group's `Kd` is baked into a per-vertex color buffer, so multi-material models cost no extra draw calls (see the [Multi-Material Mesh example](https://melonjs.github.io/melonJS/examples/#/multi-material-mesh))
+- `map_d` — alpha map, per-texel opacity combined with an `alphaCutoff` you set
+- `Ka` and `illum` — read onto the material, not used for shading; `Ni` is accepted and ignored
+- Map options (`-bm`, `-s`, …) are skipped; the file name is what follows them
+- **Multiple materials per mesh** (`usemtl` groups) — each group's `Kd` is baked into a per-vertex color buffer, and the draw splits only where the texture changes (see the [Multi-Material Mesh example](https://melonjs.github.io/melonJS/examples/#/multi-material-mesh))
+
+`Ke`, `Ks`/`Ns`, `Pr`/`Pm` and `map_d` are read for single-material models only.
 
 **Limitations:**
-- Only one texture per **mesh** (`map_Kd`) is supported — per-group colors, not per-group textures
-- Specular maps (`map_Ks`), normal maps (`map_bump`), and other texture maps are not supported
-- `Ka` (ambient), `Ns` (specular exponent), and `illum` (illumination model) are parsed but ignored
+- The Canvas fallback draws one texture over the whole model (the first `map_Kd`), with no lighting, normal map, specular or alpha map
+- Unsupported, with a console warning for each line the parser meets: `map_Ka`, `map_Ke`, `map_Ks`, `map_Ns`, `map_refl` / `refl`, `disp`, `map_Pr`, `map_Pm`; any other unknown keyword warns too
 
-Unsupported properties produce console warnings when encountered.
 
 ### Live Examples
 

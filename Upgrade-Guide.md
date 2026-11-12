@@ -108,19 +108,19 @@ no breaking API changes
 # 12.0.x to 13.0.x (Stable)
 * device: as part of `device` refactoring to a proper ES6 syntax, the previous `device.isFullScreen` property has been changed into a `device.isFullScreen()` function
 * device: deprecated function `device.turnOnPointerLock` and `device.turnOffPointerLock` since version 10.3 have been removed; please use `input.requestPointerLock()` or `input.exitPointerLock()` 
-* Physic: when applying a [force](http://melonjs.github.io/melonJS/docs/melonjs/Body.html#force), melonJS will now automatically reset the remaining force to 0 at the end of the update loop.
+* Physic: when applying a [force](https://melonjs.github.io/melonJS/classes/Body.html#force), melonJS will now automatically reset the remaining force to 0 at the end of the update loop.
 
 # 11.0.x to 12.0.x (Stable)
 * Core: `utils.string` helper trim functions have been removed in favour to their native es10 equivalent (`String.trimLeft` and `String.trimRight`)
 
 # 10.12.x to 11.0.x (Stable)
-* Renderable: the [Light2d](http://melonjs.github.io/melonJS/docs/melonjs/Light2d.html) constructor now takes an additional parameter (`x, y, radiusX, [radiusY], [color], [intensity])` allowing to create elliptical shaped lights
+* Renderable: the [Light2d](https://melonjs.github.io/melonJS/classes/Light2d.html) constructor now takes an additional parameter (`x, y, radiusX, [radiusY], [color], [intensity])` allowing to create elliptical shaped lights
 
 # 10.5.x to 10.12.x (Stable)
 no breaking API changes
 
 # 10.4.x to 10.5.x (Stable)
-* Renderable: `DraggableEntity` and `DroptargetEntity` have been renamed to [`Draggable`](http://melonjs.github.io/melonJS/docs/melonjs/Draggable.html) and [`DropTarget`](http://melonjs.github.io/melonJS/docs/melonjs/DropTarget.html)
+* Renderable: `DraggableEntity` and `DroptargetEntity` have been renamed to [`Draggable`](https://melonjs.github.io/melonJS/classes/Draggable.html) and [`DropTarget`](https://melonjs.github.io/melonJS/classes/DropTarget.html)
 
 # 10.3.x to 10.4.x (Stable)
 * Renderer: the `video.renderer.Texture` class is now directly available as `TextureAtlas` 

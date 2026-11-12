@@ -1,8 +1,8 @@
-melonJS manages the game loop for you, giving you update and draw calls to work with. The entry point is the [Application](https://melonjs.github.io/melonJS/docs/melonjs/Application.html) class, which initializes the renderer, creates the game world and viewport, and starts the game loop.
+melonJS manages the game loop for you, giving you update and draw calls to work with. The entry point is the [Application](https://melonjs.github.io/melonJS/classes/Application.html) class, which initializes the renderer, creates the game world and viewport, and starts the game loop.
 
 ## States
 
-melonJS provides named states to manage different views (menu, gameplay, game over, etc.), used in conjunction with [Stage](https://melonjs.github.io/melonJS/docs/melonjs/Stage.html):
+melonJS provides named states to manage different views (menu, gameplay, game over, etc.), used in conjunction with [Stage](https://melonjs.github.io/melonJS/classes/Stage.html):
 
 | name | index |
 |------|-------|
@@ -46,7 +46,7 @@ There is near-complete [Tiled Map Editor](https://www.mapeditor.org) integration
 
 ## The Game Loop
 
-When you create an `Application`, it sets up the viewport, the world container (an instance of [`World`](https://melonjs.github.io/melonJS/docs/melonjs/World.html)), and the game loop.
+When you create an `Application`, it sets up the viewport, the world container (an instance of [`World`](https://melonjs.github.io/melonJS/classes/World.html)), and the game loop.
 
 ```javascript
 import { Application } from "melonjs";
@@ -65,7 +65,7 @@ The game loop uses `requestAnimationFrame` to run at up to 60fps. Each frame exe
 
 ### Update Phase
 
-The update function is called on `app.world`, which is a [`Container`](https://melonjs.github.io/melonJS/docs/melonjs/Container.html). The container loops through each child, calling their `update(dt)` method. If a child is another container, it recursively updates its children.
+The update function is called on `app.world`, which is a [`Container`](https://melonjs.github.io/melonJS/classes/Container.html). The container loops through each child, calling their `update(dt)` method. If a child is another container, it recursively updates its children.
 
 Before updating a child, the container checks:
 

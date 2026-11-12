@@ -41,7 +41,7 @@ View the scene under a [`Camera3d`](Working-in-3D#the-camera) for a coherent per
 
 For camera framing or custom instantiation, `loader.getGLTF(name)` returns the parsed descriptor `{ nodes, cameras, lights, bounds, graph, animations }` (or `null` if the asset failed to load) without touching the world:
 
-- **`nodes`** — one entry per mesh node: world transform (`world`, column-major 4×4), geometry (`vertices` / `normals` / `uvs` / `indices` / `vertexCount`), decoded baseColor `image`, `baseColorFactor`, optional per-vertex `colors`, sampler-derived `textureRepeat` / `textureFilter`, `alphaCutoff` (alphaMode MASK), `emissive`, `unlit` (KHR_materials_unlit), a `name`, and a `doubleSided` flag.
+- **`nodes`** — one entry per mesh node: world transform (`world`, column-major 4×4), geometry (`vertices` / `normals` / `uvs` / `indices` / `vertexCount`), decoded baseColor `image`, `baseColorFactor`, optional per-vertex `colors`, sampler-derived `textureRepeat` / `textureFilter`, `alphaCutoff` (alphaMode MASK), `emissive`, `specular` / `shininess` (approximated from the metallic/roughness factors), `unlit` (KHR_materials_unlit), a `name`, a `doubleSided` flag, and `instances` on a node using `EXT_mesh_gpu_instancing`.
 - **`cameras`** — parsed camera nodes (world matrix + perspective params).
 - **`lights`** — parsed `KHR_lights_punctual` lights (`type`, `color`, `intensity`, `range`, spot cone angles, world-space `direction`/`position`, `name`).
 - **`bounds`** — `{ min, max }` of the whole scene, handy for framing the camera before/after `level.load`.
@@ -65,23 +65,23 @@ All three work under [lighting](#lighting). Only the **RGB** of `baseColorFactor
 The loader also honors these material flags automatically — author them in Blender and they carry over on `level.load(...)`:
 
 - **`KHR_materials_unlit`** — the material bakes its own lighting and renders fullbright (not re-shaded), even in a lit scene. Avoids double-lighting for stylized / baked-lighting workflows.
-- **Alpha cutout** (`alphaMode: "MASK"`) — fragments below the material's `alphaCutoff` (default `0.5`) are discarded, for crisp foliage / fences / chain-link / decals. No blending or sorting. *Alpha **blending*** (`alphaMode: "BLEND"`) is not yet supported — those meshes render opaque.
+- **Alpha cutout** (`alphaMode: "MASK"`) — fragments below the material's `alphaCutoff` (default `0.5`) are discarded, for crisp foliage / fences / chain-link / decals. No blending or sorting. *Alpha **blending*** (`alphaMode: "BLEND"`) is not applied by the loader — those meshes load opaque; set `transparent: true` on them to blend (GPU backends, `Camera3d`).
 - **Emissive** (`emissiveFactor`, scaled by `KHR_materials_emissive_strength`) — a self-illumination color added on top, so neon / lava / screens glow regardless of scene lights.
 - **Texture filter** — the sampler's `magFilter` selects nearest (crisp pixel-art) vs linear (smooth) magnification.
 
-Each is also a plain [`Mesh`](https://melonjs.github.io/melonJS/docs/melonjs/Mesh.html) setting (`alphaCutoff`, `emissive`, `textureFilter`) you can set on a hand-built mesh — see **[Materials & textures](3D-Loading-and-Supported-Assets#materials--textures)** for the full table and a snippet.
+Each is also a plain [`Mesh`](https://melonjs.github.io/melonJS/classes/Mesh.html) setting (`alphaCutoff`, `emissive`, `textureFilter`) you can set on a hand-built mesh — see **[Materials & textures](3D-Loading-and-Supported-Assets#materials--textures)** for the full table and a snippet.
 
 ## Coordinate system (`rightHanded`)
 
-glTF is **Y-up, right-handed**; melonJS is **Y-down**. Pass `rightHanded: true` so the conversion is a **rotation** (negate Y *and* Z, determinant +1), which preserves orientation. Without it, the default Y-only flip is a **reflection** that mirrors the scene left ↔ right. Triangle winding is handled automatically either way.
+glTF is **Y-up, right-handed**; melonJS is **Y-down**. By default (`rightHanded: true`) the conversion is a **rotation** (negate Y *and* Z, determinant +1), which preserves orientation. `rightHanded: false` makes it a Y-only flip instead, a **reflection** that mirrors the scene left ↔ right. Triangle winding is handled automatically either way.
 
 ## Camera
 
-The glTF camera node is parsed into `scene.cameras` (world matrix + `yfov` / `aspect` / `near` / `far`). You can derive a `Camera3d` pose — position, orientation, and FOV — from it to reproduce the framing the author set up.
+The glTF camera node is parsed into `scene.cameras`: its `world` matrix plus the glTF camera itself (`type`, and `perspective.yfov` / `aspectRatio` / `znear` / `zfar`). You can derive a `Camera3d` pose — position, orientation, and FOV — from it to reproduce the framing the author set up.
 
 | Feature | Supported |
 |---|---|
-| Perspective camera data parsed (`scene.cameras`: world matrix + `yfov`/`aspect`/`near`/`far`) | ✅ |
+| Perspective camera data parsed (`scene.cameras`: `world` matrix + `perspective.yfov` / `aspectRatio` / `znear` / `zfar`) | ✅ |
 | Derive a `Camera3d` pose from the embedded camera | ✅ — you read `scene.cameras` and apply it |
 | Orthographic cameras | ❌ |
 | Auto-instantiation / auto-wiring to the active `Camera3d` | ❌ — you frame the camera yourself |
@@ -90,7 +90,7 @@ The glTF camera node is parsed into `scene.cameras` (world matrix + `yfov` / `as
 
 ## Lighting
 
-If the scene carries **`KHR_lights_punctual` directional lights** (e.g. a Blender *Sun*), `level.load(...)` adds them to the world automatically — so the meshes are lit by the same sun the artist set up, no code required. Lit meshes use half-Lambert diffuse + a soft ambient fill for a stylized look.
+If the scene carries **`KHR_lights_punctual` directional lights** (e.g. a Blender *Sun*), `level.load(...)` adds them to the world automatically — so the meshes are lit by the same sun the artist set up, no code required. Lit meshes use half-Lambert diffuse + a soft ambient fill for a stylized look, with a Blinn-Phong highlight approximated from each material's metallic/roughness factors.
 
 ```javascript
 level.load("level", { scale: 32 });   // authored Sun lights the scene
@@ -163,7 +163,8 @@ How it fits together:
 | Authored light names carried onto `Light3d` (`getChildByName("Sun")`) | ✅ since 20.0 |
 | Ground (blob) shadows, scene-wide via `castGroundShadow` | ✅ since 20.0 |
 | Real shadow mapping (objects shadowing each other) | ❌ |
-| Normal / PBR maps | ❌ |
+| Specular approximated from `metallicFactor` / `roughnessFactor` | ✅ |
+| Normal / PBR texture maps | ❌ |
 
 ### Ground shadows
 
@@ -225,4 +226,4 @@ This is **node/TRS animation** (rigid body parts, no vertex skinning): walking m
 | External `.bin` + image files referenced by relative `uri` (resolved against the asset) | ✅ |
 | Draco / Meshopt compression | ❌ |
 
-For what's supported in terms of geometry and materials once loaded, see **[Loading & supported 3D assets](3D-Loading-and-Supported-Assets#current-support--limitations)** (those limits apply to all 3D meshes, glTF included). Current glTF limits: no PBR maps and no real shadow mapping (ground shadows **are** supported — see below), alpha *cutout* (`alphaMode: "MASK"`) is supported but alpha *blending* (`"BLEND"`) is not, and no skeletal/skinned animation (node animation **is** supported). Directional, point and spot lights are all parsed **and** shaded since 20.0.
+For what's supported in terms of geometry and materials once loaded, see **[Loading & supported 3D assets](3D-Loading-and-Supported-Assets#current-support--limitations)** (those limits apply to all 3D meshes, glTF included). Current glTF limits: no PBR maps and no real shadow mapping (ground shadows **are** supported — see below), alpha *cutout* (`alphaMode: "MASK"`) is applied but alpha *blending* (`"BLEND"`) is not (set `transparent: true` yourself), and no skeletal/skinned animation (node animation **is** supported). Directional, point and spot lights are all parsed **and** shaded since 20.0.
