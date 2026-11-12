@@ -42,7 +42,7 @@ app.world.setAdapter(await PlanckAdapter.create({ gravity: { x: 0, y: 320 } }));
 ```
 
 - The old adapter loses every body, at any depth, and is destroyed (that frees Rapier's WebAssembly memory).
-- The new one builds every body again from its renderable's `bodyDef`, where the renderable stands. Velocities, forces, contacts and joints start again from rest. A body added with a direct `adapter.addBody()` call is not rebuilt, and a legacy `Body` without a `bodyDef` only works on the built-in adapter.
+- The new one builds every body again from its renderable's `bodyDef`, where the renderable stands and at the angle its body had (since 20.15; before, a turned body came back upright). The joints `world.addJoint()` made are built again too, after the bodies. Switching to an adapter without joints (built-in, matter) drops them and then throws, once the switch is complete: remove them first with `world.removeJoint()` (see [Joints](#joints-hinge-rope-weld-slider-planck-or-rapier)). Velocities, forces and contacts start again from rest. A body added with a direct `adapter.addBody()` call is not rebuilt, and a legacy `Body` without a `bodyDef` only works on the built-in adapter.
 - `world.physic` takes the new adapter's label (`"builtin"`, `"matter"`, `"planck"`, `"rapier"`), and the console prints `physics: <label>`.
 - Called during a physics step, from a collision handler for example, the swap happens once that step ends. Called twice in one step, the last adapter wins.
 - A body the new adapter cannot build (a `Box3d`, `Sphere` or `Point` moving to a 2D engine) does not stop the swap: the other bodies move, and `setAdapter()` throws once afterwards, naming the first refusal (a deferred swap reports it with `console.error`).
@@ -83,7 +83,7 @@ For optional features without a dedicated method, check the matching `capabiliti
 
 | Capability | builtin | matter | planck | Rapier |
 |---|---|---|---|---|
-| `constraints` | ✗ | ✓ (Matter.Constraint) | ✓ (planck joints) | ✓ (Rapier joints) |
+| `constraints` (`world.addJoint()`, 20.15+) | ✗ (`addJoint()` throws) | ✗ (`addJoint()` throws; matter's own `Matter.Constraint` through `adapter.matter`) | ✓ | ✓ |
 | `continuousCollisionDetection` | ✗ | ✗ (matter-js has none: raise `subSteps`; matter-adapter < 1.6.0 reported ✓) | ✓ (per-body `bullet` flag) | ✓ (per-body `enableCcd`) |
 | `sleepingBodies` | ✗ | ✓ | ✓ | ✓ |
 | `raycasts` | ✓ | ✓ | ✓ | ✓ |
@@ -111,7 +111,8 @@ These differences are **expected** and stem from each engine's design — they'r
 | Slope handling | Custom slope-hack pattern (`response.overlapV.y = abs(overlap)` to force upward push) | Geometric — slopes must be authored as proper ramps; alternatively snap-to-surface in `onCollisionActive` | Same as matter | Same as matter, or Rapier's character controller |
 | Continuous collision detection | ❌ — fast objects can tunnel | ❌ — matter-js has none: raise `subSteps` so a body moves less than its size per sub-step | ✅ per-body `bullet` flag (Box2D's native CCD) | ✅ per-body `enableCcd(true)` |
 | Sleeping bodies | ❌ | ✅ | ✅ | ✅ |
-| Constraints / joints | ❌ | ✅ via `Matter.Constraint` (reach via `adapter.matter`) | ✅ via planck's joint API (reach via `adapter.world.createJoint(...)`) | ✅ via Rapier's joints (reach via `adapter.world.createImpulseJoint(...)`) |
+| Joints through `world.addJoint()` (hinge, rope, weld, slider) | ❌ | ❌ | ✅ | ✅ |
+| Engine-specific joints and constraints | ❌ | ✅ `Matter.Constraint`, via `adapter.matter` | ✅ the rest of Box2D's joints, via `adapter.planck` | ✅ Rapier's spring and the rest, via `adapter.rapier` |
 | Default `collisionType` | `ENEMY_OBJECT` | `PLAYER_OBJECT` | `PLAYER_OBJECT` | `PLAYER_OBJECT` |
 | Pausing | a renderable with `updateWhenPaused` keeps moving | the whole simulation stops | the whole simulation stops | the whole simulation stops |
 | `isGrounded` | the last step's push-out from below, with `falling` / `jumping` clear. See [Quirks](./BuiltinAdapter-Quirks#11-isgrounded-reads-the-last-steps-push-out). | a touching contact that pushes the body up (walls do not count) | same as matter | same as matter |
@@ -298,65 +299,109 @@ onCollisionStart(_response, other) {
 
 `response.normal` and `response.depth` are portable too, if you want the contact's direction or how deep it is. Only `response.pair` is engine-native: a handler that reads it is tied to that engine (branch on `app.world.physic` if you must).
 
-### Spring / hinge between two bodies (Matter, Planck or Rapier)
+### Joints: hinge, rope, weld, slider (Planck or Rapier)
 
-matter, planck and Rapier expose `capabilities.constraints: true`. Reach the engine through the adapter's escape hatch — no need to add the underlying physics library as a direct dependency.
+Since melonJS 20.15, `app.world.addJoint()` joins two bodies the same way on the planck and Rapier adapters (`capabilities.constraints` is `true`), each building its engine's own joint. On the built-in and matter adapters it throws, naming the adapter: code meant to run on any adapter checks the flag first.
+
+```ts
+if (app.world.adapter.capabilities.constraints) {
+    app.world.addJoint({ type: "rope", a: hook, b: lantern });
+} else {
+    // the built-in or matter adapter: hang the lantern some other way
+}
+```
+
+```ts
+// a door hinged at its top-left corner, opening up to 90 degrees
+// (both renderables have a bodyDef and are already in the world)
+const hinge = app.world.addJoint({
+    type: "hinge",
+    a: frame,
+    b: door,
+    anchorB: { x: 0, y: 0 },              // pixels, in the door's own space
+    limits: { min: 0, max: Math.PI / 2 }, // b's angle minus a's
+});
+
+// a ball that swings on a rope, which can go slack
+app.world.addJoint({ type: "rope", a: hook, b: ball, maxLength: 120 });
+
+// a plank glued to a wall, that breaks off later
+const glue = app.world.addJoint({ type: "weld", a: wall, b: plank });
+app.world.removeJoint(glue);
+
+// a lift that only moves up and down, at most 200 px above where it starts
+app.world.addJoint({ type: "slider", a: shaft, b: cabin, axis: { x: 0, y: 1 }, limits: { min: -200, max: 0 } });
+```
+
+- Anchors are in pixels, in each renderable's own space (its `bodyDef` shapes' space). `anchorB` defaults to the centre of `b`'s body, and `anchorA` to the point of `a` under it, so a joint made without anchors holds the bodies where they stand; a rope joins the two centres.
+- The world keeps the joint: it is removed when either body leaves the world, and built again by `world.setAdapter()` and by `updateShape()`.
+- Moving to an adapter without joints, remove them first, or `setAdapter()` throws once the switch is complete (`dropped N joints: the matter adapter has none`):
+
+  ```ts
+  for (const joint of bridgeJoints) {
+      app.world.removeJoint(joint);
+  }
+  app.world.setAdapter(await MatterAdapter.create());
+  ```
+- `addJoint()` also throws, on planck and Rapier, for a renderable with no body in the world (add it with `addChild()` first) and for an unknown `type`.
+- A rope that collides is a chain of small bodies hinged end to end, with a rope joint from the first to the last so the chain cannot stretch: see the [Ropes & Joints example](https://melonjs.github.io/melonJS/examples/#/ropes-and-joints).
+- On planck, a joint made or removed in a collision handler takes effect when the step ends. On Rapier, limits are soft: a fast body passes one by a few pixels for a frame.
+
+### Springs and engine-specific constraints (Matter, Planck or Rapier)
+
+What `addJoint()` does not wrap is each engine's own API, reached through the adapter — no need to add the physics library as a direct dependency. The world does not keep these: they are not carried across `setAdapter()`, nor removed with their bodies.
 
 **Matter** — `Matter.Constraint`:
 
 ```ts
 const adapter = app.world.adapter as MatterAdapter;
-if (adapter.capabilities.constraints) {
-    const spring = adapter.matter.Constraint.create({
-        bodyA: anchor.body,
-        bodyB: player.body,
-        stiffness: 0.04,    // 0 = floppy rope, 1 = rigid rod
-        length: 80,
-    });
-    adapter.matter.Composite.add(adapter.engine.world, spring);
-}
+const spring = adapter.matter.Constraint.create({
+    bodyA: anchor.body as MatterAdapter.Body,
+    bodyB: player.body as MatterAdapter.Body,
+    stiffness: 0.04,    // 0 = floppy rope, 1 = rigid rod
+    length: 80,
+});
+adapter.matter.Composite.add(adapter.engine.world, spring);
 ```
 
 Use `stiffness: 1` for a rigid hinge, low `stiffness` (~0.01–0.05) for spring-like behaviour.
 
-**Planck** — Box2D joints (faithful 2.3.0 surface):
+**Planck** — the rest of Box2D's joints, here a spring:
 
 ```ts
-import { DistanceJoint, RevoluteJoint } from "planck";
-
 const adapter = app.world.adapter as PlanckAdapter;
-if (adapter.capabilities.constraints) {
-    // Distance joint = spring; tune frequencyHz + dampingRatio.
-    const spring = adapter.world.createJoint(new DistanceJoint({
-        bodyA: anchor.body,
-        bodyB: player.body,
-        length: adapter.px2m(80),
-        frequencyHz: 4,
+const anchorBody = anchor.body as PlanckAdapter.Body;
+const playerBody = player.body as PlanckAdapter.Body;
+const spring = adapter.world.createJoint(new adapter.planck.DistanceJoint(
+    {
+        length: 80 / adapter.pixelsPerMeter,  // planck wants meters
+        frequencyHz: 4,                       // 0 = rigid, higher = stiffer
         dampingRatio: 0.5,
-    }));
-
-    // Revolute joint = hinge / pivot:
-    // const hinge = adapter.world.createJoint(new RevoluteJoint({ ... }));
-}
+    },
+    anchorBody,
+    playerBody,
+    anchorBody.getPosition(),             // world points, in meters
+    playerBody.getPosition(),
+));
 ```
 
-**Rapier** — Rapier's joints, through `adapter.rapier` and `adapter.world`:
+**Rapier** — a spring, through `adapter.rapier` and `adapter.world`:
 
 ```ts
 const adapter = app.world.adapter as RapierAdapter;
 const { rapier, world } = adapter;
 
-// a hinge between two bodies, at their centres (in meters, body-local)
-const params = rapier.JointData.revolute({ x: 0, y: 0 }, { x: 0, y: 0 });
-world.createImpulseJoint(
+// rest length 2.5 m, stiffness 50, damping 1, at the bodies' centres (meters, body-local)
+const params = rapier.JointData.spring(2.5, 50, 1, { x: 0, y: 0 }, { x: 0, y: 0 });
+const spring = world.createImpulseJoint(
     params,
-    door.body as RapierAdapter.Body,
-    frame.body as RapierAdapter.Body,
+    anchor.body as RapierAdapter.Body,
+    player.body as RapierAdapter.Body,
     true,
 );
 ```
 
-Rapier's other joint types are `JointData.fixed`, `spring`, `rope` and `prismatic`. Its objects live in WebAssembly memory: free a joint you created with `world.removeImpulseJoint()`.
+Rapier's objects live in WebAssembly memory: free a joint you created this way with `world.removeImpulseJoint()`.
 
 Each adapter's constraint solver runs inside its own `step()` — no extra integration code is needed in your update loop.
 
