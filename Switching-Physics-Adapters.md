@@ -334,7 +334,7 @@ app.world.addJoint({ type: "slider", a: shaft, b: cabin, axis: { x: 0, y: 1 }, l
 ```
 
 - Anchors are in pixels, in each renderable's own space (its `bodyDef` shapes' space). `anchorB` defaults to the centre of `b`'s body, and `anchorA` to the point of `a` under it, so a joint made without anchors holds the bodies where they stand; a rope joins the two centres.
-- The world keeps the joint: it is removed when either body leaves the world, and built again by `world.setAdapter()` and by `updateShape()`.
+- The world keeps the joint: it is removed when either body leaves the world (moving it to another container of the same world, for its draw order, is not leaving), and built again by `world.setAdapter()` and by `updateShape()`.
 - Moving to an adapter without joints, remove them first, or `setAdapter()` throws once the switch is complete (`dropped N joints: the matter adapter has none`):
 
   ```ts
