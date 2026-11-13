@@ -2,7 +2,7 @@
 
 [nx.js](https://github.com/TooTallNate/nx.js) runs JavaScript homebrew on the Nintendo Switch. It implements the web APIs a game uses (Canvas 2D, WebGL 2, `fetch`, `createImageBitmap`, Web Audio, gamepads, touch) but has no web page around them: no `document`, no HTML elements, no CSS.
 
-melonJS runs there from **melonJS 20.14**. Support is **experimental**: it is tested against a simulation of nx.js built from its source, not yet on Switch hardware. See [Platforms](Platforms) for the other platforms.
+melonJS runs there from **melonJS 20.14**. Support is **experimental**.
 
 ## Starting the game
 
