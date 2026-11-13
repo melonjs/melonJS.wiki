@@ -2,7 +2,7 @@
 
 [WeChat Mini Games](https://developers.weixin.qq.com/minigame/dev/guide/?lang=en) (小游戏) are games played inside the WeChat app. They don't run in a browser: WeChat gives the game a canvas and its own `wx` API, and an adapter adds the browser objects a game expects.
 
-This guide covers **melonJS 20.15 or later**, the first version that runs on WeChat's adapter without changes. See [Platforms](Platforms) for the other platforms.
+This guide covers **melonJS 20.15 or later**: it fixes a regression that stopped recent versions running on WeChat (see [Known issues](#known-issues)). See [Platforms](Platforms) for the other platforms.
 
 > **Status**: this page was checked against WeChat's documentation, its API typings and the adapter's source, and melonJS was run against that adapter in a simulation of WeChat's runtime. It hasn't been run in WeChat itself yet: if you ship a game there, please tell us how it went.
 
