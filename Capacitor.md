@@ -44,7 +44,7 @@ Re-run `npm run build && npx cap copy` after every code change to update the nat
 
 ### Done
 
-That's it functionally. The game runs in the WebView. `pauseOnVisibility` (on by default in melonJS) already pauses the engine when the OS sends the app to background, because Capacitor's WebView fires `document.visibilitychange`.
+That's it functionally. The game runs in the WebView, and melonJS already pauses it when the app goes to the background: Capacitor's WebView fires `visibilitychange`, and the application's `pauseOnBlur` flag (on by default) pauses the game, pauses its music and mutes its sound effects. `resumeOnFocus` (also on by default) brings it all back when the app returns.
 
 ## 2. `@melonjs/capacitor-plugin`
 
@@ -171,7 +171,7 @@ await cap.teardown();
 
 - **iOS only** — back-button forwarding is a no-op on iOS (no hardware back). The lifecycle adapter still works.
 - **`@capacitor/app` versions** — the plugin tracks Capacitor 6.x and later. Older majors used different `App.addListener` return shapes; if you're locked to Capacitor 5 or below, pin the plugin to a matching version (none yet — file an issue if you need backports).
-- **Audio interruptions** — Capacitor's `appStateChange` fires for incoming calls, control-center pulldowns, etc. With `pauseAudio: true` the plugin pauses Howler-backed audio cleanly during these.
+- **Audio interruptions** — Capacitor's `appStateChange` fires for incoming calls, control-center pulldowns, etc. With `pauseAudio: true` the plugin also pauses the music track during these (`state.pause(true)`).
 - **Splash screen timing** — call `hideSplash` after your first stage's `onResetEvent` (or once your loader completes) so the user never sees a black canvas. Capacitor will hide the splash automatically after a timeout, but explicit dismissal is smoother.
 
 ## See also
@@ -179,3 +179,4 @@ await cap.teardown();
 - [`@melonjs/capacitor-plugin` package README](https://github.com/melonjs/melonJS/tree/master/packages/capacitor-plugin)
 - [Capacitor docs](https://capacitorjs.com/docs)
 - [`@capacitor/app` API](https://capacitorjs.com/docs/apis/app)
+- [Platforms](Platforms): the other platforms melonJS runs on

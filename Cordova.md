@@ -67,21 +67,25 @@ document.addEventListener("deviceready", () => {
     // safe to start the game now
 }, false);
 
-document.addEventListener("pause", () => {
-    state.pause(true);   // also pause audio
-}, false);
-
-document.addEventListener("resume", () => {
-    state.resume(true);
-}, false);
-
 document.addEventListener("backbutton", (evt) => {
     evt.preventDefault();
-    state.change(state.MENU);   // or app.exitApp() to quit
+    state.change(state.MENU);   // or navigator.app.exitApp() to quit
 }, false);
 ```
 
-melonJS's built-in `pauseOnVisibility` (default `true`) already handles background/foreground via `document.visibilitychange`, so the explicit `pause` / `resume` listeners are only needed if you also want to pause audio explicitly.
+You don't need to handle `pause` and `resume` yourself. melonJS already pauses the game when the app goes to the background: the WebView fires `visibilitychange`, and the application's `pauseOnBlur` flag (on by default) pauses the game, pauses its music and mutes its sound effects. `resumeOnFocus` (also on by default) brings it all back.
+
+If a WebView doesn't fire `visibilitychange` reliably, make Cordova's own events the ones melonJS follows (melonJS 20.15 and later):
+
+```js
+import { device, event } from "melonjs";
+
+device.setFocusEvents(false);   // the page's focus and visibility no longer count
+document.addEventListener("pause", () => event.emit(event.BLUR), false);
+document.addEventListener("resume", () => event.emit(event.FOCUS), false);
+```
+
+The same flags then decide what happens. Calling `state.pause()` and `state.resume()` from these events instead would fight the engine's own pause: the game could resume while a pause menu is still open.
 
 ## Notes
 
@@ -95,3 +99,4 @@ melonJS's built-in `pauseOnVisibility` (default `true`) already handles backgrou
 - [Apache Cordova docs](https://cordova.apache.org/docs/en/latest/)
 - [Cordova plugin registry](https://cordova.apache.org/plugins/)
 - [Capacitor](Capacitor) — modern alternative with a dedicated `@melonjs/capacitor-plugin`
+- [Platforms](Platforms): the other platforms melonJS runs on

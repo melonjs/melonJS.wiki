@@ -76,12 +76,16 @@ npm run dev
 
 ---
 
-### Platform Deployment
+### Platforms
 
-* [Capacitor (iOS & Android)](Capacitor)
-* [Cordova (iOS & Android)](Cordova)
-* [Facebook Instant Games](Facebook-Instant-Games)
-* [WeChat Mini Games](WeChat-Mini-Games)
+* [Platforms](Platforms) — where melonJS runs, and how a game hands pausing, saving and sound to the platform
+* [YouTube Playables](YouTube-Playables) — games inside the YouTube app and website
+* [Facebook Instant Games](Facebook-Instant-Games) — games inside Facebook, and from Messenger
+* [WeChat Mini Games](WeChat-Mini-Games) — games inside WeChat
+* [Capacitor (iOS & Android)](Capacitor) — native apps
+* [Cordova (iOS & Android)](Cordova) — native apps, the older way
+* [Nintendo Switch (nx.js)](Nintendo-Switch) — Switch homebrew, experimental
+* [Web Workers](Web-Workers) — drawing from a worker thread, experimental
 
 ---
 

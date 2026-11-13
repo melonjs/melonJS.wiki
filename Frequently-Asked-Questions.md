@@ -78,9 +78,13 @@ app.world.addChild(new Text(400, 300, {
   * [Cordova](Cordova) — Apache's original WebView-wrapper; still maintained but in low-maintenance mode (use Capacitor for new projects).
   * [Progressive Web App (PWA)](https://web.dev/progressive-web-apps/) — add a manifest and service worker to make your game installable from the browser.
 
-**Web:**
+**Game platforms:**
+  * [YouTube Playables](YouTube-Playables) — games played inside the YouTube app and website.
   * [Facebook Instant Games](Facebook-Instant-Games) — deploy directly to the Facebook gaming platform.
   * [WeChat Mini Games](WeChat-Mini-Games) — deploy to WeChat's mini game platform.
+  * [Nintendo Switch (nx.js)](Nintendo-Switch) — JavaScript homebrew on the Switch (experimental).
+
+The [Platforms](Platforms) page compares them all and covers what they have in common.
 
 ***
 
