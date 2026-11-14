@@ -6,6 +6,8 @@ A melonJS game is a web page, so it runs anywhere a browser does. It can also go
 |---|---|---|---|
 | YouTube Playables | a game portal | the YouTube app and website | [YouTube Playables](YouTube-Playables) |
 | Facebook Instant Games | a game portal | the Facebook app, facebook.com/gaming, Messenger | [Facebook Instant Games](Facebook-Instant-Games) |
+| Poki | a game portal | poki.com, on desktop and mobile | [Poki](Poki) |
+| CrazyGames | a game portal | crazygames.com and the CrazyGames app | [CrazyGames](CrazyGames) |
 | WeChat Mini Games | a mini-game runtime, with an adapter standing in for the web page | the WeChat app | [WeChat Mini Games](WeChat-Mini-Games) |
 | Capacitor | a native app wrapper | the App Store and Google Play | [Capacitor](Capacitor) |
 | Cordova | a native app wrapper, older | the App Store and Google Play | [Cordova](Cordova) |
@@ -21,6 +23,16 @@ A game portal or a native wrapper decides things a browser tab leaves to the gam
 ### Loading the platform's SDK
 
 A portal's SDK is a script it hosts, loaded by `index.html` **before** the game. Don't bundle it with your game: portals check for that.
+
+### Ads
+
+While an ad plays, the game must be paused and silent, and its buttons must not answer. Portals that leave this to the game (Poki, CrazyGames) say when the ad starts and when it ends:
+
+- When it starts: remember `audio.muted()` and `state.isPaused()`, then `audio.muteAll()`, `state.pause(true)`, and take the keyboard focus away from the UI with `UIBaseElement.focusOwner?.blur()`: a paused game still takes key presses.
+- When it ends: resume and unmute only what the ad paused and muted, and give the focus back.
+- When no ad played, nothing was paused: undo nothing.
+
+Each portal's page has the code.
 
 ### Pausing when the platform says so
 
@@ -92,6 +104,10 @@ What changes without a page (sizing, Tiled maps, fonts, sound) is on each runtim
 
 WeChat Mini Games have no page either, but WeChat's adapter stands in for one, with a `document`, an `Image` and the on-screen `canvas`: see [WeChat Mini Games](WeChat-Mini-Games).
 
+### Keys and the page around the game
+
+A portal shows the game in a frame, on a page that scrolls, and the arrow keys and Space must not scroll that page. melonJS stops the browser's own action for the keys bound with `input.bindKey()`, so bind the keys the game uses, and leave `input.setPreventDefault()` at its default, `true`: a key bound after `input.setPreventDefault(false)` scrolls the page. The mouse wheel over the game doesn't scroll the page.
+
 ## Other platforms
 
-Other portals, such as Poki or CrazyGames, have SDKs of the same kind: their own pause, save and ad calls. The pattern above should apply to them too, but their pages aren't written yet, since each SDK needs checking first.
+Other portals have SDKs of the same kind: their own pause, save and ad calls. The pattern above should apply to them too, but their pages aren't written yet, since each SDK needs checking first.

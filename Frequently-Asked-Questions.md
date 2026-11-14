@@ -81,6 +81,7 @@ app.world.addChild(new Text(400, 300, {
 **Game platforms:**
   * [YouTube Playables](YouTube-Playables) — games played inside the YouTube app and website.
   * [Facebook Instant Games](Facebook-Instant-Games) — deploy directly to the Facebook gaming platform.
+  * [Poki](Poki) and [CrazyGames](CrazyGames) — web game portals.
   * [WeChat Mini Games](WeChat-Mini-Games) — deploy to WeChat's mini game platform.
   * [Nintendo Switch (nx.js)](Nintendo-Switch) — JavaScript homebrew on the Switch (experimental).
 
