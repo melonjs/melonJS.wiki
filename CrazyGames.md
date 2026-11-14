@@ -153,7 +153,7 @@ The game must have English, and should use the player's language: `sdk.user.syst
 
 ### Keyboard, mouse and touch
 
-The game runs in a frame on a page that scrolls, and the arrow keys and Space must not scroll that page. melonJS stops the browser's own action for the keys bound with `input.bindKey()`. The UI's keyboard focus reads the arrow keys and Space without binding them, so bind them when the game uses it:
+The game runs in a frame on a page that scrolls, and the arrow keys and Space must not scroll that page. melonJS stops the browser's own action for the keys bound with `input.bindKey()` and, from melonJS 20.15.1, for the keys the UI's keyboard focus takes and for a button's `bindKey` key. On 20.15.0 the focus reads the arrow keys and Space without binding them, so bind them when the game uses it:
 
 ```javascript
 input.bindKey(input.KEY.UP, "up");
@@ -199,7 +199,7 @@ The full list of requirements: [Requirements](https://docs.crazygames.com/requir
 | Symptom | Cause |
 |---|---|
 | the game's buttons answer Enter during an ad | a paused game still takes key presses: blur the focus while the ad plays, as `showAd()` above does |
-| the arrow keys scroll the page around the game while they move the UI focus | the keys are not bound, or were bound after `input.setPreventDefault(false)`: bind them with `input.bindKey()`, with `input.setPreventDefault()` left on |
+| the arrow keys scroll the page around the game while they move the UI focus | melonJS 20.15.0 stopped the browser's action only for bound keys: update to 20.15.1, or bind them with `input.bindKey()`. On any version, a key bound after `input.setPreventDefault(false)` scrolls the page: leave it on |
 | `sdkDisabled`: "CrazySDK is disabled on this domain" | the game runs somewhere other than CrazyGames or `localhost`: add `?useLocalSdk=true` to test there |
 | `dataModuleDisabled` | "Progress Save" is not turned on in the submission |
 | `adError` with "An ad request is already in progress" | an ad was requested while another was playing |

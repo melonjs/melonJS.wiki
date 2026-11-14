@@ -33,7 +33,7 @@ try {
 const app = new Application(1280, 720, { parent: "screen", scaleMethod: "fit", renderer: video.AUTO });
 await app.init();
 
-// the arrow keys and Space must not scroll Poki's page
+// the game's controls; bound keys don't scroll Poki's page
 input.bindKey(input.KEY.UP, "up");
 input.bindKey(input.KEY.DOWN, "down");
 input.bindKey(input.KEY.LEFT, "left");
@@ -159,7 +159,7 @@ melonJS's `save` keeps the player's progress in `localStorage`, which works on P
 
 ### Keyboard, mouse and touch
 
-The game runs in a frame on a page that scrolls, and the arrow keys and Space must not scroll that page. melonJS stops the browser's own action for the keys bound with `input.bindKey()`. The UI's keyboard focus reads the arrow keys and Space without binding them, so bind them, as [Starting the game](#starting-the-game) does. Space still presses the focused button. Leave `input.setPreventDefault()` at its default, `true`: a key bound after `input.setPreventDefault(false)` scrolls the page.
+The game runs in a frame on a page that scrolls, and the arrow keys and Space must not scroll that page. melonJS stops the browser's own action for the keys bound with `input.bindKey()`, as in [Starting the game](#starting-the-game), and, from melonJS 20.15.1, for the keys the UI's keyboard focus takes and for a button's `bindKey` key. On 20.15.0 the focus reads the arrow keys and Space without binding them: bind them there. Leave `input.setPreventDefault()` at its default, `true`: a key bound after `input.setPreventDefault(false)` scrolls the page.
 
 The mouse wheel over the canvas doesn't scroll the page, once melonJS listens to the pointer (UI widgets and pointer events do).
 
@@ -212,7 +212,7 @@ The [Poki Inspector](https://inspector.poki.dev) runs the game as Poki will. It 
 | Symptom | Cause |
 |---|---|
 | the game's buttons answer Space or Enter during an ad | a paused game still takes key presses: blur the focus while the ad plays, as `showAd()` above does |
-| the arrow keys scroll Poki's page (and the Inspector's) while they move the UI focus | the keys are not bound, or were bound after `input.setPreventDefault(false)`: bind them with `input.bindKey()`, with `input.setPreventDefault()` left on |
+| the arrow keys scroll Poki's page (and the Inspector's) while they move the UI focus | melonJS 20.15.0 stopped the browser's action only for bound keys: update to 20.15.1, or bind them with `input.bindKey()`. On any version, a key bound after `input.setPreventDefault(false)` scrolls the page: leave it on |
 | the game is frozen and silent in the Inspector after a click on the Inspector's panels | melonJS pauses the game when its frame loses the focus (`pauseOnBlur`): click the game and it resumes |
 | on a phone held upright, the game is a strip across the top | a 16:9 game with `scaleMethod: "fit"`: use a scale method that resizes the view, such as `"flex"` |
 | on `localhost`, `rewardedBreak()` resolves `false` straight away, with "POKI: a video ad is already running" | the ad asked for just before is still pending: test ads in the Inspector, with "Force show ads" |

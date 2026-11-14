@@ -106,7 +106,7 @@ WeChat Mini Games have no page either, but WeChat's adapter stands in for one, w
 
 ### Keys and the page around the game
 
-A portal shows the game in a frame, on a page that scrolls, and the arrow keys and Space must not scroll that page. melonJS stops the browser's own action for the keys bound with `input.bindKey()`, so bind the keys the game uses, and leave `input.setPreventDefault()` at its default, `true`: a key bound after `input.setPreventDefault(false)` scrolls the page. The mouse wheel over the game doesn't scroll the page.
+A portal shows the game in a frame, on a page that scrolls, and the arrow keys and Space must not scroll that page. melonJS stops the browser's own action for the keys bound with `input.bindKey()` and, from melonJS 20.15.1, for the keys the UI's keyboard focus takes and for a button's `bindKey` key. Bind the other keys the game uses, and leave `input.setPreventDefault()` at its default, `true`: a key bound after `input.setPreventDefault(false)` scrolls the page. The mouse wheel over the game doesn't scroll the page.
 
 ## Other platforms
 
