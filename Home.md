@@ -66,6 +66,7 @@ npm run dev
 * [LDtk](https://ldtk.io) — levels loaded from the `.ldtk` project file as the editor saves it, as an `"ldtk"` asset (melonJS 20.18 and later)
 * [Sprite Fusion](https://www.spritefusion.com) — maps loaded from the exported `map.json` or `map.tmx`, as a `"spritefusion"` asset (melonJS 20.18 and later)
 * [melonJS Particle Studio](https://melonjs.github.io/examples/particles/) — visual particle editor
+* [Blender](https://www.blender.org) and other glTF authoring tools (Maya, 3ds Max, Cinema 4D…) — a whole 3D scene exported as `.glb` or `.gltf` (meshes, materials, cameras, lights, animation), loaded with `level.load` like a Tiled map: see [Loading glTF / GLB scenes](3D-Loading-glTF-and-GLB-Scenes)
 
 ---
 
