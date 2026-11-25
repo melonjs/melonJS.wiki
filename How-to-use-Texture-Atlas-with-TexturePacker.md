@@ -11,9 +11,11 @@ In this tutorial we are going to see how to:
 - add a static renderable sprite
 - add a renderable animation
 
+> The same steps apply to an atlas made with another tool: [Free Texture Packer](http://free-tex-packer.com), [Aseprite](https://www.aseprite.org)'s JSON export, [spritesheet.dev](https://spritesheet.dev/), or, since melonJS 20.18, any tool that exports the TexturePacker or Aseprite JSON layout.
+
 # Create a Texture Atlas
 
-Open TexturePacker and choose the **JSON Array data** format. Then drag & drop the directory containing your sprite images to the Sprites area.
+Open TexturePacker and choose the **JSON Array data** format (since melonJS 20.18, **JSON Hash** works as well). Then drag & drop the directory containing your sprite images to the Sprites area.
 
 ![create new project](https://cloud.githubusercontent.com/assets/4033090/11137431/921f57de-89f2-11e5-84d2-2ed1d0bbfc25.png)
 
