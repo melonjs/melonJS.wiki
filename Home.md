@@ -65,13 +65,15 @@ npm run dev
 * [Defining Collision Shapes in Tiled](How-to-define-world-collision-shapes-in-Tiled) — collision layers and shape types
 * [LDtk](https://ldtk.io) — levels loaded from the `.ldtk` project file as the editor saves it, as an `"ldtk"` asset (melonJS 20.18 and later)
 * [Sprite Fusion](https://www.spritefusion.com) — maps loaded from the exported `map.json` or `map.tmx`, as a `"spritefusion"` asset (melonJS 20.18 and later)
+* [melonJS Particle Studio](https://melonjs.github.io/examples/particles/) — visual particle editor
 
 ---
 
 ### Third-Party Tools
 
-* [Using ShoeBox](ShoeBox) — texture atlases with the melonJS exporter settings
+* [Using TexturePacker](How-to-use-Texture-Atlas-with-TexturePacker) — create and use texture atlases
 * Other texture atlas tools — [Free Texture Packer](http://free-tex-packer.com), [Aseprite](https://www.aseprite.org) (JSON export, or the `.aseprite` file itself) and [spritesheet.dev](https://spritesheet.dev/) load the same way as a TexturePacker atlas; since melonJS 20.18, so does any tool that exports the TexturePacker ("JSON (Array)" or "JSON (Hash)") or Aseprite JSON layout
+* [Using ShoeBox](ShoeBox) — texture atlases with the melonJS exporter settings
 * [Using SpriteIlluminator](Using-SpriteIlluminator-for-Per-pixel-Lighting) — per-pixel sprite lighting with normal maps
 * [Using PhysicsEditor](How-to-load-PhysicEditor-Shapes-into-your-project) — import complex collision shapes
 * [Using Bitmap Fonts](How-to-generate-and-use-Bitmap-Font-in-melonJS) — generate and render bitmap fonts
