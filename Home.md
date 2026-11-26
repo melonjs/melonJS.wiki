@@ -73,7 +73,7 @@ npm run dev
 ### Third-Party Tools
 
 * [Using TexturePacker](How-to-use-Texture-Atlas-with-TexturePacker) — create and use texture atlases
-* Other texture atlas tools — [Free Texture Packer](http://free-tex-packer.com), [Aseprite](https://www.aseprite.org) (JSON export, or the `.aseprite` file itself) and [spritesheet.dev](https://spritesheet.dev/) load the same way as a TexturePacker atlas; since melonJS 20.18, so does any tool that exports the TexturePacker ("JSON (Array)" or "JSON (Hash)") or Aseprite JSON layout
+* Other texture atlas tools — [Free Texture Packer](https://github.com/odrick/free-tex-packer), [Aseprite](https://www.aseprite.org) (JSON export, or the `.aseprite` file itself) and [spritesheet.dev](https://spritesheet.dev/) load the same way as a TexturePacker atlas; since melonJS 20.18, so does any tool that exports the TexturePacker ("JSON (Array)" or "JSON (Hash)") or Aseprite JSON layout
 * [Using ShoeBox](ShoeBox) — texture atlases with the melonJS exporter settings
 * [Using SpriteIlluminator](Using-SpriteIlluminator-for-Per-pixel-Lighting) — per-pixel sprite lighting with normal maps
 * [Using PhysicsEditor](How-to-load-PhysicEditor-Shapes-into-your-project) — import complex collision shapes
