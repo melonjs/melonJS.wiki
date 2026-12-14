@@ -28,7 +28,7 @@ Shape positions are relative to their parent renderable. By default, their posit
 
 ### Bounding Box
 
-Every shape has a `getBounds()` method that returns the axis-aligned bounding box (AABB). This is used internally for broad-phase collision detection (QuadTree) and for input hit testing:
+Every shape has a `getBounds()` method that returns the axis-aligned bounding box (AABB). This is used internally for broad-phase collision detection (the world's BVH) and for input hit testing:
 
 ```javascript
 const bounds = this.body.getBounds();

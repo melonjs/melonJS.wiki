@@ -76,8 +76,8 @@ The remaining capability-gated methods:
 |---|---|---|
 | `setAngle(r, angle)` | every adapter | on the built-in the rotation is visual only: the sprite turns, its collision shapes do not |
 | `getMaxVelocity(r)` | every adapter | `capabilities.velocityLimit` is `true` everywhere |
-| `querySphere(center, radius)` / `querySphere(sphere)` | builtin only (since 19.7) | optional 3D sphere region query — the BuiltinAdapter's `Octree` broadphase implements both call shapes; matter, planck and Rapier omit the method. Narrow-phase is a centre-distance test against each candidate's `getAbsolutePosition()`. Call as `world.adapter.querySphere?.(...) ?? []`. |
-| `raycast3d(from, to)` | builtin only (since 19.7) | optional 3D variant of `raycast`, capability-gated by `capabilities.raycasts3d`. BuiltinAdapter implements it via `Octree.queryRay` + per-candidate ray-vs-bounding-sphere narrow phase. matter, planck and Rapier declare `raycasts3d: false` and omit the method. Call as `world.adapter.raycast3d?.(from, to) ?? null`. |
+| `querySphere(center, radius)` / `querySphere(sphere)` | builtin only (since 19.7) | optional 3D sphere region query — the BuiltinAdapter's broadphase implements both call shapes; matter, planck and Rapier omit the method. Narrow-phase is a centre-distance test against each candidate's `getAbsolutePosition()`. Call as `world.adapter.querySphere?.(...) ?? []`. |
+| `raycast3d(from, to)` | builtin only (since 19.7) | optional 3D variant of `raycast`, capability-gated by `capabilities.raycasts3d`. BuiltinAdapter implements it with its broadphase's ray search + per-candidate ray-vs-bounding-sphere narrow phase. matter, planck and Rapier declare `raycasts3d: false` and omit the method. Call as `world.adapter.raycast3d?.(from, to) ?? null`. |
 
 For optional features without a dedicated method, check the matching `capabilities.<feature>` flag:
 

@@ -24,7 +24,7 @@ const app = new Application(1024, 768, {
 await app.init();
 ```
 
-That's it. The world's depth sort flips to `"depth"`, the broadphase switches to a 3D index, sprites + meshes are rendered with perspective projection. Existing 2D code keeps working — Camera3d extends Camera2d, so follow, fade, shake, and post-effects all carry over.
+That's it. The world's depth sort flips to `"depth"`, the broadphase files each object over the depth it reaches, sprites + meshes are rendered with perspective projection. Existing 2D code keeps working — Camera3d extends Camera2d, so follow, fade, shake, and post-effects all carry over.
 
 ### On a device with no GPU backend
 

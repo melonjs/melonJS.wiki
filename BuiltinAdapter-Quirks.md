@@ -198,7 +198,7 @@ matter, planck and Rapier scan their active contacts instead: a touching contact
 
 ## 12. `BuiltinAdapter.raycast` and `queryAABB` require a prior `world.update`
 
-`raycast` / `queryAABB` walk the same quadtree that the SAT detector uses. That quadtree is populated inside `World.update(dt)` (`broadphase.clear(); broadphase.insertContainer(this);`) **before** `adapter.step(dt)` runs. Calling `adapter.raycast(...)` immediately after `world.addChild(r)` returns no hits because the body hasn't been inserted into the broadphase yet.
+`raycast` / `queryAABB` search the same broadphase that the SAT detector uses. The broadphase is brought up to date inside `World.update(dt)` (`broadphase.update(this)`: what came in is filed, what moved is moved, what went is taken out) **before** `adapter.step(dt)` runs. Calling `adapter.raycast(...)` immediately after `world.addChild(r)` returns no hits because the body hasn't been inserted into the broadphase yet.
 
 ```ts
 // Builtin: this misses

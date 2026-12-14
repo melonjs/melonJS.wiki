@@ -203,7 +203,7 @@ Position the parent element with `position: relative` so the inputs align with t
 
 ### <a name="collisions"></a> **8. Resolving collisions properly:**
 
-melonJS uses a combination of QuadTree spatial indexing, AABB tests, and SAT (Separating Axis Theorem) for collision detection — giving both accuracy and performance.
+melonJS uses a dynamic bounding volume hierarchy (BVH) to find what may collide, then AABB tests and SAT (Separating Axis Theorem) for collision detection — giving both accuracy and performance.
 
 **Collision detection vs. collision response:**
 
@@ -327,7 +327,7 @@ Press **S** to toggle the debug panel, which shows:
 * Object count and draw calls
 * Collision shapes and bounding boxes
 * Velocity vectors
-* QuadTree visualization
+* The broadphase's boxes
 
 You can also use Chrome DevTools Performance profiler, and `console.log` within `update()` or `draw()` methods.
 

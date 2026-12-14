@@ -55,7 +55,7 @@ Capability-gated by `adapter.capabilities.raycasts3d`. Builtin adapter supports 
 
 ## `Camera3d.queryVisible(world)`
 
-Bulk frustum cull — returns every renderable whose octant overlaps the current view frustum. Use as a broadphase pass before per-renderable narrow culling on dense 3D scenes (hundreds+ of items):
+Bulk frustum cull — returns every renderable whose box in the broadphase the current view frustum overlaps. Use as a broadphase pass before per-renderable narrow culling on dense 3D scenes (hundreds+ of items):
 
 ```javascript
 const visible = camera.queryVisible(app.world);
@@ -72,5 +72,5 @@ Returns `[]` under a 2D camera — safe to call unconditionally.
 
 Two lower-level types back the queries above; you rarely construct them directly, but they're exported for code that needs to reason about 3D regions:
 
-- **`AABB3d`** — minimal 3D axis-aligned bounding box (`min`, `max`, `contains`, `overlaps`, `overlapsSphere`, `isFinite`, …). The `Octree`'s bounding primitive; pass one to `world.adapter.queryAABB` for a 3D region query.
-- **`Frustum`** — the perspective view volume (`fov` / `aspect` / `near` / `far` + projection matrix) that `Camera3d` builds internally and `queryVisible` tests octants against. Exposed on the camera as `camera.frustum`.
+- **`AABB3d`** — minimal 3D axis-aligned bounding box (`min`, `max`, `contains`, `overlaps`, `overlapsSphere`, `isFinite`, …). Pass one to `world.adapter.queryAABB` for a 3D region query.
+- **`Frustum`** — the perspective view volume (`fov` / `aspect` / `near` / `far` + projection matrix) that `Camera3d` builds internally and `queryVisible` tests the broadphase's boxes against. Exposed on the camera as `camera.frustum`.
