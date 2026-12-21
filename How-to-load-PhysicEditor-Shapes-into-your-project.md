@@ -74,4 +74,4 @@ If you want per-shape filtering from the editor, PhysicsEditor lets you define y
 - Shapes are **owned** by the body they are given to, and a rotating body mutates them in place. Naming the asset avoids the hazard entirely: every body resolved from the file mints its own shapes, so two sprites sharing one definition never share geometry.
 - Authored shapes and imported ones can sit in the same list.
 
-See the [Physics Shapes example](https://melonjs.github.io/melonJS/examples/#/physics-shapes) for the same file and the same definition running on all three backends.
+See the [Physics Shapes example](https://melonjs.github.io/melonJS/examples/physics-shapes/) for the same file and the same definition running on all three backends.

@@ -20,7 +20,7 @@ melonJS 2 is a modern version of the melonJS game engine and has been rebuilt al
 
 3. update to the ESM bundle `melonjs.module.js` of the legacy version of melonJS (9.x), this bundle still use Jay Inheritance mechanism but is bundled as a standard ES6 module. To ease the change from the previous ES5 UMD Bundle, we recommend to import everything (you can later refine import based on your class usage/needs).
 ````javascript
-import * as me from "https://cdn.jsdelivr.net/npm/melonjs@9/dist/melonjs-module.js";
+import * as me from "https://cdn.jsdelivr.net/npm/melonjs@9/dist/melonjs.module.js";
 ````
 > Note: there is no default export for melonJS, the proper way to export it here is using `me` as export name (this is just for the migration guide, later feel free to use whatever is suitable for you).
 
@@ -43,7 +43,7 @@ you should now only import melonJS directly from your script together with your 
 ````html
 <div id="screen"></div>
 <script type="module">
-    import { device } from 'https://cdn.jsdelivr.net/npm/melonjs@9/dist/melonjs-module.js';
+    import { device } from 'https://cdn.jsdelivr.net/npm/melonjs@9/dist/melonjs.module.js';
     import game from './js/game.js';
 
     device.onReady(function onReady() {
@@ -83,9 +83,9 @@ class Smilie extends me.Sprite {
 export default Smilie;
 ````
 
-5. Once you updated all your class, it's time to actually update to the latest "melonJS 2" version (remove the `@9` version from the previous url). 
+5. Once you updated all your class, it's time to actually update to the latest "melonJS 2" version (remove the `@9` version from the previous url; current releases ship the module as `build/index.js`). 
 ````javascript
-import * as me from "https://cdn.jsdelivr.net/npm/melonjs/dist/melonjs-module.js";
+import * as me from "https://cdn.jsdelivr.net/npm/melonjs/build/index.js";
 ````
 
 6. Update your physic implementation ! melonJS 2 will now update your physic body and check for collision automatically, which means that where previously you had this logic in your update method :

@@ -8,7 +8,7 @@
 7. [Using form inputs in your game](#form_inputs)
 8. [Resolving collisions properly](#collisions)
 9. [How do I start a melonJS game? (and what happened to video.init()?)](#application)
-10. [How to use WebGL vs Canvas renderer](#renderer_choice)
+10. [How to choose between the WebGPU, WebGL and Canvas renderers](#renderer_choice)
 11. [How to handle screen resize and scaling](#scaling)
 12. [How to debug my game](#debugging)
 13. [How to load and switch between levels](#levels)
@@ -52,17 +52,18 @@ app.world.addChild(new Text(400, 300, {
 ***
 
 ### <a name="optimization"></a> **2. How to optimize your game for performance:**
-  * Use [Object Pooling](https://melonjs.github.io/melonJS/modules/pool.html) to reduce memory usage by reusing objects and lowering garbage collection pressure.
-  * Use a [Texture Atlas](How-to-use-Texture-Atlas-with-TexturePacker) to batch draw calls. Unless you target WebGL1 only, texture sizes don't need to be power-of-two, but keeping them reasonable helps GPU memory.
-  * Avoid using `Text` extensively during gameplay — prefer `BitmapText`, especially when using WebGL.
+  * Use [Object Pooling](#object_pooling) to reduce memory usage by reusing objects and lowering garbage collection pressure.
+  * Use a [Texture Atlas](How-to-use-Texture-Atlas-with-TexturePacker) to batch draw calls. Texture sizes don't need to be power-of-two, but keeping them reasonable helps GPU memory.
+  * Avoid using `Text` extensively during gameplay — prefer `BitmapText`, especially on the GPU renderers (WebGPU and WebGL 2).
   * The game resolution directly impacts performance. Try lowering the resolution in your Application constructor.
   * If you use TexturePacker, [disable](http://www.codeandweb.com/texturepacker/documentation#layout) texture rotation, as it forces extra rotation calculations when drawing sprites.
   * Use PNG images with alpha channel instead of the "transparent color" setting in Tiled tilesets.
   * For tile layers with very few tiles, avoid pre-rendering — sparse layers draw faster dynamically.
+  * On WebGPU and WebGL 2, Tiled tile layers (orthogonal, isometric, staggered and hexagonal) are drawn on the GPU, one draw per layer however many tiles are in view, so a large map costs little on the main thread.
+  * In 3D, draw many copies of one model as one: meshes that share a model and a material are grouped into one instanced draw automatically (`autoInstancing`, on by default), and an [`InstancedMesh`](Working-in-3D#drawing-one-mesh-many-times-instancedmesh) draws thousands of copies in a single draw call.
   * Use radians directly for rotation angles instead of converting from degrees. A full turn is `Math.PI * 2`, a half turn is `Math.PI`, a quarter turn is `Math.PI * 0.5`.
-  * Access object properties directly (`this.last_animation === "walk"`) instead of calling methods (`this.isCurrentAnimation("walk")`) when performance matters.
   * Try a lower fps rate — does your game really require 60fps?
-  * Use the Chrome DevTools Performance profiler to locate bottlenecks.
+  * Use the [inspector](#debugging)'s profiler (frame times, draw calls, cost by class) or the Chrome DevTools Performance profiler to locate bottlenecks.
 
 ***
 
@@ -110,27 +111,29 @@ player.doSomething();
 
 Object Pooling reduces the overhead of frequently creating and destroying objects (like bullets or particles). Instead of creating new instances each time, objects are recycled from a pool.
 
-First, register your class with the pool (do this once, e.g. in your game setup):
+Create a pool with [`createPool()`](https://melonjs.github.io/melonJS/functions/createPool.html) (do this once, e.g. in your game setup). It builds a new object when the pool is empty, and calls `reset` with the same arguments when it hands out a recycled one:
 
 ```javascript
-import { pool } from 'melonjs';
+import { createPool } from "melonjs";
 
-pool.register("laser", LaserEntity, true);
+const laserPool = createPool((x, y) => {
+    const instance = new LaserEntity(x, y);
+    return { instance, reset: (x, y) => instance.onResetEvent(x, y) };
+});
 ```
 
-The third argument `true` enables recycling. Your class must implement `onResetEvent()` to properly reinitialize its state.
+`onResetEvent()` must restore everything the object's lifetime changes (position, velocity, alpha, animation…), or a recycled object carries it into its next use.
 
-Then create instances using `pool.pull()` instead of `new`:
+Then take instances from the pool instead of using `new`:
 
 ```javascript
-// Pull from pool instead of new LaserEntity(...)
-const myLaser = pool.pull("laser", this.pos.x, this.pos.y);
+const myLaser = laserPool.get(this.pos.x, this.pos.y);
 app.world.addChild(myLaser, 3);
 ```
 
-When the object is removed from the world, it's automatically returned to the pool for reuse.
+When the object is removed from the world, it's automatically returned to the pool it came from. Call `laserPool.release(obj)` yourself only for an object that was never added to the world.
 
-> Note: classes registered with `pool.register()` are also automatically available as Tiled object factories — objects placed in a Tiled map with a matching class or name will be instantiated using the registered constructor.
+> Note: the older `pool.register()` / `pool.pull()` API is deprecated since 18.0 and no longer returns an object to its pool on removal. To let a Tiled or LDtk map create objects of your class, register it with [`registerObjectClass()`](https://melonjs.github.io/melonJS/functions/registerObjectClass.html).
 
 ***
 
@@ -324,10 +327,19 @@ plugin.register(DebugPanelPlugin, "debugPanel");
 
 Press **S** to toggle the debug panel, which shows:
 * FPS and frame timing
-* Object count and draw calls
+* Object counts and memory
 * Collision shapes and bounding boxes
 * Velocity vectors
 * The broadphase's boxes
+
+The debug panel is the quick performance check. To look deeper, add the [inspector](https://github.com/melonjs/melonJS/tree/master/packages/inspector-plugin) (`@melonjs/inspector-plugin`): press **I** and the game pauses into an editor view, with the scene tree, the properties of whatever you click, a free view to move around the level (or orbit a 3D scene), overlays, a profiler, the events and the loaded assets. Its query API and MCP server give the same information to a test script or a coding assistant.
+
+```javascript
+import { InspectorPlugin } from "@melonjs/inspector-plugin";
+import { plugin } from "melonjs";
+
+plugin.register(InspectorPlugin, "inspector");
+```
 
 You can also use Chrome DevTools Performance profiler, and `console.log` within `update()` or `draw()` methods.
 
@@ -335,7 +347,7 @@ You can also use Chrome DevTools Performance profiler, and `console.log` within 
 
 ### <a name="levels"></a> **13. How to load and switch between levels:**
 
-Use [Tiled](https://www.mapeditor.org/) to create your levels, then load them in your Stage:
+Use [Tiled](https://www.mapeditor.org/) to create your levels, then load them in your Stage. `level.load()` works the same way for an [LDtk](https://ldtk.io) project, a [Sprite Fusion](https://www.spritefusion.com) map or a glTF / GLB 3D scene:
 
 ```javascript
 import { level, Stage } from "melonjs";

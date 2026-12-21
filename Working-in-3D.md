@@ -1,10 +1,10 @@
-Since 19.7, melonJS ships a perspective 3D camera, 3D meshes, 3D spatial queries, and frame-rate-independent smoothing helpers — enough surface to build a full behind-the-plane arcade shooter ([AfterBurner showcase](https://melonjs.github.io/melonJS/examples/#/after-burner)) without leaving the engine. Since 20.0 the whole 3D tier — including lighting — runs identically on **both GPU backends** (WebGL 2 and WebGPU; the default `video.AUTO` picks the best one), gated by the `renderer.supportsDepthBuffer` capability flag. Target one of them: the Canvas renderer has no depth path, so a `Camera3d` scene cannot draw there, and a mesh under a 2D camera only draws there as a last-resort fallback (CPU-projected, unlit).
+Since 19.7, melonJS ships a perspective 3D camera, 3D meshes, 3D spatial queries, and frame-rate-independent smoothing helpers — enough surface to build a full behind-the-plane arcade shooter ([AfterBurner showcase](https://melonjs.github.io/melonJS/examples/after-burner/)) without leaving the engine. Since 20.0 the whole 3D tier — including lighting — runs identically on **both GPU backends** (WebGL 2 and WebGPU; the default `video.AUTO` picks the best one), gated by the `renderer.supportsDepthBuffer` capability flag. Target one of them: the Canvas renderer has no depth path, so a `Camera3d` scene cannot draw there, and a mesh under a 2D camera only draws there as a last-resort fallback (CPU-projected, unlit).
 
 All the 2D conventions you already know — `Renderable`, `Container`, `addChild`, pointer events, audio, particle emitters, tweens — still work. 3D mode just opens up a perspective projection, a depth-sorted scene graph, and 3D spatial queries on top.
 
 ## In this section
 
-- **General concepts** *(this page)* — opt-in, conventions, the camera, meshes (retained rendering), lighting (`Light3d`), ground shadows, sprites + depth, billboards (`Sprite3d`), smooth follow
+- **General concepts** *(this page)* — opt-in, conventions, the camera, meshes (retained rendering), lighting (`Light3d`), ground shadows, sprites + depth, billboards (`Sprite3d`), instancing (`InstancedMesh`, automatic instancing), smooth follow
 - **[Loading & supported 3D assets](3D-Loading-and-Supported-Assets)** — the asset pipeline, OBJ/MTL, and what's supported vs. not (materials, animation, lighting)
 - **[Loading glTF / GLB scenes](3D-Loading-glTF-and-GLB-Scenes)** — import a whole Blender-authored scene
 - **[3D spatial queries](3D-Spatial-Queries)** — sphere / ray / frustum queries against the 3D broadphase
@@ -58,7 +58,7 @@ Camera3d follows melonJS's existing 2D conventions, just extended into the third
 
 - **Y-down.** A sprite at higher `pos.y` appears *lower* on screen — same as Camera2d.
 - **+Z forward.** A sprite at higher `pos.z` is *farther* from the camera (smaller after projection).
-- Rotations are extrinsic XY: `camera.pitch` (look up/down) and `camera.yaw` (look left/right). There is no roll — the inherited `Camera2d.rotation` is not read by the view transform or the frustum rebuild, so a screen-plane bank has no effect on a 3D camera.
+- Three rotation angles: `camera.pitch` (look up/down), `camera.yaw` (look left/right) and `camera.roll` (bank the horizon). The frustum follows a banked view. The inherited `Camera2d.rotation` is not read by the view transform, so `camera.rotate()` does nothing on a 3D camera: set `roll` instead.
 
 This is the inverse of OpenGL's Y-up + −Z forward, but it means Camera2d code translates directly: anywhere you used `pos.x` / `pos.y`, you can add `pos.z` and the math still works.
 
@@ -73,10 +73,10 @@ This is the inverse of OpenGL's Y-up + −Z forward, but it means Camera2d code 
 | `fov` | `Math.PI / 3` (60°) | Vertical field of view. Higher = wider lens, more fish-eye. |
 | `aspect` | viewport `w / h` | Aspect ratio. Auto-derives on `resize()`. |
 | `near` / `far` | `0.1` / `1000` | Clip planes. Anything past `far` projects with bad w-divides — push it out if your scene is deep. Use `camera.setClipPlanes(near, far)`. |
-| `pitch` / `yaw` | `0` | Look-up/down, look-left/right (radians). |
+| `pitch` / `yaw` / `roll` | `0` | Look-up/down, look-left/right, bank the horizon (radians). |
 | `pos` | `(0, 0, 0)` | Camera world position. |
 
-Multiple `Camera3d` instances work like multiple 2D cameras — give each its own screen rectangle for split-screen or picture-in-picture views (see the [Camera3d example](https://melonjs.github.io/melonJS/examples/#/camera-3d)).
+Multiple `Camera3d` instances work like multiple 2D cameras — give each its own screen rectangle for split-screen or picture-in-picture views.
 
 `Camera2d.follow()` works on Camera3d too — pass a 3D target and a follow axis, the camera tracks it. For a third-person "always behind" cam, set `pos` directly each frame instead of `follow`:
 
@@ -249,11 +249,11 @@ app.world.addChild(coin);
 
 Both `Sprite` and `Sprite3d` share one frame-animation engine (`FrameAnimation`), so timing, looping (`{ loop: false }`), chaining (`{ next: "idle" }`), completion callbacks (`{ onComplete }`) and the `{ speed }` multiplier behave identically in 2D and 3D. Packed `TextureAtlas` regions — including **rotated** and **trimmed** frames — are mapped onto the quad at full parity with the 2D `Sprite`.
 
-> **Transparency.** The 3D mesh pass is opaque (no alpha blending), so `Sprite3d` uses an **alpha cutout** for transparency: `alphaCutoff` defaults to `0.5`, discarding a sprite's transparent background for a clean silhouette with correct depth and no back-to-front sorting. Pass `alphaCutoff: 0` for a fully-opaque quad, or tune the threshold. (Smooth alpha *blending* — e.g. soft particles — isn't part of the opaque mesh pass.)
+> **Transparency.** The 3D mesh pass is opaque (no alpha blending), so `Sprite3d` uses an **alpha cutout** for transparency: `alphaCutoff` defaults to `0.5`, discarding a sprite's transparent background for a clean silhouette with correct depth and no back-to-front sorting. Pass `alphaCutoff: 0` for a fully-opaque quad, or tune the threshold. For smooth alpha *blending* (a soft glow, a fading sprite), pass `transparent: true`: the sprite then draws in the transparent pass, blended and sorted back to front after the opaque meshes. A sprite whose alpha is faded below 1 goes there by itself.
 
 > **Flipping.** `flipX()` / `flipY()` (and `flipX` / `flipY` settings) mirror the sprite — e.g. to face a character left or right. The flip mirrors the quad's local geometry, so it works in every billboard mode and for rotated/trimmed atlas frames alike.
 
-The [Billboard Sprites example](https://melonjs.github.io/melonJS/examples/#/billboard) shows all three modes side by side under an orbiting/pitching/dollying camera (no external assets — textures are baked at runtime).
+The [Billboard Sprites example](https://melonjs.github.io/melonJS/examples/billboard/) shows all three modes side by side under an orbiting/pitching/dollying camera (no external assets — textures are baked at runtime).
 
 ### Lighting (Light3d)
 
@@ -345,9 +345,9 @@ read from the same instance buffer the meshes draw from. Requires a GPU backend
 and a `Camera3d`: the Canvas renderer has no depth buffer, and the 2D-camera
 path draws none, so a 2D game is untouched whatever the setting says.
 
-Live in the [Per-material Textures](https://melonjs.github.io/melonJS/examples/#/material-textures),
-[Billboard Sprites](https://melonjs.github.io/melonJS/examples/#/billboard) and
-[Instanced Forest](https://melonjs.github.io/melonJS/examples/#/forest) examples.
+Live in the [Per-material Textures](https://melonjs.github.io/melonJS/examples/material-textures/),
+[Billboard Sprites](https://melonjs.github.io/melonJS/examples/billboard/) and
+[Instanced Forest](https://melonjs.github.io/melonJS/examples/forest/) examples.
 
 ### Light2d caveat
 
@@ -427,13 +427,31 @@ me.loader.preload([{ name: "forest", type: "glb", src: "forest.glb" }], () => {
 });
 ```
 
-See the **Instanced Forest** example: 100 000 trees from one 52-vertex
+See the **[Instanced Forest](https://melonjs.github.io/melonJS/examples/forest/)** example: 100 000 trees from one 52-vertex
 geometry in a single draw call, scattered entirely by the asset.
 
 > **Requires a GPU backend.** `renderer.supportsInstancing` reports it
 > (`true` on WebGL 2 and WebGPU). Under the Canvas renderer an
 > `InstancedMesh` still renders, by drawing each instance individually —
 > correct, but without any of the benefit.
+
+### Automatic instancing
+
+Since 20.20 you do not need an `InstancedMesh` to get instancing. Ordinary
+`Mesh` objects (and `Sprite3d`) that share a model and a material are drawn
+as **one instanced draw** by the renderer, each keeping its own position,
+rotation, scale, tint, picking, culling and events: two hundred crates of one
+model cost one draw call instead of two hundred, with no change to the scene.
+
+It is **on by default** (the `autoInstancing` application setting). Set
+`autoInstancing: false` on the `Application` to draw every mesh on its own,
+for example to compare draw counts, or set `autoInstancing` on one mesh to
+override the application setting for it. Transparent meshes, meshes with a
+custom shader or a `ShaderEffect`, multi-material models, and the Canvas
+renderer draw each mesh on its own. For tens of thousands of copies, or
+per-copy shader data, `InstancedMesh` is still the tool.
+
+See the [Automatic Instancing example](https://melonjs.github.io/melonJS/examples/automatic-instancing/).
 
 ## Smooth Follow + Damping
 
@@ -459,6 +477,6 @@ camera.pos.damp(target.pos, 5, dt / 1000);
 
 ## Example
 
-The [AfterBurner showcase](https://melonjs.github.io/melonJS/examples/#/after-burner) is a full reference scene exercising much of the 3D tier: Camera3d behind-the-player chase, multi-material OBJ jets, `Sprite` bullets with depth, broadphase-driven bullet × enemy collision via `world.adapter.querySphere`, frame-rate-independent bank/pitch smoothing via `math.damp`, procedural audio, particles, and `Tween`-driven enemy barrel rolls. Source is under [`packages/examples/src/examples/afterBurner/`](https://github.com/melonjs/melonJS/tree/master/packages/examples/src/examples/afterBurner) in the monorepo.
+The [AfterBurner showcase](https://melonjs.github.io/melonJS/examples/after-burner/) is a full reference scene exercising much of the 3D tier: Camera3d behind-the-player chase, multi-material OBJ jets, `Sprite` bullets with depth, broadphase-driven bullet × enemy collision via `world.adapter.querySphere`, frame-rate-independent bank/pitch smoothing via `math.damp`, procedural audio, particles, and `Tween`-driven enemy barrel rolls. Source is under [`packages/examples/src/examples/afterBurner/`](https://github.com/melonjs/melonJS/tree/master/packages/examples/src/examples/afterBurner) in the monorepo.
 
-The [glTF Scene example](https://melonjs.github.io/melonJS/examples/#/gltf) demonstrates importing a Blender-authored scene (Kenney Platformer Kit, CC0) — see [Loading glTF / GLB scenes](3D-Loading-glTF-and-GLB-Scenes).
+The [glTF Scene example](https://melonjs.github.io/melonJS/examples/gltf/) demonstrates importing a Blender-authored scene (Kenney Platformer Kit, CC0) — see [Loading glTF / GLB scenes](3D-Loading-glTF-and-GLB-Scenes).

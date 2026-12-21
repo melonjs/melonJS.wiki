@@ -35,14 +35,14 @@ loader.preload([
 
 Each node's translation is carried by the mesh's `pos`/`depth` and its rotation/scale by `currentTransform`, so `Camera3d` frustum culling and depth-sorting see each mesh at its true world location. Per-node depth re-assignment is disabled (`container.autoDepth = false`) — the GPU depth test resolves occlusion between meshes. Double-sided glTF materials are honored (their meshes aren't back-face culled), and each mesh keeps its authored `node.name` for lookup.
 
-View the scene under a [`Camera3d`](Working-in-3D#the-camera) for a coherent perspective. See the [glTF Scene example](https://melonjs.github.io/melonJS/examples/#/gltf) for a complete, orbit-controllable reference (Kenney Platformer Kit, CC0).
+View the scene under a [`Camera3d`](Working-in-3D#the-camera) for a coherent perspective. See the [glTF Scene example](https://melonjs.github.io/melonJS/examples/gltf/) for a complete, orbit-controllable reference (Kenney Platformer Kit, CC0).
 
 ### Inspecting a scene with `getGLTF`
 
 For camera framing or custom instantiation, `loader.getGLTF(name)` returns the parsed descriptor `{ nodes, cameras, lights, bounds, graph, animations }` (or `null` if the asset failed to load) without touching the world:
 
 - **`nodes`** — one entry per mesh node: world transform (`world`, column-major 4×4), geometry (`vertices` / `normals` / `uvs` / `indices` / `vertexCount`), decoded baseColor `image`, `baseColorFactor`, optional per-vertex `colors`, sampler-derived `textureRepeat` / `textureFilter`, `alphaCutoff` (alphaMode MASK), `emissive`, `specular` / `shininess` (approximated from the metallic/roughness factors), `unlit` (KHR_materials_unlit), a `name`, a `doubleSided` flag, and `instances` on a node using `EXT_mesh_gpu_instancing`.
-- **`cameras`** — parsed camera nodes (world matrix + perspective params).
+- **`cameras`** — parsed camera nodes (world matrix + perspective or orthographic params).
 - **`lights`** — parsed `KHR_lights_punctual` lights (`type`, `color`, `intensity`, `range`, spot cone angles, world-space `direction`/`position`, `name`).
 - **`bounds`** — `{ min, max }` of the whole scene, handy for framing the camera before/after `level.load`.
 - **`graph`** — the full node hierarchy (`{ roots, nodes }`, keyed by glTF node index) used by the animated path.
@@ -77,13 +77,13 @@ glTF is **Y-up, right-handed**; melonJS is **Y-down**. By default (`rightHanded:
 
 ## Camera
 
-The glTF camera node is parsed into `scene.cameras`: its `world` matrix plus the glTF camera itself (`type`, and `perspective.yfov` / `aspectRatio` / `znear` / `zfar`). You can derive a `Camera3d` pose — position, orientation, and FOV — from it to reproduce the framing the author set up.
+The glTF camera node is parsed into `scene.cameras`: its `world` matrix plus the glTF camera itself (`type`, and `perspective.yfov` / `aspectRatio` / `znear` / `zfar`, or `orthographic`). You can derive a `Camera3d` pose — position, orientation, and FOV — from it to reproduce the framing the author set up.
 
 | Feature | Supported |
 |---|---|
 | Perspective camera data parsed (`scene.cameras`: `world` matrix + `perspective.yfov` / `aspectRatio` / `znear` / `zfar`) | ✅ |
 | Derive a `Camera3d` pose from the embedded camera | ✅ — you read `scene.cameras` and apply it |
-| Orthographic cameras | ❌ |
+| Orthographic cameras | ✅ — parsed the same way (`orthographic`); a `Camera3d` takes `projection: "orthographic"` (since 20.16) |
 | Auto-instantiation / auto-wiring to the active `Camera3d` | ❌ — you frame the camera yourself |
 
 > Honoring the authored FOV is optional and scene-dependent: a narrow authored FOV framed for a small set may not fit a much wider level within the far plane — use the camera's `yfov` only when it suits the scene, otherwise frame to the scene `bounds`.
@@ -164,7 +164,9 @@ How it fits together:
 | Ground (blob) shadows, scene-wide via `castGroundShadow` | ✅ since 20.0 |
 | Real shadow mapping (objects shadowing each other) | ❌ |
 | Specular approximated from `metallicFactor` / `roughnessFactor` | ✅ |
-| Normal / PBR texture maps | ❌ |
+| Normal maps (`normalTexture`) | ✅ since 20.22 |
+| Sky reflections from metallic / roughness (factors and `metallicRoughnessTexture`) | ✅ since 20.22 — with a `Camera3d#setSky` panorama |
+| Full PBR shading, emissive / occlusion texture maps | ❌ |
 
 ### Ground shadows
 
@@ -215,7 +217,7 @@ hero.pause();                       // freeze   ·   hero.play() resumes
 hero.stop();                        // reset to the bind pose
 ```
 
-This is **node/TRS animation** (rigid body parts, no vertex skinning): walking modular characters, spinning pickups, doors, lifts. `LERP` / `SLERP` / `STEP` interpolation; `CUBICSPLINE` uses keyframe values. See **[Loading & supported 3D assets → Animation](3D-Loading-and-Supported-Assets#animation)** for the full support matrix. Skeletal/skinned animation is not supported yet.
+This covers **node/TRS animation** (rigid body parts): walking modular characters, spinning pickups, doors, lifts. `LERP` / `SLERP` / `STEP` interpolation; `CUBICSPLINE` uses keyframe values. **Skinned** characters (`JOINTS_0` / `WEIGHTS_0`, as Mixamo and most rigged character packs export them) are deformed by their skeleton since 20.16, play through the same API, and blend between clips with `setCurrentAnimation(name, { crossfade })`. See **[Loading & supported 3D assets → Animation](3D-Loading-and-Supported-Assets#animation)** for the full support matrix.
 
 ## Files & packaging
 
@@ -224,6 +226,7 @@ This is **node/TRS animation** (rigid body parts, no vertex skinning): walking m
 | `.glb` (binary, self-contained) | ✅ |
 | `.gltf` with embedded / data-URI buffers & images | ✅ |
 | External `.bin` + image files referenced by relative `uri` (resolved against the asset) | ✅ |
-| Draco / Meshopt compression | ❌ |
+| Quantized models (`KHR_mesh_quantization`) | ✅ |
+| Draco / meshopt compression, KTX2 textures | ✅ — with [`@melonjs/gltf-compression-plugin`](https://github.com/melonjs/melonJS/tree/master/packages/gltf-compression-plugin) (since 20.20) |
 
-For what's supported in terms of geometry and materials once loaded, see **[Loading & supported 3D assets](3D-Loading-and-Supported-Assets#current-support--limitations)** (those limits apply to all 3D meshes, glTF included). Current glTF limits: no PBR maps and no real shadow mapping (ground shadows **are** supported — see below), alpha *cutout* (`alphaMode: "MASK"`) is applied but alpha *blending* (`"BLEND"`) is not (set `transparent: true` yourself), and no skeletal/skinned animation (node animation **is** supported). Directional, point and spot lights are all parsed **and** shaded since 20.0.
+For what's supported in terms of geometry and materials once loaded, see **[Loading & supported 3D assets](3D-Loading-and-Supported-Assets#current-support--limitations)** (those limits apply to all 3D meshes, glTF included). Current glTF limits: no full PBR shading (normal maps and metallic-roughness sky reflections **are** supported) and no real shadow mapping (ground shadows **are** supported — see above), alpha *cutout* (`alphaMode: "MASK"`) is applied but alpha *blending* (`"BLEND"`) is not (set `transparent: true` yourself), and no morph targets (node animation and skinning **are** supported). Directional, point and spot lights are all parsed **and** shaded since 20.0.

@@ -58,7 +58,7 @@ For more details on alignment, size, and other options, see the [BitmapText docu
 - http://www.angelcode.com/products/bmfont/
 
 **Cross-platform**
-- https://libgdx.badlogicgames.com/nightlies/runnables/runnable-hiero.jar (requires Java, free)
+- https://libgdx.com/wiki/tools/hiero (requires Java, free)
 - https://github.com/andryblack/fontbuilder
 - https://github.com/vladimirgamalyan/fontbm
 

@@ -33,16 +33,16 @@ npm run dev
 ### Rendering
 
 * [Rendering API](Rendering-API) — full API reference with Canvas 2D comparison, gradients, dashed lines, bezier curves, and more
-* [Shader Effects](Shader-Effects) — built-in post-processing effects on both GPU backends (glow, shine, blur, …), writing your own (GLSL and/or WGSL bodies), screen-reading effects (`screen_texture` / `screen_uv` / `noise_uv`), custom mesh shaders, and preloading shaders as assets
+* [Shader Effects](Shader-Effects) — 25 built-in, stackable post-processing effects on both GPU backends (bloom, glow, outline, dissolve, CRT scanlines, dither, palette swaps, …), optional HDR, writing your own (GLSL and/or WGSL bodies), screen-reading effects (`screen_texture` / `screen_uv` / `noise_uv`), custom mesh shaders, and preloading shaders as assets
 * [API Documentation](https://melonjs.github.io/melonJS/) — auto-generated API docs
 
 ---
 
 ### Working in 3D
 
-* [Working in 3D](Working-in-3D) — general concepts: `Camera3d` opt-in, conventions (Y-down + +Z forward), `Mesh` / OBJ rendering (retained on both GPU backends), lighting (`Light3d` — directional/ambient/point/spot), sprites + depth, and frame-rate-independent smoothing (`math.damp`). Worked example: AfterBurner showcase.
+* [Working in 3D](Working-in-3D) — general concepts: `Camera3d` opt-in, conventions (Y-down + +Z forward), `Mesh` / OBJ rendering (retained on both GPU backends), instancing (`InstancedMesh`, and automatic instancing of meshes that share a model), lighting (`Light3d` — directional/ambient/point/spot), sprites + depth, and frame-rate-independent smoothing (`math.damp`). Worked example: AfterBurner showcase.
 * [Loading & supported 3D assets](3D-Loading-and-Supported-Assets) — the asset pipeline (OBJ/MTL), and what's supported vs. not across geometry, materials/textures, animation, and lighting.
-* [Loading glTF / GLB scenes](3D-Loading-glTF-and-GLB-Scenes) — import a whole Blender-authored scene (node graph, meshes, camera, lights, node animation) and place each node as a `Mesh`.
+* [Loading glTF / GLB scenes](3D-Loading-glTF-and-GLB-Scenes) — import a whole Blender-authored scene (node graph, meshes, camera, lights, node animation, skinned characters) and place each node as a `Mesh`.
 * [3D spatial queries](3D-Spatial-Queries) — `Sphere`, `world.adapter.querySphere`, `raycast3d`, and bulk frustum culling (`Camera3d.queryVisible`).
 * [2.5D games (Paper Mario-style)](2.5D-Games) — perspective camera for depth, gameplay on a flat Z plane.
 
@@ -59,13 +59,21 @@ npm run dev
 
 ---
 
+### Debugging & Tools
+
+* [Inspector](https://github.com/melonjs/melonJS/tree/master/packages/inspector-plugin) (`@melonjs/inspector-plugin`) — press **I** and the running game pauses into an editor view: the scene tree, the properties of what you click, a free view to move around (orbit in 3D), overlays for bounds, collision shapes, velocity and lights, a profiler, events, assets and your own debug actions. It also answers queries from a script (`inspector.query`), and from a coding assistant through the MCP server that comes with it
+* [Debug panel](https://github.com/melonjs/melonJS/tree/master/packages/debug-plugin) (`@melonjs/debug-plugin`) — press **S** for a quick performance check: frame times, memory, object counts, hitboxes
+* [Particle Editor](https://melonjs.github.io/melonJS/examples/particle-editor/) — tune a `ParticleEmitter` live in 2D or 3D, and copy the matching code or JSON
+* [Agent skills](https://github.com/melonjs/melonJS/tree/master/packages/melonjs/skills) — 28 guides that teach AI coding assistants the engine, shipped in the `melonjs` package; in Claude Code, `/plugin marketplace add melonjs/melonJS`, or `npx skills add https://github.com/melonjs/melonJS/tree/master/packages/melonjs/skills` for other assistants
+
+---
+
 ### Level Editors
 
 * [Tiled Map Editor](https://www.mapeditor.org/) — orthogonal, isometric, staggered and hexagonal maps, loaded as `"tmx"` assets
 * [Defining Collision Shapes in Tiled](How-to-define-world-collision-shapes-in-Tiled) — collision layers and shape types
 * [LDtk](https://ldtk.io) — levels loaded from the `.ldtk` project file as the editor saves it, as an `"ldtk"` asset (melonJS 20.18 and later)
 * [Sprite Fusion](https://www.spritefusion.com) — maps loaded from the exported `map.json` or `map.tmx`, as a `"spritefusion"` asset (melonJS 20.18 and later)
-* [melonJS Particle Studio](https://melonjs.github.io/examples/particles/) — visual particle editor
 * [Blender](https://www.blender.org) and other glTF authoring tools (Maya, 3ds Max, Cinema 4D…) — a whole 3D scene exported as `.glb` or `.gltf` (meshes, materials, cameras, lights, animation), loaded with `level.load` like a Tiled map: see [Loading glTF / GLB scenes](3D-Loading-glTF-and-GLB-Scenes)
 
 ---

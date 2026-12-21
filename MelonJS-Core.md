@@ -42,7 +42,7 @@ melonJS provides [resource management](resources) to load images, sounds, maps, 
 
 ## Tiled Integration
 
-There is near-complete [Tiled Map Editor](https://www.mapeditor.org) integration built into melonJS. See the [tutorial](https://melonjs.org/tutorial/) and the [Tiled collision shapes](How-to-define-world-collision-shapes-in-Tiled) guide.
+There is near-complete [Tiled Map Editor](https://www.mapeditor.org) integration built into melonJS. See the [tutorial](https://melonjs.org/tutorial/) and the [Tiled collision shapes](How-to-define-world-collision-shapes-in-Tiled) guide. The same `level.load(name)` call also loads [LDtk](https://ldtk.io) projects, [Sprite Fusion](https://www.spritefusion.com) maps and glTF / GLB 3D scenes ([Loading glTF / GLB scenes](3D-Loading-glTF-and-GLB-Scenes)).
 
 ## The Game Loop
 

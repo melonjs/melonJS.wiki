@@ -1,4 +1,4 @@
-This page list the public APIs change between melonJS release. To be noted that _**we always provide backward compatibility**_ as much as possible by providing method [wrapping](https://github.com/melonjs/melonJS/blob/master/src/lang/deprecated.js) on public deprecated API(s).
+This page list the public APIs change between melonJS release. To be noted that _**we always provide backward compatibility**_ as much as possible by providing method [wrapping](https://github.com/melonjs/melonJS/blob/master/packages/melonjs/src/lang/deprecated.js) on public deprecated API(s).
 
 > Important: melonJS uses [Semantic Versioning](https://semver.org), which means that only MAJOR version (e.g. moving from 9.x.x to 10.x.x) will introduce breaking API changes. For any other MINOR or PATCH version, melonJS API provides seamless upgrade.
 

@@ -344,7 +344,7 @@ app.world.addJoint({ type: "slider", a: shaft, b: cabin, axis: { x: 0, y: 1 }, l
   app.world.setAdapter(await MatterAdapter.create());
   ```
 - `addJoint()` also throws, on planck and Rapier, for a renderable with no body in the world (add it with `addChild()` first) and for an unknown `type`.
-- A rope that collides is a chain of small bodies hinged end to end, with a rope joint from the first to the last so the chain cannot stretch: see the [Ropes & Joints example](https://melonjs.github.io/melonJS/examples/#/ropes-and-joints).
+- A rope that collides is a chain of small bodies hinged end to end, with a rope joint from the first to the last so the chain cannot stretch: see the [Ropes & Joints example](https://melonjs.github.io/melonJS/examples/ropes-and-joints/).
 - On planck, a joint made or removed in a collision handler takes effect when the step ends. On Rapier, limits are soft: a fast body passes one by a few pixels for a frame.
 
 ### Springs and engine-specific constraints (Matter, Planck or Rapier)

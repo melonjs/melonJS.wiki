@@ -55,7 +55,7 @@ const atlas = new TextureAtlas(
 );
 ```
 
-Sprites built from this atlas automatically inherit the paired normal map. They'll be routed through the WebGL renderer's lit pipeline whenever an active `Light2d` is in the scene:
+Sprites built from this atlas automatically inherit the paired normal map. They'll be routed through the GPU renderer's lit pipeline (WebGL 2 or WebGPU) whenever an active `Light2d` is in the scene:
 
 ```javascript
 import { Sprite } from "melonjs";
@@ -161,7 +161,7 @@ The repository ships a `SpriteIlluminator` example demonstrating the full workfl
 - Visible `lightbulb.png` sprite + invisible `Light2d` that follows the cursor
 - Mid-gray ambient floor
 
-See [`packages/examples/src/examples/spriteIlluminator/`](https://github.com/melonjs/melonJS/tree/master/packages/examples/src/examples/spriteIlluminator) and the [live demo](https://melonjs.github.io/melonJS/examples/#/sprite-illuminator).
+See [`packages/examples/src/examples/spriteIlluminator/`](https://github.com/melonjs/melonJS/tree/master/packages/examples/src/examples/spriteIlluminator) and the [live demo](https://melonjs.github.io/melonJS/examples/sprite-illuminator/).
 
 # Related
 

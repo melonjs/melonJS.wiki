@@ -18,9 +18,9 @@ If you've used `ctx.save()`, `ctx.translate()`, `ctx.fillRect()` on a Canvas 2D 
 
 See these features in action:
 
-* [**Graphics**](https://melonjs.github.io/melonJS/examples/#/graphics) — shapes, paths, bezier curves, dashed lines, masks, transforms
-* [**Gradients**](https://melonjs.github.io/melonJS/examples/#/gradients) — linear/radial gradients on rects, ellipses, polygons, rounded rects
-* [**Blend Modes**](https://melonjs.github.io/melonJS/examples/#/blend-modes) — all supported composite operations
+* [**Graphics**](https://melonjs.github.io/melonJS/examples/graphics/) — shapes, paths, bezier curves, dashed lines, masks, transforms
+* [**Gradients**](https://melonjs.github.io/melonJS/examples/gradients/) — linear/radial gradients on rects, ellipses, polygons, rounded rects
+* [**Blend Modes**](https://melonjs.github.io/melonJS/examples/blend-modes/) — all supported composite operations
 
 ## API Reference Table
 
@@ -301,7 +301,7 @@ if (!app.renderer.supportsDepthBuffer) {
 
 ### Live Example
 
-* [**3D Mesh**](https://melonjs.github.io/melonJS/examples/#/mesh-3d) — rotating 3D objects (cube, sphere, teapot) with perspective projection over a 2D background
+* [**3D Mesh**](https://melonjs.github.io/melonJS/examples/mesh-3d/) — rotating 3D objects (cube, sphere, teapot) with perspective projection over a 2D background
 
 ### Loading an OBJ Model
 
@@ -460,7 +460,7 @@ const winterFox = new Mesh(400, 300, {
 - `map_d` — alpha map, per-texel opacity combined with an `alphaCutoff` you set
 - `Ka` and `illum` — read onto the material, not used for shading; `Ni` is accepted and ignored
 - Map options (`-bm`, `-s`, …) are skipped; the file name is what follows them
-- **Multiple materials per mesh** (`usemtl` groups) — each group's `Kd` is baked into a per-vertex color buffer, and the draw splits only where the texture changes (see the [Multi-Material Mesh example](https://melonjs.github.io/melonJS/examples/#/multi-material-mesh))
+- **Multiple materials per mesh** (`usemtl` groups) — each group's `Kd` is baked into a per-vertex color buffer, and the draw splits only where the texture changes (see the [Multi-Material Mesh example](https://melonjs.github.io/melonJS/examples/multi-material-mesh/))
 
 `Ke`, `Ks`/`Ns`, `Pr`/`Pm` and `map_d` are read for single-material models only.
 
@@ -471,5 +471,5 @@ const winterFox = new Mesh(400, 300, {
 
 ### Live Examples
 
-* [**3D Mesh**](https://melonjs.github.io/melonJS/examples/#/mesh-3d) — rotating textured 3D objects (cube, sphere, teapot) loaded from OBJ files
-* [**3D Material**](https://melonjs.github.io/melonJS/examples/#/mesh-3d-material) — Kenney cube pet models with MTL material support
+* [**3D Mesh**](https://melonjs.github.io/melonJS/examples/mesh-3d/) — rotating textured 3D objects (cube, sphere, teapot) loaded from OBJ files
+* [**3D Material**](https://melonjs.github.io/melonJS/examples/mesh-3d-material/) — Kenney cube pet models with MTL material support

@@ -1,10 +1,12 @@
 # Shader Effects
 
-melonJS ships a library of post-processing effects that can be applied
-to any renderable (sprite, image layer, container, camera) without writing
-shader code. You can also write your own effect by extending `ShaderEffect`.
+melonJS ships 25 built-in post-processing effects that can be applied
+to any renderable (sprite, image layer, container, camera, mesh) without
+writing shader code. They stack: call `addPostEffect()` several times and
+each effect runs on the result of the one before. You can also write your
+own effect by extending `ShaderEffect`.
 
-> Shader effects run on both **GPU backends** — WebGL (GLSL bodies) and
+> Shader effects run on both **GPU backends** — WebGL 2 (GLSL bodies) and
 > WebGPU (WGSL bodies); a dual-language effect carries one body per
 > language and the renderer compiles the one it speaks. Under Canvas (or
 > when an effect has no body in the active renderer's language) effects
@@ -19,14 +21,17 @@ camera-wide effect.
 
 | Class | What it does | Common uses |
 |---|---|---|
+| `BloomEffect` | Bright pixels bleed light into their neighbors (`threshold`, `intensity`, `radius`) | Neon, fire, emitters, specular highlights (on the camera) |
 | `BlurEffect` | Gaussian blur | Depth-of-field, frosted UI |
 | `ChromaticAberrationEffect` | Per-channel offset | CRT/glitch look |
 | `ColorMatrixEffect` | 4×5 matrix transform | Custom color grading |
 | `DesaturateEffect` | Reduce saturation | Death/pause overlays |
 | `DissolveEffect` | Animated noise dissolve | Scene transitions |
+| `DitherEffect` | Few colors with an ordered dither between them (`levels`, or a `palette` of your own) | Retro limited-color look (on the camera) |
 | `DropShadowEffect` | Offset shadow | UI panels, sprites |
 | `FlashEffect` | Full-screen color flash | Damage feedback |
 | `GlowEffect` | Soft halo outside the sprite | Magic items, selection |
+| `GradientMapEffect` | Recolor by brightness from a list of `colors`, smooth or in flat bands | Palette swaps, duotone, night scenes |
 | `HologramEffect` | Scanlines + edge glow | Sci-fi projections |
 | `InvertEffect` | Invert RGB | Stylistic shock |
 | `OutlineEffect` | Hard 1-pixel outline | Highlight on hover |
@@ -35,9 +40,21 @@ camera-wide effect.
 | `ScanlineEffect` | Horizontal scanlines | CRT/arcade overlay |
 | `SepiaEffect` | Brown-tone conversion | Flashback / "old film" |
 | `ShineEffect` | Sweeping highlight band | Coins, gems, polished surfaces |
+| `SquishEffect` | Middle bulges out or pinches in, top and bottom rows stay put | Squash and stretch |
+| `SwayEffect` | Rows lean side to side, more the higher above the anchor | Grass, trees, reeds in the wind |
 | `TintPulseEffect` | Pulsing color overlay | Status effects (poison, freeze) |
+| `ToneMappingEffect` | Brings bright values back into display range with a curve (`aces`, `reinhard`, `exponential`) | Pair with bloom, HDR (on the camera, last) |
 | `VignetteEffect` | Darkened corners | Cinematic framing, focus |
 | `WaveEffect` | Sinusoidal distortion | Heat haze, water |
+
+`BloomEffect` and `ToneMappingEffect` work without HDR too, and pair with the
+optional HDR mode: with `hdr: true` in the `Application` settings the
+camera's render targets are half-float, so `BloomEffect` thresholds on pixels
+that are really over-bright, and `ToneMappingEffect` (put last on the camera)
+brings the result back into display range. HDR is off by default and adds
+nothing to your effect chain. See the
+[HDR example](https://melonjs.github.io/melonJS/examples/hdr/) and the
+[Shader Effects example](https://melonjs.github.io/melonJS/examples/shader-effects/).
 
 <img width="1197" alt="Screenshot 2026-05-14 at 10 38 18" src="https://github.com/user-attachments/assets/4b400f60-9621-490b-943a-5b44a62103f5" />
 
@@ -289,7 +306,7 @@ pondSprite.addPostEffect(water);
 
 That's a refracting pond: whatever is rendered behind the sprite (trees, sky,
 characters) shows through it, distorted by the flowing noise. See the
-[Water Overworld example](https://melonjs.github.io/melonJS/examples/#/waterOverworld)
+[Water Overworld example](https://melonjs.github.io/melonJS/examples/water-overworld/)
 for the full scene.
 
 Notes:
@@ -386,7 +403,7 @@ Effects returned by `loader.getShader()` come pre-flagged as shared.
 - **Guard with `if (color.a == 0.0) return color;`** for effects that should
   only act on visible pixels (avoids tinting transparent padding).
 - **Animate via `setUniform()`, not by rebuilding the shader.** Recreating a
-  `ShaderEffect` triggers a WebGL program recompile.
+  `ShaderEffect` triggers a shader program recompile.
 - **Post effects keep MSAA (20.0+).** With `antiAlias: true`, the offscreen
   capture target a post-effect chain renders into is itself multisampled (up
   to 4×) on both GPU backends, so adding an effect no longer switches edge

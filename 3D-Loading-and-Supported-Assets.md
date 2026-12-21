@@ -54,10 +54,11 @@ The following applies to all 3D meshes regardless of source format.
 | `Uint32` index buffers (meshes > 65 535 vertices) | ✅ |
 | Multi-material submeshes (OBJ `usemtl` groups) | ✅ |
 | GPU instancing (glTF `EXT_mesh_gpu_instancing`) | ✅ — becomes an `InstancedMesh` |
-| Vertex tangents (`TANGENT`) | ❌ — attribute ignored |
+| Quantized vertex data (`KHR_mesh_quantization`, normalized accessors) | ✅ — loads as it is |
+| Draco / meshopt compression, KTX2 textures | ✅ — with [`@melonjs/gltf-compression-plugin`](https://github.com/melonjs/melonJS/tree/master/packages/gltf-compression-plugin) (since 20.20) |
+| Vertex tangents (`TANGENT`) | ❌ — attribute ignored (normal maps do not need it) |
 | Multiple UV sets (`TEXCOORD_1`+) | ❌ |
 | Sparse accessors | ❌ |
-| Draco / Meshopt compression | ❌ |
 | Triangle strips, fans, lines, points (glTF `mode`) | ❌ — every primitive is read as a triangle list |
 
 ### Materials & textures
@@ -76,12 +77,14 @@ The following applies to all 3D meshes regardless of source format.
 | Alpha cutout (glTF `alphaMode: "MASK"` + `alphaCutoff`) | ✅ — hard-edged, no sorting |
 | Emissive color (glTF `emissiveFactor` × `KHR_materials_emissive_strength` / OBJ `Ke`) | ✅ — self-illumination (OBJ: single-material models) |
 | Specular highlights (MTL `Ks` + `Ns`; MTL `Pr`/`Pm` and glTF metallic/roughness *factors* approximated) | ✅ — lit meshes under `Camera3d`, GPU backends (OBJ: single-material models; `Ks`/`Ns` win over `Pr`/`Pm`) |
-| Normal maps (MTL `map_bump` / `map_Bump` / `bump` / `norm`, or the `normalMap` setting) | ✅ — lit meshes under `Camera3d`, GPU backends, per material; no tangent attribute needed |
+| Normal maps (MTL `map_bump` / `map_Bump` / `bump` / `norm`, glTF `normalTexture`, or the `normalMap` setting) | ✅ — lit meshes under `Camera3d`, GPU backends, per material; no tangent attribute needed (glTF since 20.22; `normalMapInvertY` for a DirectX-style map) |
+| Texture transform (`uvScale` / `uvOffset` / `uvRotation`, glTF `KHR_texture_transform` on the base color) | ✅ — applied at draw time |
+| Sky reflections (`metallic` / `roughness`, glTF metallic-roughness factors and texture) | ✅ — lit meshes reflect a `Camera3d#setSky` panorama (since 20.22) |
 | Alpha map (MTL `map_d`) | ✅ — GPU backends; per-texel opacity, combined with an `alphaCutoff` you set |
 | MTL `Ka` (ambient) and `illum` | read onto the material, not used for shading |
 | Alpha blending (`transparent: true`, or a fractional opacity) | ✅ — GPU + `Camera3d`, blended and sorted back to front per object |
 | glTF `alphaMode: "BLEND"` / `baseColorFactor.a` applied by the loader | ❌ — the loader leaves the mesh opaque: set `transparent: true` yourself |
-| Metallic-roughness / emissive / occlusion (AO) *textures*, glTF `normalTexture` | ❌ |
+| Emissive / occlusion (AO) *textures* | ❌ |
 | Full PBR shading | ❌ |
 | Mirrored-repeat wrap | ❌ — falls back to repeat |
 
@@ -106,7 +109,7 @@ const sign = new Mesh(0, 0, {
 
 ### Animation
 
-glTF **node animation** is supported: keyframed translation / rotation / scale, sampled and re-posed every frame over the node hierarchy (a parent transform carries its children). This drives rigid rigs — walking characters made of separate body parts, spinning pickups, opening doors, moving platforms. It plays through the **same API as a 2D `Sprite`** (see below).
+glTF **node animation** is supported: keyframed translation / rotation / scale, sampled and re-posed every frame over the node hierarchy (a parent transform carries its children). This drives rigid rigs — walking characters made of separate body parts, spinning pickups, opening doors, moving platforms. **Skinned** characters (one mesh deformed by an armature, as Mixamo and most rigged character packs export them) are supported too. Both play through the **same API as a 2D `Sprite`** (see below).
 
 | Feature | Supported |
 |---|---|
@@ -114,10 +117,11 @@ glTF **node animation** is supported: keyframed translation / rotation / scale, 
 | Hierarchical playback (an animated parent moves its children) | ✅ |
 | `CUBICSPLINE` channels | ✅ — keyframe values only (tangents ignored) |
 | Transform animation you drive yourself (`mesh.rotate()` / `translate()`, tweens) | ✅ |
-| Skeletal animation / skinning (vertex-deforming bones) | ❌ — imports at rest pose |
+| Skeletal animation / skinning (`JOINTS_0` / `WEIGHTS_0`, up to four joints per vertex) | ✅ since 20.16 — deformed on the CPU, so on every renderer |
+| Crossfading between clips (`setCurrentAnimation(name, { crossfade })`) | ✅ since 20.16 |
 | Morph targets (blend shapes) | ❌ |
 
-> Rigid (modular) characters like [Kenney's Blocky Characters](https://www.kenney.nl/assets/blocky-characters) animate this way — each limb is a separate mesh node rotated about its joint, no skinning. Rigged/skinned characters (a single mesh deformed by an armature) import at rest pose for now. For 2D skeletal animation, use the [Spine plugin](https://www.npmjs.com/package/@melonjs/spine-plugin).
+> Rigid (modular) characters like [Kenney's Blocky Characters](https://www.kenney.nl/assets/blocky-characters) animate by node animation — each limb is a separate mesh node rotated about its joint. Rigged/skinned characters (a single mesh deformed by an armature) are deformed by their skeleton; a skinned asset loads as one `GLTFModel`, whose nodes and joints are reached by name (`getNodeNames()`, `getNodeTransform()`, `addChildToNode()` to put a sword in a hand). See the [Skinned Character example](https://melonjs.github.io/melonJS/examples/skinned-character/). For 2D skeletal animation, use the [Spine plugin](https://www.npmjs.com/package/@melonjs/spine-plugin).
 
 #### Playing an animation
 
@@ -157,8 +161,8 @@ The same API works on a 2D `Sprite`, so 2D and 3D animation read identically.
 
 ### Lighting & shadows
 
-**Directional, ambient, point and spot lighting** is supported for 3D meshes via `Light3d` — a world `Renderable` managed exactly like `Light2d`: `app.world.addChild(new Light3d({ direction, color, intensity }))`. Half-Lambert diffuse from directional suns, Blinn-Phong specular highlights and MTL normal maps on lit meshes, quadratic-falloff point lamps (`position` + `range`), smooth-edged spot cones (`innerConeAngle`/`outerConeAngle`), and a soft ambient fill (`new Light3d({ type: "ambient", ... })`). A glTF scene's authored `KHR_lights_punctual` lights — all three punctual types — are added automatically, each carrying its authored name. Lights are mutable, so they can be animated in-game (day/night). See [Working in 3D → Lighting](Working-in-3D#lighting-light3d) for the full table + examples, and [Lighting](3D-Loading-glTF-and-GLB-Scenes#lighting) for the glTF flow (with an in-game day/night example). With no lights active, lit meshes render fullbright (`texture × tint`), so existing scenes are unaffected.
+**Directional, ambient, point and spot lighting** is supported for 3D meshes via `Light3d` — a world `Renderable` managed exactly like `Light2d`: `app.world.addChild(new Light3d({ direction, color, intensity }))`. Half-Lambert diffuse from directional suns, Blinn-Phong specular highlights and normal maps (MTL and glTF) on lit meshes, quadratic-falloff point lamps (`position` + `range`), smooth-edged spot cones (`innerConeAngle`/`outerConeAngle`), and a soft ambient fill (`new Light3d({ type: "ambient", ... })`). A glTF scene's authored `KHR_lights_punctual` lights — all three punctual types — are added automatically, each carrying its authored name. Lights are mutable, so they can be animated in-game (day/night). See [Working in 3D → Lighting](Working-in-3D#lighting-light3d) for the full table + examples, and [Lighting](3D-Loading-glTF-and-GLB-Scenes#lighting) for the glTF flow (with an in-game day/night example). With no lights active, lit meshes render fullbright (`texture × tint`), so existing scenes are unaffected.
 
 **Ground shadows** ([Working in 3D → Ground shadows](Working-in-3D#ground-shadows)) put a soft blob under every 3D object — on by default since 20.0, for meshes, `Sprite3d` billboards and whole `InstancedMesh` scatters alike. They are deliberately *not* simulated: a blob answers "where is this standing", which is what a 2.5D scene needs from a shadow, at one extra draw per object.
 
-**Not yet:** real shadow mapping (a light-space depth pass, so objects shadow *each other* rather than just the ground), applying glTF `BLEND` materials automatically (set `transparent: true` yourself), and glTF texture maps beyond baseColor (normal / emissive / metallic-roughness / AO).
+**Not yet:** real shadow mapping (a light-space depth pass, so objects shadow *each other* rather than just the ground), applying glTF `BLEND` materials automatically (set `transparent: true` yourself), and glTF emissive and occlusion (AO) texture maps.
