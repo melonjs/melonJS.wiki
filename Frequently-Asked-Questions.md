@@ -20,13 +20,12 @@
 The fastest way to create a new game:
 
 ```bash
-npm create melonjs my-game
+npm create melonjs@latest my-game
 cd my-game
-npm install
 npm run dev
 ```
 
-This scaffolds a ready-to-run project with TypeScript, Vite, and the debug plugin. You can also start from the [boilerplate](https://github.com/melonjs/typescript-boilerplate) or follow the [Platformer Tutorial](https://melonjs.org/tutorial/).
+It asks whether the game is 2D or 3D, installs its dependencies, and leaves you with a project that runs, with TypeScript, Vite and the [inspector](https://github.com/melonjs/melonJS/tree/master/packages/inspector-plugin) (press **I** in the game). See the [create-melonjs README](https://github.com/melonjs/melonJS/tree/master/packages/create-melonjs#readme) for its options, or follow the [Platformer Tutorial](https://melonjs.org/tutorial/).
 
 For a minimal setup without scaffolding:
 
@@ -312,7 +311,9 @@ Available `scaleMethod` values:
 
 ### <a name="debugging"></a> **12. How to debug my game:**
 
-Install the official [debug plugin](https://www.npmjs.com/package/@melonjs/debug-plugin):
+A game made with `npm create melonjs` has the inspector already: press **I** (see below). In such a game, `npm create melonjs@latest add debug` adds the debug panel too, and registers it.
+
+In any other game, install the official [debug plugin](https://www.npmjs.com/package/@melonjs/debug-plugin):
 
 ```bash
 npm install @melonjs/debug-plugin

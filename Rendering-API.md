@@ -164,6 +164,7 @@ renderer.setLineDash([]); // back to solid
 | melonJS | Canvas 2D Equivalent | Description |
 |---------|---------------------|-------------|
 | `setAntiAlias(enable)` | `ctx.imageSmoothingEnabled` | Enable or disable image smoothing/anti-aliasing |
+| `setTextureFilter(mode)` | — | Set how textures are filtered, apart from `antiAlias`: `"nearest"`, `"linear"`, `"linear-mipmap"` (smooth when drawn small), or `"auto"` to follow `antiAlias` (GPU backends) |
 
 ### Canvas Access
 
@@ -176,6 +177,17 @@ renderer.setLineDash([]); // back to solid
 | `toBlob(type, quality)` | `canvas.toBlob()` | Export the current frame as a Blob |
 | `toDataURL(type, quality)` | `canvas.toDataURL()` | Export the current frame as a data URL |
 | `toImageBitmap(type, quality)` | `createImageBitmap(canvas)` | Export the current frame as an ImageBitmap |
+| `toFrameTexture(options)` | — | Capture the frame drawn so far into a `Texture2d`, kept on the GPU, to feed a shader with (`effect.setTexture("uScene", renderer.toFrameTexture())`); `null` if WebGPU has no device |
+
+`toBlob`, `toDataURL` and `toImageBitmap` return a Promise. On WebGL, call them right after a frame is drawn: the browser clears the canvas once it has shown it, and the export then comes out blank.
+
+```javascript
+import { event } from "melonjs";
+
+event.once(event.GAME_AFTER_DRAW, async () => {
+    const png = await app.renderer.toDataURL();
+});
+```
 
 ### GPU-Backend-Specific
 
@@ -183,10 +195,20 @@ These methods are available on every renderer but only do meaningful work on the
 
 | melonJS | Description |
 |---------|-------------|
-| `addBatcher(batcher, name)` | Add a custom batcher for specialized rendering (extend `WebGLBatcher` / `WebGPUBatcher` to match the active backend) |
-| `setBatcher(name, shader)` | Switch the active rendering batcher |
 | `setViewport(x, y, w, h)` | Set the viewport rectangle (split-screen cameras) |
-| `getSupportedCompressedTextureFormats()` | List supported GPU compressed texture formats (returns empty on Canvas) |
+| `getSupportedCompressedTextureFormats()` | List supported GPU compressed texture formats (every one `null` on Canvas) |
+| `setDepth(depth)` | Set the depth of what is drawn next, for a `Camera3d`. A renderable's own `depth` sets it for you: call it only when drawing outside of a `draw()` method |
+| `setToneMapping(mode, { exposure, white })` | Set the tone curve at the end of the camera's effects: `"aces"`, `"reinhard"`, `"exponential"` or `"none"` |
+| `setHDR(enable)` | Let the effects carry colors above 1, as the `hdr` setting does. Read `renderer.supportsHDR` afterwards for what was granted |
+| `setHDROutput(enable)` | Present the frame in the display's full range, as the `hdrOutput` setting does. WebGPU only, and needs `hdr`: read `renderer.supportsHDROutput` afterwards |
+| `prewarm()` | Build the engine's shaders ahead of the first frame that needs them. `loader.preload()` calls it for you: call it only if you load assets another way |
+
+Batchers belong to the GPU renderers alone. **These two methods do not exist on Canvas**, so check `renderer.shaderLanguage !== null` before calling them:
+
+| melonJS | Description |
+|---------|-------------|
+| `addBatcher(batcher, name)` | Add a custom batcher for specialized rendering (extend `WebGLBatcher` / `WebGPUBatcher` to match the active backend) |
+| `setBatcher(name, shader)` | Switch the active rendering batcher (`shader`, a `GLShader` to use in place of the batcher's own, is for WebGL only) |
 
 ## Key Differences from Canvas 2D
 
@@ -200,7 +222,7 @@ While the API mirrors Canvas 2D closely, there are a few design differences:
 
 4. **Automatic batching** — The GPU renderers automatically batch draw calls. Call `flush()` explicitly only when you need to force a batch submission (e.g. before reading pixels).
 
-5. **Blend modes** — Every renderer supports the same blend mode names (`normal`, `multiply`, `screen`, `additive`, `darken`, `lighten`, `none`, etc.), abstracting away the difference between `globalCompositeOperation` (Canvas), GL blend functions (WebGL), and pipeline blend states (WebGPU).
+5. **Blend modes** — The names are the same on every renderer: `normal`, `additive` (or `add`, `lighter`), `multiply`, `screen`, `overlay`, `darken`, `lighten`, `color-dodge`, `color-burn`, `hard-light`, `soft-light`, `difference`, `exclusion`, and `none`, which replaces what is under it, alpha included. Canvas has no `none` and draws `normal` instead. `setBlendMode()` returns the mode it applied, so compare it with the one you asked for to know.
 
 ## Choosing a Renderer
 
@@ -229,24 +251,35 @@ The renderer is accessed via `app.renderer` and provides the full API listed abo
 | `renderer.shaderLanguage` | `null` | `"glsl"` | `"wgsl"` |
 | `renderer.supportsDepthBuffer` (Camera3d / 3D meshes) | `false` | `true` | `true` |
 | `renderer.supportsRetainedMesh` (GPU-resident mesh geometry) | `false` | `true` | `true` |
+| `renderer.supportsInstancing` (one geometry drawn many times in a call: `InstancedMesh`) | `false` | `true` | `true` |
 | `renderer.supportsShaderTileLayers` (GPU tilemap path) | `false` | `true` | `true` |
+| `renderer.supportsFloatTargets` (half-float render targets, which HDR needs) | `false` | depends on the driver | `true` |
+| `renderer.supportsHDR` (effects carry colors above 1) | `false` | with the `hdr` setting, if the driver can | with the `hdr` setting |
+| `renderer.supportsHDROutput` (the frame is presented in HDR) | `false` | `false` | with the `hdr` and `hdrOutput` settings |
 
-## Path2D
+## Path2D and SVG Paths
 
-melonJS uses an internal `Path2D` class to build and tessellate 2D paths for the WebGL renderer. On Canvas, path methods (`moveTo`, `lineTo`, `bezierCurveTo`, etc.) are direct pass-throughs to the native context. On WebGL, they are routed through `Path2D` which tessellates curves into line segments for the primitive batcher.
-
-`Path2D` also supports SVG path strings for defining shapes:
+Every renderer has a `renderer.path2D`, which builds a path point by point or from an SVG path string. `fill()` and `stroke()`, called without a shape, then draw it:
 
 ```javascript
-import Path2D from "melonjs";
-
-// a heart shape using arcs and quadratic curves
-const heart = new Path2D(
+// a heart, from arcs and quadratic curves
+renderer.setColor("#D1655B");
+renderer.path2D.parseSVGPath(
     "M 10 30 A 20 20 0 0 1 50 30 A 20 20 0 0 1 90 30 Q 90 60 50 90 Q 10 60 10 30 Z"
 );
+renderer.fill();
 ```
 
+`renderer.path2D` also has the methods of the browser's `Path2D`: `beginPath`, `moveTo`, `lineTo`, `arc`, `arcTo`, `ellipse`, `rect`, `roundRect`, `quadraticCurveTo`, `bezierCurveTo` and `closePath`. Use it rather than `new Path2D()`: melonJS does not export its own class, and `fill()` and `stroke()` do not take the browser's.
+
 Supported SVG commands: `M` (moveTo), `L` (lineTo), `H` (horizontal line), `V` (vertical line), `Q` (quadratic Bezier), `C` (cubic Bezier), `A` (arc), `Z` (close path).
+
+* **Uppercase (absolute) commands only.** A lowercase, relative one is not read as SVG means it, so export your path with absolute coordinates. `H` and `V` are the exception: they take an offset from the current point.
+* **A second `M` cuts a hole.** When a path is filled, each sub-path after the first is a hole in it, such as the middle of a donut (wind it the opposite way to the outline). Fill separate shapes as separate paths.
+
+On WebGL and WebGPU, every path is flattened into line segments and triangles for the primitive batcher, including those made with the renderer's own `moveTo`, `lineTo`, `bezierCurveTo`... On Canvas, those go straight to the native context.
+
+See the [SVG Shapes example](https://melonjs.github.io/melonJS/examples/svg-shapes/).
 
 ## Custom Drawing in a Renderable
 
@@ -453,9 +486,9 @@ const winterFox = new Mesh(400, 300, {
 - `Kd` — diffuse color: the mesh tint on a single-material model, baked per vertex on a multi-material one
 - `d` / `Tr` — opacity / transparency (fades through the transparent pass on the GPU backends under `Camera3d`)
 - `map_Kd` — diffuse texture, resolved relative to the MTL file and loaded with it. **Each material's own texture** is bound for its slice on the GPU backends, one draw per distinct texture
-- `map_bump` / `map_Bump` / `bump` / `norm` — tangent-space **normal map**, per material (lit meshes under `Camera3d`, GPU backends)
+- `map_bump` / `map_Bump` / `bump` / `norm` — tangent-space **normal map**, per material (lit meshes under `Camera3d`, GPU backends). Read OpenGL-style, green toward the top of the image, on every GPU backend since 20.22: set `normalMapInvertY: true` on the mesh for a DirectX-style map, or one made for the earlier reading
 - `Ks` + `Ns` — **specular** color and exponent (Blinn-Phong); `Ns 0` means no highlight
-- `Pr` / `Pm` — PBR roughness / metalness, approximated as specular when there is no `Ks`/`Ns`
+- `Pr` / `Pm` — PBR roughness / metalness: the mesh's `roughness` and `metallic`, which decide how a lit mesh reflects the sky of `Camera3d#setSky` (since 20.22), and approximated as specular when there is no `Ks`/`Ns`
 - `Ke` — emissive color (applied as `Mesh.emissive` — self-illumination)
 - `map_d` — alpha map, per-texel opacity combined with an `alphaCutoff` you set
 - `Ka` and `illum` — read onto the material, not used for shading; `Ni` is accepted and ignored

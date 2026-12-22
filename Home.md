@@ -7,15 +7,14 @@ Welcome to the **melonJS wiki** — your guide to building 2D and 3D games with 
 New to melonJS? Start here:
 
 ```bash
-npm create melonjs my-game
+npm create melonjs@latest my-game
 cd my-game
-npm install
 npm run dev
 ```
 
 * [FAQ](Frequently-Asked-Questions) — common questions and answers
 * [Beginner Tutorial: Platformer Game](https://melonjs.org/tutorial/) — step-by-step guide to building your first game
-* [Boilerplate](https://github.com/melonjs/typescript-boilerplate) — ready-to-go project template with TypeScript and Vite
+* [create-melonjs](https://github.com/melonjs/melonJS/tree/master/packages/create-melonjs#readme) — what the command above runs: a 2D or 3D starter with TypeScript and Vite, plugins added with `npm create melonjs@latest add`, and an MCP server for a coding assistant
 * [Live Examples](https://melonjs.github.io/melonJS/examples/) — interactive demos showcasing engine features
 
 ---

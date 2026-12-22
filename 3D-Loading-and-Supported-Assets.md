@@ -79,7 +79,7 @@ The following applies to all 3D meshes regardless of source format.
 | Specular highlights (MTL `Ks` + `Ns`; MTL `Pr`/`Pm` and glTF metallic/roughness *factors* approximated) | ✅ — lit meshes under `Camera3d`, GPU backends (OBJ: single-material models; `Ks`/`Ns` win over `Pr`/`Pm`) |
 | Normal maps (MTL `map_bump` / `map_Bump` / `bump` / `norm`, glTF `normalTexture`, or the `normalMap` setting) | ✅ — lit meshes under `Camera3d`, GPU backends, per material; no tangent attribute needed (glTF since 20.22; `normalMapInvertY` for a DirectX-style map) |
 | Texture transform (`uvScale` / `uvOffset` / `uvRotation`, glTF `KHR_texture_transform` on the base color) | ✅ — applied at draw time |
-| Sky reflections (`metallic` / `roughness`, glTF metallic-roughness factors and texture) | ✅ — lit meshes reflect a `Camera3d#setSky` panorama (since 20.22) |
+| Sky reflections (`metallic` / `roughness`, glTF metallic-roughness factors and texture, MTL `Pm` / `Pr`) | ✅ — lit meshes reflect a `Camera3d#setSky` panorama (since 20.22) |
 | Alpha map (MTL `map_d`) | ✅ — GPU backends; per-texel opacity, combined with an `alphaCutoff` you set |
 | MTL `Ka` (ambient) and `illum` | read onto the material, not used for shading |
 | Alpha blending (`transparent: true`, or a fractional opacity) | ✅ — GPU + `Camera3d`, blended and sorted back to front per object |

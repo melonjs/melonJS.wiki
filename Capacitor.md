@@ -10,9 +10,8 @@ This page covers two things:
 Start by scaffolding a melonJS project the usual way:
 
 ```bash
-npm create melonjs my-game
+npm create melonjs@latest my-game
 cd my-game
-npm install
 ```
 
 Then follow the rest of this page to add Capacitor and the plugin on top.
