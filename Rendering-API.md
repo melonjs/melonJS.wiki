@@ -257,6 +257,29 @@ The renderer is accessed via `app.renderer` and provides the full API listed abo
 | `renderer.supportsHDR` (effects carry colors above 1) | `false` | with the `hdr` setting, if the driver can | with the `hdr` setting |
 | `renderer.supportsHDROutput` (the frame is presented in HDR) | `false` | `false` | with the `hdr` and `hdrOutput` settings |
 
+## Showing the Page Behind the Game
+
+By default the canvas is opaque. To let the web page show wherever the game draws nothing, set both of these:
+
+```js
+const app = new Application(800, 600, {
+    transparent: true,               // the canvas lets the page through
+    backgroundColor: "transparent",  // and so does the element holding it
+});
+```
+
+With `transparent` alone the game still sits on black: the element that holds the canvas is given a background of its own, unless it has one already.
+
+Three things are called `backgroundColor`:
+
+| | What it colors |
+|---|---|
+| the `backgroundColor` setting | the page element behind the canvas (CSS) |
+| `app.renderer.backgroundColor` | what each frame is cleared with |
+| `app.world.backgroundColor` | painted over that, behind the game's objects |
+
+It works on all three renderers. On Canvas it needs melonJS 20.25: before that, the canvas was black and everything that moved left a trail.
+
 ## Path2D and SVG Paths
 
 Every renderer has a `renderer.path2D`, which builds a path point by point or from an SVG path string. `fill()` and `stroke()`, called without a shape, then draw it:
